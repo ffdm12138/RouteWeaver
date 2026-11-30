@@ -1,0 +1,50 @@
+'use strict';
+
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const release = require('../CURRENT_RELEASE.json');
+
+const exclusions = ['*', '+.lan', '+.local', '+.home.arpa', '+.ts.net', '+.168.192.in-addr.arpa', '+.d.f.ip6.arpa'];
+const input = {
+  proxies: [{name: 'Example', type: 'socks5', server: 'node.example', port: 1080, udp: true}],
+  tun: {enable: true, 'auto-route': true},
+  'mixed-port': 7890, 'routing-mark': 12, 'external-controller': '0.0.0.0:9090',
+  listeners: [{type: 'tun', name: 'old-inbound'}], dns: {listen: '0.0.0.0:53'},
+};
+
+function policy(entry) {
+  const context = vm.createContext({});
+  vm.runInContext(fs.readFileSync(path.resolve(__dirname, '..', entry), 'utf8'), context);
+  return value => JSON.parse(JSON.stringify(context.main(value, 'OpenWrt fixture')));
+}
+
+for (const [track, entry] of Object.entries(release.openwrt.entries)) {
+  const apply = policy(entry);
+  const modes = track === 'main' ? [undefined, 'ipv4-local', 'dual-stack'] : [undefined];
+  for (const mode of modes) {
+    const config = apply({...input, ...(mode && {'x-routeweaver': {'network-mode': mode}})});
+    assert.equal(config['x-v14-generated'].networkMode, track === 'main' ? mode || 'ipv4-local' : 'ipv4-only');
+    assert.equal(config['x-v14-generated'].platform, 'openwrt');
+    assert.equal(config.ipv6, track === 'main');
+    assert.equal(config.dns.ipv6, mode === 'dual-stack');
+    assert.equal(config.proxies[0]['ip-version'], track === 'main' ? 'ipv4-prefer' : 'ipv4');
+    for (const field of ['tun', 'mixed-port', 'routing-mark', 'external-controller', 'listeners', 'allow-lan'])
+      assert.ok(!Object.hasOwn(config, field), field);
+    assert.ok(!Object.hasOwn(config.dns, 'listen'));
+    assert.equal(config['find-process-mode'], 'off');
+    assert.ok(!config.rules.some(rule => /PROCESS-(?:NAME|PATH),/.test(rule)));
+    assert.ok(!JSON.stringify(config.dns).includes('"system'), 'potential dnsmasq-to-Mihomo loop');
+    for (const suffix of exclusions) {
+      assert.ok(config.dns['fake-ip-filter'].includes(suffix), suffix);
+      assert.deepEqual(config.dns['nameserver-policy'][suffix], ['rcode://name_error']);
+    }
+    assert.ok(config.dns['nameserver-policy']['+.edu.cn'].every(server => server.startsWith('https://')));
+    assert.ok(config.dns['nameserver-policy']['+.google.com'].every(server => /#谷歌服务/.test(server)));
+    assert.ok(config.dns['proxy-server-nameserver'].every(server => server.startsWith('https://') && !server.includes('#DIRECT')));
+    assert.deepEqual(apply(config), config, track + '/' + mode + ' regeneration');
+  }
+}
+assert.throws(() => policy(release.openwrt.entries.main)({...input, 'x-routeweaver': {'network-mode': 'auto'}}), /OpenWrt/);
+console.log('OpenWrt route, DNS, address family and regeneration checks passed.');

@@ -44,6 +44,20 @@
     "macosClashMi": "releases/v14.3/src/macos/v14.3-macos-clashmi.js",
     "clashVerge": "releases/v14.3/src/clash-verge/v14.3-clash-verge.js"
   },
+  "openwrt": {
+    "revision": "openwrt-r1",
+    "entries": {
+      "main": "releases/v14.3/src/openwrt/v14.3-openwrt.js",
+      "ipv4-only": "releases/v14.3-ipv4-only/src/openwrt/v14.3-openwrt-ipv4-only.js"
+    },
+    "releaseTags": {
+      "main": "v14.3.0-rc.27",
+      "ipv4-only": "v14.3.0-ipv4-only-rc.18"
+    },
+    "guide": "docs/guides/OpenWrt使用说明.md",
+    "verification": "releases/v14.3/validation/openwrt-r1.json",
+    "deviceAcceptance": "NOT_RUN"
+  },
   "projectClash": {
     "revision": "projectclash-r1",
     "entries": {

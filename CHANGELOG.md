@@ -1,3 +1,9 @@
+## v14.3.0-rc.27 / v14.3.0-ipv4-only-rc.18 · OpenWrt
+
+- 增加两份用于服务端生成 OpenClash YAML 的公开入口。主版支持 `ipv4-local` 和双栈。两轨保留共享业务规则、三档回退和手动 DIRECT。
+- LAN 名称与私网反查由 OpenWrt 本地处理。核心排除本地 Fake-IP，节点引导用加密 DNS，OpenClash 管理监听与透明接管。
+- 使用 OpenClash v0.48.002 的上游配置写入器和原版 Mihomo v1.19.34 验证三种地址族组合。设备上的 LAN、WAN 和独立断网保护待验收。 [OpenWrt 使用说明](docs/guides/OpenWrt使用说明.md)
+
 ## v14.3.0-rc.26 / v14.3.0-ipv4-only-rc.17 · 双路直连 DNS 与校园网域分流
 
 - 修复 macOS / Linux / Android 开启 TUN 系统 DNS 接管导致 `direct-nameserver: ["system"]` 回环中断 `DIRECT`（如苹果 IDS / 通用剪贴板及国内直连）的问题：通用 `DIRECT` 改为阿里 `https://223.5.5.5/dns-query#DIRECT`、`https://223.6.6.6/dns-query#DIRECT` 与 DNSPod `https://doh.pub/dns-query#DIRECT`，并开启 `direct-nameserver-follow-policy: true`（`ipv4-local` / `ipv4-only` 自动附加 IPv4/SVCB/HTTPS 过滤）。

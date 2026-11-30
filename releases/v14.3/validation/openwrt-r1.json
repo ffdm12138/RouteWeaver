@@ -1,0 +1,57 @@
+{
+  "revision": "openwrt-r1",
+  "status": "PASS_ISOLATED_OPENCLASH_CONFIG",
+  "date": "2026-12-01",
+  "openClashVersion": "v0.48.002",
+  "mihomoVersion": "v1.19.34",
+  "entries": {
+    "releases/v14.3/src/openwrt/v14.3-openwrt.js": "24975e62a75603908fa47beb1e37b79c3b3535522a5805c9d1d5bcd4f220a76b",
+    "releases/v14.3-ipv4-only/src/openwrt/v14.3-openwrt-ipv4-only.js": "61c3371f11d88e185c43ad15eae5ebdcb6ddd4e6072db6305146635a03f3d62f"
+  },
+  "harness": {
+    "tools/build-openwrt.cjs": "de87b102929111dc83867e8afaa8022d9878958f82f74101d4ab237b07ee8502",
+    "tools/openwrt-adapter.js": "2e6282f479f1f95bc8ff7a1e111093be8d3383f6ee04143b5d5f7ba88001c17f",
+    "tools/test-openwrt.cjs": "f6f02f3866b53d3c0eb411e24198ab58c58a5c7b9da32c04f527cbfa79eca1f4",
+    "tools/replay-openwrt.py": "13766b1960f90f119b42134e4c459024c37b6473206dba15cf5bf5d0f8a7c716"
+  },
+  "openClashCommit": "e553e82e01c697aefbe1555261a503f425e00ccd",
+  "upstreamSHA256": {
+    "ruby.sh": "a96a71acb02b204801cbdc1547272b6c5ce97f0204ea8c0632f2cc72e4e1d40e",
+    "log.sh": "b59f3a673c0922c666d00d94eb7962c86ee1138ad22e47538facc6cdf885b5c2",
+    "YAML.rb": "1249abf411e1df9e8fe542fb3584f34a27e6e3a587942e5d9f759a32b1bd8261",
+    "yml_change.sh": "963fed9a0b571513c8eb8da1fb38f394d1b19438957e5daede851709cd38c18d",
+    "yml_rules_change.sh": "8f6db5260934e980f3b244fee79e5e871e7dcc2bd839a4d1651b206cc63bd6b9"
+  },
+  "mihomoSHA256": "5a0231811a80b27477ebdee15684b41946d01afbd2114534e9a4b256125ca147",
+  "configs": {
+    "ipv4-ipv4-local": {
+      "rawSHA256": "ca7d02d93199174153e98a0917ce794f25087d5b695c5c7e20722337e1c2b05c",
+      "bytes": 265231,
+      "runningSHA256": "fcc41808ec70b87b1bc74478243b24cf70b8aab04082de767cf6b0fd73f4092e",
+      "ruleProviders": 41,
+      "proxyGroups": 41
+    },
+    "main-dual-stack": {
+      "rawSHA256": "f401b3dbbf951712c801a38ecde4db9b50dd5647f5741b97235e2b6fab4811d2",
+      "bytes": 201927,
+      "runningSHA256": "0cfda76862fe6b48de9a5f365a930c824616487ed0d8e4b9b8f79b90406dff14",
+      "ruleProviders": 41,
+      "proxyGroups": 41
+    },
+    "main-ipv4-local": {
+      "rawSHA256": "661176023034742367a1be0e369f581ced25f7f9ca81f8fc344e8617a3980143",
+      "bytes": 264976,
+      "runningSHA256": "af08f1ed19bb83ff439e54c8cdf5b5af991f20263124fdf41f4e186c364b97ca",
+      "ruleProviders": 41,
+      "proxyGroups": 41
+    }
+  },
+  "checks": [
+    "configuration generation and idempotence",
+    "unchanged DNS policies, proxy groups and routing rules after both upstream writers",
+    "stock and custom sniffer configuration",
+    "Mihomo config-test on raw, stock-rewritten and custom-rewritten YAML in each mode"
+  ],
+  "scope": "Synthetic subscriptions, Windows Ruby with isolated OpenWrt shell inputs. Shell paths and native argument handling are adapted. No OpenWrt daemon, UCI or interface state.",
+  "deviceAcceptance": "NOT_RUN"
+}

@@ -6,6 +6,10 @@
 
 # 执行计划
 
+## 2026-12-01 · OpenWrt
+
+双轨增加服务端入口，复用公共规则与地址族模式。核对 OpenClash 官方 YAML 二次写入、原版核心配置及附件哈希。防火墙、LAN 和实机流量由 OpenWrt 设备验收。 [导入说明](docs/guides/OpenWrt使用说明.md) · [隔离回执](releases/v14.3/validation/openwrt-r1.json)
+
 ## 当前两轨 · 三档原生回退
 
 六个 Mihomo 入口共用前两档跳过逻辑，活动链保持 3 秒探测间隔和 3 秒超时。主版 rc.14 和纯 IPv4 rc.5 依次核验公开源码、隔离核心回执与发布附件哈希。设备导入和 TUN/VPN 独立登记。 [当前验收](docs/status/当前验收.md) · [发版流程](docs/maintenance/开源与发布.md)

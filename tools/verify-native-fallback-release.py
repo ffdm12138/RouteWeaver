@@ -244,6 +244,24 @@ def verify_source(root):
         dns = read(root / 'releases/v14.3/validation/domestic-resilience/dns-order.json')
         if dns['modelSHA256'] != sha(root / 'releases/v14.3/tests/domain-index.cjs'):
             raise ValueError('Stale DNS model evidence')
+    if openwrt := release.get('openwrt'):
+        proof = read(checked_path(root, openwrt['verification']))
+        if proof['revision'] != openwrt['revision'] or proof['status'] != 'PASS_ISOLATED_OPENCLASH_CONFIG':
+            raise ValueError('Missing OpenWrt configuration replay')
+        for file, digest in proof['harness'].items():
+            if sha(checked_path(root, file)) != digest:
+                raise ValueError('Stale OpenWrt replay harness: ' + file)
+        if set(openwrt['entries']) != set(tracks) or set(openwrt['releaseTags']) != set(tracks):
+            raise ValueError('Expected one OpenWrt entry and release tag per track')
+        for track, file in openwrt['entries'].items():
+            source = checked_path(root, file)
+            digest = sha(source)
+            if proof['entries'][file] != digest:
+                raise ValueError('Stale OpenWrt entry: ' + file)
+            tag = openwrt['releaseTags'][track]
+            if tag in assets:
+                raise ValueError('OpenWrt requires new release tags')
+            assets[tag] = {**assets[tags[track]], source.name: (source, digest)}
     return assets
 
 
@@ -261,6 +279,8 @@ def verify_static():
                     ['node', 'tools/test-company-audit.cjs'], ['node', 'tools/test-dns-policy-order.cjs'],
                     *suites['regression'], *suites['platform']]
         revision = read(snapshot / 'CURRENT_RELEASE.json').get('currentRevision')
+        if 'openwrt' in read(snapshot / 'CURRENT_RELEASE.json'):
+            commands.extend((['node', 'tools/build-openwrt.cjs', '--check'], ['node', 'tools/test-openwrt.cjs']))
         if revision in (DOH_REVISION, WECHAT_REVISION, DRIVE_REVISION, WECHAT_QUIC80_REVISION):
             commands.append(['python', '-B', 'tools/standard_business_doh.py'])
         elif revision == DIRECT_DOH_EDU_REVISION:
