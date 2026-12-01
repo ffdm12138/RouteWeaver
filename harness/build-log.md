@@ -232,3 +232,9 @@ ProjectClash 主版和纯 IPv4 版从当前共享规则生成，覆盖 iPhone、
 - 两轨 16 份入口完成 67,390 项离线分流检查（`0` 失败）、56 份官方 Mihomo v1.19.34 配置解析与合约检查、12 份 FlClash/Mihomo JS 与 2 份 ProjectClash JS 各 78 项隔离核心及 QuickJS 回归，以及 14 份 JS 共 280 项合成 QUIC/UDP 传输对照。实机导入、TUN 系统 DNS 接管、纯校园内网解析及媒体体验仍为 `NOT_RUN`。 [当前验收](../docs/status/当前验收.md) · [官方解析](../releases/v14.3/validation/direct-doh-edu-r1.json) · [FlClash 回执](../releases/v14.3/validation/proxy-failover/direct-doh-edu-r1.json) · [ProjectClash 回执](../releases/v14.3/validation/projectclash-direct-doh-edu-r1.json) · [传输回执](../releases/v14.3/validation/domestic-resilience/wechat-media-transport-direct-doh-edu-r1.json)
 
 公开主版 `v14.3.0-rc.26` 和纯 IPv4 版 `v14.3.0-ipv4-only-rc.17` 均绑定提交 `a6c256bde84b738b163710877d9563ddc2ac0027`。源码 CI 与两条发布 CI（含 Windows/Ubuntu `bound-release`、JavaScript 引擎与 macOS JavaScriptCore）全部通过，18 个公开附件的匿名 HTTPS 下载 SHA-256 与本地验证字节及 `SHA256SUMS.txt` 一致。 [主版回执](releases/v14.3.0-rc.26.json) · [纯 IPv4 回执](releases/v14.3.0-ipv4-only-rc.17.json)
+
+## 2026-12-01 · OpenWrt 公开版
+
+两个入口复用公开分流。隔离执行 OpenClash v0.48.002 官方 YAML 写入器，并用原版 Mihomo v1.19.34 检查主版双栈、主版 `ipv4-local` 与纯 IPv4。设备的 LAN 和 WAN 保护待验。 [隔离回执](../releases/v14.3/validation/openwrt-r1.json)
+
+主版 `v14.3.0-rc.27` 与纯 IPv4 版 `v14.3.0-ipv4-only-rc.18` 绑定提交 `a86fe18df04aa1120a82e90fc2dbc276c336f3f2`。源码 CI 与两轨 Windows、Ubuntu 附件绑定通过，20 个附件的匿名 HTTPS 下载 SHA-256 匹配。 [主版回执](releases/v14.3.0-rc.27.json) · [纯 IPv4 回执](releases/v14.3.0-ipv4-only-rc.18.json)

@@ -97,7 +97,7 @@
   "macosReport": "docs/reports/v14.3/MacBook适配.md",
   "macos": "CURRENT_SOURCE_AND_ISOLATED_CHECKS_SEPARATE_DEVICE_NOT_RUN",
   "distribution": "public",
-  "releaseTag": "v14.3.0-rc.26",
+  "releaseTag": "v14.3.0-rc.27",
   "personalRulesIncluded": false,
   "networkCompatibilityRevision": "ipv6-fallback-r2",
   "networkCompatibility": "releases/v14.3/metadata/network-compat-delivery.json",
@@ -150,14 +150,14 @@
       "wholeDeviceIPv4Requires": "APP_OS_IPV6_BLOCK_AND_IPV4_SYSTEM_DNS",
       "shadowrocket": "NODE_IPV4_PINNING_REQUIRED_NATIVE_NOT_RUN",
       "priorReleasesPreserved": 6,
-      "publicReleaseTag": "v14.3.0-ipv4-only-rc.17",
-      "publicReleaseURL": "https://github.com/ffdm12138/RouteWeaver/releases/tag/v14.3.0-ipv4-only-rc.17",
+      "publicReleaseTag": "v14.3.0-ipv4-only-rc.18",
+      "publicReleaseURL": "https://github.com/ffdm12138/RouteWeaver/releases/tag/v14.3.0-ipv4-only-rc.18",
       "publicReleaseStatus": "PUBLISHED_PRE_RELEASE_DEVICE_NOT_RUN",
-      "publicReleaseAssets": 9,
-      "publicReleaseCommit": "a6c256bde84b738b163710877d9563ddc2ac0027",
-      "publicationManifest": "harness/releases/v14.3.0-ipv4-only-rc.17.json",
-      "publicReleaseCI": "https://github.com/ffdm12138/RouteWeaver/actions/runs/45384838365",
-      "publicReleaseRemoteSHA256": "ALL_9_ANONYMOUS_DOWNLOADS_MATCH"
+      "publicReleaseAssets": 10,
+      "publicReleaseCommit": "a86fe18df04aa1120a82e90fc2dbc276c336f3f2",
+      "publicationManifest": "harness/releases/v14.3.0-ipv4-only-rc.18.json",
+      "publicReleaseCI": "https://github.com/ffdm12138/RouteWeaver/actions/runs/46541644707",
+      "publicReleaseRemoteSHA256": "ALL_10_ANONYMOUS_DOWNLOADS_MATCH"
     }
   },
   "nativeEvidenceSnapshot": "validation/inputs/api-doh-before/manifest.json",
@@ -355,10 +355,10 @@
     "crossPlatformAudit": "docs/reports/v14.3/两轨七端复审与微信媒体链路.md",
     "deviceAcceptance": "NOT_RUN"
   },
-  "publicReleaseTag": "v14.3.0-rc.26",
-  "publicReleaseURL": "https://github.com/ffdm12138/RouteWeaver/releases/tag/v14.3.0-rc.26",
+  "publicReleaseTag": "v14.3.0-rc.27",
+  "publicReleaseURL": "https://github.com/ffdm12138/RouteWeaver/releases/tag/v14.3.0-rc.27",
   "publicReleaseStatus": "PUBLISHED_PRE_RELEASE_DEVICE_NOT_RUN",
-  "publicReleaseAssets": 9,
+  "publicReleaseAssets": 10,
   "embeddedDomesticExactHosts": 11,
   "cloudRuleAudit": {
     "revision": "cloud-rule-audit-r1",
@@ -376,8 +376,8 @@
   },
   "historicalEmbeddedDomainRows": 309,
   "embeddedCompanyRows": 482,
-  "publicReleaseCommit": "a6c256bde84b738b163710877d9563ddc2ac0027",
-  "publicationManifest": "harness/releases/v14.3.0-rc.26.json",
-  "publicReleaseCI": "https://github.com/ffdm12138/RouteWeaver/actions/runs/45384816211",
-  "publicReleaseRemoteSHA256": "ALL_9_ANONYMOUS_DOWNLOADS_MATCH"
+  "publicReleaseCommit": "a86fe18df04aa1120a82e90fc2dbc276c336f3f2",
+  "publicationManifest": "harness/releases/v14.3.0-rc.27.json",
+  "publicReleaseCI": "https://github.com/ffdm12138/RouteWeaver/actions/runs/46541584863",
+  "publicReleaseRemoteSHA256": "ALL_10_ANONYMOUS_DOWNLOADS_MATCH"
 }
