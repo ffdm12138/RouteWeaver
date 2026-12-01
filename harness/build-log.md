@@ -242,3 +242,5 @@ ProjectClash 主版和纯 IPv4 版从当前共享规则生成，覆盖 iPhone、
 ## 2026-12-01 · 微软生态默认项
 
 两轨 18 份入口逐文件比对，内容差异均为「微软生态」的默认项。33 个入口和网络模式组合验证默认跟随「高网速视频用」。原版 Mihomo 完成 56 份配置解析。OpenClash 的两个固定 YAML 写入器复验主版双栈、本机 IPv4 优先和纯 IPv4，三种配置重写后保留规则及默认项。 [核心配置回执](../releases/v14.3/validation/direct-doh-edu-microsoft-default-r1.json) · [OpenClash 回执](../releases/v14.3/validation/openwrt-microsoft-default-r1.json)
+
+主版 `v14.3.0-rc.28` 与纯 IPv4 `v14.3.0-ipv4-only-rc.19` 均已公开预发布，绑定提交 `57bcd44a8c6fefb538ea69741ff970a5f9ccba4e`。20 个匿名下载附件匹配本地及 GitHub SHA-256。源码 CI 和两轨的 Windows、Ubuntu 附件绑定通过。 [主版回执](releases/v14.3.0-rc.28.json) · [纯 IPv4 回执](releases/v14.3.0-ipv4-only-rc.19.json)

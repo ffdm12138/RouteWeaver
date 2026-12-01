@@ -153,9 +153,9 @@
       "priorReleasesPreserved": 6,
       "publicReleaseTag": "v14.3.0-ipv4-only-rc.19",
       "publicReleaseURL": "https://github.com/ffdm12138/RouteWeaver/releases/tag/v14.3.0-ipv4-only-rc.19",
-      "publicReleaseStatus": "READY_FOR_PUBLICATION_DEVICE_NOT_RUN",
+      "publicReleaseStatus": "PUBLISHED_PRE_RELEASE_DEVICE_NOT_RUN",
       "publicReleaseAssets": 10,
-      "publicReleaseCommit": null,
+      "publicReleaseCommit": "57bcd44a8c6fefb538ea69741ff970a5f9ccba4e",
       "publicationManifest": "harness/releases/v14.3.0-ipv4-only-rc.19.json",
       "publicReleaseCI": "https://github.com/ffdm12138/RouteWeaver/actions/runs/46541644707",
       "publicReleaseRemoteSHA256": "ALL_10_ANONYMOUS_DOWNLOADS_MATCH"

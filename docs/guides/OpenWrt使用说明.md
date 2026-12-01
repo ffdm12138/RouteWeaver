@@ -1,6 +1,6 @@
 # OpenWrt / OpenClash 使用说明
 
-在订阅服务的融合方案中选择 OpenWrt，勾选订阅来源和规则版本。保存后将 OpenWrt 专用链接添加到 OpenClash 的「配置订阅」，更新并启用生成的配置。本仓库的两个 JS 是供订阅服务生成 YAML 的入口。OpenClash 直接读取 YAML。
+在 SubFusion 的融合方案中勾选订阅来源。同一方案生成手机、电脑和 OpenWrt 专用链接。保存后，在「客户端专用链接与下载」复制「OpenWrt / OpenClash」链接，将它添加到 OpenClash 的「配置订阅」，更新并启用。OpenClash 直接读取订阅服务生成的完整 YAML。
 
 | 规则版本 | 场景 | 核心的 IPv6 与 DNS |
 |---|---|---|
