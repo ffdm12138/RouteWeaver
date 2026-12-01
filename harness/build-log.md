@@ -238,3 +238,7 @@ ProjectClash 主版和纯 IPv4 版从当前共享规则生成，覆盖 iPhone、
 两个入口复用公开分流。隔离执行 OpenClash v0.48.002 官方 YAML 写入器，并用原版 Mihomo v1.19.34 检查主版双栈、主版 `ipv4-local` 与纯 IPv4。设备的 LAN 和 WAN 保护待验。 [隔离回执](../releases/v14.3/validation/openwrt-r1.json)
 
 主版 `v14.3.0-rc.27` 与纯 IPv4 版 `v14.3.0-ipv4-only-rc.18` 绑定提交 `a86fe18df04aa1120a82e90fc2dbc276c336f3f2`。源码 CI 与两轨 Windows、Ubuntu 附件绑定通过，20 个附件的匿名 HTTPS 下载 SHA-256 匹配。 [主版回执](releases/v14.3.0-rc.27.json) · [纯 IPv4 回执](releases/v14.3.0-ipv4-only-rc.18.json)
+
+## 2026-12-01 · 微软生态默认项
+
+两轨 18 份入口逐文件比对，内容差异均为「微软生态」的默认项。33 个入口和网络模式组合验证默认跟随「高网速视频用」。原版 Mihomo 完成 56 份配置解析。OpenClash 的两个固定 YAML 写入器复验主版双栈、本机 IPv4 优先和纯 IPv4，三种配置重写后保留规则及默认项。 [核心配置回执](../releases/v14.3/validation/direct-doh-edu-microsoft-default-r1.json) · [OpenClash 回执](../releases/v14.3/validation/openwrt-microsoft-default-r1.json)

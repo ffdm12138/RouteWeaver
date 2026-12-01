@@ -6,6 +6,7 @@ from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256
 import json
 from pathlib import Path
+import re
 import runpy
 import shutil
 import subprocess
@@ -35,9 +36,26 @@ SELECTOR_ORDER_CHECKS = {
 }
 
 
-def entry_digest(path, previous_digest, system_dns=False, standard_doh=False):
+def before_microsoft_default(path, source):
+    # The historical fallback and media receipts bind the original bytes.
+    # Undo only this selector default before matching against those receipts.
+    if path.suffix == '.conf':
+        pattern = r'(?m)^(微软生态 = select,[^\r\n]*,policy-select-name=)高网速视频用(?=,select=0\r?$)'
+        previous, changes = re.subn(pattern.encode(), rb'\g<1>' + '高纯净度AI用'.encode(), source)
+    else:
+        current = '"微软生态":"高网速视频用"'.encode()
+        changes = source.count(current)
+        previous = source.replace(current, '"微软生态":"高纯净度AI用"'.encode())
+    if changes != 1:
+        raise ValueError('Missing unambiguous Microsoft selector default: ' + str(path))
+    return previous
+
+
+def entry_digest(path, previous_digest, system_dns=False, standard_doh=False, microsoft_default=False):
     source = path.read_bytes()
-    previous = before_doh(source) if standard_doh and path.suffix == '.js' else source
+    previous = before_microsoft_default(path, source) if microsoft_default else source
+    if standard_doh and path.suffix == '.js':
+        previous = before_doh(previous)
     if system_dns:
         # Check the old receipt against the original bytes reconstructed by
         # undoing exactly the DIRECT DNS edit. Its device scope stays historical.
@@ -60,7 +78,8 @@ def entry_digest(path, previous_digest, system_dns=False, standard_doh=False):
     return sha256(source).hexdigest()
 
 
-def projectclash_assets(root, candidate, edition, system_dns=False, selector_order=False, standard_doh=False):
+def projectclash_assets(root, candidate, edition, system_dns=False, selector_order=False, standard_doh=False,
+                        microsoft_default=False):
     receipt = read(checked_path(root, candidate['verification']))
     if (receipt['status'] != 'PASS_ISOLATED_PROJECTCLASH_CORE' or receipt['edition'] != edition
             or receipt['revision'] != candidate['revision'] or receipt['core']['commit'] != candidate['reviewedCoreCommit']):
@@ -87,13 +106,13 @@ def projectclash_assets(root, candidate, edition, system_dns=False, selector_ord
         proof = receipt['tracks'][track]
         if proof['file'] != file or not required.issubset(proof['checks']):
             raise ValueError('Stale or incomplete ProjectClash evidence: ' + file)
-        assets[track] = (source, entry_digest(source, proof['sha256'], system_dns, standard_doh))
+        assets[track] = (source, entry_digest(source, proof['sha256'], system_dns, standard_doh, microsoft_default))
     if set(assets) != {'main', 'ipv4-only'}:
         raise ValueError('Expected one ProjectClash entry per track')
     return assets
 
 
-def verify_media_transport(root, release, tracks):
+def verify_media_transport(root, release, tracks, microsoft_default=False):
     settings = release['wechatMedia']
     receipt = read(checked_path(root, settings['transportVerification']))
     project = release['projectClash']
@@ -123,8 +142,9 @@ def verify_media_transport(root, release, tracks):
             raise ValueError('Incomplete media replay entry inventory: ' + track)
         for client, file in entries.items():
             proof = results[client]
-            if proof['file'] != file or proof['sha256'] != sha(checked_path(root, file)):
+            if proof['file'] != file:
                 raise ValueError('Stale media replay source: ' + file)
+            entry_digest(checked_path(root, file), proof['sha256'], microsoft_default=microsoft_default)
             if file.endswith('.js') and (proof['before'] != before or proof['after'] != after):
                 raise ValueError('Wrong media or protected UDP route: ' + file)
 
@@ -133,6 +153,7 @@ def verify_source(root):
     release = read(root / 'CURRENT_RELEASE.json')
     candidate = release['nativeFallback']
     revision = release.get('currentRevision')
+    microsoft_default = release.get('microsoftDefault') == '高网速视频用'
     system_dns = revision == 'direct-system-dns-r1'
     direct_doh_edu = revision == DIRECT_DOH_EDU_REVISION
     media_repair = revision in (WECHAT_REVISION, DRIVE_REVISION, WECHAT_QUIC80_REVISION, DIRECT_DOH_EDU_REVISION)
@@ -150,12 +171,13 @@ def verify_source(root):
         raise ValueError('Missing or incompatible native fallback evidence')
 
     tracks = {'main': release['entries'], 'ipv4-only': release['variants']['ipv4-only']['entries']}
-    projectclash = projectclash_assets(root, release['projectClash'], edition, system_dns, selector_order, historical_core_receipts)
+    projectclash = projectclash_assets(root, release['projectClash'], edition, system_dns, selector_order,
+                                      historical_core_receipts, microsoft_default)
     tags = release['directSystemDns']['releaseTags'] if system_dns else candidate['releaseTags']
     if standard_doh:
         tags = release['standardBusinessDoh']['releaseTags']
     if media_repair:
-        verify_media_transport(root, release, tracks)
+        verify_media_transport(root, release, tracks, microsoft_default)
         feature = 'googleDrive' if revision == DRIVE_REVISION else 'wechatMedia'
         tags = release[feature]['releaseTags']
     if direct_doh_edu:
@@ -175,7 +197,8 @@ def verify_source(root):
                 raise ValueError('Stale entry evidence: ' + file)
             if path.suffix == '.js' and proof['coreChecks'] != len(receipt['checks']):
                 raise ValueError('Incomplete core replay: ' + file)
-            files[path.name] = (path, entry_digest(path, proof['sourceSHA256'], system_dns, historical_core_receipts))
+            files[path.name] = (path, entry_digest(path, proof['sourceSHA256'], system_dns, historical_core_receipts,
+                                                  microsoft_default))
         if len(files) != 7:
             raise ValueError('Duplicate asset basename')
         path, digest = projectclash[track]
@@ -278,9 +301,12 @@ def verify_static():
                     ['node', 'tools/test-native-fallback.cjs'], ['node', 'tools/test-tailscale-direct.cjs'],
                     ['node', 'tools/test-company-audit.cjs'], ['node', 'tools/test-dns-policy-order.cjs'],
                     *suites['regression'], *suites['platform']]
-        revision = read(snapshot / 'CURRENT_RELEASE.json').get('currentRevision')
-        if 'openwrt' in read(snapshot / 'CURRENT_RELEASE.json'):
+        release = read(snapshot / 'CURRENT_RELEASE.json')
+        revision = release.get('currentRevision')
+        if 'openwrt' in release:
             commands.extend((['node', 'tools/build-openwrt.cjs', '--check'], ['node', 'tools/test-openwrt.cjs']))
+        if 'microsoftDefault' in release:
+            commands.append(['node', 'tools/test-microsoft-default.cjs'])
         if revision in (DOH_REVISION, WECHAT_REVISION, DRIVE_REVISION, WECHAT_QUIC80_REVISION):
             commands.append(['python', '-B', 'tools/standard_business_doh.py'])
         elif revision == DIRECT_DOH_EDU_REVISION:

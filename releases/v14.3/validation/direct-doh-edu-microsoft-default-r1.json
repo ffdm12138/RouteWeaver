@@ -1,0 +1,114 @@
+{
+  "revision": "direct-doh-edu-r1",
+  "edition": "public",
+  "status": "PASS_OFFICIAL_MIHOMO_PARSE_AND_DIRECT_DOH_EDU",
+  "runnerSHA256": "c3a98a5a6d6c2c81bf3c1699e56f0503d4bc4132d8072ba24e17ca31861534b0",
+  "core": {
+    "tag": "v1.19.34",
+    "executableSHA256": "3252ed9449c0e904fd07452b18366b90da77e14a5696e567de11d7839d6cf4b6",
+    "archiveSHA256": "f6b855de8722781caea62686f0301f89625fc558d48c1103ffdd98dad7f7f488"
+  },
+  "tracks": {
+    "main": {
+      "windows": {
+        "file": "releases/v14.3/src/windows/v14.3-windows-flclash.js",
+        "sha256": "59808953a02621e41be2d371f0c2329a269cfdbb41392b1f632749d705bb9e72",
+        "profileChecks": 6,
+        "officialCoreParses": 6
+      },
+      "android": {
+        "file": "releases/v14.3/src/android/v14.3-android-flclash.js",
+        "sha256": "576e0f1a03e4c026ad44a6775175c3cebcfb2925715fe1bde6f13fe00534924c",
+        "profileChecks": 6,
+        "officialCoreParses": 6
+      },
+      "clashmi": {
+        "file": "releases/v14.3/src/ios/v14.3-clashmi-domestic-protocol-r1.js",
+        "sha256": "7d9725ef791c5e5b2c29acb23443ae6390f1d628f37ca14ccf760074bc7a5d9e",
+        "profileChecks": 6,
+        "officialCoreParses": 6
+      },
+      "shadowrocket": {
+        "file": "releases/v14.3/src/ios/v14.3-shadowrocket.conf",
+        "sha256": "e543427b98d4b25dc51fb54fffa2a8268ec57959cffed9968cda6ed4b1f973e3",
+        "profileChecks": 0,
+        "officialCoreParses": 0
+      },
+      "macosFlClash": {
+        "file": "releases/v14.3/src/macos/v14.3-macos-flclash.js",
+        "sha256": "7b0c1999774af5821aef815ad83ee06a54ada5624eb6cd7ab2bd9b4a08d70a40",
+        "profileChecks": 6,
+        "officialCoreParses": 6
+      },
+      "macosClashMi": {
+        "file": "releases/v14.3/src/macos/v14.3-macos-clashmi.js",
+        "sha256": "4b5b7437febb160f58c681414e3c8f7850e02514e058211215a80a6c72036a96",
+        "profileChecks": 6,
+        "officialCoreParses": 6
+      },
+      "clashVerge": {
+        "file": "releases/v14.3/src/clash-verge/v14.3-clash-verge.js",
+        "sha256": "683bfbe986f39001f870a9f0973e1a538e78c9fb56fc0ba01151078cff25f5d2",
+        "profileChecks": 6,
+        "officialCoreParses": 6
+      },
+      "projectclash": {
+        "file": "releases/v14.3/src/projectclash/v14.3-projectclash.js",
+        "sha256": "af96699dea266cef3de789543af432c7cdff0ef080fad1af25e6e6a271f35bab",
+        "profileChecks": 6,
+        "officialCoreParses": 6
+      }
+    },
+    "ipv4-only": {
+      "windows": {
+        "file": "releases/v14.3-ipv4-only/src/windows/v14.3-windows-flclash-ipv4-only.js",
+        "sha256": "fdb295e1e0739e871ab5c5da06d85442ae317ba6e34e342fba5adf048b7dae02",
+        "profileChecks": 2,
+        "officialCoreParses": 2
+      },
+      "android": {
+        "file": "releases/v14.3-ipv4-only/src/android/v14.3-android-flclash-ipv4-only.js",
+        "sha256": "5999fc7e7916b0556fb3c9732afba435eff96291ff755f8987065cc2c589dc72",
+        "profileChecks": 2,
+        "officialCoreParses": 2
+      },
+      "clashmi": {
+        "file": "releases/v14.3-ipv4-only/src/ios/v14.3-clashmi-domestic-protocol-r1-ipv4-only.js",
+        "sha256": "f62dd00b53ea10c702a540fa269062d28964cd1214577651a9ff5a40e40edd85",
+        "profileChecks": 2,
+        "officialCoreParses": 2
+      },
+      "shadowrocket": {
+        "file": "releases/v14.3-ipv4-only/src/ios/v14.3-shadowrocket-ipv4-only.conf",
+        "sha256": "d8add935579a9bfd2260496cde5e070c1479ce85a9b71cd56a3688ef62e15dc3",
+        "profileChecks": 0,
+        "officialCoreParses": 0
+      },
+      "macosFlClash": {
+        "file": "releases/v14.3-ipv4-only/src/macos/v14.3-macos-flclash-ipv4-only.js",
+        "sha256": "d50b16a1d19f392a3e8d99873e98b71337b4f993432f938965cc0ca354b1688c",
+        "profileChecks": 2,
+        "officialCoreParses": 2
+      },
+      "macosClashMi": {
+        "file": "releases/v14.3-ipv4-only/src/macos/v14.3-macos-clashmi-ipv4-only.js",
+        "sha256": "1324292fc0233fe5dbd4e3ac1f3fd35f87592c15529a0d99665603e8a4b3271e",
+        "profileChecks": 2,
+        "officialCoreParses": 2
+      },
+      "clashVerge": {
+        "file": "releases/v14.3-ipv4-only/src/clash-verge/v14.3-clash-verge-ipv4-only.js",
+        "sha256": "4868c6070fb6dc52e2bf4a905608140db9372e7b8fa921e018383f94dec739eb",
+        "profileChecks": 2,
+        "officialCoreParses": 2
+      },
+      "projectclash": {
+        "file": "releases/v14.3-ipv4-only/src/projectclash/v14.3-projectclash-ipv4-only.js",
+        "sha256": "21a5040eac5658b4e33b812522ab1afd4a74ee4fc46f92939f6fa79536e1e84f",
+        "profileChecks": 2,
+        "officialCoreParses": 2
+      }
+    }
+  },
+  "deviceAcceptance": "NOT_RUN"
+}

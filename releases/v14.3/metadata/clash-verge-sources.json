@@ -40,7 +40,7 @@
     },
     {
       "file": "data/rules/business-services.json",
-      "sha256": "3cf9d45f37ee0f1d4ee430e778acc9d3ed32c1a6b5288cc05b9b3612d12cf211"
+      "sha256": "bad0ceaaeeec8b8de044659e568e4cedb2ae799f8c9851fd3d6279ceb2f7c055"
     },
     {
       "file": "data/rules/domestic-direct.json",
@@ -239,9 +239,9 @@
     {
       "platform": "clashVerge",
       "file": "src/clash-verge/v14.3-clash-verge.js",
-      "sha256": "a0a5c07a96ee1b10051adc544c5612826a7eb4bd8dd1722841d22ebdaf74b517",
-      "bytes": 125940,
-      "generatedConfigBytes": 188801,
+      "sha256": "683bfbe986f39001f870a9f0973e1a538e78c9fb56fc0ba01151078cff25f5d2",
+      "bytes": 125941,
+      "generatedConfigBytes": 188802,
       "inlineRows": 1098,
       "remoteSources": 30
     }

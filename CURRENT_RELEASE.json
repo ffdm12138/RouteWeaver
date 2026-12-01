@@ -51,11 +51,11 @@
       "ipv4-only": "releases/v14.3-ipv4-only/src/openwrt/v14.3-openwrt-ipv4-only.js"
     },
     "releaseTags": {
-      "main": "v14.3.0-rc.27",
-      "ipv4-only": "v14.3.0-ipv4-only-rc.18"
+      "main": "v14.3.0-rc.28",
+      "ipv4-only": "v14.3.0-ipv4-only-rc.19"
     },
     "guide": "docs/guides/OpenWrt使用说明.md",
-    "verification": "releases/v14.3/validation/openwrt-r1.json",
+    "verification": "releases/v14.3/validation/openwrt-microsoft-default-r1.json",
     "deviceAcceptance": "NOT_RUN"
   },
   "projectClash": {
@@ -97,7 +97,8 @@
   "macosReport": "docs/reports/v14.3/MacBook适配.md",
   "macos": "CURRENT_SOURCE_AND_ISOLATED_CHECKS_SEPARATE_DEVICE_NOT_RUN",
   "distribution": "public",
-  "releaseTag": "v14.3.0-rc.27",
+  "releaseTag": "v14.3.0-rc.28",
+  "microsoftDefault": "高网速视频用",
   "personalRulesIncluded": false,
   "networkCompatibilityRevision": "ipv6-fallback-r2",
   "networkCompatibility": "releases/v14.3/metadata/network-compat-delivery.json",
@@ -150,12 +151,12 @@
       "wholeDeviceIPv4Requires": "APP_OS_IPV6_BLOCK_AND_IPV4_SYSTEM_DNS",
       "shadowrocket": "NODE_IPV4_PINNING_REQUIRED_NATIVE_NOT_RUN",
       "priorReleasesPreserved": 6,
-      "publicReleaseTag": "v14.3.0-ipv4-only-rc.18",
-      "publicReleaseURL": "https://github.com/ffdm12138/RouteWeaver/releases/tag/v14.3.0-ipv4-only-rc.18",
-      "publicReleaseStatus": "PUBLISHED_PRE_RELEASE_DEVICE_NOT_RUN",
+      "publicReleaseTag": "v14.3.0-ipv4-only-rc.19",
+      "publicReleaseURL": "https://github.com/ffdm12138/RouteWeaver/releases/tag/v14.3.0-ipv4-only-rc.19",
+      "publicReleaseStatus": "READY_FOR_PUBLICATION_DEVICE_NOT_RUN",
       "publicReleaseAssets": 10,
-      "publicReleaseCommit": "a86fe18df04aa1120a82e90fc2dbc276c336f3f2",
-      "publicationManifest": "harness/releases/v14.3.0-ipv4-only-rc.18.json",
+      "publicReleaseCommit": null,
+      "publicationManifest": "harness/releases/v14.3.0-ipv4-only-rc.19.json",
       "publicReleaseCI": "https://github.com/ffdm12138/RouteWeaver/actions/runs/46541644707",
       "publicReleaseRemoteSHA256": "ALL_10_ANONYMOUS_DOWNLOADS_MATCH"
     }
@@ -273,7 +274,7 @@
       "2001:da8::/32",
       "2001:cc0::/32"
     ],
-    "verification": "releases/v14.3/validation/direct-doh-edu-r1.json",
+    "verification": "releases/v14.3/validation/direct-doh-edu-microsoft-default-r1.json",
     "releaseTags": {
       "main": "v14.3.0-rc.26",
       "ipv4-only": "v14.3.0-ipv4-only-rc.17"
