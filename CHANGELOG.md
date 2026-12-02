@@ -2,6 +2,10 @@
 
 - 「微软生态」初次导入默认跟随「高网速视频用」。主版和纯 IPv4 版的桌面、移动及 OpenWrt 入口均应用此默认项。
 
+## v14.3.0-rc.29 / v14.3.0-ipv4-only-rc.20 · Google 图片域名
+
+两条发布线的所有客户端将精确域名 `lh3.googleusercontent.com` 优先归入「谷歌服务」，对所有应用生效。
+
 ## v14.3.0-rc.27 / v14.3.0-ipv4-only-rc.18 · OpenWrt
 
 - 增加两份用于服务端生成 OpenClash YAML 的公开入口。主版支持 `ipv4-local` 和双栈。两轨保留共享业务规则、三档回退和手动 DIRECT。

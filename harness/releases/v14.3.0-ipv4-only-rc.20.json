@@ -1,0 +1,103 @@
+{
+  "tag": "v14.3.0-ipv4-only-rc.20",
+  "releaseUrl": "https://github.com/ffdm12138/RouteWeaver/releases/tag/v14.3.0-ipv4-only-rc.20",
+  "prerelease": true,
+  "sourceCommit": "95cf633b9546d6d937c5a879f6f9347f6c958ff4",
+  "remoteTagCommit": "95cf633b9546d6d937c5a879f6f9347f6c958ff4",
+  "publishedAtUTC": "2026-12-02T08:19:58Z",
+  "assets": [
+    {
+      "name": "SHA256SUMS.txt",
+      "bytes": 902,
+      "sha256": "3fd9bda681160b0aeaf58dc4d1a6ac28c33055c1961f609104f6354d7d0f8ada",
+      "url": "https://github.com/ffdm12138/RouteWeaver/releases/download/v14.3.0-ipv4-only-rc.20/SHA256SUMS.txt",
+      "githubDigest": "sha256:3fd9bda681160b0aeaf58dc4d1a6ac28c33055c1961f609104f6354d7d0f8ada"
+    },
+    {
+      "name": "v14.3-android-flclash-ipv4-only.js",
+      "bytes": 126118,
+      "sha256": "c2a76e866a6e4dff4e0bf7f7bd4d2de0c43826333afe8e78a2f1ac7c4326f104",
+      "url": "https://github.com/ffdm12138/RouteWeaver/releases/download/v14.3.0-ipv4-only-rc.20/v14.3-android-flclash-ipv4-only.js",
+      "githubDigest": "sha256:c2a76e866a6e4dff4e0bf7f7bd4d2de0c43826333afe8e78a2f1ac7c4326f104"
+    },
+    {
+      "name": "v14.3-clash-verge-ipv4-only.js",
+      "bytes": 128712,
+      "sha256": "1d137cfb195d41d501b8c3d70edc14e65fab40f9bbe32468f2a0613342a77874",
+      "url": "https://github.com/ffdm12138/RouteWeaver/releases/download/v14.3.0-ipv4-only-rc.20/v14.3-clash-verge-ipv4-only.js",
+      "githubDigest": "sha256:1d137cfb195d41d501b8c3d70edc14e65fab40f9bbe32468f2a0613342a77874"
+    },
+    {
+      "name": "v14.3-clashmi-domestic-protocol-r1-ipv4-only.js",
+      "bytes": 128144,
+      "sha256": "746b8081fa41e1b9febfb8d7ccaddec57c0cd5a5ed7978c48d88e5a737ccaf09",
+      "url": "https://github.com/ffdm12138/RouteWeaver/releases/download/v14.3.0-ipv4-only-rc.20/v14.3-clashmi-domestic-protocol-r1-ipv4-only.js",
+      "githubDigest": "sha256:746b8081fa41e1b9febfb8d7ccaddec57c0cd5a5ed7978c48d88e5a737ccaf09"
+    },
+    {
+      "name": "v14.3-macos-clashmi-ipv4-only.js",
+      "bytes": 128142,
+      "sha256": "71b76c881f09dc78495fda44d6f980d82a7e6a626fe5935d992645b8bbbfd795",
+      "url": "https://github.com/ffdm12138/RouteWeaver/releases/download/v14.3.0-ipv4-only-rc.20/v14.3-macos-clashmi-ipv4-only.js",
+      "githubDigest": "sha256:71b76c881f09dc78495fda44d6f980d82a7e6a626fe5935d992645b8bbbfd795"
+    },
+    {
+      "name": "v14.3-macos-flclash-ipv4-only.js",
+      "bytes": 128574,
+      "sha256": "16466f96936009aff483afdc4820115e4da3591cb70add133708283454fa5536",
+      "url": "https://github.com/ffdm12138/RouteWeaver/releases/download/v14.3.0-ipv4-only-rc.20/v14.3-macos-flclash-ipv4-only.js",
+      "githubDigest": "sha256:16466f96936009aff483afdc4820115e4da3591cb70add133708283454fa5536"
+    },
+    {
+      "name": "v14.3-openwrt-ipv4-only.js",
+      "bytes": 129648,
+      "sha256": "105e5f135ca94de330209ce21a16f9a31382bb6b5a74e5dac4a7142142525a0e",
+      "url": "https://github.com/ffdm12138/RouteWeaver/releases/download/v14.3.0-ipv4-only-rc.20/v14.3-openwrt-ipv4-only.js",
+      "githubDigest": "sha256:105e5f135ca94de330209ce21a16f9a31382bb6b5a74e5dac4a7142142525a0e"
+    },
+    {
+      "name": "v14.3-projectclash-ipv4-only.js",
+      "bytes": 128201,
+      "sha256": "f2e927a1659e0d6cf5a28120b72dd21317f4fa3162adc3a6d2f1869d6bc8e6bd",
+      "url": "https://github.com/ffdm12138/RouteWeaver/releases/download/v14.3.0-ipv4-only-rc.20/v14.3-projectclash-ipv4-only.js",
+      "githubDigest": "sha256:f2e927a1659e0d6cf5a28120b72dd21317f4fa3162adc3a6d2f1869d6bc8e6bd"
+    },
+    {
+      "name": "v14.3-shadowrocket-ipv4-only.conf",
+      "bytes": 1807261,
+      "sha256": "1397e66a28d4e6835d73c9b9afe3aa54aa0e0396a050d1dc47873aa1264d1865",
+      "url": "https://github.com/ffdm12138/RouteWeaver/releases/download/v14.3.0-ipv4-only-rc.20/v14.3-shadowrocket-ipv4-only.conf",
+      "githubDigest": "sha256:1397e66a28d4e6835d73c9b9afe3aa54aa0e0396a050d1dc47873aa1264d1865"
+    },
+    {
+      "name": "v14.3-windows-flclash-ipv4-only.js",
+      "bytes": 126843,
+      "sha256": "3ca22167c74c06c55947cdc55ae892240765b72dfae5af66b2d601a7ac1cc17e",
+      "url": "https://github.com/ffdm12138/RouteWeaver/releases/download/v14.3.0-ipv4-only-rc.20/v14.3-windows-flclash-ipv4-only.js",
+      "githubDigest": "sha256:3ca22167c74c06c55947cdc55ae892240765b72dfae5af66b2d601a7ac1cc17e"
+    }
+  ],
+  "anonymousSHA256": "ALL_10_MATCH",
+  "sourceCI": "https://github.com/ffdm12138/RouteWeaver/actions/runs/46839163359",
+  "releaseCI": [
+    {
+      "databaseId": 46840300115,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/ffdm12138/RouteWeaver/actions/runs/46840300115",
+      "boundRelease": [
+        {
+          "name": "bound-release (ubuntu-24.04)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "bound-release (windows-latest)",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "deviceAcceptance": "NOT_RUN"
+}
