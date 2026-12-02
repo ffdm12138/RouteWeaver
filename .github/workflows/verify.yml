@@ -105,6 +105,8 @@ jobs:
         run: node releases/v14.3/tests/engine-parity.cjs .work/js-engines/release/${{ matrix.executable }}
 
   projectclash-javascriptcore:
+    # Both release tracks use the same source commit tested on main.
+    if: github.event_name != 'release'
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
