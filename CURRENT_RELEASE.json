@@ -51,8 +51,8 @@
       "ipv4-only": "releases/v14.3-ipv4-only/src/openwrt/v14.3-openwrt-ipv4-only.js"
     },
     "releaseTags": {
-      "main": "v14.3.0-rc.28",
-      "ipv4-only": "v14.3.0-ipv4-only-rc.19"
+      "main": "v14.3.0-rc.29",
+      "ipv4-only": "v14.3.0-ipv4-only-rc.20"
     },
     "guide": "docs/guides/OpenWrt使用说明.md",
     "verification": "releases/v14.3/validation/openwrt-microsoft-default-r1.json",
@@ -97,7 +97,7 @@
   "macosReport": "docs/reports/v14.3/MacBook适配.md",
   "macos": "CURRENT_SOURCE_AND_ISOLATED_CHECKS_SEPARATE_DEVICE_NOT_RUN",
   "distribution": "public",
-  "releaseTag": "v14.3.0-rc.28",
+  "releaseTag": "v14.3.0-rc.29",
   "microsoftDefault": "高网速视频用",
   "personalRulesIncluded": false,
   "networkCompatibilityRevision": "ipv6-fallback-r2",
@@ -274,7 +274,7 @@
       "2001:da8::/32",
       "2001:cc0::/32"
     ],
-    "verification": "releases/v14.3/validation/direct-doh-edu-microsoft-default-r1.json",
+    "verification": "releases/v14.3/validation/direct-doh-edu-google-image-r1.json",
     "releaseTags": {
       "main": "v14.3.0-rc.26",
       "ipv4-only": "v14.3.0-ipv4-only-rc.17"

@@ -1,4 +1,5 @@
 function v14AddTailscaleRules(config, add) {
+  add("DOMAIN,lh3.googleusercontent.com", "谷歌服务");
   add("DOMAIN-SUFFIX," + V14_TAILSCALE.publicDomain, "DIRECT");
   add("DOMAIN-SUFFIX," + V14_TAILSCALE.tailnetDomain, "DIRECT");
   for (const match of V14_TAILSCALE.processRules) add(match, "DIRECT");

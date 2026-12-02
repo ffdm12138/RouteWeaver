@@ -13,27 +13,27 @@
     {
       "platform": "windows",
       "file": "src/windows/v14.3-windows-flclash.js",
-      "sha256": "59808953a02621e41be2d371f0c2329a269cfdbb41392b1f632749d705bb9e72",
-      "bytes": 124072,
-      "generatedConfigBytes": 188224,
+      "sha256": "7f4b41ed528c7f9b21ea1e0f7b47fb8e23a645e4fd165557906be4cbb0ba36e2",
+      "bytes": 124131,
+      "generatedConfigBytes": 188314,
       "inlineRows": 1098,
       "remoteSources": 30
     },
     {
       "platform": "android",
       "file": "src/android/v14.3-android-flclash.js",
-      "sha256": "576e0f1a03e4c026ad44a6775175c3cebcfb2925715fe1bde6f13fe00534924c",
-      "bytes": 123347,
-      "generatedConfigBytes": 187802,
+      "sha256": "036e9d22837f797a05b52daa634485df0808803d59696b659792316ecfdd9477",
+      "bytes": 123406,
+      "generatedConfigBytes": 187892,
       "inlineRows": 1098,
       "remoteSources": 29
     },
     {
       "platform": "clashmi",
       "file": "src/ios/v14.3-clashmi-domestic-protocol-r1.js",
-      "sha256": "7d9725ef791c5e5b2c29acb23443ae6390f1d628f37ca14ccf760074bc7a5d9e",
-      "bytes": 125502,
-      "generatedConfigBytes": 188727,
+      "sha256": "78a01bd5bfccc7307d0b6bac3eb9c4bc38e821b399a2b4cbe213213f5c6ab72a",
+      "bytes": 125561,
+      "generatedConfigBytes": 188817,
       "inlineRows": 1098,
       "remoteSources": 29
     }
@@ -128,7 +128,7 @@
     },
     {
       "file": "runtime/shared/v14Tailscale.js.in",
-      "sha256": "84c584f3653e113880664d69d571c4a1e4d09ebc18d34c3491301955b892404e"
+      "sha256": "b8db134bf3f68aae546b5b83bec41fd3c3d87eca0773ca1fb24e6b0b5b64819f"
     },
     {
       "file": "tools/lib/tailscale-policy.cjs",

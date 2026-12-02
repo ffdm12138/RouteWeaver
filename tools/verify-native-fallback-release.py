@@ -51,9 +51,25 @@ def before_microsoft_default(path, source):
     return previous
 
 
+def before_google_image(path, source):
+    # Reconstruct the input of the receipts signed before the exact domain was promoted.
+    if path.suffix == '.conf':
+        row = 'DOMAIN,lh3.googleusercontent.com,谷歌服务\n'
+        anchor = 'DOMAIN-SUFFIX,tailscale.com,DIRECT'
+    else:
+        row = '  add("DOMAIN,lh3.googleusercontent.com", "谷歌服务");\n'
+        anchor = '  add("DOMAIN-SUFFIX," + V14_TAILSCALE.publicDomain'
+    ordered = (row + anchor).encode()
+    if source.count(ordered) != 1:
+        raise ValueError('Missing priority Google image domain rule: ' + str(path))
+    return source.replace(ordered, anchor.encode())
+
+
 def entry_digest(path, previous_digest, system_dns=False, standard_doh=False, microsoft_default=False):
     source = path.read_bytes()
-    previous = before_microsoft_default(path, source) if microsoft_default else source
+    previous = before_google_image(path, source)
+    if microsoft_default:
+        previous = before_microsoft_default(path, previous)
     if standard_doh and path.suffix == '.js':
         previous = before_doh(previous)
     if system_dns:
@@ -279,7 +295,7 @@ def verify_source(root):
         for track, file in openwrt['entries'].items():
             source = checked_path(root, file)
             digest = sha(source)
-            if proof['entries'][file] != digest:
+            if proof['entries'][file] != sha256(before_google_image(source, source.read_bytes())).hexdigest():
                 raise ValueError('Stale OpenWrt entry: ' + file)
             tag = openwrt['releaseTags'][track]
             if tag in assets:

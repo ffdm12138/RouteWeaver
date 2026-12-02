@@ -11,9 +11,9 @@
       "platform": "macosFlClash",
       "client": "FlClash",
       "file": "src/macos/v14.3-macos-flclash.js",
-      "sha256": "7b0c1999774af5821aef815ad83ee06a54ada5624eb6cd7ab2bd9b4a08d70a40",
-      "bytes": 125858,
-      "generatedConfigBytes": 188503,
+      "sha256": "efdbc3439f93c33e44e67cef626d8ef57b89a5c22a79297f213c7a61350b9b00",
+      "bytes": 125917,
+      "generatedConfigBytes": 188593,
       "inlineRows": 1098,
       "remoteSources": 30
     },
@@ -21,9 +21,9 @@
       "platform": "macosClashMi",
       "client": "Clash Mi",
       "file": "src/macos/v14.3-macos-clashmi.js",
-      "sha256": "4b5b7437febb160f58c681414e3c8f7850e02514e058211215a80a6c72036a96",
-      "bytes": 125500,
-      "generatedConfigBytes": 188725,
+      "sha256": "0a719fb76c7dfe8218e09e544d0d6ffd032416181cb6be2dcff2af46b58585b5",
+      "bytes": 125559,
+      "generatedConfigBytes": 188815,
       "inlineRows": 1098,
       "remoteSources": 29
     }
@@ -104,7 +104,7 @@
     },
     {
       "file": "runtime/shared/v14Tailscale.js.in",
-      "sha256": "84c584f3653e113880664d69d571c4a1e4d09ebc18d34c3491301955b892404e"
+      "sha256": "b8db134bf3f68aae546b5b83bec41fd3c3d87eca0773ca1fb24e6b0b5b64819f"
     },
     {
       "file": "tools/lib/tailscale-policy.cjs",

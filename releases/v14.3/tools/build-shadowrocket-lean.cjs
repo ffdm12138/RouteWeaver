@@ -77,7 +77,7 @@ const udpStun=[];for(const port of data.settings.stunPorts)udpStun.push('AND,((P
 for(const host of data.stunNames)udpStun.push('AND,((PROTOCOL,UDP),(DOMAIN-WILDCARD,'+host+')),漏网之鱼');
 const wechatRules=wechatDomains.map(domain=>'DOMAIN-SUFFIX,'+domain+',DIRECT');
 const eduRules=data.settings.eduDomains.map(domain=>'DOMAIN-SUFFIX,'+domain+',DIRECT');
-const uncompressedRules=[...tailscaleRules,...kept.slice(0,guard),...udpStun,...wechatRules,...eduRules,...domestic,kept[guard],...geographic,...kept.slice(guard+1)];
+const uncompressedRules=['DOMAIN,lh3.googleusercontent.com,谷歌服务',...tailscaleRules,...kept.slice(0,guard),...udpStun,...wechatRules,...eduRules,...domestic,kept[guard],...geographic,...kept.slice(guard+1)];
 // Remove only rows already dominated by an earlier literal suffix with the
 // identical group. No provider, wildcard or cross-group precedence is inferred.
 const priorSuffixes=new Map(), redundantRules=[];

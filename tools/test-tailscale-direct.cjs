@@ -10,6 +10,7 @@ const { loadTailscalePolicy, processRules } = require('../releases/v14.3/tools/l
 const root = path.resolve(__dirname, '..');
 const policy = loadTailscalePolicy(path.join(root, 'releases/v14.3'));
 const release = require('../CURRENT_RELEASE.json');
+const avatarRule = 'DOMAIN,lh3.googleusercontent.com,谷歌服务';
 const guard = 'IP-CIDR6,::/0,REJECT,no-resolve';
 const dnsServers = ['https://223.5.5.5/dns-query', 'https://223.6.6.6/dns-query', 'https://doh.pub/dns-query'];
 const ipRule = cidr => (cidr.includes(':') ? 'IP-CIDR6,' : 'IP-CIDR,') + cidr;
@@ -53,6 +54,7 @@ function checkShadowrocket(text, ipv4Only) {
   const rules = readSection(text, 'Rule');
   const hosts = new Map(readSection(text, 'Host').map(row => row.split(/\s+=\s+/, 2)));
   const sources = new Map(rules.filter(rule => rule.startsWith('RULE-SET,')).map(rule => [fixture.split(rule)[1], []]));
+  assert.ok(rules.indexOf(avatarRule) >= 0 && rules.indexOf(avatarRule) < rules.indexOf('DOMAIN-SUFFIX,tailscale.com,DIRECT'));
   const firstUdpGuard = rules.findIndex(rule => rule.startsWith('AND,((PROTOCOL,UDP),(DST-PORT,3478)'));
   assert.ok(firstUdpGuard > 0);
   for (const cidr of [...policy.publicNetworks, ...policy.tailnetNetworks]) {
@@ -81,6 +83,7 @@ function checkMihomo(file, platform, mode) {
   assert.deepEqual(config['rule-providers'][providerName], {
     type: 'inline', behavior: 'ipcidr', payload: policy.publicNetworks,
   });
+  assert.ok(config.rules.indexOf(avatarRule) >= 0 && config.rules.indexOf(avatarRule) < config.rules.indexOf('DOMAIN-SUFFIX,tailscale.com,DIRECT'));
   const expectedProcess = processRules[platform] || [];
   assert.deepEqual(config.rules.filter(rule => rule.startsWith('PROCESS-')), expectedProcess.map(rule => rule + ',DIRECT'));
   assert.equal(config['find-process-mode'], expectedProcess.length ? 'strict' : 'off');
