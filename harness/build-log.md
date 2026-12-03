@@ -6,6 +6,8 @@
 
 在 Mihomo v1.19.34 回环中验证主节点、健康直连、无主节点、有无健康备用、业务固定动作及本机旧公共缓存。两轨 FlClash 0.9.5 隔离核心复验八个可见选项和业务跟随。旧公共缓存的直连/拒绝不能覆盖合并后的实际出口。 [隔离回执](../releases/v14.3/validation/merged-primary-controls-r1.json)
 
+已公开 Pre-release [v14.3.0-rc.32](https://github.com/ffdm12138/RouteWeaver/releases/tag/v14.3.0-rc.32) 与 [v14.3.0-ipv4-only-rc.23](https://github.com/ffdm12138/RouteWeaver/releases/tag/v14.3.0-ipv4-only-rc.23)，指向源码提交 `0883bcbebe2fbad3a4ce551a20a46e2eb220e96d`。源码 CI `47111252370` 与两条 Release CI（`47120043102`、`47120177099`，含 Ubuntu/Windows `bound-release`）均通过，全部 20 个公开附件匿名 HTTPS 下载与候选目录 SHA-256 逐一匹配。AX3600 与真机设备验收待续。 [主版发布回执](releases/v14.3.0-rc.32.json) · [纯 IPv4 发布回执](releases/v14.3.0-ipv4-only-rc.23.json)
+
 ## 2026-12-03 · AI 与视频独立故障转移
 
 第一阶段提交 `947bf0981fd3d4e2041c1d4518719de0fa6a6ad9`，第二阶段提交 `7a781a9d9244755848e615e0b8ce87420475bfa4`。124 组输入分别对照 rc.29 / IPv4 rc.20 的路由与 DNS 等配置，以及第一阶段的完整输出。[双链验证](../releases/v14.3/validation/dual-fallback-r1.json) · [规则共用验证](../releases/v14.3/validation/dual-reviewed-policy-r1.json)
