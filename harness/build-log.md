@@ -1,5 +1,11 @@
 # 执行记录
 
+## 2026-12-03 · 前置主节点
+
+生成 rc.32 / IPv4 rc.23 的 16 个 Mihomo JS。Shadowrocket 导入文件的字节与前版一致。用 124 份输入核对有序 TCP/UDP 规则、DNS 策略和来源配置，另完成 67,390 项离线分流检查。
+
+在 Mihomo v1.19.34 回环中验证主节点、健康直连、无主节点、有无健康备用、业务固定动作及本机旧公共缓存。两轨 FlClash 0.9.5 隔离核心复验八个可见选项和业务跟随。旧公共缓存的直连/拒绝不能覆盖合并后的实际出口。 [隔离回执](../releases/v14.3/validation/merged-primary-controls-r1.json)
+
 ## 2026-12-03 · AI 与视频独立故障转移
 
 第一阶段提交 `947bf0981fd3d4e2041c1d4518719de0fa6a6ad9`，第二阶段提交 `7a781a9d9244755848e615e0b8ce87420475bfa4`。124 组输入分别对照 rc.29 / IPv4 rc.20 的路由与 DNS 等配置，以及第一阶段的完整输出。[双链验证](../releases/v14.3/validation/dual-fallback-r1.json) · [规则共用验证](../releases/v14.3/validation/dual-reviewed-policy-r1.json)

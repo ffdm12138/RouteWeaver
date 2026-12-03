@@ -18,22 +18,29 @@ def run(binary, entry, mode):
         D["isolate"](config, home, D["MEDIA"]["mixed_port"](), 1, 1, D["MEDIA"]["mixed_port"](), 1, "empty")
         D["F"]["write_json"](home / "config.yaml", config)
         lanes = config["x-v14-generated"]["dualFallback"]["lanes"]
-        names = [name for lane in lanes for name in (lane["primary"], *lane["backups"])]
+        names = [lane["primary"] for lane in lanes] + [slot for lane in lanes for slot in lane["backups"]]
+        assert names == [g["name"] for g in config["proxy-groups"][:8]]
         selected = {name: node["name"] for name, node in zip(names, nodes)}
+        saved_map = {**selected, lanes[0]["root"]: "直连 direct", lanes[1]["root"]: "拒绝 reject",
+                     "谷歌服务": lanes[0]["root"], "YouTube": lanes[1]["root"]}
         for attempt in ("select", "reopen"):
             core = HOST["StockCore"](binary, home)
             try:
-                core.call("config.setup", {"selected-map": selected} if attempt == "reopen" else {})
+                core.call("config.setup", {"selected-map": saved_map} if attempt == "reopen" else {})
                 if attempt == "select":
                     for name, target in selected.items():
                         core.call("proxy.select", {"group-name": name, "proxy-name": target})
                 view = core.call("proxy.list")["proxies"]
                 assert all(view[n]["now"] == t and not view[n].get("hidden") for n, t in selected.items())
-                assert all(view[lane["chain"]]["hidden"] for lane in lanes)
+                for lane in lanes:
+                    assert view[lane["chain"]]["hidden"]
+                    root = view[lane["root"]]
+                    assert root["hidden"] and root["all"] == [lane["chain"]] and root["now"] == lane["chain"]
+                assert view["谷歌服务"]["now"] == lanes[0]["root"] and view["YouTube"]["now"] == lanes[1]["root"]
             finally:
                 core.close()
         return {"source": entry.name, "sha256": D["digest"](entry), "visibleSelections": selected,
-                "reappliedSavedMap": True}
+                "reappliedSavedMap": True, "stalePublicActions": "IGNORED", "savedBusinessFollowers": "PRESERVED"}
 
 
 if __name__ == "__main__":

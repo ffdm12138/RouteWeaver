@@ -981,17 +981,19 @@ url: V14.testUrl + "#routeweaver-failover", interval: 3, timeout: 3000, lazy: tr
 function selector(label, first) {
 return add(label, {type: "select", proxies: [first, ...nodes], "default-selected": first});
 }
+const logical = name => name.replace(/ \[(?:V14|原生)(?:-\d+)?\]$/, "");
 function lane(prefix, root) {
-const primary = selector(prefix + " 主节点", reject);
+const primary = add(logical(root) + " · 主节点", {type: "select", proxies: [reject, direct, ...nodes],
+"default-selected": reject});
 const third = selector(prefix + " 故障转移3", reject);
 const skipSecond = alias("跳过 " + prefix + " 第2档", third);
 const second = selector(prefix + " 故障转移2", skipSecond);
 const skipFirst = fallback("跳过 " + prefix + " 第1档", [second, third]);
 const first = selector(prefix + " 故障转移1", skipFirst);
 const backups = [first, second, third];
-const chain = fallback("使用" + prefix + "主备", [primary, ...backups]);
-byName.get(root).proxies = [reject, chain, direct];
-return {root, primary, backups, chain, skips: [skipFirst, skipSecond]};
+const chain = fallback(prefix + " 主备出口", [primary, ...backups]);
+Object.assign(byName.get(root), {proxies: [chain], "default-selected": chain, hidden: true});
+return {root, primary, legacyPrimary: prefix + " 主节点", backups, chain, skips: [skipFirst, skipSecond]};
 }
 const lanes = [lane("AI", policies[0]), lane("视频", policies[1])];
 for (const name of policies.slice(2)) {
@@ -999,9 +1001,9 @@ const group = byName.get(name);
 group.proxies = [reject, ...group.proxies.filter(member => member !== reject)];
 }
 const controls = lanes.flatMap(item => [item.primary, ...item.backups]);
-const logical = name => name.replace(/ \[(?:V14|原生)(?:-\d+)?\]$/, "");
 const reserved = new Set([poolName, ...policies, ...controls, direct, reject,
-...lanes.flatMap(l => [l.chain, ...l.skips]), "主节点缺失 · 已选备用"].map(logical));
+...lanes.flatMap(l => [l.chain, l.legacyPrimary, ...l.skips]),
+"使用AI主备", "使用视频主备", "主节点缺失 · 已选备用"].map(logical));
 const nodeAliases = new Map();
 for (const name of nodes) {
 if (reserved.has(logical(name)) || / ↻(?: \[原生(?:-\d+)?\])?$/.test(name) || name.startsWith("手选节点 "))
@@ -1014,9 +1016,9 @@ group.proxies = group.proxies.map(member => nodeAliases.get(member) || member);
 }
 }
 const rest = groups.filter(group => !controls.includes(group.name));
-rest.splice(2, 0, ...controls.map(name => byName.get(name)));
-config["proxy-groups"] = rest;
-marker.dualFallback = {version: 1, direct, reject, lanes};
+config["proxy-groups"] = [...lanes.map(l => byName.get(l.primary)),
+...lanes.flatMap(l => l.backups.map(name => byName.get(name))), ...rest];
+marker.dualFallback = {version: 2, direct, reject, lanes};
 if (nodeAliases.size) marker.dualFallback.nodeAliases = Object.fromEntries(nodeAliases);
 }
 function v14NetworkModeBase(input, profileName) {

@@ -28,7 +28,14 @@ for(const [platform,file]of Object.entries(manifest.entries)){
    if(desktop&&mode!=='ipv4-local')assert.deepEqual(c.tun['route-exclude-address'],['2001:250::/32','2001:da8::/32','2001:cc0::/32']);
    else assert.equal(c.tun?.['route-exclude-address'],undefined);
    assert.ok(!(c.tun?.['route-exclude-address']||[]).includes('fc00::/7'));
-   for(const group of ['高纯净度AI用','高网速视频用']){const g=c['proxy-groups'].find(g=>g.name===group);assert.equal(g.type,'select');assert.ok(g.proxies.includes('直连 direct'));assert.equal(g['empty-fallback'],'REJECT');}
+   for (const lane of c['x-v14-generated'].dualFallback.lanes) {
+    const route = c['proxy-groups'].find(g => g.name === lane.root);
+    const card = c['proxy-groups'].find(g => g.name === lane.primary);
+    assert.ok(route.hidden && route.type === 'select');
+    assert.deepEqual(route.proxies, [lane.chain]);
+    assert.ok(card.type === 'select' && card.proxies.includes('直连 direct'));
+    assert.equal(card['empty-fallback'], 'REJECT');
+   }
    assert.deepEqual(c.rules.slice(-2),['MATCH,漏网之鱼','MATCH,REJECT']);
    if(platform==='android')assert.ok(!c.tun||c.tun.enable!==true,'script enabled Android VPN');
   });

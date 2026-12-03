@@ -12,7 +12,7 @@ const baseline = '95cf633b9546d6d937c5a879f6f9347f6c958ff4';
 const receipt = path.join(root, 'releases/v14.3/validation/dual-fallback-baseline.json');
 const record = process.argv.includes('--record-baseline');
 const expected = record ? {} : JSON.parse(fs.readFileSync(receipt)).protected;
-const layoutReceipt = path.join(root, 'releases/v14.3/validation/dual-fallback-layout.json');
+const layoutReceipt = path.join(root, 'releases/v14.3/validation/merged-primary-layout.json');
 const captureLayout = process.argv.includes('--record-layout');
 const layouts = record || captureLayout ? {} : JSON.parse(fs.readFileSync(layoutReceipt));
 const hash = value => crypto.createHash('sha256').update(value).digest('hex');
@@ -37,10 +37,11 @@ function checkGroups(config,input) {
     assert.ok(!groups.some(g=>g.type==='fallback'));
     return;
   }
-  assert.equal(mark.version,1);
+  assert.equal(mark.version,2);
   assert.equal(mark.lanes.length,2);
-  assert.deepEqual(groups.slice(0,2).map(g=>g.name),mark.lanes.map(l=>l.root));
-  assert.deepEqual(groups.slice(2,10).map(g=>g.name),mark.lanes.flatMap(l=>[l.primary,...l.backups]));
+  assert.deepEqual(groups.slice(0,2).map(g=>g.name),mark.lanes.map(l=>l.primary));
+  assert.deepEqual(groups.slice(2,8).map(g=>g.name),mark.lanes.flatMap(l=>l.backups));
+  assert.ok(!groups.some(g=>mark.lanes.some(l=>g.name===l.legacyPrimary)));
   assert.equal(groups.filter(g=>g.type==='fallback').length,4);
   const raw=input.proxies.map(n=>mark.nodeAliases?.[n.name] || n.name);
   for (const [physical, label] of Object.entries(mark.nodeAliases || {})) {
@@ -48,11 +49,14 @@ function checkGroups(config,input) {
     assert.equal(byName.get(label).hidden,true);
   }
   for(const lane of mark.lanes) {
-    const entry=byName.get(lane.root);
-    assert.deepEqual(entry.proxies,[mark.reject,lane.chain,mark.direct]);
+    const root=byName.get(lane.root), entry=byName.get(lane.primary);
+    assert.ok(root.hidden && root.type==='select');
+    assert.deepEqual(root.proxies,[lane.chain]);
+    assert.equal(root['default-selected'],lane.chain);
+    assert.ok(!entry.hidden && entry.type==='select');
+    assert.deepEqual(entry.proxies,[mark.reject,mark.direct,...raw]);
     assert.equal(entry['default-selected'],mark.reject);
     assert.deepEqual(byName.get(lane.chain).proxies,[lane.primary,...lane.backups]);
-    assert.deepEqual(byName.get(lane.primary).proxies,[mark.reject,...raw]);
     for(const [i,slot] of lane.backups.entries()) {
       const group=byName.get(slot), first=lane.skips[i] || mark.reject;
       assert.deepEqual(group.proxies,[first,...raw]);
@@ -67,8 +71,9 @@ function checkGroups(config,input) {
       assert.equal(g.interval,3); assert.equal(g.timeout,3000); assert.equal(g['expected-status'],204);
     }
   }
-  for(const group of groups.filter(g=>g.type==='select'&&!g.hidden&&!mark.lanes.some(l=>[l.root,l.primary,...l.backups].includes(g.name)))) {
+  for(const group of groups.filter(g=>g.type==='select'&&!g.hidden&&!mark.lanes.some(l=>[l.primary,...l.backups].includes(g.name)))) {
     assert.equal(group.proxies[0],mark.reject);
+    for (const lane of mark.lanes) assert.ok(group.proxies.includes(lane.root));
     for(const name of raw) assert.ok(group.proxies.includes(name));
   }
   assert.equal(groups.find(g=>g.type==='url-test').interval,600);
@@ -96,7 +101,7 @@ for(const [track, entries] of Object.entries({main:release.entries,'ipv4-only':r
         checkGroups(cfg,input);
         const digest = hash(JSON.stringify(cfg));
         if (captureLayout) layouts[key] = digest;
-        else assert.equal(digest, layouts[key], key + ' full phase-one configuration');
+        else assert.equal(digest, layouts[key], key + ' full merged-primary configuration');
       }
       comparisons++;
     }

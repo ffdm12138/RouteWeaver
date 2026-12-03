@@ -1,4 +1,4 @@
-"""Observe explicit DIRECT/REJECT on TCP, UDP and routed DNS without touching the system resolver."""
+"""Replay public DIRECT/REJECT preferences and fixed business actions over loopback."""
 import argparse
 from contextlib import ExitStack
 import json
@@ -28,10 +28,19 @@ class DirectUDP(socketserver.BaseRequestHandler):
         sock.sendto(b"DIRECT", self.client_address)
 
 
+class DirectHealth(N["Origin"]):
+    def do_HEAD(self):
+        self.send_response(204 if self.server.healthy else 503)
+        self.send_header("Connection", "close")
+        self.end_headers()
+
+
 def run(binary, source):
     with tempfile.TemporaryDirectory() as directory, ExitStack() as stack:
         home = Path(directory)
         origin, resolver, gates, nodes, _ = D["lab"](stack, ["A","B"])
+        probe = F["start"](stack, N["TCP"](("127.0.0.1", 0), DirectHealth))
+        probe.healthy = True
         mixed, dns = D["MEDIA"]["mixed_port"](), D["MEDIA"]["mixed_port"]()
         direct_dns = F["start"](stack, N["TCP"](("127.0.0.1", gates["A"].dns_target), DirectDNS))
         direct_dns.hits = []
@@ -43,22 +52,34 @@ def run(binary, source):
         profile = D["isolate"](D["REPLAY"]["generate"](source, "ipv4-local", nodes), home, mixed, origin, resolver,
                                dns, gates["A"].dns_target, "empty")
         layout = profile["x-v14-generated"]["dualFallback"]
-        profile["rules"][:2] = [f"DST-PORT,{u.server_address[1]},{g}" for u,g in zip(udp, ("谷歌服务","YouTube"))]
+        business = ["谷歌服务", "YouTube"]
+        profile["rules"][:2] = [f"DST-PORT,{u.server_address[1]},{g}" for u,g in zip(udp, business)]
+        for group in profile["proxy-groups"]:
+            if group["type"] == "fallback":
+                group["url"] = f"http://127.0.0.1:{probe.server_address[1]}/fast"
         child = D["PROJECT"]["ProjectCore"](binary, home)
         stack.callback(child.close)
         F["write_json"](child.file, profile)
         child.call("config.setup")
         observed = {}
+
+        def choose(group, choice):
+            child.call("proxy.select", {"group-name": group, "proxy-name": choice})
+
         for index, lane in enumerate(layout["lanes"]):
             host, suffix, port = [(D["AI"], "ai", udp[0]), (D["VIDEO"], "video", udp[1])][index]
-            for choice in ("direct","reject"):
-                child.call("proxy.select", {"group-name": lane["root"], "proxy-name": layout[choice]})
-                label = choice + suffix
-                before = len(port.hits), len(direct_dns.hits)
+            backup = ("A", "B")[index]
+            def tcp_egress():
                 try:
-                    tcp = N["http_request"](mixed, host, origin).decode()
+                    egress = N["http_request"](mixed, host, origin).decode()
+                    return "DIRECT" if egress == "AUDIT_OK" else egress
                 except (OSError, EOFError, StopIteration):
-                    tcp = "REJECT"
+                    return "REJECT"
+
+            def check(label, expected):
+                label += "-" + suffix
+                F["wait_until"](lambda: tcp_egress() == expected, seconds=16)
+                before = len(port.hits), len(direct_dns.hits)
                 try:
                     datagram = D["udp_egress"](mixed, port.server_address[1])
                 except (OSError, EOFError):
@@ -68,14 +89,35 @@ def run(binary, source):
                 except socket.timeout:
                     answers = []
                 tag = bytes([len(label)]) + label.encode()
-                if choice == "direct":
-                    assert tcp == "AUDIT_OK" and datagram == "DIRECT" and answers, (label,tcp,datagram,answers)
+                assert datagram == expected, (label, datagram, expected)
+                if expected == "DIRECT":
+                    assert answers, label
                     assert len(port.hits) > before[0] and tag in direct_dns.hits
-                else:
-                    assert tcp == datagram == "REJECT" and not answers, (label,tcp,datagram,answers)
+                elif expected == "REJECT":
+                    assert not answers, label
                     assert before == (len(port.hits), len(direct_dns.hits))
-                observed[label] = {"tcp":tcp, "udp":datagram, "dns":bool(answers)}
-        return {"sha256": D["digest"](source), "cases": observed}
+                else:
+                    assert before == (len(port.hits), len(direct_dns.hits))
+                    assert answers and tag in gates[expected].dns_hits, label
+                observed[label] = {"tcp": expected, "udp": datagram,
+                                   "dns": expected if answers else "REJECT"}
+
+            check("no-configured-member", "REJECT")
+            choose(lane["backups"][2], backup)
+            check("reject-preference-with-backup", backup)
+            choose(lane["primary"], layout["direct"])
+            check("healthy-direct-preference", "DIRECT")
+            probe.healthy = False
+            check("failed-direct-probe", backup)
+            probe.healthy = True
+            check("restored-direct-probe", "DIRECT")
+            choose(lane["primary"], layout["reject"])
+            check("reselected-reject-preference", backup)
+            choose(business[index], layout["reject"])
+            check("business-hard-reject", "REJECT")
+            choose(business[index], layout["direct"])
+            check("business-hard-direct", "DIRECT")
+        return {"coreSha256": D["digest"](binary), "sha256": D["digest"](source), "cases": observed}
 
 
 if __name__ == "__main__":

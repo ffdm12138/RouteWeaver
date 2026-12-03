@@ -76,7 +76,7 @@
     },
     {
       "file": "runtime/shared/v14NativeFallback.js.in",
-      "sha256": "c5a3d6116fba4e9ad53312749009ab63a3758ff1dc711065e37d6d1367d6da9f"
+      "sha256": "e5a717f8ebd445a55680266a1df7e52bed6ad3aa94a488552533ad396f432055"
     },
     {
       "file": "runtime/shared/v14ServiceTables.js.in",
@@ -243,9 +243,9 @@
     {
       "platform": "clashVerge",
       "file": "src/clash-verge/v14.3-clash-verge.js",
-      "sha256": "3e9e2ff23c2767b700d47284cafee2ce392678e07dc6bbb979296b6cce2906d5",
-      "bytes": 121178,
-      "generatedConfigBytes": 189741,
+      "sha256": "2c5eac476ef8576246d9c9080476d0f3ee1cffda6f7f0b7de55810942db827ea",
+      "bytes": 121440,
+      "generatedConfigBytes": 189951,
       "inlineRows": 1098,
       "remoteSources": 30
     }

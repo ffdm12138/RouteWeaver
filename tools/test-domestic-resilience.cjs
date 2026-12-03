@@ -121,22 +121,24 @@ for (const entry of entries) {
         const selected = manualLabels.get(preferred) || preferred;
         if (platform === 'shadowrocket') {
           assert.ok(group.includes('policy-select-name=' + selected) && group.includes(selected), name);
-        } else {
-          assert.equal(group['default-selected'], selected, name);
-          assert.ok(group.proxies.includes(selected), name);
-          assert.equal(group['empty-fallback'], 'REJECT', name);
-        }
-        const publicGroup = preferred === 'REJECT';
-        const options = publicGroup ? ['直连 direct'] : ['高纯净度AI用', '高网速视频用', '直连 direct'];
-        if (platform === 'shadowrocket') {
+          const publicGroup = preferred === 'REJECT';
+          const options = publicGroup ? ['直连 direct'] : ['高纯净度AI用', '高网速视频用', '直连 direct'];
           if (preferred === 'DIRECT' || publicGroup) options.unshift('拒绝 reject');
           else options.push('拒绝 reject');
           assert.deepEqual(group.slice(1, 1 + options.length), options, name);
+        } else if (preferred === 'REJECT') {
+          const lane = config['x-v14-generated'].dualFallback.lanes.find(l => l.root === name);
+          const card = groups.get(lane.primary);
+          assert.ok(group.hidden && !card.hidden, name);
+          assert.deepEqual(group.proxies, [lane.chain], name);
+          assert.equal(group['default-selected'], lane.chain, name);
+          assert.equal(card['default-selected'], selected, name);
+          assert.equal(card['empty-fallback'], 'REJECT', name);
+          assert.deepEqual(card.proxies, ['拒绝 reject', '直连 direct', 'Synthetic'], name);
         } else {
-          const members = publicGroup
-            ? ['拒绝 reject', name === '高纯净度AI用' ? '使用AI主备' : '使用视频主备', '直连 direct']
-            : ['拒绝 reject', ...options, 'Synthetic'];
-          assert.deepEqual(group.proxies, members, name);
+          assert.equal(group['default-selected'], selected, name);
+          assert.equal(group['empty-fallback'], 'REJECT', name);
+          assert.deepEqual(group.proxies, ['拒绝 reject', '高纯净度AI用', '高网速视频用', '直连 direct', 'Synthetic'], name);
         }
       }
     }
@@ -145,8 +147,10 @@ for (const entry of entries) {
     const visible = Array.from(groups).filter(([, group]) => platform === 'shadowrocket'
       ? !group.includes('hidden=1') : !group.hidden).map(([name]) => name);
     const expected = priorityGroups.slice();
-    if (platform !== 'shadowrocket') expected.splice(2, 0, ...['AI', '视频'].flatMap(prefix =>
-      ['主节点', '故障转移1', '故障转移2', '故障转移3'].map(slot => prefix + ' ' + slot)));
+    if (platform !== 'shadowrocket') {
+      const lanes = config['x-v14-generated'].dualFallback.lanes;
+      expected.splice(0, 2, ...lanes.map(l => l.root + ' · 主节点'), ...lanes.flatMap(l => l.backups));
+    }
     assert.deepEqual(visible, expected.concat(remainingGroups));
   });
   check(entry.client + ':' + entry.mode + ':media-config', () => {

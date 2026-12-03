@@ -81,9 +81,12 @@ for (const [track, file] of Object.entries(release.projectClash.entries)) {
       assert.ok(config.rules.some(rule => rule.includes('(PROCESS-NAME,WeChat)')));
       assert.deepEqual(config['proxy-groups'], current['proxy-groups']);
       const front = config['proxy-groups'].slice(0, 5).map(group => group.name);
-      assert.deepEqual(front.slice(0, 2), ['高纯净度AI用', '高网速视频用']);
-      if (fixture['proxy-providers']) assert.equal(front[2], '公共基础服务');
-      else assert.deepEqual(front.slice(2), ['AI 主节点', 'AI 故障转移1 [原生]', 'AI 故障转移2']);
+      if (fixture['proxy-providers']) {
+        assert.deepEqual(front.slice(0, 3), ['高纯净度AI用', '高网速视频用', '公共基础服务']);
+      } else {
+        assert.deepEqual(front, ['高纯净度AI用 · 主节点', '高网速视频用 · 主节点',
+          'AI 故障转移1 [原生]', 'AI 故障转移2', 'AI 故障转移3']);
+      }
       assert.deepEqual(config['rule-providers'], current['rule-providers']);
       assert.deepEqual(config.proxies, current.proxies);
       assert.deepEqual(config['proxy-providers'], current['proxy-providers']);

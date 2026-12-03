@@ -11,7 +11,7 @@
 | 支持 IPv6 的主版 | [各客户端导入文件](releases/v14.3/README.md) | [主版 v14.3.0-rc.31](https://github.com/ffdm12138/RouteWeaver/releases/tag/v14.3.0-rc.31) |
 | 纯 IPv4 版 | [各客户端导入文件](releases/v14.3-ipv4-only/README.md) | [纯 IPv4 v14.3.0-ipv4-only-rc.22](https://github.com/ffdm12138/RouteWeaver/releases/tag/v14.3.0-ipv4-only-rc.22) |
 
-两条发布线的 JS 都支持三档原生故障转移。规则模式下在公共组启用本组主备链，在相应的主节点和备用选择器里选择代理。活动链探测间隔 3 秒，超时 3 秒。 [故障转移说明](docs/guides/故障转移.md)
+两条发布线的 JS 都支持三档原生故障转移。规则模式下直接在前两张卡各选主节点，再按需配置各自的三档备用。活动链探测间隔 3 秒，超时 3 秒。 [故障转移说明](docs/guides/故障转移.md)
 
 ## 主版快速导入
 

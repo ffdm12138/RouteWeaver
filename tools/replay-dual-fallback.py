@@ -212,10 +212,28 @@ def replay(core, source, mode, cache):
             cases[label] = {"tcp": [a, v], "udpAndDNS": transports}
         a, v = first["x-v14-generated"]["dualFallback"]["lanes"]
         expect("fresh-reject", "REJECT", "REJECT", transports=False)
+        # Restore real v1 cache keys through the controller before reloading the
+        # merged layout. Business followers keep the original public name.
+        previous = config(nodes)
+        layout = previous["x-v14-generated"]["dualFallback"]
+        for lane, action in ((a, "direct"), (v, "reject")):
+            root = next(g for g in previous["proxy-groups"] if g["name"] == lane["root"])
+            root["proxies"].append(layout[action])
+        child.reload(previous)
+        choose("谷歌服务", a["root"])
+        choose("YouTube", v["root"])
+        choose(a["root"], layout["direct"])
+        choose(v["root"], layout["reject"])
+        assert tcp(AI) == "AUDIT_OK" and tcp(VIDEO) == "REJECT"
+        child.reload(first)
+        expect("stale-root-actions-cannot-bypass-chain", "REJECT", "REJECT", transports=False)
+        raw = child.request("/proxies")["proxies"]
+        assert raw["谷歌服务"]["now"] == a["root"] and raw["YouTube"]["now"] == v["root"]
         for lane, primary, third in ((a, "A", "C"), (v, "D", "F")):
-            choose(lane["primary"], primary)
             choose(lane["backups"][2], third)
-            choose(lane["root"], lane["chain"])
+        expect("reject-primary-uses-configured-backup", "C", "F")
+        for lane, primary in ((a, "A"), (v, "D")):
+            choose(lane["primary"], primary)
         choose("Steam", "Pinned")
         expect("primaries", "A", "D")
         gates["A"].up = False
@@ -233,11 +251,6 @@ def replay(core, source, mode, cache):
         expect("ai-recovered", "A", "E")
         gates["D"].up = True
         expect("video-recovered", "A", "D")
-        choose(a["root"], first["x-v14-generated"]["dualFallback"]["direct"])
-        choose(v["root"], first["x-v14-generated"]["dualFallback"]["reject"])
-        expect("manual-direct-reject", "AUDIT_OK", "REJECT", transports=False)
-        for lane in (a, v):
-            choose(lane["root"], lane["chain"])
         # A successful reload must preserve both sets of choices and fixed node semantics.
         child.reload(config([node for node in nodes if node["name"] not in ("A", "Pinned")]))
         expect("removed-ai-main", "B", "D")

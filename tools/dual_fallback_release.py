@@ -11,11 +11,13 @@ RUNNERS = ("tools/replay-dual-fallback.py", "tools/test-flclash-dual-selectors.p
            "tools/test-dual-fallback.cjs",
            "tools/replay-projectclash.py", "tools/stock-core-host.py", "tools/test-domestic-resilience.cjs",
            str((VALIDATION / "dual-fallback-baseline.json").as_posix()),
-           str((VALIDATION / "dual-fallback-layout.json").as_posix()))
+           str((VALIDATION / "merged-primary-layout.json").as_posix()))
 SIZES = [4, 50, 100, 300, 500, 512]
 CORE = "3252ed9449c0e904fd07452b18366b90da77e14a5696e567de11d7839d6cf4b6"
+FLCLASH_CORE = "6287d83accc3ac223e6e13d7f6d3b982f26e66748eb864cc695402fced72ada4"
 CASES = {"fresh-reject", "primaries", "ai-skip-two", "both-main-down", "independent-first-second",
-         "manual-business", "ai-recovered", "video-recovered", "manual-direct-reject", "removed-ai-main",
+         "stale-root-actions-cannot-bypass-chain", "reject-primary-uses-configured-backup",
+         "manual-business", "ai-recovered", "video-recovered", "removed-ai-main",
          "removed-fixed-business-node", "removed-node-named-like-direct", "no-ai-exit", "all-unhealthy-tried-original-video-main"}
 
 
@@ -45,7 +47,7 @@ def verify(root, release):
                 or by_name.get(one["source"]) != one["sha256"]):
             raise ValueError("Unbound native replay: " + cache)
         for case in ("primaries", "ai-skip-two", "both-main-down", "independent-first-second",
-                     "ai-recovered", "video-recovered", "removed-ai-main"):
+                     "ai-recovered", "video-recovered", "removed-ai-main", "reject-primary-uses-configured-backup"):
             if one["cases"][case]["udpAndDNS"] is not True:
                 raise ValueError("Missing TCP/UDP/DNS evidence: " + case)
     for variant in ("old", "new"):
@@ -63,14 +65,26 @@ def verify(root, release):
                 raise ValueError("Invalid size or working-set evidence")
     checks = proof["flclash"]["checks"]
     manual = proof["manual"]
-    expected = {choice + lane: {"tcp": "AUDIT_OK" if choice == "direct" else "REJECT",
-                                "udp": choice.upper(), "dns": choice == "direct"}
-                for lane in ("ai", "video") for choice in ("direct", "reject")}
-    if manual["sha256"] != files[tracks(release)["main"]["openwrt"]] or manual["cases"] != expected:
-        raise ValueError("Missing explicit direct and reject transport evidence")
-    if {r["sha256"] for r in checks} != {files[t["windows"]] for t in tracks(release).values()}:
+    expected = {
+        f"{case}-{lane}": dict.fromkeys(("tcp", "udp", "dns"), target)
+        for lane, backup in (("ai", "A"), ("video", "B"))
+        for case, target in (("no-configured-member", "REJECT"),
+                             ("reject-preference-with-backup", backup),
+                             ("healthy-direct-preference", "DIRECT"),
+                             ("failed-direct-probe", backup),
+                             ("restored-direct-probe", "DIRECT"),
+                             ("reselected-reject-preference", backup),
+                             ("business-hard-reject", "REJECT"),
+                             ("business-hard-direct", "DIRECT"))
+    }
+    if (manual["coreSha256"] != CORE or manual["sha256"] != files[tracks(release)["main"]["openwrt"]]
+            or manual["cases"] != expected):
+        raise ValueError("Missing public preference and fixed business transport evidence")
+    if (proof["flclash"]["coreSha256"] != FLCLASH_CORE
+            or {r["sha256"] for r in checks} != {files[t["windows"]] for t in tracks(release).values()}):
         raise ValueError("Missing FlClash selectors for a release track")
-    if any(not r["reappliedSavedMap"] or len(set(r["visibleSelections"].values())) != 8 for r in checks):
+    if any(not r["reappliedSavedMap"] or len(set(r["visibleSelections"].values())) != 8
+           or r["stalePublicActions"] != "IGNORED" or r["savedBusinessFollowers"] != "PRESERVED" for r in checks):
         raise ValueError("FlClash selections did not round trip")
     tags = meta["releaseTags"]
     if set(tags) != set(tracks(release)) or len(set(tags.values())) != 2 or release["openwrt"]["releaseTags"] != tags:
@@ -90,7 +104,8 @@ def record(root, directory):
              "assets": files, "runners": {r: sha(root / r) for r in RUNNERS},
              "policy": {k: policy[k] for k in ("status","checks","failed","stages")},
              "replay": {k: read(directory / f"native-{k}.json") for k in ("full","empty","partial")},
-             "scale": {k: read(directory / f"size-{k}.json") for k in ("new","old")},
+             "scale": {"new": read(directory / "size-new.json"),
+                       "old": read(root / VALIDATION / "dual-reviewed-policy-r1.json")["scale"]["old"]},
              "flclash": read(directory / "fl-select.json"), "manual": read(directory / "manual.json")}
     (root / meta["verification"]).write_bytes((json.dumps(proof, ensure_ascii=False, indent=2) + "\n").encode())
     verify(root, release)
