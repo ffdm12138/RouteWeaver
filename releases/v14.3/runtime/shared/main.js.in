@@ -201,7 +201,7 @@ function main(input) {
   for (const d of V14.manualDirect) add("DOMAIN-SUFFIX," + d, "DIRECT");
   for (const d of V14.manualProxy) add("DOMAIN-SUFFIX," + d, groupName("高纯净度AI用"));
   add("DST-PORT,853", "REJECT");
-  for (const match of V14_EXTERNAL_DNS_RULES) add(match, "REJECT");
+  for (const match of V14_REVIEWED_DOMAINS["category-doh"].payloadText.split("\n")) add(match, "REJECT");
   addDomainSet("category-doh", "REJECT");
   for (const d of V14_GOOGLE_PLAY_DELIVERY_SEEDS) add("DOMAIN-SUFFIX," + d, groupName("谷歌服务"));
   for (const host of V14_OPENAI_VOICE_HOSTS) add("DOMAIN," + host, groupName("OpenAI 服务"));

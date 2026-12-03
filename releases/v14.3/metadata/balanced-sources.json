@@ -13,8 +13,8 @@
     {
       "platform": "windows",
       "file": "src/windows/v14.3-windows-flclash.js",
-      "sha256": "b208d27b3cdfa20fc71b50f7adf127c32bb0441064f5cc24f05a6a2d4e3a3564",
-      "bytes": 125033,
+      "sha256": "e5fd7de23d0ce750cc569887c8eed1db30dcfe9b40b25e9391a7db4ebff55786",
+      "bytes": 119309,
       "generatedConfigBytes": 189163,
       "inlineRows": 1098,
       "remoteSources": 30
@@ -22,8 +22,8 @@
     {
       "platform": "android",
       "file": "src/android/v14.3-android-flclash.js",
-      "sha256": "b844b77bf53b114c3a2dfc43062be69252ebb435936ce7e7a2c2e8c82ec4fa81",
-      "bytes": 124308,
+      "sha256": "aefd7a632d1659fcf94994ebc67da16cb9d2f7e307e0a9025b2905fe3a70d364",
+      "bytes": 118584,
       "generatedConfigBytes": 188741,
       "inlineRows": 1098,
       "remoteSources": 29
@@ -31,8 +31,8 @@
     {
       "platform": "clashmi",
       "file": "src/ios/v14.3-clashmi-domestic-protocol-r1.js",
-      "sha256": "db16695e18b2dc9599f16720b557497e346a52f37a7cd72f3121d2ad48977bd7",
-      "bytes": 126463,
+      "sha256": "ad9624b9b7530149a7c46f1cc3647d88bede44c39b4fbf4a60a4cf65427ff85a",
+      "bytes": 120739,
       "generatedConfigBytes": 189666,
       "inlineRows": 1098,
       "remoteSources": 29
@@ -76,7 +76,7 @@
     },
     {
       "file": "tools/lib/compile-entries.cjs",
-      "sha256": "4d5f5e212501cf011aaacbc1d7e27ffd7c0158262d802fcc7ffa5b3b97b4b59e"
+      "sha256": "47fcc97f2c39538c3d593ef49ad3b3043ddd0c4811d0cf3e4d88b5ff5fdb1e6d"
     },
     {
       "file": "tools/lib/render-runtime.cjs",
@@ -127,6 +127,10 @@
       "sha256": "c5a3d6116fba4e9ad53312749009ab63a3758ff1dc711065e37d6d1367d6da9f"
     },
     {
+      "file": "runtime/shared/v14ServiceTables.js.in",
+      "sha256": "047e2114f2a2efe4c2c7bc5d71a8c79739ae63947ded3785801e5af87c302e8e"
+    },
+    {
       "file": "runtime/shared/v14Tailscale.js.in",
       "sha256": "b8db134bf3f68aae546b5b83bec41fd3c3d87eca0773ca1fb24e6b0b5b64819f"
     },
@@ -152,7 +156,7 @@
     },
     {
       "file": "runtime/platforms/desktop/preamble.js.in",
-      "sha256": "d9f1bd90943d4b5518181d018d5b198977cbcf34660f4d62e8b65b8b569a5510"
+      "sha256": "d7f50ebcd8bfd98a548a148a0aa54645886f42ee1ee293fdb4de0cc134eff1f8"
     },
     {
       "file": "runtime/shared/v14Fail.js.in",
@@ -240,7 +244,7 @@
     },
     {
       "file": "runtime/shared/main.js.in",
-      "sha256": "91ae57835c6ffeacc16235d0df2a072019c636e32d704045123207dfc8667def"
+      "sha256": "74155fe66abdabaa713acbdfdb62c852a43003e9246c49288cf426fb5cf0a70a"
     },
     {
       "file": "runtime/platforms/android/layout.json",
@@ -248,7 +252,7 @@
     },
     {
       "file": "runtime/platforms/android/preamble.js.in",
-      "sha256": "7b1fc1677929f31ba3ad062f780c37faccce28060a68d1fc0ffa24a05ec387b0"
+      "sha256": "6f74d6596a04c4c3883b08b2e2bcb42c2a924fa6d1b594794858c7e306e5cbc2"
     },
     {
       "file": "runtime/platforms/android/v14RuleRegistry.js.in",
@@ -256,7 +260,7 @@
     },
     {
       "file": "runtime/platforms/android/main.js.in",
-      "sha256": "9e857b4b50ee85620d7f7696293ddff6306b9ed77a04b74cce590b472a5a700f"
+      "sha256": "5f43df464d4b4bd64086a6e2fc9950f89150ad7fe70cda45ac367e723a6d3f0f"
     },
     {
       "file": "tools/validate-azure-async.cjs",

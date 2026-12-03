@@ -51,8 +51,8 @@
       "ipv4-only": "releases/v14.3-ipv4-only/src/openwrt/v14.3-openwrt-ipv4-only.js"
     },
     "releaseTags": {
-      "main": "v14.3.0-rc.30",
-      "ipv4-only": "v14.3.0-ipv4-only-rc.21"
+      "main": "v14.3.0-rc.31",
+      "ipv4-only": "v14.3.0-ipv4-only-rc.22"
     },
     "guide": "docs/guides/OpenWrt使用说明.md",
     "verification": "releases/v14.3/validation/openwrt-microsoft-default-r1.json",
@@ -97,7 +97,7 @@
   "macosReport": "docs/reports/v14.3/MacBook适配.md",
   "macos": "CURRENT_SOURCE_AND_ISOLATED_CHECKS_SEPARATE_DEVICE_NOT_RUN",
   "distribution": "public",
-  "releaseTag": "v14.3.0-rc.30",
+  "releaseTag": "v14.3.0-rc.31",
   "microsoftDefault": "高网速视频用",
   "personalRulesIncluded": false,
   "networkCompatibilityRevision": "ipv6-fallback-r2",
@@ -257,7 +257,7 @@
       "publicReleaseRemoteSHA256": "ALL_15_ANONYMOUS_DOWNLOADS_MATCH"
     }
   },
-  "currentRevision": "dual-fallback-r1",
+  "currentRevision": "dual-reviewed-policy-r1",
   "directDohEdu": {
     "revision": "direct-doh-edu-r1",
     "directResolvers": [
@@ -382,11 +382,11 @@
   "publicReleaseCI": "https://github.com/ffdm12138/RouteWeaver/actions/runs/46840286166",
   "publicReleaseRemoteSHA256": "ALL_10_ANONYMOUS_DOWNLOADS_MATCH",
   "dualFallback": {
-    "revision": "dual-fallback-r1",
-    "verification": "releases/v14.3/validation/dual-fallback-r1.json",
+    "revision": "dual-reviewed-policy-r1",
+    "verification": "releases/v14.3/validation/dual-reviewed-policy-r1.json",
     "releaseTags": {
-      "main": "v14.3.0-rc.30",
-      "ipv4-only": "v14.3.0-ipv4-only-rc.21"
+      "main": "v14.3.0-rc.31",
+      "ipv4-only": "v14.3.0-ipv4-only-rc.22"
     }
   }
 }

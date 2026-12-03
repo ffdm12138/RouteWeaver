@@ -1,0 +1,1015 @@
+{
+  "revision": "dual-reviewed-policy-r1",
+  "scope": "Windows loopback; synthetic subscriptions; physical device pending",
+  "assets": {
+    "releases/v14.3/src/windows/v14.3-windows-flclash.js": "e5fd7de23d0ce750cc569887c8eed1db30dcfe9b40b25e9391a7db4ebff55786",
+    "releases/v14.3/src/android/v14.3-android-flclash.js": "aefd7a632d1659fcf94994ebc67da16cb9d2f7e307e0a9025b2905fe3a70d364",
+    "releases/v14.3/src/ios/v14.3-clashmi-domestic-protocol-r1.js": "ad9624b9b7530149a7c46f1cc3647d88bede44c39b4fbf4a60a4cf65427ff85a",
+    "releases/v14.3/src/ios/v14.3-shadowrocket.conf": "1aad9b3ef91d237fb29ab13d578aac69c01d311b30cbf883c35b8fdf4dcbb48b",
+    "releases/v14.3/src/macos/v14.3-macos-flclash.js": "fc498f8b4cf4f8ab425be6d0f3608198bd50055375a612a24f3f9e5d7f691be9",
+    "releases/v14.3/src/macos/v14.3-macos-clashmi.js": "f00109b0bce0c7de0bb1f98760816dec3def4f0424b7e8a14c881b3bdea643df",
+    "releases/v14.3/src/clash-verge/v14.3-clash-verge.js": "3e9e2ff23c2767b700d47284cafee2ce392678e07dc6bbb979296b6cce2906d5",
+    "releases/v14.3/src/projectclash/v14.3-projectclash.js": "450d311effc63ad494608bdb19065aca0b5c8fd865da873c6b9483cc06e4e76e",
+    "releases/v14.3/src/openwrt/v14.3-openwrt.js": "2464a39eccdcfd78a5badc5d918cd250d180909f4d824b67d6d83aa3b8da7215",
+    "releases/v14.3-ipv4-only/src/windows/v14.3-windows-flclash-ipv4-only.js": "cc4dc84563ea7bd5ea3e0b70ae34979651c99d3366dc94582512fbb4b9199e51",
+    "releases/v14.3-ipv4-only/src/android/v14.3-android-flclash-ipv4-only.js": "397f93fcb59976275a8463927c29fee35c818b84a04c503fd6d7e49d293e265e",
+    "releases/v14.3-ipv4-only/src/ios/v14.3-clashmi-domestic-protocol-r1-ipv4-only.js": "ae521944a8a4e3fda538dbdd821bcf60c41b23370284f2093e1bcae1cdff12f7",
+    "releases/v14.3-ipv4-only/src/ios/v14.3-shadowrocket-ipv4-only.conf": "1397e66a28d4e6835d73c9b9afe3aa54aa0e0396a050d1dc47873aa1264d1865",
+    "releases/v14.3-ipv4-only/src/macos/v14.3-macos-flclash-ipv4-only.js": "074fe75fee5aee6fde2e2a2139d211b70bb60b268ec9cb2de1b8183cdf516df8",
+    "releases/v14.3-ipv4-only/src/macos/v14.3-macos-clashmi-ipv4-only.js": "c52355fc71c9e1f34a2bbedf7a997bf2fbac41b00da4300ca3723e368749c06e",
+    "releases/v14.3-ipv4-only/src/clash-verge/v14.3-clash-verge-ipv4-only.js": "964c487dcd784ef93273711edfdacef616b098a45c4fb5c113e0e90b5f3801b3",
+    "releases/v14.3-ipv4-only/src/projectclash/v14.3-projectclash-ipv4-only.js": "5d387aa99922dd0b91db4742efe2dac267ad4ce15ab7f9a62221f044842036bf",
+    "releases/v14.3-ipv4-only/src/openwrt/v14.3-openwrt-ipv4-only.js": "11b5bf19e21adc8b3147fb6502861999e20dec8e2ac18ed991ddcc111179e396"
+  },
+  "runners": {
+    "tools/replay-dual-fallback.py": "ff7c8e1e2a6cd20b21687783019013dd5f396a03d574ab2e297a89bba428835f",
+    "tools/test-flclash-dual-selectors.py": "d21482dc0d0fe9b21ea6af2067a310c3f64c9a32d85f4c42b1ecb5b442bc9838",
+    "tools/test-manual-lane-egress.py": "e7eb9fe59c2f66c75abf03ffb943e28ba57155ebfa51c893f91e27a079764edb",
+    "tools/test-dual-fallback.cjs": "7c50246733d38333a1626a3975dd628a8bc432d381bf446b1ee0274af7b5ffa2",
+    "tools/replay-projectclash.py": "ac657e5cb4b48b1f4578851723ae0914acf87b22a83c30e76e7b75c4d037f963",
+    "tools/stock-core-host.py": "a02cbf358822c5e7fbcf7d6b4497c3f49ed43e2e95f68485c9bd6e10c2a82ce2",
+    "tools/test-domestic-resilience.cjs": "abdffcaaa16cea088bceb7a09df4418a9edb3984bf9f56c3ca46d9ae2400b9bb",
+    "releases/v14.3/validation/dual-fallback-baseline.json": "4e32f94cba8da50cf91ceed154d772d1d6d5561155583181df300eaa4c773ed6",
+    "releases/v14.3/validation/dual-fallback-layout.json": "6693a1736a34a051ffd1c4aba0087c2747a006616837f27cb6a6cc8a4249c1da"
+  },
+  "policy": {
+    "status": "PASS",
+    "checks": 67390,
+    "failed": 0,
+    "stages": {
+      "full": 26,
+      "empty": 26,
+      "partial": 26,
+      "restored": 26
+    }
+  },
+  "replay": {
+    "full": {
+      "coreSha256": "3252ed9449c0e904fd07452b18366b90da77e14a5696e567de11d7839d6cf4b6",
+      "measurements": [
+        {
+          "source": "v14.3-openwrt.js",
+          "sha256": "2464a39eccdcfd78a5badc5d918cd250d180909f4d824b67d6d83aa3b8da7215",
+          "mode": "ipv4-local",
+          "cache": "full",
+          "cases": {
+            "fresh-reject": {
+              "tcp": [
+                "REJECT",
+                "REJECT"
+              ],
+              "udpAndDNS": false
+            },
+            "primaries": {
+              "tcp": [
+                "A",
+                "D"
+              ],
+              "udpAndDNS": true
+            },
+            "ai-skip-two": {
+              "tcp": [
+                "C",
+                "D"
+              ],
+              "udpAndDNS": true
+            },
+            "both-main-down": {
+              "tcp": [
+                "C",
+                "F"
+              ],
+              "udpAndDNS": true
+            },
+            "independent-first-second": {
+              "tcp": [
+                "B",
+                "E"
+              ],
+              "udpAndDNS": true
+            },
+            "manual-business": [
+              "Pinned",
+              "REJECT"
+            ],
+            "ai-recovered": {
+              "tcp": [
+                "A",
+                "E"
+              ],
+              "udpAndDNS": true
+            },
+            "video-recovered": {
+              "tcp": [
+                "A",
+                "D"
+              ],
+              "udpAndDNS": true
+            },
+            "manual-direct-reject": {
+              "tcp": [
+                "AUDIT_OK",
+                "REJECT"
+              ],
+              "udpAndDNS": false
+            },
+            "removed-ai-main": {
+              "tcp": [
+                "B",
+                "D"
+              ],
+              "udpAndDNS": true
+            },
+            "removed-fixed-business-node": "REJECT",
+            "no-ai-exit": {
+              "tcp": [
+                "REJECT",
+                "D"
+              ],
+              "udpAndDNS": false
+            },
+            "all-unhealthy-tried-original-video-main": "D",
+            "removed-node-named-like-direct": "REJECT"
+          }
+        }
+      ]
+    },
+    "empty": {
+      "coreSha256": "3252ed9449c0e904fd07452b18366b90da77e14a5696e567de11d7839d6cf4b6",
+      "measurements": [
+        {
+          "source": "v14.3-openwrt-ipv4-only.js",
+          "sha256": "11b5bf19e21adc8b3147fb6502861999e20dec8e2ac18ed991ddcc111179e396",
+          "mode": "ipv4-local",
+          "cache": "empty",
+          "cases": {
+            "fresh-reject": {
+              "tcp": [
+                "REJECT",
+                "REJECT"
+              ],
+              "udpAndDNS": false
+            },
+            "primaries": {
+              "tcp": [
+                "A",
+                "D"
+              ],
+              "udpAndDNS": true
+            },
+            "ai-skip-two": {
+              "tcp": [
+                "C",
+                "D"
+              ],
+              "udpAndDNS": true
+            },
+            "both-main-down": {
+              "tcp": [
+                "C",
+                "F"
+              ],
+              "udpAndDNS": true
+            },
+            "independent-first-second": {
+              "tcp": [
+                "B",
+                "E"
+              ],
+              "udpAndDNS": true
+            },
+            "manual-business": [
+              "Pinned",
+              "REJECT"
+            ],
+            "ai-recovered": {
+              "tcp": [
+                "A",
+                "E"
+              ],
+              "udpAndDNS": true
+            },
+            "video-recovered": {
+              "tcp": [
+                "A",
+                "D"
+              ],
+              "udpAndDNS": true
+            },
+            "manual-direct-reject": {
+              "tcp": [
+                "AUDIT_OK",
+                "REJECT"
+              ],
+              "udpAndDNS": false
+            },
+            "removed-ai-main": {
+              "tcp": [
+                "B",
+                "D"
+              ],
+              "udpAndDNS": true
+            },
+            "removed-fixed-business-node": "REJECT",
+            "no-ai-exit": {
+              "tcp": [
+                "REJECT",
+                "D"
+              ],
+              "udpAndDNS": false
+            },
+            "all-unhealthy-tried-original-video-main": "D",
+            "removed-node-named-like-direct": "REJECT"
+          }
+        }
+      ]
+    },
+    "partial": {
+      "coreSha256": "3252ed9449c0e904fd07452b18366b90da77e14a5696e567de11d7839d6cf4b6",
+      "measurements": [
+        {
+          "source": "v14.3-windows-flclash.js",
+          "sha256": "e5fd7de23d0ce750cc569887c8eed1db30dcfe9b40b25e9391a7db4ebff55786",
+          "mode": "dual-stack",
+          "cache": "partial",
+          "cases": {
+            "fresh-reject": {
+              "tcp": [
+                "REJECT",
+                "REJECT"
+              ],
+              "udpAndDNS": false
+            },
+            "primaries": {
+              "tcp": [
+                "A",
+                "D"
+              ],
+              "udpAndDNS": true
+            },
+            "ai-skip-two": {
+              "tcp": [
+                "C",
+                "D"
+              ],
+              "udpAndDNS": true
+            },
+            "both-main-down": {
+              "tcp": [
+                "C",
+                "F"
+              ],
+              "udpAndDNS": true
+            },
+            "independent-first-second": {
+              "tcp": [
+                "B",
+                "E"
+              ],
+              "udpAndDNS": true
+            },
+            "manual-business": [
+              "Pinned",
+              "REJECT"
+            ],
+            "ai-recovered": {
+              "tcp": [
+                "A",
+                "E"
+              ],
+              "udpAndDNS": true
+            },
+            "video-recovered": {
+              "tcp": [
+                "A",
+                "D"
+              ],
+              "udpAndDNS": true
+            },
+            "manual-direct-reject": {
+              "tcp": [
+                "AUDIT_OK",
+                "REJECT"
+              ],
+              "udpAndDNS": false
+            },
+            "removed-ai-main": {
+              "tcp": [
+                "B",
+                "D"
+              ],
+              "udpAndDNS": true
+            },
+            "removed-fixed-business-node": "REJECT",
+            "no-ai-exit": {
+              "tcp": [
+                "REJECT",
+                "D"
+              ],
+              "udpAndDNS": false
+            },
+            "all-unhealthy-tried-original-video-main": "D",
+            "removed-node-named-like-direct": "REJECT"
+          }
+        }
+      ]
+    }
+  },
+  "scale": {
+    "new": {
+      "coreSha256": "3252ed9449c0e904fd07452b18366b90da77e14a5696e567de11d7839d6cf4b6",
+      "measurements": [
+        {
+          "nodes": 4,
+          "sha256": "2464a39eccdcfd78a5badc5d918cd250d180909f4d824b67d6d83aa3b8da7215",
+          "groups": 44,
+          "fallbacks": 4,
+          "phases": {
+            "cold": {
+              "peakRssBytes": 62926848,
+              "fast": {
+                "requests": 0,
+                "peakConcurrent": 0
+              },
+              "auto": {
+                "requests": 4,
+                "peakConcurrent": 4
+              }
+            },
+            "idle": {
+              "peakRssBytes": 62926848,
+              "fast": {
+                "requests": 0,
+                "peakConcurrent": 0
+              },
+              "auto": {
+                "requests": 0,
+                "peakConcurrent": 0
+              }
+            },
+            "traffic": {
+              "peakRssBytes": 63406080,
+              "fast": {
+                "requests": 1,
+                "peakConcurrent": 1
+              },
+              "auto": {
+                "requests": 0,
+                "peakConcurrent": 0
+              }
+            },
+            "reload": {
+              "peakRssBytes": 87248896,
+              "fast": {
+                "requests": 2,
+                "peakConcurrent": 1
+              },
+              "auto": {
+                "requests": 4,
+                "peakConcurrent": 4
+              }
+            }
+          }
+        },
+        {
+          "nodes": 50,
+          "sha256": "2464a39eccdcfd78a5badc5d918cd250d180909f4d824b67d6d83aa3b8da7215",
+          "groups": 44,
+          "fallbacks": 4,
+          "phases": {
+            "cold": {
+              "peakRssBytes": 71254016,
+              "fast": {
+                "requests": 0,
+                "peakConcurrent": 0
+              },
+              "auto": {
+                "requests": 50,
+                "peakConcurrent": 10
+              }
+            },
+            "idle": {
+              "peakRssBytes": 71254016,
+              "fast": {
+                "requests": 0,
+                "peakConcurrent": 0
+              },
+              "auto": {
+                "requests": 0,
+                "peakConcurrent": 0
+              }
+            },
+            "traffic": {
+              "peakRssBytes": 71684096,
+              "fast": {
+                "requests": 1,
+                "peakConcurrent": 1
+              },
+              "auto": {
+                "requests": 0,
+                "peakConcurrent": 0
+              }
+            },
+            "reload": {
+              "peakRssBytes": 91717632,
+              "fast": {
+                "requests": 2,
+                "peakConcurrent": 1
+              },
+              "auto": {
+                "requests": 50,
+                "peakConcurrent": 10
+              }
+            }
+          }
+        },
+        {
+          "nodes": 100,
+          "sha256": "2464a39eccdcfd78a5badc5d918cd250d180909f4d824b67d6d83aa3b8da7215",
+          "groups": 44,
+          "fallbacks": 4,
+          "phases": {
+            "cold": {
+              "peakRssBytes": 62656512,
+              "fast": {
+                "requests": 0,
+                "peakConcurrent": 0
+              },
+              "auto": {
+                "requests": 100,
+                "peakConcurrent": 10
+              }
+            },
+            "idle": {
+              "peakRssBytes": 62656512,
+              "fast": {
+                "requests": 0,
+                "peakConcurrent": 0
+              },
+              "auto": {
+                "requests": 0,
+                "peakConcurrent": 0
+              }
+            },
+            "traffic": {
+              "peakRssBytes": 63057920,
+              "fast": {
+                "requests": 1,
+                "peakConcurrent": 1
+              },
+              "auto": {
+                "requests": 0,
+                "peakConcurrent": 0
+              }
+            },
+            "reload": {
+              "peakRssBytes": 88518656,
+              "fast": {
+                "requests": 1,
+                "peakConcurrent": 1
+              },
+              "auto": {
+                "requests": 100,
+                "peakConcurrent": 10
+              }
+            }
+          }
+        },
+        {
+          "nodes": 300,
+          "sha256": "2464a39eccdcfd78a5badc5d918cd250d180909f4d824b67d6d83aa3b8da7215",
+          "groups": 44,
+          "fallbacks": 4,
+          "phases": {
+            "cold": {
+              "peakRssBytes": 64049152,
+              "fast": {
+                "requests": 0,
+                "peakConcurrent": 0
+              },
+              "auto": {
+                "requests": 300,
+                "peakConcurrent": 10
+              }
+            },
+            "idle": {
+              "peakRssBytes": 50212864,
+              "fast": {
+                "requests": 0,
+                "peakConcurrent": 0
+              },
+              "auto": {
+                "requests": 0,
+                "peakConcurrent": 0
+              }
+            },
+            "traffic": {
+              "peakRssBytes": 50851840,
+              "fast": {
+                "requests": 1,
+                "peakConcurrent": 1
+              },
+              "auto": {
+                "requests": 0,
+                "peakConcurrent": 0
+              }
+            },
+            "reload": {
+              "peakRssBytes": 83968000,
+              "fast": {
+                "requests": 1,
+                "peakConcurrent": 1
+              },
+              "auto": {
+                "requests": 300,
+                "peakConcurrent": 10
+              }
+            }
+          }
+        },
+        {
+          "nodes": 500,
+          "sha256": "2464a39eccdcfd78a5badc5d918cd250d180909f4d824b67d6d83aa3b8da7215",
+          "groups": 44,
+          "fallbacks": 4,
+          "phases": {
+            "cold": {
+              "peakRssBytes": 73195520,
+              "fast": {
+                "requests": 0,
+                "peakConcurrent": 0
+              },
+              "auto": {
+                "requests": 500,
+                "peakConcurrent": 10
+              }
+            },
+            "idle": {
+              "peakRssBytes": 52899840,
+              "fast": {
+                "requests": 0,
+                "peakConcurrent": 0
+              },
+              "auto": {
+                "requests": 0,
+                "peakConcurrent": 0
+              }
+            },
+            "traffic": {
+              "peakRssBytes": 53338112,
+              "fast": {
+                "requests": 1,
+                "peakConcurrent": 1
+              },
+              "auto": {
+                "requests": 0,
+                "peakConcurrent": 0
+              }
+            },
+            "reload": {
+              "peakRssBytes": 90296320,
+              "fast": {
+                "requests": 1,
+                "peakConcurrent": 1
+              },
+              "auto": {
+                "requests": 500,
+                "peakConcurrent": 10
+              }
+            }
+          }
+        },
+        {
+          "nodes": 512,
+          "sha256": "2464a39eccdcfd78a5badc5d918cd250d180909f4d824b67d6d83aa3b8da7215",
+          "groups": 44,
+          "fallbacks": 4,
+          "phases": {
+            "cold": {
+              "peakRssBytes": 66654208,
+              "fast": {
+                "requests": 0,
+                "peakConcurrent": 0
+              },
+              "auto": {
+                "requests": 512,
+                "peakConcurrent": 10
+              }
+            },
+            "idle": {
+              "peakRssBytes": 52891648,
+              "fast": {
+                "requests": 0,
+                "peakConcurrent": 0
+              },
+              "auto": {
+                "requests": 0,
+                "peakConcurrent": 0
+              }
+            },
+            "traffic": {
+              "peakRssBytes": 53899264,
+              "fast": {
+                "requests": 1,
+                "peakConcurrent": 1
+              },
+              "auto": {
+                "requests": 0,
+                "peakConcurrent": 0
+              }
+            },
+            "reload": {
+              "peakRssBytes": 85258240,
+              "fast": {
+                "requests": 1,
+                "peakConcurrent": 1
+              },
+              "auto": {
+                "requests": 512,
+                "peakConcurrent": 10
+              }
+            }
+          }
+        }
+      ]
+    },
+    "old": {
+      "coreSha256": "3252ed9449c0e904fd07452b18366b90da77e14a5696e567de11d7839d6cf4b6",
+      "measurements": [
+        {
+          "nodes": 4,
+          "sha256": "4d7b8e84d87490b5cda511e35b89f82e6b99e8b7088ff745f0cdb2ab39a9466b",
+          "groups": 40,
+          "fallbacks": 6,
+          "phases": {
+            "cold": {
+              "peakRssBytes": 62734336,
+              "fast": {
+                "requests": 4,
+                "peakConcurrent": 4
+              },
+              "auto": {
+                "requests": 4,
+                "peakConcurrent": 4
+              }
+            },
+            "idle": {
+              "peakRssBytes": 62734336,
+              "fast": {
+                "requests": 0,
+                "peakConcurrent": 0
+              },
+              "auto": {
+                "requests": 0,
+                "peakConcurrent": 0
+              }
+            },
+            "traffic": {
+              "peakRssBytes": 63315968,
+              "fast": {
+                "requests": 1,
+                "peakConcurrent": 1
+              },
+              "auto": {
+                "requests": 0,
+                "peakConcurrent": 0
+              }
+            },
+            "reload": {
+              "peakRssBytes": 74985472,
+              "fast": {
+                "requests": 5,
+                "peakConcurrent": 4
+              },
+              "auto": {
+                "requests": 4,
+                "peakConcurrent": 4
+              }
+            }
+          }
+        },
+        {
+          "nodes": 50,
+          "sha256": "4d7b8e84d87490b5cda511e35b89f82e6b99e8b7088ff745f0cdb2ab39a9466b",
+          "groups": 86,
+          "fallbacks": 52,
+          "phases": {
+            "cold": {
+              "peakRssBytes": 68116480,
+              "fast": {
+                "requests": 50,
+                "peakConcurrent": 27
+              },
+              "auto": {
+                "requests": 50,
+                "peakConcurrent": 10
+              }
+            },
+            "idle": {
+              "peakRssBytes": 68116480,
+              "fast": {
+                "requests": 0,
+                "peakConcurrent": 0
+              },
+              "auto": {
+                "requests": 0,
+                "peakConcurrent": 0
+              }
+            },
+            "traffic": {
+              "peakRssBytes": 68526080,
+              "fast": {
+                "requests": 1,
+                "peakConcurrent": 1
+              },
+              "auto": {
+                "requests": 0,
+                "peakConcurrent": 0
+              }
+            },
+            "reload": {
+              "peakRssBytes": 87351296,
+              "fast": {
+                "requests": 50,
+                "peakConcurrent": 27
+              },
+              "auto": {
+                "requests": 50,
+                "peakConcurrent": 10
+              }
+            }
+          }
+        },
+        {
+          "nodes": 100,
+          "sha256": "4d7b8e84d87490b5cda511e35b89f82e6b99e8b7088ff745f0cdb2ab39a9466b",
+          "groups": 136,
+          "fallbacks": 102,
+          "phases": {
+            "cold": {
+              "peakRssBytes": 75087872,
+              "fast": {
+                "requests": 100,
+                "peakConcurrent": 19
+              },
+              "auto": {
+                "requests": 100,
+                "peakConcurrent": 10
+              }
+            },
+            "idle": {
+              "peakRssBytes": 54333440,
+              "fast": {
+                "requests": 0,
+                "peakConcurrent": 0
+              },
+              "auto": {
+                "requests": 0,
+                "peakConcurrent": 0
+              }
+            },
+            "traffic": {
+              "peakRssBytes": 54775808,
+              "fast": {
+                "requests": 1,
+                "peakConcurrent": 1
+              },
+              "auto": {
+                "requests": 0,
+                "peakConcurrent": 0
+              }
+            },
+            "reload": {
+              "peakRssBytes": 107941888,
+              "fast": {
+                "requests": 101,
+                "peakConcurrent": 29
+              },
+              "auto": {
+                "requests": 100,
+                "peakConcurrent": 10
+              }
+            }
+          }
+        },
+        {
+          "nodes": 300,
+          "sha256": "4d7b8e84d87490b5cda511e35b89f82e6b99e8b7088ff745f0cdb2ab39a9466b",
+          "groups": 336,
+          "fallbacks": 302,
+          "phases": {
+            "cold": {
+              "peakRssBytes": 90759168,
+              "fast": {
+                "requests": 156,
+                "peakConcurrent": 25
+              },
+              "auto": {
+                "requests": 112,
+                "peakConcurrent": 10
+              }
+            },
+            "idle": {
+              "peakRssBytes": 90759168,
+              "fast": {
+                "requests": 0,
+                "peakConcurrent": 0
+              },
+              "auto": {
+                "requests": 0,
+                "peakConcurrent": 0
+              }
+            },
+            "traffic": {
+              "peakRssBytes": 91074560,
+              "fast": {
+                "requests": 1,
+                "peakConcurrent": 1
+              },
+              "auto": {
+                "requests": 0,
+                "peakConcurrent": 0
+              }
+            },
+            "reload": {
+              "peakRssBytes": 122781696,
+              "fast": {
+                "requests": 144,
+                "peakConcurrent": 31
+              },
+              "auto": {
+                "requests": 300,
+                "peakConcurrent": 10
+              }
+            }
+          }
+        },
+        {
+          "nodes": 500,
+          "sha256": "4d7b8e84d87490b5cda511e35b89f82e6b99e8b7088ff745f0cdb2ab39a9466b",
+          "groups": 536,
+          "fallbacks": 502,
+          "phases": {
+            "cold": {
+              "peakRssBytes": 102133760,
+              "fast": {
+                "requests": 151,
+                "peakConcurrent": 27
+              },
+              "auto": {
+                "requests": 444,
+                "peakConcurrent": 10
+              }
+            },
+            "idle": {
+              "peakRssBytes": 89341952,
+              "fast": {
+                "requests": 0,
+                "peakConcurrent": 0
+              },
+              "auto": {
+                "requests": 0,
+                "peakConcurrent": 0
+              }
+            },
+            "traffic": {
+              "peakRssBytes": 89690112,
+              "fast": {
+                "requests": 1,
+                "peakConcurrent": 1
+              },
+              "auto": {
+                "requests": 0,
+                "peakConcurrent": 0
+              }
+            },
+            "reload": {
+              "peakRssBytes": 134664192,
+              "fast": {
+                "requests": 132,
+                "peakConcurrent": 26
+              },
+              "auto": {
+                "requests": 390,
+                "peakConcurrent": 10
+              }
+            }
+          }
+        },
+        {
+          "nodes": 512,
+          "sha256": "4d7b8e84d87490b5cda511e35b89f82e6b99e8b7088ff745f0cdb2ab39a9466b",
+          "groups": 548,
+          "fallbacks": 514,
+          "phases": {
+            "cold": {
+              "peakRssBytes": 102940672,
+              "fast": {
+                "requests": 156,
+                "peakConcurrent": 31
+              },
+              "auto": {
+                "requests": 370,
+                "peakConcurrent": 10
+              }
+            },
+            "idle": {
+              "peakRssBytes": 86769664,
+              "fast": {
+                "requests": 0,
+                "peakConcurrent": 0
+              },
+              "auto": {
+                "requests": 0,
+                "peakConcurrent": 0
+              }
+            },
+            "traffic": {
+              "peakRssBytes": 87113728,
+              "fast": {
+                "requests": 1,
+                "peakConcurrent": 1
+              },
+              "auto": {
+                "requests": 0,
+                "peakConcurrent": 0
+              }
+            },
+            "reload": {
+              "peakRssBytes": 141000704,
+              "fast": {
+                "requests": 135,
+                "peakConcurrent": 31
+              },
+              "auto": {
+                "requests": 356,
+                "peakConcurrent": 10
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "flclash": {
+    "coreSha256": "6287d83accc3ac223e6e13d7f6d3b982f26e66748eb864cc695402fced72ada4",
+    "scope": "FlClashCore private IPC",
+    "checks": [
+      {
+        "source": "v14.3-windows-flclash.js",
+        "sha256": "e5fd7de23d0ce750cc569887c8eed1db30dcfe9b40b25e9391a7db4ebff55786",
+        "visibleSelections": {
+          "AI 主节点": "Local-0",
+          "AI 故障转移1": "Local-1",
+          "AI 故障转移2": "Local-2",
+          "AI 故障转移3": "Local-3",
+          "视频 主节点": "Local-4",
+          "视频 故障转移1": "Local-5",
+          "视频 故障转移2": "Local-6",
+          "视频 故障转移3": "Local-7"
+        },
+        "reappliedSavedMap": true
+      },
+      {
+        "source": "v14.3-windows-flclash-ipv4-only.js",
+        "sha256": "cc4dc84563ea7bd5ea3e0b70ae34979651c99d3366dc94582512fbb4b9199e51",
+        "visibleSelections": {
+          "AI 主节点": "Local-0",
+          "AI 故障转移1": "Local-1",
+          "AI 故障转移2": "Local-2",
+          "AI 故障转移3": "Local-3",
+          "视频 主节点": "Local-4",
+          "视频 故障转移1": "Local-5",
+          "视频 故障转移2": "Local-6",
+          "视频 故障转移3": "Local-7"
+        },
+        "reappliedSavedMap": true
+      }
+    ]
+  },
+  "manual": {
+    "sha256": "2464a39eccdcfd78a5badc5d918cd250d180909f4d824b67d6d83aa3b8da7215",
+    "cases": {
+      "directai": {
+        "tcp": "AUDIT_OK",
+        "udp": "DIRECT",
+        "dns": true
+      },
+      "rejectai": {
+        "tcp": "REJECT",
+        "udp": "REJECT",
+        "dns": false
+      },
+      "directvideo": {
+        "tcp": "AUDIT_OK",
+        "udp": "DIRECT",
+        "dns": true
+      },
+      "rejectvideo": {
+        "tcp": "REJECT",
+        "udp": "REJECT",
+        "dns": false
+      }
+    }
+  }
+}

@@ -16,6 +16,20 @@ function omitExplicitTunRouteAddress(code) {
  return replaceOnce(code, '  config.tun["route-address"] = ["0.0.0.0/0", "::/0"];\n', '');
 }
 function renameMain(code,name){assert.equal((code.match(/^function main\(input(?:, profileName)?\)/gm)||[]).length,1);return code.replace('function main(','function '+name+'(');}
+// Keep the policy files readable. Only the standalone asset uses indices for
+// exact same-group rows already present in the reviewed inline classifier.
+function packServiceHosts(services, core) {
+ return services.map(service => {
+  const rows = core[service.name];
+  if (!rows) return service;
+  const positions = new Map(rows.map((row, index) => [row, index]));
+  const packed = {...service};
+  for (const [field, kind] of [['seeds', 'DOMAIN-SUFFIX'], ['exact', 'DOMAIN']]) {
+   if (service[field]) packed[field] = service[field].map(host => positions.get(kind + ',' + host) ?? host);
+  }
+  return packed;
+ });
+}
 function networkModes(raw,adapter,acceptSerializedInput=false,autoAdapter=""){
  const base=renameMain(raw,'v14NetworkModeBase');
  const compat=renameMain(adapter,'v14IPv4LocalMain');
@@ -47,14 +61,16 @@ function compile(root){
  if(vps)assert.equal(vps.rule,'IP-CIDR,'+vps.address+',DIRECT,no-resolve');
  // Compact the generated service data to leave room for the native fallback
  // runtime within the standalone script budget.
- const values={CORE:JSON.stringify(core),SERVICES:JSON.stringify(services),EMBEDDED:JSON.stringify(embedded),PINS:JSON.stringify(pins),
+ const tableFile='runtime/shared/v14ServiceTables.js.in';
+ const serviceTables=render(read(tableFile), {CORE:JSON.stringify(core),SERVICES:JSON.stringify(packServiceHosts(services,core))});
+ const values={SERVICE_TABLES:serviceTables,EMBEDDED:JSON.stringify(embedded),PINS:JSON.stringify(pins),
   DOMESTIC_SEEDS:JSON.stringify(policy.domesticSeeds), SELECTOR_DEFAULTS:JSON.stringify(policy.selectorDefaults),
   GROUP_DISPLAY_PRIORITY:JSON.stringify(policy.groupDisplayPriority),
   DIRECT_RULE_INITIALIZER:vps?'  // Explicit user-authorized IPv4 exception, all protocols/ports, before all other rules.\n  const rules = ['+JSON.stringify(vps.rule)+', "DOMAIN,v14-runtime-check.invalid,REJECT"], emitted = new Set(['+JSON.stringify('IP-CIDR,'+vps.address+',no-resolve')+']);':'  const rules = ["DOMAIN,v14-runtime-check.invalid,REJECT"], emitted = new Set();',
   DIRECT_RULE_MARKER:vps?', vpsDirectRevision: '+JSON.stringify(vps.revision):''};
  const inputs=['tools/lib/compile-entries.cjs','tools/lib/render-runtime.cjs','tools/lib/reviewed-policy.cjs','data/rules/business-services.json','data/rules/domestic-direct.json','data/rules/domestic-resilience.json','tools/clashmi-adapter.js','tools/macos-flclash-adapter.js','tools/clash-verge-adapter.js','tools/ipv4-local-adapter.js','tools/auto-local-adapter.js','data/client-capabilities.json',...(vps?[directFile]:[])];
  const fallbackFile='runtime/shared/v14NativeFallback.js.in',fallback=read(fallbackFile);
- inputs.push(fallbackFile);
+ inputs.push(fallbackFile,tableFile);
  inputs.push(tailscaleRuntime,'tools/lib/tailscale-policy.cjs',tailscale.source.file);
  inputs.push(wechatFile,wechatRuntime);
  const shared={};
@@ -95,10 +111,6 @@ function compile(root){
   };
   // Keep the authoring templates readable within the standalone script budget.
   const base=entry.raw.replace(/^[\t ]*\/\/[^\r\n]*(?:\r?\n|$)/gm,'')
-    .replace(/^(const V14_SHARED_INFRA = )(\{[\s\S]*?^\})(;)/m,
-      (_,prefix,table,suffix)=>prefix+JSON.stringify(JSON.parse(table))+suffix)
-    .replace(/^(const V14_EXTERNAL_DNS_RULES = )(\[[\s\S]*?^\])(;)/m,
-      (_,prefix,list,suffix)=>prefix+JSON.stringify(JSON.parse(list))+suffix)
     .replace(/^[\t ]+/gm,'').replace(/\n{2,}/g,'\n');
   const raw='const V14_TAILSCALE = '+JSON.stringify(runtimePolicy)+';\n'+read(tailscaleRuntime)+'\n'+
    'const V14_WECHAT_DOMAINS = '+JSON.stringify(wechatDomains)+';\n'+
