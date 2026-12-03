@@ -167,6 +167,9 @@ def verify_media_transport(root, release, tracks, microsoft_default=False):
 
 def verify_source(root):
     release = read(root / 'CURRENT_RELEASE.json')
+    if release.get('dualFallback'):
+        from dual_fallback_release import verify
+        return verify(root, release)
     candidate = release['nativeFallback']
     revision = release.get('currentRevision')
     microsoft_default = release.get('microsoftDefault') == '高网速视频用'
@@ -318,6 +321,8 @@ def verify_static():
                     ['node', 'tools/test-company-audit.cjs'], ['node', 'tools/test-dns-policy-order.cjs'],
                     *suites['regression'], *suites['platform']]
         release = read(snapshot / 'CURRENT_RELEASE.json')
+        if release.get('dualFallback'):
+            commands[commands.index(['node', 'tools/test-native-fallback.cjs'])] = ['node', 'tools/test-dual-fallback.cjs']
         revision = release.get('currentRevision')
         if 'openwrt' in release:
             commands.extend((['node', 'tools/build-openwrt.cjs', '--check'], ['node', 'tools/test-openwrt.cjs']))

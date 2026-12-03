@@ -133,9 +133,10 @@ for (const entry of entries) {
           else options.push('拒绝 reject');
           assert.deepEqual(group.slice(1, 1 + options.length), options, name);
         } else {
-          options.unshift('主节点缺失 · 已选备用');
-          options.push('拒绝 reject', 'Synthetic ↻');
-          assert.deepEqual(group.proxies, options, name);
+          const members = publicGroup
+            ? ['拒绝 reject', name === '高纯净度AI用' ? '使用AI主备' : '使用视频主备', '直连 direct']
+            : ['拒绝 reject', ...options, 'Synthetic'];
+          assert.deepEqual(group.proxies, members, name);
         }
       }
     }
@@ -144,7 +145,8 @@ for (const entry of entries) {
     const visible = Array.from(groups).filter(([, group]) => platform === 'shadowrocket'
       ? !group.includes('hidden=1') : !group.hidden).map(([name]) => name);
     const expected = priorityGroups.slice();
-    if (platform !== 'shadowrocket') expected.splice(2, 0, '故障转移1', '故障转移2', '故障转移3');
+    if (platform !== 'shadowrocket') expected.splice(2, 0, ...['AI', '视频'].flatMap(prefix =>
+      ['主节点', '故障转移1', '故障转移2', '故障转移3'].map(slot => prefix + ' ' + slot)));
     assert.deepEqual(visible, expected.concat(remainingGroups));
   });
   check(entry.client + ':' + entry.mode + ':media-config', () => {

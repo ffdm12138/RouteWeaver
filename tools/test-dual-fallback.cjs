@@ -1,0 +1,110 @@
+'use strict';
+
+const assert = require('node:assert/strict');
+const crypto = require('node:crypto');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const cp = require('node:child_process');
+const release = require('../CURRENT_RELEASE.json');
+const root = path.resolve(__dirname, '..');
+const baseline = '95cf633b9546d6d937c5a879f6f9347f6c958ff4';
+const receipt = path.join(root, 'releases/v14.3/validation/dual-fallback-baseline.json');
+const record = process.argv.includes('--record-baseline');
+const expected = record ? {} : JSON.parse(fs.readFileSync(receipt)).protected;
+const layoutReceipt = path.join(root, 'releases/v14.3/validation/dual-fallback-layout.json');
+const captureLayout = process.argv.includes('--record-layout');
+const layouts = record || captureLayout ? {} : JSON.parse(fs.readFileSync(layoutReceipt));
+const hash = value => crypto.createHash('sha256').update(value).digest('hex');
+const node = (name,i) => ({name,type:'socks5',server:'127.0.0.1',port:10000+i,udp:true});
+const fixtures = {
+  static: {proxies:['A','B','C','D'].map(node)},
+  collision: {proxies:['高纯净度AI用','AI 主节点','视频 故障转移2','AI 主备','跳过 AI 第1档','拒绝 reject','A ↻','Steam'].map(node)},
+  provider: {'proxy-providers': {test: {type:'inline',payload:[node('feed',0)]}}},
+  mixed: {proxies:[node('A',0)],'proxy-providers':{test:{type:'file',path:'./test.yaml'}}}
+};
+function protectedConfig(config) {
+  const fields = {...config};
+  delete fields['proxy-groups'];
+  delete fields['x-v14-generated'];
+  return hash(JSON.stringify(fields)); // includes ordered routing and resolver policy, classifier bytes and all device fields
+}
+function checkGroups(config,input) {
+  const groups=config['proxy-groups'], mark=config['x-v14-generated'].dualFallback;
+  const byName=new Map(groups.map(group=>[group.name,group]));
+  if(input['proxy-providers']) {
+    assert.equal(mark,undefined);
+    assert.ok(!groups.some(g=>g.type==='fallback'));
+    return;
+  }
+  assert.equal(mark.version,1);
+  assert.equal(mark.lanes.length,2);
+  assert.deepEqual(groups.slice(0,2).map(g=>g.name),mark.lanes.map(l=>l.root));
+  assert.deepEqual(groups.slice(2,10).map(g=>g.name),mark.lanes.flatMap(l=>[l.primary,...l.backups]));
+  assert.equal(groups.filter(g=>g.type==='fallback').length,4);
+  const raw=input.proxies.map(n=>n.name);
+  for(const lane of mark.lanes) {
+    const entry=byName.get(lane.root);
+    assert.deepEqual(entry.proxies,[mark.reject,lane.chain,mark.direct]);
+    assert.equal(entry['default-selected'],mark.reject);
+    assert.deepEqual(byName.get(lane.chain).proxies,[lane.primary,...lane.backups]);
+    assert.deepEqual(byName.get(lane.primary).proxies,[mark.reject,...raw]);
+    for(const [i,slot] of lane.backups.entries()) {
+      const group=byName.get(slot), first=lane.skips[i] || mark.reject;
+      assert.deepEqual(group.proxies,[first,...raw]);
+      assert.equal(group['default-selected'],first);
+      assert.ok(!group.hidden);
+    }
+    assert.deepEqual(byName.get(lane.skips[0]).proxies,lane.backups.slice(1));
+    assert.deepEqual(byName.get(lane.skips[1]).proxies,lane.backups.slice(2));
+    for(const name of [lane.chain,lane.skips[0]]) {
+      const g=byName.get(name);
+      assert.ok(g.hidden && g.lazy);
+      assert.equal(g.interval,3); assert.equal(g.timeout,3000); assert.equal(g['expected-status'],204);
+    }
+  }
+  for(const group of groups.filter(g=>g.type==='select'&&!g.hidden&&!mark.lanes.some(l=>[l.root,l.primary,...l.backups].includes(g.name)))) {
+    assert.equal(group.proxies[0],mark.reject);
+    for(const name of raw) assert.ok(group.proxies.includes(name));
+  }
+  assert.equal(groups.find(g=>g.type==='url-test').interval,600);
+}
+let comparisons=0;
+for(const [track, entries] of Object.entries({main:release.entries,'ipv4-only':release.variants['ipv4-only'].entries})) {
+  const all={...entries,openwrt:release.openwrt.entries[track],projectClash:release.projectClash.entries[track]};
+  const manifest=require('../harness/releases/'+(track==='main'?'v14.3.0-rc.29':'v14.3.0-ipv4-only-rc.20')+'.json');
+  for(const [client,file] of Object.entries(all)) {
+    const source=record?cp.execFileSync('git',['show',baseline+':'+file],{cwd:root,maxBuffer:8*1024*1024}):fs.readFileSync(path.join(root,file));
+    const original=manifest.assets.find(a=>a.name===path.basename(file));
+    if(record || file.endsWith('.conf')) assert.equal(hash(source),original.sha256);
+    if(file.endsWith('.conf')) continue;
+    const ctx=vm.createContext({console:{log(){}}});
+    vm.runInContext(source.toString(),ctx);
+    const apply=input=>JSON.parse(JSON.stringify(ctx.main(input,'Dual fallback fixture')));
+    const modes=track==='ipv4-only'?['ipv4-only']:(client==='openwrt'?['ipv4-local','dual-stack']:['auto','ipv4-local','dual-stack']);
+    for(const mode of modes) for(const [kind,fixture] of Object.entries(fixtures)) {
+      const input={...fixture,...(mode==='ipv4-only'?{}:{'x-routeweaver':{'network-mode':mode}})};
+      const cfg=apply(input), key=[track,client,mode,kind].join('/');
+      if(record) expected[key]=protectedConfig(cfg);
+      else {
+        assert.equal(protectedConfig(cfg),expected[key],key+' protected policy');
+        assert.deepEqual(apply(cfg),cfg,key+' idempotence');
+        checkGroups(cfg,input);
+        const digest = hash(JSON.stringify(cfg));
+        if (captureLayout) layouts[key] = digest;
+        else assert.equal(digest, layouts[key], key + ' full phase-one configuration');
+      }
+      comparisons++;
+    }
+    if(!record && client==='openwrt' && track==='main') {
+      for(const n of [4,50,100,300,500,512]) {
+        const input={proxies:Array.from({length:n},(_,i)=>node('Fixture '+i,i))};
+        checkGroups(apply(input),input);
+      }
+    }
+  }
+}
+if(record) fs.writeFileSync(receipt,JSON.stringify({baseline,protected:expected},null,2)+'\n');
+else assert.equal(comparisons,Object.keys(expected).length);
+if(captureLayout) fs.writeFileSync(layoutReceipt, JSON.stringify(layouts,null,2)+'\n');
+console.log((record?'Recorded':'Verified')+' '+comparisons+' protected outputs and both release tracks.');

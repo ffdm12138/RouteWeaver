@@ -931,37 +931,31 @@ function v14NativeFallback(config, poolName, policies) {
 delete config["routeweaver-failover"];
 const groups = config["proxy-groups"];
 const byName = new Map(groups.map(group => [group.name, group]));
-const pool = byName.get(poolName);
-const marker = config["x-v14-generated"];
+const pool = byName.get(poolName), marker = config["x-v14-generated"];
+const nodes = pool.proxies.filter(name => !V14_BUILTINS.has(name));
 const providers = config["proxy-providers"];
-const occupied = new Set([...V14_BUILTINS, ...byName.keys(), ...config.proxies.map(node => node.name), ...Object.keys(providers)]);
-for (const provider of Object.values(providers)) {
+const occupied = new Set([...V14_BUILTINS, ...byName.keys(), ...config.proxies.map(p => p.name), ...Object.keys(providers)]);
+for (const provider of Object.values(providers))
 for (const node of provider.payload || []) occupied.add(node.name);
-}
-function addGroup(label, fields) {
-let name = label;
-for (let i = 1; occupied.has(name); i++) {
-name = label + " [原生" + (i > 1 ? "-" + i : "") + "]";
-}
+function add(label, fields) {
+let name = label, counter = 0;
+while (occupied.has(name)) name = label + " [原生" + (++counter > 1 ? "-" + counter : "") + "]";
 occupied.add(name);
-const group = {name, ...fields};
+const group = {name, ...fields, "empty-fallback": "REJECT"};
 groups.push(group);
 byName.set(name, group);
 marker.groups.push(name);
 return name;
 }
-const nodes = pool.proxies.filter(name => !V14_BUILTINS.has(name));
-function addManual(label, target) {
-return addGroup(label, {
-type: "select", proxies: [target], hidden: true, "empty-fallback": "REJECT",
-});
+function alias(label, target) {
+return add(label, {type: "select", proxies: [target], hidden: true});
 }
-const reject = addManual("拒绝 reject", "REJECT");
-const labels = new Map([["DIRECT", addManual("直连 direct", "DIRECT")], ["REJECT", reject]]);
-for (const policy of policies) {
-const group = byName.get(policy);
-group.proxies = group.proxies.map(name => labels.get(name) || name);
-group["default-selected"] = labels.get(group["default-selected"]) || group["default-selected"];
+const reject = alias("拒绝 reject", "REJECT"), direct = alias("直连 direct", "DIRECT");
+const manual = name => name === "REJECT" ? reject : name === "DIRECT" ? direct : name;
+for (const name of policies) {
+const group = byName.get(name);
+group.proxies = group.proxies.map(manual);
+group["default-selected"] = manual(group["default-selected"]);
 }
 if (pool.use && pool.use.length) {
 const warning = "本订阅由 proxy-providers 提供节点，沿用原分流，三档故障转移未启用。";
@@ -969,38 +963,35 @@ marker.validationWarnings.push(warning);
 if (typeof console !== "undefined" && console.log) console.log("[V14] " + warning);
 return;
 }
-const manual = {
-type: "select", proxies: [reject, ...nodes], "default-selected": reject, "empty-fallback": "REJECT",
-};
-const backups = [1, 2, 3].map(slot => addGroup("故障转移" + slot, manual));
-const backupGroups = groups.splice(-backups.length);
-groups.splice(2, 0, ...backupGroups);
-function addFallback(label, members) {
-return addGroup(label, {
-type: "fallback", proxies: members, hidden: true,
-url: V14.testUrl + "#routeweaver-failover", interval: 3, timeout: 3000, lazy: true,
-"expected-status": 204, "empty-fallback": "REJECT",
-});
+function fallback(label, members) {
+return add(label, {type: "fallback", proxies: members, hidden: true,
+url: V14.testUrl + "#routeweaver-failover", interval: 3, timeout: 3000, lazy: true, "expected-status": 204});
 }
-const skips = [
-addFallback("跳过本档（1）", backups.slice(1)),
-addGroup("跳过本档（2）", {
-type: "select", proxies: [backups[2]], hidden: true, "empty-fallback": "REJECT",
-}),
-];
-for (const [index, skip] of skips.entries()) {
-const group = byName.get(backups[index]);
-group.proxies = [skip, ...nodes];
-group["default-selected"] = skip;
+function selector(label, first) {
+return add(label, {type: "select", proxies: [first, ...nodes], "default-selected": first});
 }
-const choices = new Map(nodes.map(name => [name, addFallback(name + " ↻", [name, ...backups])]));
-const missing = addFallback("主节点缺失 · 已选备用", ["REJECT", ...backups]);
-for (const policy of policies) {
-const group = byName.get(policy);
-group.proxies = [missing, ...group.proxies.map(name => choices.get(name) || name)];
-const preferred = choices.get(group["default-selected"]);
-if (preferred) group["default-selected"] = preferred;
+function lane(prefix, root) {
+const primary = selector(prefix + " 主节点", reject);
+const third = selector(prefix + " 故障转移3", reject);
+const skipSecond = alias("跳过 " + prefix + " 第2档", third);
+const second = selector(prefix + " 故障转移2", skipSecond);
+const skipFirst = fallback("跳过 " + prefix + " 第1档", [second, third]);
+const first = selector(prefix + " 故障转移1", skipFirst);
+const backups = [first, second, third];
+const chain = fallback("使用" + prefix + "主备", [primary, ...backups]);
+byName.get(root).proxies = [reject, chain, direct];
+return {root, primary, backups, chain, skips: [skipFirst, skipSecond]};
 }
+const lanes = [lane("AI", policies[0]), lane("视频", policies[1])];
+for (const name of policies.slice(2)) {
+const group = byName.get(name);
+group.proxies = [reject, ...group.proxies.filter(member => member !== reject)];
+}
+const controls = lanes.flatMap(item => [item.primary, ...item.backups]);
+const rest = groups.filter(group => !controls.includes(group.name));
+rest.splice(2, 0, ...controls.map(name => byName.get(name)));
+config["proxy-groups"] = rest;
+marker.dualFallback = {version: 1, direct, reject, lanes};
 }
 function v14NetworkModeBase(input, profileName) {
 if (!v14Object(input)) v14Fail("Clash Verge 覆写输入必须是配置对象。");

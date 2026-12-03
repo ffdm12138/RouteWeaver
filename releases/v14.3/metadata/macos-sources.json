@@ -11,9 +11,9 @@
       "platform": "macosFlClash",
       "client": "FlClash",
       "file": "src/macos/v14.3-macos-flclash.js",
-      "sha256": "efdbc3439f93c33e44e67cef626d8ef57b89a5c22a79297f213c7a61350b9b00",
-      "bytes": 125917,
-      "generatedConfigBytes": 188593,
+      "sha256": "f2056477de2236a09795ed8981f94e7a5d0256ffb5f0d611ca01cd7330ca2ddc",
+      "bytes": 126030,
+      "generatedConfigBytes": 189442,
       "inlineRows": 1098,
       "remoteSources": 30
     },
@@ -21,9 +21,9 @@
       "platform": "macosClashMi",
       "client": "Clash Mi",
       "file": "src/macos/v14.3-macos-clashmi.js",
-      "sha256": "0a719fb76c7dfe8218e09e544d0d6ffd032416181cb6be2dcff2af46b58585b5",
-      "bytes": 125559,
-      "generatedConfigBytes": 188815,
+      "sha256": "0581abfd0091f2ff0adb2a5bd613fdc96cc82dba110b9238f318809aeff2c6d9",
+      "bytes": 125672,
+      "generatedConfigBytes": 189664,
       "inlineRows": 1098,
       "remoteSources": 29
     }
@@ -100,7 +100,7 @@
     },
     {
       "file": "runtime/shared/v14NativeFallback.js.in",
-      "sha256": "6d07363971200b69e27a94b8ada178ccbb5a58dc50693e6123a28dfb4e39d037"
+      "sha256": "f2c02fb7f2cf8a2df89bf4bf93c1586a87f379ea63c3a3eef215aaff8f83c0c5"
     },
     {
       "file": "runtime/shared/v14Tailscale.js.in",

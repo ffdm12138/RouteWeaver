@@ -29,7 +29,7 @@ const legacy = {
 const feed = {type: 'inline', payload: [node('Provider', {'ip-version': 'ipv6'})],
   override: {'override-expr': ['.["ip-version"] = "ipv6"']}};
 const fixtures = [
-  {proxies: [node('A ↻'), node('B', {'ip-version': 'ipv6'}), node('故障转移1')]},
+  {proxies: [node('A ↻'), node('B', {'ip-version': 'ipv6'}), node('AI 故障转移1')]},
   {'proxy-providers': {Feed: feed}},
   {proxies: [node('A')], 'proxy-providers': {Feed: feed}},
 ];
@@ -83,7 +83,7 @@ for (const [track, file] of Object.entries(release.projectClash.entries)) {
       const front = config['proxy-groups'].slice(0, 5).map(group => group.name);
       assert.deepEqual(front.slice(0, 2), ['高纯净度AI用', '高网速视频用']);
       if (fixture['proxy-providers']) assert.equal(front[2], '公共基础服务');
-      else assert.deepEqual(front.slice(2), ['故障转移1 [原生]', '故障转移2', '故障转移3']);
+      else assert.deepEqual(front.slice(2), ['AI 主节点', 'AI 故障转移1 [原生]', 'AI 故障转移2']);
       assert.deepEqual(config['rule-providers'], current['rule-providers']);
       assert.deepEqual(config.proxies, current.proxies);
       assert.deepEqual(config['proxy-providers'], current['proxy-providers']);
