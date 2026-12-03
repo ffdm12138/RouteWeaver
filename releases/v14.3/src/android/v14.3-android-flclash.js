@@ -979,10 +979,25 @@ const group = byName.get(name);
 group.proxies = [reject, ...group.proxies.filter(member => member !== reject)];
 }
 const controls = lanes.flatMap(item => [item.primary, ...item.backups]);
+const logical = name => name.replace(/ \[(?:V14|原生)(?:-\d+)?\]$/, "");
+const reserved = new Set([poolName, ...policies, ...controls, direct, reject,
+...lanes.flatMap(l => [l.chain, ...l.skips]), "主节点缺失 · 已选备用"].map(logical));
+const nodeAliases = new Map();
+for (const name of nodes) {
+if (reserved.has(logical(name)) || / ↻(?: \[原生(?:-\d+)?\])?$/.test(name) || name.startsWith("手选节点 "))
+nodeAliases.set(name, alias("手选节点 " + JSON.stringify(name), name));
+}
+if (nodeAliases.size) {
+for (const name of [...policies.slice(2), ...controls]) {
+const group = byName.get(name);
+group.proxies = group.proxies.map(member => nodeAliases.get(member) || member);
+}
+}
 const rest = groups.filter(group => !controls.includes(group.name));
 rest.splice(2, 0, ...controls.map(name => byName.get(name)));
 config["proxy-groups"] = rest;
 marker.dualFallback = {version: 1, direct, reject, lanes};
+if (nodeAliases.size) marker.dualFallback.nodeAliases = Object.fromEntries(nodeAliases);
 }
 
 // Remove only exclusions this adapter previously added. A fresh user's

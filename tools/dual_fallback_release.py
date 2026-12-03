@@ -7,7 +7,8 @@ from current_audit import checked_path, read, sha
 
 
 VALIDATION = Path("releases/v14.3/validation")
-RUNNERS = ("tools/replay-dual-fallback.py", "tools/test-flclash-dual-selectors.py", "tools/test-dual-fallback.cjs",
+RUNNERS = ("tools/replay-dual-fallback.py", "tools/test-flclash-dual-selectors.py", "tools/test-manual-lane-egress.py",
+           "tools/test-dual-fallback.cjs",
            "tools/replay-projectclash.py", "tools/stock-core-host.py", "tools/test-domestic-resilience.cjs",
            str((VALIDATION / "dual-fallback-baseline.json").as_posix()),
            str((VALIDATION / "dual-fallback-layout.json").as_posix()))
@@ -15,7 +16,7 @@ SIZES = [4, 50, 100, 300, 500, 512]
 CORE = "3252ed9449c0e904fd07452b18366b90da77e14a5696e567de11d7839d6cf4b6"
 CASES = {"fresh-reject", "primaries", "ai-skip-two", "both-main-down", "independent-first-second",
          "manual-business", "ai-recovered", "video-recovered", "manual-direct-reject", "removed-ai-main",
-         "removed-fixed-business-node", "no-ai-exit", "all-unhealthy-tried-original-video-main"}
+         "removed-fixed-business-node", "removed-node-named-like-direct", "no-ai-exit", "all-unhealthy-tried-original-video-main"}
 
 
 def tracks(release):
@@ -61,6 +62,12 @@ def verify(root, release):
                     or any(x["peakRssBytes"] <= 0 for x in row["phases"].values())):
                 raise ValueError("Invalid size or working-set evidence")
     checks = proof["flclash"]["checks"]
+    manual = proof["manual"]
+    expected = {choice + lane: {"tcp": "AUDIT_OK" if choice == "direct" else "REJECT",
+                                "udp": choice.upper(), "dns": choice == "direct"}
+                for lane in ("ai", "video") for choice in ("direct", "reject")}
+    if manual["sha256"] != files[tracks(release)["main"]["openwrt"]] or manual["cases"] != expected:
+        raise ValueError("Missing explicit direct and reject transport evidence")
     if {r["sha256"] for r in checks} != {files[t["windows"]] for t in tracks(release).values()}:
         raise ValueError("Missing FlClash selectors for a release track")
     if any(not r["reappliedSavedMap"] or len(set(r["visibleSelections"].values())) != 8 for r in checks):
@@ -84,7 +91,7 @@ def record(root, directory):
              "policy": {k: policy[k] for k in ("status","checks","failed","stages")},
              "replay": {k: read(directory / f"native-{k}.json") for k in ("full","empty","partial")},
              "scale": {k: read(directory / f"size-{k}.json") for k in ("new","old")},
-             "flclash": read(directory / "fl-select.json")}
+             "flclash": read(directory / "fl-select.json"), "manual": read(directory / "manual.json")}
     (root / meta["verification"]).write_bytes((json.dumps(proof, ensure_ascii=False, indent=2) + "\n").encode())
     verify(root, release)
 

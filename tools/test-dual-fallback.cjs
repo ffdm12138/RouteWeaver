@@ -42,7 +42,11 @@ function checkGroups(config,input) {
   assert.deepEqual(groups.slice(0,2).map(g=>g.name),mark.lanes.map(l=>l.root));
   assert.deepEqual(groups.slice(2,10).map(g=>g.name),mark.lanes.flatMap(l=>[l.primary,...l.backups]));
   assert.equal(groups.filter(g=>g.type==='fallback').length,4);
-  const raw=input.proxies.map(n=>n.name);
+  const raw=input.proxies.map(n=>mark.nodeAliases?.[n.name] || n.name);
+  for (const [physical, label] of Object.entries(mark.nodeAliases || {})) {
+    assert.deepEqual(byName.get(label).proxies,[physical]);
+    assert.equal(byName.get(label).hidden,true);
+  }
   for(const lane of mark.lanes) {
     const entry=byName.get(lane.root);
     assert.deepEqual(entry.proxies,[mark.reject,lane.chain,mark.direct]);

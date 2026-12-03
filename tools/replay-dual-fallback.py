@@ -253,6 +253,19 @@ def replay(core, source, mode, cache):
         assert gates["D"].failed_data > before["D"]
         assert all(gates[k].failed_data == before[k] for k in ("E", "F"))
         cases["all-unhealthy-tried-original-video-main"] = "D"
+        # A cached physical node called "直连 direct" must never turn into the
+        # direct action when that node disappears on the next subscription.
+        gates["Pinned"].up = True
+        collision = "直连 direct"
+        profile = config([*nodes, {**nodes[-1], "name": collision}])
+        child.reload(profile)
+        select_name = profile["x-v14-generated"]["dualFallback"].get("nodeAliases", {}).get(collision, collision)
+        choose("Steam", select_name)
+        assert tcp(STEAM) == "Pinned"
+        child.reload(config(nodes))
+        observed = tcp(STEAM)
+        assert observed == "REJECT", f"Removed node named like DIRECT became {observed}"
+        cases["removed-node-named-like-direct"] = observed
         return {"source": source.name, "sha256": digest(source), "mode": mode, "cache": cache, "cases": cases}
 
 
