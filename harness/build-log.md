@@ -1,5 +1,11 @@
 # 执行记录
 
+## 2026-12-03 · AI 与视频独立故障转移
+
+第一阶段提交 `947bf0981fd3d4e2041c1d4518719de0fa6a6ad9`，第二阶段提交 `7a781a9d9244755848e615e0b8ce87420475bfa4`。124 组输入分别对照 rc.29 / IPv4 rc.20 的路由与 DNS 等配置，以及第一阶段的完整输出。[双链验证](../releases/v14.3/validation/dual-fallback-r1.json) · [规则共用验证](../releases/v14.3/validation/dual-reviewed-policy-r1.json)
+
+Windows 原版 Mihomo v1.19.34 在回环夹具中验证 TCP、UDP、DNS、故障和恢复。4、50、100、300、500、512 节点均生成四个快速 fallback。500 节点重载采样峰值从 128.4 降至 86.1 MiB，4 节点从 71.5 升至 83.2 MiB。FlClash 0.9.5 Linux 图形界面重启后从同一方案恢复八个独立选择。隔离 OpenWrt 的 OpenClash 和 Nikki 改写了三个网络配置，均通过 Linux 原版核心检查。AX3600 待实机验收。
+
 ## 2026-10-15 · 独立公开源
 
 - 从经过清单 SHA256 核验的共同业务快照导出 511 个源文件；新建根文档、Harness、许可与发布工具。
