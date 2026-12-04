@@ -11,20 +11,20 @@
       "platform": "macosFlClash",
       "client": "FlClash",
       "file": "src/macos/v14.3-macos-flclash.js",
-      "sha256": "a0fc376fc998b0d97bf93b7ab47941c0071e5c480572131a98cd9717f1677448",
-      "bytes": 121900,
-      "generatedConfigBytes": 190319,
-      "inlineRows": 1098,
+      "sha256": "6258193ab862cb7293319b5adc4f0caf525e28efa18e3cb706fd7637e157f63c",
+      "bytes": 121752,
+      "generatedConfigBytes": 190163,
+      "inlineRows": 1094,
       "remoteSources": 30
     },
     {
       "platform": "macosClashMi",
       "client": "Clash Mi",
       "file": "src/macos/v14.3-macos-clashmi.js",
-      "sha256": "ccc3507b3e695bf298b882b51d50c4dc176f543462b0045b9bf08b5556d88c58",
-      "bytes": 121277,
-      "generatedConfigBytes": 190459,
-      "inlineRows": 1098,
+      "sha256": "9f9480e85d14d52f937bb53685a6e8bf6106a23142fd0092fce4113433cfca75",
+      "bytes": 121129,
+      "generatedConfigBytes": 190303,
+      "inlineRows": 1094,
       "remoteSources": 29
     }
   ],
@@ -112,11 +112,11 @@
     },
     {
       "file": "tools/lib/tailscale-policy.cjs",
-      "sha256": "2502faa83ec8d23d9344fb3e2bb6c1a6b9092193f660e6ecad55f0b5790a3eac"
+      "sha256": "4218e455e2e4745ad93ab84ea585ae6b53cf8c7ff0773896b68f0da78f80946a"
     },
     {
       "file": "data/rules/tailscale-derp-map.json",
-      "sha256": "0c8d3433db696e18e26a1ce8464c1c29d75963ecf81b28e280341bfd323cdb3a"
+      "sha256": "b25870fc049d5006ae765729c0477c1157d2ab9b8a6892ebe0b350d0c80ca90c"
     },
     {
       "file": "data/rules/wechat-media.json",
@@ -248,7 +248,7 @@
     },
     {
       "file": "data/rule-sources.lock.json",
-      "sha256": "cd4f33e36b88aafe1e6eda4c56f63a202940aa84cd0901502b22941af4e46acb"
+      "sha256": "a186511e5b6205f5089bccc19869d78af851b1e4aad1e108c2cd533d48955f79"
     },
     {
       "file": "data/rules/azure-async-review.json",

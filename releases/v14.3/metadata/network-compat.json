@@ -20,8 +20,8 @@
   "tailscaleDerpSource": {
     "file": "data/rules/tailscale-derp-map.json",
     "url": "https://controlplane.tailscale.com/derpmap/default",
-    "sha256": "0c8d3433db696e18e26a1ce8464c1c29d75963ecf81b28e280341bfd323cdb3a",
-    "reviewedOn": "2026-11-17"
+    "sha256": "b25870fc049d5006ae765729c0477c1157d2ab9b8a6892ebe0b350d0c80ca90c",
+    "reviewedOn": "2026-12-05"
   },
   "inputs": [
     {
@@ -106,11 +106,11 @@
     },
     {
       "file": "tools/lib/tailscale-policy.cjs",
-      "sha256": "2502faa83ec8d23d9344fb3e2bb6c1a6b9092193f660e6ecad55f0b5790a3eac"
+      "sha256": "4218e455e2e4745ad93ab84ea585ae6b53cf8c7ff0773896b68f0da78f80946a"
     },
     {
       "file": "data/rules/tailscale-derp-map.json",
-      "sha256": "0c8d3433db696e18e26a1ce8464c1c29d75963ecf81b28e280341bfd323cdb3a"
+      "sha256": "b25870fc049d5006ae765729c0477c1157d2ab9b8a6892ebe0b350d0c80ca90c"
     },
     {
       "file": "data/rules/wechat-media.json",
@@ -242,7 +242,7 @@
     },
     {
       "file": "data/rule-sources.lock.json",
-      "sha256": "cd4f33e36b88aafe1e6eda4c56f63a202940aa84cd0901502b22941af4e46acb"
+      "sha256": "a186511e5b6205f5089bccc19869d78af851b1e4aad1e108c2cd533d48955f79"
     },
     {
       "file": "data/rules/azure-async-review.json",
@@ -262,8 +262,8 @@
       "platform": "windows",
       "source": "src/windows/v14.3-windows-flclash.js",
       "file": "src/windows/v14.3-windows-flclash.js",
-      "sha256": "6d75930b61f84949437abeaaca484bdd2209859183996e9ed9a31cfaabd3fc1e",
-      "bytes": 120128,
+      "sha256": "0a4e9931eda9f7d939adff09e05c5999e2d83e4ee771e2d18bf2404dbb705389",
+      "bytes": 119980,
       "modes": [
         "auto",
         "dual-stack",
@@ -274,8 +274,8 @@
       "platform": "android",
       "source": "src/android/v14.3-android-flclash.js",
       "file": "src/android/v14.3-android-flclash.js",
-      "sha256": "0f751ef5184e70f9a8fec74837eb00e314a96ac110f70c30dbddc19f69522911",
-      "bytes": 119165,
+      "sha256": "b6a17922d0a0c4a626fe412992295dc8e95bcb0a7f82a8eac641b500971f9889",
+      "bytes": 119017,
       "modes": [
         "auto",
         "dual-stack",
@@ -286,8 +286,8 @@
       "platform": "clashmi",
       "source": "src/ios/v14.3-clashmi-domestic-protocol-r1.js",
       "file": "src/ios/v14.3-clashmi-domestic-protocol-r1.js",
-      "sha256": "30e279ee589ce95fb136fb9ad7fc54f193fe14e13dc8dd9dffe36ec5886a1fbb",
-      "bytes": 121279,
+      "sha256": "cdaeba51428b8036bafe7f98de9f90d3d381131ccbf8ff4a0b65ec0dac7e1ea9",
+      "bytes": 121131,
       "modes": [
         "auto",
         "dual-stack",
@@ -298,8 +298,8 @@
       "platform": "macosFlClash",
       "source": "src/macos/v14.3-macos-flclash.js",
       "file": "src/macos/v14.3-macos-flclash.js",
-      "sha256": "a0fc376fc998b0d97bf93b7ab47941c0071e5c480572131a98cd9717f1677448",
-      "bytes": 121900,
+      "sha256": "6258193ab862cb7293319b5adc4f0caf525e28efa18e3cb706fd7637e157f63c",
+      "bytes": 121752,
       "modes": [
         "auto",
         "dual-stack",
@@ -310,8 +310,8 @@
       "platform": "macosClashMi",
       "source": "src/macos/v14.3-macos-clashmi.js",
       "file": "src/macos/v14.3-macos-clashmi.js",
-      "sha256": "ccc3507b3e695bf298b882b51d50c4dc176f543462b0045b9bf08b5556d88c58",
-      "bytes": 121277,
+      "sha256": "9f9480e85d14d52f937bb53685a6e8bf6106a23142fd0092fce4113433cfca75",
+      "bytes": 121129,
       "modes": [
         "auto",
         "dual-stack",
@@ -322,8 +322,8 @@
       "platform": "clashVerge",
       "source": "src/clash-verge/v14.3-clash-verge.js",
       "file": "src/clash-verge/v14.3-clash-verge.js",
-      "sha256": "7ff50cad8381d43658bf35723b63a5c7b24750ce53a19dbfac714e3db33685bb",
-      "bytes": 121997,
+      "sha256": "603aab385a75c6e1a513684f7e534c76841a99b6dae448c95df73663e17f785f",
+      "bytes": 121849,
       "modes": [
         "auto",
         "dual-stack",
@@ -334,8 +334,8 @@
       "platform": "shadowrocket",
       "source": "src/ios/v14.3-shadowrocket.conf",
       "file": "src/ios/v14.3-shadowrocket.conf",
-      "sha256": "e8d8439034edc207a14e0dfd4762ec6d782cab47208f95b097b295ce5d7feb60",
-      "bytes": 1770501,
+      "sha256": "2eedb12bd281910927ea2c5d5f2c81026d8c26feb53ec513e81fbbe28805bfc2",
+      "bytes": 1770247,
       "modes": [
         "native-ipv4-prefer"
       ]

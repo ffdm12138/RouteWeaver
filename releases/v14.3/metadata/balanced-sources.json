@@ -13,28 +13,28 @@
     {
       "platform": "windows",
       "file": "src/windows/v14.3-windows-flclash.js",
-      "sha256": "6d75930b61f84949437abeaaca484bdd2209859183996e9ed9a31cfaabd3fc1e",
-      "bytes": 120128,
-      "generatedConfigBytes": 190131,
-      "inlineRows": 1098,
+      "sha256": "0a4e9931eda9f7d939adff09e05c5999e2d83e4ee771e2d18bf2404dbb705389",
+      "bytes": 119980,
+      "generatedConfigBytes": 189975,
+      "inlineRows": 1094,
       "remoteSources": 30
     },
     {
       "platform": "android",
       "file": "src/android/v14.3-android-flclash.js",
-      "sha256": "0f751ef5184e70f9a8fec74837eb00e314a96ac110f70c30dbddc19f69522911",
-      "bytes": 119165,
-      "generatedConfigBytes": 189731,
-      "inlineRows": 1098,
+      "sha256": "b6a17922d0a0c4a626fe412992295dc8e95bcb0a7f82a8eac641b500971f9889",
+      "bytes": 119017,
+      "generatedConfigBytes": 189575,
+      "inlineRows": 1094,
       "remoteSources": 29
     },
     {
       "platform": "clashmi",
       "file": "src/ios/v14.3-clashmi-domestic-protocol-r1.js",
-      "sha256": "30e279ee589ce95fb136fb9ad7fc54f193fe14e13dc8dd9dffe36ec5886a1fbb",
-      "bytes": 121279,
-      "generatedConfigBytes": 190461,
-      "inlineRows": 1098,
+      "sha256": "cdaeba51428b8036bafe7f98de9f90d3d381131ccbf8ff4a0b65ec0dac7e1ea9",
+      "bytes": 121131,
+      "generatedConfigBytes": 190305,
+      "inlineRows": 1094,
       "remoteSources": 29
     }
   ],
@@ -45,13 +45,13 @@
   },
   "policy": {
     "file": "data/rules/embedded-policy.json",
-    "sha256": "f49fc9e63294aecfd8ea3fe67135b52a9f6a72d3830242a5dd11b2239daec5cd"
+    "sha256": "ec32730d4b3ad70f43898039ac9758de64bbcaec4c67fc51935c271f25d25caf"
   },
   "tailscaleDerpSource": {
     "file": "data/rules/tailscale-derp-map.json",
     "url": "https://controlplane.tailscale.com/derpmap/default",
-    "sha256": "0c8d3433db696e18e26a1ce8464c1c29d75963ecf81b28e280341bfd323cdb3a",
-    "reviewedOn": "2026-11-17"
+    "sha256": "b25870fc049d5006ae765729c0477c1157d2ab9b8a6892ebe0b350d0c80ca90c",
+    "reviewedOn": "2026-12-05"
   },
   "inputs": [
     {
@@ -136,11 +136,11 @@
     },
     {
       "file": "tools/lib/tailscale-policy.cjs",
-      "sha256": "2502faa83ec8d23d9344fb3e2bb6c1a6b9092193f660e6ecad55f0b5790a3eac"
+      "sha256": "4218e455e2e4745ad93ab84ea585ae6b53cf8c7ff0773896b68f0da78f80946a"
     },
     {
       "file": "data/rules/tailscale-derp-map.json",
-      "sha256": "0c8d3433db696e18e26a1ce8464c1c29d75963ecf81b28e280341bfd323cdb3a"
+      "sha256": "b25870fc049d5006ae765729c0477c1157d2ab9b8a6892ebe0b350d0c80ca90c"
     },
     {
       "file": "data/rules/wechat-media.json",
@@ -272,7 +272,7 @@
     },
     {
       "file": "data/rule-sources.lock.json",
-      "sha256": "cd4f33e36b88aafe1e6eda4c56f63a202940aa84cd0901502b22941af4e46acb"
+      "sha256": "a186511e5b6205f5089bccc19869d78af851b1e4aad1e108c2cd533d48955f79"
     },
     {
       "file": "data/rules/azure-async-review.json",

@@ -6,6 +6,21 @@ const domestic=require('./domestic-contract.cjs');
 const read=n=>JSON.parse(fs.readFileSync(f.local(n),'utf8'));
 const lock=read('data/rule-sources.lock.json'),policy=read('data/rules/embedded-policy.json'),manifest=read('metadata/balanced-sources.json'),network=read('validation/network-review/manifest.json');
 const mrsProof=read('validation/network-review/native-domain-mrs.json');
+const releaseReviewFile = 'data/rules/meta-release-20261205.json';
+const releaseReview = read(releaseReviewFile);
+const previousLock = read(releaseReview.previousLock.file);
+const previousSources = new Map(previousLock.sources.map(source => [source.id, source]));
+
+function classicalRows(path) {
+ const rows = fs.readFileSync(f.local(path), 'utf8').split(/\r?\n/).map(row => row.trim())
+  .filter(row => row && !row.startsWith('#') && row !== 'payload:');
+ return [...new Set(rows.map(row => {
+  const value = row.replace(/^-\s+/, '');
+  if (value.startsWith('"')) return JSON.parse(value);
+  if (value.startsWith("'") && value.endsWith("'")) return value.slice(1, -1).replaceAll("''", "'");
+  return value;
+ }))].sort();
+}
 const directDns=['https://223.5.5.5/dns-query#DIRECT','https://223.6.6.6/dns-query#DIRECT','https://doh.pub/dns-query#DIRECT'];
 const eduBypass=['2001:250::/32','2001:da8::/32','2001:cc0::/32'];
 const reviewedChanges=read('data/rules/company-supplement.json').additions;
@@ -75,7 +90,52 @@ const report={version:'14.3',date:'2026-10-12',revision:'balanced-r1',status:'RU
 const check=(name,fn)=>{try{fn();report.checks.push(name);}catch(e){report.failures.push({name,error:e.stack});}};
 const baseline=old.load('android');
 check('immutable-full-V14.2-before-bytes',()=>{for(const e of read('validation/inputs/v14.2-baseline/manifest.json').files)assert.equal(f.sha(f.local('validation/inputs/v14.2-baseline/'+e.file)),e.sha256,e.file);});
-check('52-fresh-pinned-downloads-plus-two-domain-MRS-and-classifier-bindings',()=>{assert.equal(network.status,'PINNED_REMOTE_BYTES_VERIFIED');assert.equal(network.sourceCount,52);for(const e of network.observations){assert.equal(e.byteMatch,true,e.id);assert.equal(f.sha(f.local(e.downloadFile)),e.expectedSHA256,e.id);}assert.equal(mrsProof.status,'PINNED_MRS_DOWNLOAD_DECODE_PASS');for(const s of lock.sources){assert.match(s.url,/^https:\/\/raw\.githubusercontent\.com\/MetaCubeX\/meta-rules-dat\/[a-f0-9]{40}\//);assert.equal(f.sha(f.local(s.file)),s.sha256);assert.equal(f.sha(f.local(s.classifier.file)),s.classifier.sha256);assert.ok(network.observations.some(e=>e.url===s.url&&e.expectedSHA256===s.sha256)||mrsProof.observations.some(e=>e.url===s.url&&e.sha256===s.sha256));}});
+ check('52-fresh-pinned-downloads-plus-two-domain-MRS-and-classifier-bindings', () => {
+  assert.equal(network.status, 'PINNED_REMOTE_BYTES_VERIFIED');
+  assert.equal(network.sourceCount, 52);
+  for (const entry of network.observations) {
+   assert.equal(entry.byteMatch, true, entry.id);
+   assert.equal(f.sha(f.local(entry.downloadFile)), entry.expectedSHA256, entry.id);
+  }
+  assert.equal(mrsProof.status, 'PINNED_MRS_DOWNLOAD_DECODE_PASS');
+  assert.equal(releaseReview.schema, 1);
+  assert.equal(releaseReview.repository, 'MetaCubeX/meta-rules-dat');
+  assert.equal(releaseReview.tag, 'latest');
+  assert.match(releaseReview.commit, /^[a-f0-9]{40}$/);
+  assert.equal(releaseReview.previousLock.sha256, f.sha(f.local(releaseReview.previousLock.file)));
+  assert.equal(releaseReview.activeLockSHA256, f.sha(f.local('data/rule-sources.lock.json')));
+  assert.deepEqual(
+   [...Object.keys(releaseReview.approved), ...Object.keys(releaseReview.deferred)].sort(),
+   lock.sources.map(source => source.id).sort(),
+  );
+  for (const source of lock.sources) {
+   const previous = previousSources.get(source.id);
+   assert.ok(previous, source.id);
+   assert.ok(network.observations.some(e => e.url === previous.url && e.expectedSHA256 === previous.sha256) ||
+    mrsProof.observations.some(e => e.url === previous.url && e.sha256 === previous.sha256), source.id);
+   assert.match(source.url, /^https:\/\/raw\.githubusercontent\.com\/MetaCubeX\/meta-rules-dat\/[a-f0-9]{40}\//);
+   assert.equal(f.sha(f.local(source.file)), source.sha256, source.id);
+   assert.equal(f.sha(f.local(source.classifier.file)), source.classifier.sha256, source.id);
+   const accepted = releaseReview.approved[source.id];
+   if (!accepted) {
+    assert.deepEqual(source, previous, source.id);
+    assert.ok(releaseReview.deferred[source.id].added + releaseReview.deferred[source.id].removed > 0, source.id);
+    continue;
+   }
+   assert.equal(source.reviewedRelease, releaseReview.commit, source.id);
+   assert.equal(source.url, previous.url.replace(previousLock.commits[releaseReview.repository], releaseReview.commit), source.id);
+   assert.equal(accepted.url, source.url, source.id);
+   assert.equal(accepted.sha256, source.sha256, source.id);
+   assert.deepEqual(source.classifier, previous.classifier, source.id);
+   assert.equal(accepted.classifierSHA256, source.classifier.sha256, source.id);
+   assert.equal(accepted.byteMatch, source.sha256 === previous.sha256, source.id);
+   if (!accepted.byteMatch) {
+    assert.equal(source.format, 'yaml', source.id);
+    assert.equal(source.behavior, 'classical', source.id);
+    assert.deepEqual(classicalRows(source.file), classicalRows(previous.classifier.file), source.id);
+   }
+  }
+ });
 check('deterministic-standalone-generation-and-size-budget',()=>{cp.execFileSync(process.execPath,[f.local('tools/build-balanced.cjs'),'--check'],{cwd:f.root,windowsHide:true});for(const e of manifest.entries){assert.equal(f.sha(f.local(e.file)),e.sha256);assert.ok(fs.statSync(f.local(e.file)).size<=131072);assert.ok(e.generatedConfigBytes<=196608);const code=fs.readFileSync(f.local(e.file),'utf8');assert.ok(!/\brequire\s*\(|\bfetch\s*\(|\bsetInterval\s*\(/.test(code));new vm.Script(code);}assert.ok(!fs.existsSync(f.local('src/ios/v14.3-clashmi.js')),'obsolete alias must not be distributed');assert.ok(!policy.embedded.cn.payloadText.includes('+.0000f0deb5f4e6c3.com'));});
 
 const hosts=new Set();
@@ -224,8 +284,19 @@ runWorkers().then(chunks=>{
  }
  check('actual-Clash-Mi-object-return-and-string-counterexample',()=>{const ctx=vm.createContext({console:{log(){}}});vm.runInContext(fs.readFileSync(f.local('src/ios/v14.3-clashmi-domestic-protocol-r1.js'),'utf8'),ctx);const value=ctx.main({proxies:[{name:'Bridge-only',type:'socks5',server:'192.0.2.1',port:1080,udp:true}]});assert.equal(typeof value,'object');assert.ok(value&&!Array.isArray(value));assert.equal(value['x-v14-generated'].clashMi.bridgeResult,'config-object');assert.notEqual(typeof JSON.stringify(value),'object');});
  check('raw-source-counterexamples-fixed-without-expanding-ownership',()=>{const model=f.load('android'),attempt=read('validation/inputs/raw-company-attempt/validation/static.json');assert.equal(attempt.status,'FAIL');assert.ok(attempt.normalMismatches.some(e=>e.host==='51drv.com'&&e.after==='微软生态'));assert.ok(attempt.normalMismatches.some(e=>e.host==='crixet.com'&&e.after==='OpenAI 服务'));assert.equal(f.route(model,{host:'51drv.com',protocol:'TCP',port:443}).group,'国内网站');assert.equal(f.route(model,{host:'crixet.com',protocol:'TCP',port:443}).group,'漏网之鱼');assert.deepEqual(f.dnsPolicyFor(model,'crixet.com').groups,['漏网之鱼']);assert.ok(!lock.sources.some(s=>s.id==='v12r-domain-openai'));for(const tag of ['google','microsoft'])assert.equal(lock.sources.find(s=>s.id==='v12r-domain-'+tag).format,'mrs');});
- check('latest-30-candidates-saved-and-no-floating-runtime',()=>{const latest=read('validation/inputs/latest-candidate/manifest.json');assert.equal(latest.status,'LATEST_CANDIDATES_SEMANTICALLY_EQUIVALENT_KEEP_PIN');assert.equal(latest.sources.length,30);assert.equal(latest.runtimeSourceChanged,false);assert.equal(latest.baselineLockSHA256,f.sha(f.local('data/rule-sources.lock.json')));for(const s of latest.sources){assert.equal(f.sha(f.local(s.file)),s.sha256);assert.equal(s.added.length,0);assert.equal(s.removed.length,0);}});
- report.sourceFiles=['tools/build-balanced.cjs','tools/domestic-protocol.cjs','tools/clashmi-adapter.js','tests/static.cjs','tests/domestic-contract.cjs','tests/fixture.cjs','tests/domain-index.cjs','tests/cases.cjs','data/rules/embedded-policy.json','data/rules/company-core.json','data/rules/business-services.json','data/rule-sources.lock.json','metadata/balanced-sources.json','metadata/source-comparison.json','validation/network-review/manifest.json','validation/network-review/native-domain-mrs.json','validation/inputs/raw-company-attempt/manifest.json','validation/inputs/latest-candidate/manifest.json',...manifest.entries.map(e=>e.file),...lock.sources.flatMap(s=>[s.file,s.classifier.file])].map(file=>({file,sha256:f.sha(f.local(file))}));
+  check('historical-30-candidates-saved-and-no-floating-runtime', () => {
+   const latest = read('validation/inputs/latest-candidate/manifest.json');
+   assert.equal(latest.status, 'LATEST_CANDIDATES_SEMANTICALLY_EQUIVALENT_KEEP_PIN');
+   assert.equal(latest.sources.length, 30);
+   assert.equal(latest.runtimeSourceChanged, false);
+   assert.equal(latest.baselineLockSHA256, f.sha(f.local(releaseReview.previousLock.file)));
+   for (const source of latest.sources) {
+    assert.equal(f.sha(f.local(source.file)), source.sha256);
+    assert.equal(source.added.length, 0);
+    assert.equal(source.removed.length, 0);
+   }
+  });
+  report.sourceFiles=['tools/build-balanced.cjs','tools/domestic-protocol.cjs','tools/clashmi-adapter.js','tests/static.cjs','tests/domestic-contract.cjs','tests/fixture.cjs','tests/domain-index.cjs','tests/cases.cjs','data/rules/embedded-policy.json','data/rules/company-core.json','data/rules/business-services.json','data/rule-sources.lock.json','metadata/balanced-sources.json','metadata/source-comparison.json','validation/network-review/manifest.json','validation/network-review/native-domain-mrs.json','validation/inputs/raw-company-attempt/manifest.json','validation/inputs/latest-candidate/manifest.json',releaseReviewFile,releaseReview.previousLock.file,...manifest.entries.map(e=>e.file),...lock.sources.flatMap(s=>[s.file,s.classifier.file])].map(file=>({file,sha256:f.sha(f.local(file))}));
  report.status=report.failures.length?'FAIL':'BALANCED_STATIC_PASS';fs.writeFileSync(f.local('validation/static.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify({status:report.status,checks:report.checks.length,failures:report.failures.map(x=>({name:x.name,error:x.error.split('\n').slice(0,8).join(' ')})),normalMismatches:report.normalMismatches?.slice(0,16),coldMismatches:report.coldMismatches?.slice(0,16)}));if(report.failures.length)process.exitCode=1;
 }).catch(e=>{console.error(e.stack);process.exitCode=1;});
 }

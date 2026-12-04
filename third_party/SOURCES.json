@@ -43,7 +43,7 @@
   "sourceManifests": [
     {
       "file": "releases/v14.3/data/rule-sources.lock.json",
-      "sha256": "cd4f33e36b88aafe1e6eda4c56f63a202940aa84cd0901502b22941af4e46acb",
+      "sha256": "a186511e5b6205f5089bccc19869d78af851b1e4aad1e108c2cd533d48955f79",
       "pinnedRevisions": {
         "MetaCubeX/meta-rules-dat": "b4d414227a182c5bc954283e4a83ee176dad671b",
         "blackmatrix7/ios_rule_script": "83f37120c155f67c8eef43221dabe15cc3c95fec"
@@ -201,6 +201,10 @@
         "7226545410c4dbb3854a5235803a26d86a298072"
       ],
       "scope": "Review-only OpenAI/Anthropic/Douyin/CN snapshots; runtime pins unchanged; GPL-3.0 rule data"
+    },
+    {
+      "file": "releases/v14.3/data/rules/meta-release-20261205.json",
+      "sha256": "8ff023740c0f2838f6a479e198452d8602702c91eb09ccba4e5b64fbd97a8f05"
     }
   ],
   "transformations": [

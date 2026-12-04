@@ -1,0 +1,181 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "repository": "MetaCubeX/meta-rules-dat",
+  "tag": "latest",
+  "commit": "54d457cd387fbc64e10b66266406389a669c8156",
+  "previousLock": {
+    "file": "validation/inputs/upstream-release-20261205/previous-lock.json",
+    "sha256": "cd4f33e36b88aafe1e6eda4c56f63a202940aa84cd0901502b22941af4e46acb"
+  },
+  "activeLockSHA256": "a186511e5b6205f5089bccc19869d78af851b1e4aad1e108c2cd533d48955f79",
+  "approved": {
+    "v12r-domain-category-doh": {
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/54d457cd387fbc64e10b66266406389a669c8156/geo/geosite/classical/category-doh.yaml",
+      "sha256": "be0e04f22894374695c68ef46d84873ee20b0d9410a2c9d84d6462fcb73beab9",
+      "classifierSHA256": "96455367dfafb67e3a58e0f040e57eb8279dfc45efd043481e82a5d7ace621cf",
+      "byteMatch": true
+    },
+    "v12r-domain-douyin": {
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/54d457cd387fbc64e10b66266406389a669c8156/geo/geosite/classical/douyin.yaml",
+      "sha256": "05adddd7142fb4238054a40c78ad3955e10bae77c09f7d6a4531ca8893871759",
+      "classifierSHA256": "911bb17f7fea207a800981dca7bb8dde7481684da332a36e8b9b2a55790c751b",
+      "byteMatch": true
+    },
+    "v12r-domain-google_at_cn": {
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/54d457cd387fbc64e10b66266406389a669c8156/geo/geosite/classical/google@cn.yaml",
+      "sha256": "e1526895af4e3bd1ae6ff187524131a78563ccdbf01204aa67dcc58348c60347",
+      "classifierSHA256": "fe9d1c63f7932407e8ed8987dd8fc7bd9e8d1a0e92b51e4979488e779022c8c8",
+      "byteMatch": false
+    },
+    "v12r-domain-microsoft_at_cn": {
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/54d457cd387fbc64e10b66266406389a669c8156/geo/geosite/classical/microsoft@cn.yaml",
+      "sha256": "803a99046967c20cd1ab29b10f532f8451b43d9724552ee836a169960df05829",
+      "classifierSHA256": "3736b0b53a5bdf25b9ddc42d7518df59f132febb48e5461f427bfdf8980c9ee5",
+      "byteMatch": false
+    },
+    "v12r-domain-steam_at_cn": {
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/54d457cd387fbc64e10b66266406389a669c8156/geo/geosite/classical/steam@cn.yaml",
+      "sha256": "52d6b64b9e3a73e51bcdd31cc46e8736cd5ab105c0402bd9325af33856cd32bf",
+      "classifierSHA256": "4ae2540001216910ec89a3c035b209654cbacfe4bc329996a775336791655602",
+      "byteMatch": true
+    },
+    "v12r-domain-disney": {
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/54d457cd387fbc64e10b66266406389a669c8156/geo/geosite/classical/disney.yaml",
+      "sha256": "d5281723959ecb2f5f64c1e8c7da167f2b6dc06e2dd862d57205e6eef1cee787",
+      "classifierSHA256": "d3f46d4bdc82fdf29157c17a7765092e9b0cf4fcc8fc6652d05b72a59add4dea",
+      "byteMatch": false
+    },
+    "v12r-domain-telegram": {
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/54d457cd387fbc64e10b66266406389a669c8156/geo/geosite/classical/telegram.yaml",
+      "sha256": "6c357c7799ad105074a318f6251d33901a1bfffd60051fa7e5fad73c04d0af4b",
+      "classifierSHA256": "a1a39e45b89ce8da3def2ed862bdeef0fa67acb9ca50ea3cb017b9a2dd4623d8",
+      "byteMatch": true
+    },
+    "v12r-domain-discord": {
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/54d457cd387fbc64e10b66266406389a669c8156/geo/geosite/classical/discord.yaml",
+      "sha256": "feb6a7cbe204600ae8d3f8d54d7ad723ff0031854613de3dbcbd184daf988269",
+      "classifierSHA256": "81aafa9b79a15d98167655e7d4e51baff38525b37247fbe41b74e9be7febaf59",
+      "byteMatch": true
+    },
+    "v12r-domain-twitter": {
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/54d457cd387fbc64e10b66266406389a669c8156/geo/geosite/classical/twitter.yaml",
+      "sha256": "3c9277372816fc5fe4dc79a3a72465af12efd84a6d328f52ee7ff4b400bf6db4",
+      "classifierSHA256": "74f3f9f4a004ce32af096e45fdc9dcb54c781f3719d0763e2bb9778078e0256c",
+      "byteMatch": true
+    },
+    "v12r-domain-epicgames": {
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/54d457cd387fbc64e10b66266406389a669c8156/geo/geosite/classical/epicgames.yaml",
+      "sha256": "4e4389b52aa9da4418608910457c43cc6ae31064a4b15d7601cea10a550a8e73",
+      "classifierSHA256": "3831cbfabc72c22e9b6aa036c77cded0ae2c08f5e3d88c5b269551fba7893f5f",
+      "byteMatch": true
+    },
+    "v12r-domain-bilibili": {
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/54d457cd387fbc64e10b66266406389a669c8156/geo/geosite/classical/bilibili.yaml",
+      "sha256": "ba54536a3973f53c7a78d950c8d56c199e661b8e95f1c522c754c4e9c5c0f098",
+      "classifierSHA256": "dfc74e8b01ee1dee314735a49e4511f7e9a405414c51724195a20b345ed2a9db",
+      "byteMatch": true
+    },
+    "v12r-ip-netflix": {
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/54d457cd387fbc64e10b66266406389a669c8156/geo/geoip/netflix.mrs",
+      "sha256": "3fba174fdae1efe489d9b489126fa48e8a340f6d1f96b1478afad0c43781c14a",
+      "classifierSHA256": "d7c71269113609b715d66f6986bec29774527d2d131cbc0dea9c7280dcc5c779",
+      "byteMatch": true
+    },
+    "v12r-ip-telegram": {
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/54d457cd387fbc64e10b66266406389a669c8156/geo/geoip/telegram.mrs",
+      "sha256": "d121af95b9aeca3d8c29b2112d5e6685b2a6716383df8ae31b5fbb3408c527b3",
+      "classifierSHA256": "53437464eec1ac4396b00e8b6ad427ed0cf54bfac6339575a2cef48d8753e961",
+      "byteMatch": true
+    },
+    "v12r-domain-youtube": {
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/54d457cd387fbc64e10b66266406389a669c8156/geo/geosite/classical/youtube.yaml",
+      "sha256": "c4e9bdb1ca911692a3887a950fe06cc09e3d525a4916ae78a9b5a2a9568d2ec1",
+      "classifierSHA256": "ff1bc1631adc9c139ab19bf509a59507871b8f0663ade80dffa9f2b1665e41b9",
+      "byteMatch": true
+    },
+    "v12r-domain-linkedin": {
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/54d457cd387fbc64e10b66266406389a669c8156/geo/geosite/classical/linkedin.yaml",
+      "sha256": "bfbbaba1deb3be57ab255031152373ec7ac316fe04c89fafedce1d793e56f116",
+      "classifierSHA256": "e54bbe7546b5b807fc73e5911672e7fafb2c5f502c4f3343884412cd487c0bf3",
+      "byteMatch": true
+    }
+  },
+  "deferred": {
+    "v12r-domain-private": {
+      "sha256": "9c76c093084df35f8f982ecfadfc7cd3208518d37750d4868e856d83578c5b98",
+      "added": 2,
+      "removed": 0
+    },
+    "v12r-domain-apple_at_cn": {
+      "sha256": "f812fad7b4dd21e4b5e5a511bb39014e7c0a1241e857046c44fbb8847f9c6f06",
+      "added": 7,
+      "removed": 1
+    },
+    "v12r-domain-cn": {
+      "sha256": "0b8c7c4d9773471991dd65737fdb16f3bf1baf2512c8b764d4c235318f01b7c6",
+      "added": 76,
+      "removed": 1494
+    },
+    "v12r-domain-netflix": {
+      "sha256": "36cc87b646ac7a17719a47094a21c840ec941625c4763a21d582db62d0bcaf4b",
+      "added": 1,
+      "removed": 1
+    },
+    "v12r-domain-spotify": {
+      "sha256": "953218339ddc9f186532b45db406f45750a317ae8867b58f075ebd21272c1ebe",
+      "added": 1,
+      "removed": 1
+    },
+    "v12r-domain-tiktok": {
+      "sha256": "988b078851dbe88602c4067643606c2c4f7c1b0b24b112317534f425b6d895ec",
+      "added": 3,
+      "removed": 0
+    },
+    "v12r-domain-meta": {
+      "sha256": "e379feac9a4bf158c7594e46c0e3f19652160976d300dca524ce5c1a645459aa",
+      "added": 2,
+      "removed": 0
+    },
+    "v12r-domain-steam": {
+      "sha256": "3a675fe06b47dedf8ca59bb8b953d745020a90ec6533a07f0c5353441aedb7a2",
+      "added": 1,
+      "removed": 0
+    },
+    "v12r-domain-apple": {
+      "sha256": "d22087cffe8b728f69568e9a0c9f53322699592d85973ad0720bad9501abd2f6",
+      "added": 16,
+      "removed": 135
+    },
+    "v12r-ip-twitter": {
+      "sha256": "16727d291489484dc0044f0b3b1e4195f82b9d529580b94d7ec1ed3354008bb4",
+      "added": 1,
+      "removed": 0
+    },
+    "v12r-ip-cn": {
+      "sha256": "dc397cd816482fc2e294f8e882dcb7865518adab537f16ffd3a3057ce7ef3604",
+      "added": 3199,
+      "removed": 7406
+    },
+    "v12r-domain-anthropic": {
+      "sha256": "09e724b9c431dd0689d522d9bd06bfdbcd6390c39724619313eca2d8a5f76c1d",
+      "added": 12,
+      "removed": 0
+    },
+    "v12r-domain-google-gemini": {
+      "sha256": "a1c838c1a7946d91efc8e6dd93d35d095758c56c85c77d2c398fb2617056665e",
+      "added": 4,
+      "removed": 0
+    },
+    "v12r-domain-google": {
+      "sha256": "17f6b7046ff13ddf0ef3174deba102b1a1decc50c0d4fa1ef306da11d9756848",
+      "added": 4,
+      "removed": 0
+    },
+    "v12r-domain-microsoft": {
+      "sha256": "06cff380c68739a6702a2e8f63cc97821291a3817fc8a1f580dedd7dbd884ab5",
+      "added": 14,
+      "removed": 3
+    }
+  }
+}

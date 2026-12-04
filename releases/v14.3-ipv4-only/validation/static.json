@@ -3,7 +3,7 @@
   "flavor": "public",
   "checks": 68,
   "engines": [],
-  "manifestSHA256": "de3d604ae8c50ac5ed92874c25abe469b6a9140d6a954ae047f8d0113962ef02",
+  "manifestSHA256": "a06aa174bdb7b799c318b31db9365de1a01acae50219c5a605ecf40323fdb0be",
   "harnessSHA256": "d3009c64da1c7d9686c17eb33a4b0f1e7e071bab2458c1b15eec4f28a2dad8a7",
   "cases": [
     {

@@ -9,8 +9,8 @@ const path = require('node:path');
 const source = {
   file: 'data/rules/tailscale-derp-map.json',
   url: 'https://controlplane.tailscale.com/derpmap/default',
-  sha256: '0c8d3433db696e18e26a1ce8464c1c29d75963ecf81b28e280341bfd323cdb3a',
-  reviewedOn: '2026-11-17',
+  sha256: 'b25870fc049d5006ae765729c0477c1157d2ab9b8a6892ebe0b350d0c80ca90c',
+  reviewedOn: '2026-12-05',
 };
 
 const windows = ['tailscaled.exe', 'tailscale-ipn.exe', 'tailscale.exe'].map(name => 'PROCESS-NAME,' + name);
@@ -37,12 +37,14 @@ function loadTailscalePolicy(root) {
     '192.200.0.0/24', '199.165.136.0/24',
     '2606:b740:49::/48', '2606:b740:1::/48',
   ]);
+  const ipv4Hosts = [];
   for (const node of nodes) {
     assert.match(node.HostName, /^derp[a-z0-9-]+\.tailscale\.com$/);
     for (const [address, family] of [[node.IPv4, 4], [node.IPv6, 6]]) {
       if (!address || address === 'none') continue;
       assert.equal(isIP(address), family, node.HostName + ' has an invalid DERP address');
       publicNetworks.add(address + (family === 4 ? '/32' : '/128'));
+      if (family === 4) ipv4Hosts.push([address, node.HostName]);
     }
   }
 
@@ -52,6 +54,7 @@ function loadTailscalePolicy(root) {
     tailnetDomain: 'ts.net',
     tailnetNetworks: ['100.64.0.0/10', 'fd7a:115c:a1e0::/48'],
     publicNetworks: [...publicNetworks],
+    ipv4Hosts,
   };
 }
 

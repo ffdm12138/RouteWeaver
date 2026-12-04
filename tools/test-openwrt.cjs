@@ -5,6 +5,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const release = require('../CURRENT_RELEASE.json');
+const {loadTailscalePolicy} = require('../releases/v14.3/tools/lib/tailscale-policy.cjs');
+const derp = loadTailscalePolicy(path.resolve(__dirname, '../releases/v14.3'));
 
 const exclusions = ['*', '+.lan', '+.local', '+.home.arpa', '+.ts.net', '+.168.192.in-addr.arpa', '+.d.f.ip6.arpa'];
 const input = {
@@ -27,6 +29,13 @@ for (const [track, entry] of Object.entries(release.openwrt.entries)) {
     const config = apply({...input, ...(mode && {'x-routeweaver': {'network-mode': mode}})});
     assert.equal(config['x-v14-generated'].networkMode, track === 'main' ? mode || 'ipv4-local' : 'ipv4-only');
     assert.equal(config['x-v14-generated'].platform, 'openwrt');
+    assert.deepEqual(config['x-routeweaver-native-direct'], {
+      schema: 1, source: derp.source.url, sha256: derp.source.sha256, ipv4Hosts: derp.ipv4Hosts,
+    });
+    const publicProvider = config.rules.find(rule => /^RULE-SET,v14-tailscale-public-ips(?:-\d+)?,DIRECT,no-resolve$/.test(rule));
+    assert.ok(publicProvider);
+    const publicPayload = new Set(config['rule-providers'][publicProvider.split(',')[1]].payload);
+    assert.ok(derp.ipv4Hosts.every(([address]) => publicPayload.has(address + '/32')));
     assert.equal(config.ipv6, track === 'main');
     assert.equal(config.dns.ipv6, mode === 'dual-stack');
     assert.equal(config.proxies[0]['ip-version'], track === 'main' ? 'ipv4-prefer' : 'ipv4');

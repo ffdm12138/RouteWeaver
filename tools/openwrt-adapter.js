@@ -45,6 +45,7 @@ function main(input, profileName) {
   // With respect-rules off, the same DoH endpoints dial directly without a tag.
   config.dns["proxy-server-nameserver"] = config.dns["proxy-server-nameserver"].map(server =>
     server.replace(/#DIRECT(&|$)/, (_, suffix) => suffix ? "#" : ""));
+  config["x-routeweaver-native-direct"] = v14Copy(RW_OPENWRT_NATIVE_DIRECT);
 
   const marker = config["x-v14-generated"];
   marker.platform = "openwrt";

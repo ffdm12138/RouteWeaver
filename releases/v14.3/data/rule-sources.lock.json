@@ -43,7 +43,7 @@
         "android",
         "clashmi"
       ],
-      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/b4d414227a182c5bc954283e4a83ee176dad671b/geo/geosite/classical/category-doh.yaml",
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/54d457cd387fbc64e10b66266406389a669c8156/geo/geosite/classical/category-doh.yaml",
       "format": "yaml",
       "behavior": "classical",
       "file": "data/rules/reviewed/v12r-domain-category-doh.yaml",
@@ -53,7 +53,7 @@
         "file": "data/rules/reviewed/v12r-domain-category-doh.list",
         "sha256": "96455367dfafb67e3a58e0f040e57eb8279dfc45efd043481e82a5d7ace621cf"
       },
-      "snapshotOrigin": "Fresh downloaded fixed candidate reviewed 2026-10-12; native MRS decoded with hash-bound core; semantically identical classifier retains prior exact byte representation and order",
+      "snapshotOrigin": "2026-12-05 release comparison preserved the reviewed classifier.",
       "upstreamURL": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/category-doh.yaml",
       "runtimeRevision": "FIXED_REVIEWED_COMMIT",
       "reviewDelta": {
@@ -63,7 +63,8 @@
         "added": [],
         "removed": []
       },
-      "reviewStatus": "REVIEWED: latest classifier identical to retained approved classifier"
+      "reviewStatus": "REVIEWED: released content has the same classifier as the previous pin",
+      "reviewedRelease": "54d457cd387fbc64e10b66266406389a669c8156"
     },
     {
       "id": "v12r-domain-douyin",
@@ -72,7 +73,7 @@
         "android",
         "clashmi"
       ],
-      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/b4d414227a182c5bc954283e4a83ee176dad671b/geo/geosite/classical/douyin.yaml",
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/54d457cd387fbc64e10b66266406389a669c8156/geo/geosite/classical/douyin.yaml",
       "format": "yaml",
       "behavior": "classical",
       "file": "data/rules/reviewed/v12r-domain-douyin.yaml",
@@ -82,7 +83,7 @@
         "file": "data/rules/reviewed/v12r-domain-douyin.list",
         "sha256": "911bb17f7fea207a800981dca7bb8dde7481684da332a36e8b9b2a55790c751b"
       },
-      "snapshotOrigin": "Fresh downloaded fixed candidate reviewed 2026-10-12; native MRS decoded with hash-bound core; semantically identical classifier retains prior exact byte representation and order",
+      "snapshotOrigin": "2026-12-05 release comparison preserved the reviewed classifier.",
       "upstreamURL": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/douyin.yaml",
       "runtimeRevision": "FIXED_REVIEWED_COMMIT",
       "reviewDelta": {
@@ -92,7 +93,8 @@
         "added": [],
         "removed": []
       },
-      "reviewStatus": "REVIEWED: latest classifier identical to retained approved classifier"
+      "reviewStatus": "REVIEWED: released content has the same classifier as the previous pin",
+      "reviewedRelease": "54d457cd387fbc64e10b66266406389a669c8156"
     },
     {
       "id": "v12r-domain-apple_at_cn",
@@ -130,17 +132,17 @@
         "android",
         "clashmi"
       ],
-      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/b4d414227a182c5bc954283e4a83ee176dad671b/geo/geosite/classical/google@cn.yaml",
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/54d457cd387fbc64e10b66266406389a669c8156/geo/geosite/classical/google@cn.yaml",
       "format": "yaml",
       "behavior": "classical",
       "file": "data/rules/reviewed/v12r-domain-google_at_cn.yaml",
       "bytes": 4468,
-      "sha256": "04829d19a1a61c3f9b41c1ef0350c1ff52633ed0178255f83edae7aca86f0e3b",
+      "sha256": "e1526895af4e3bd1ae6ff187524131a78563ccdbf01204aa67dcc58348c60347",
       "classifier": {
         "file": "data/rules/reviewed/v12r-domain-google_at_cn.list",
         "sha256": "fe9d1c63f7932407e8ed8987dd8fc7bd9e8d1a0e92b51e4979488e779022c8c8"
       },
-      "snapshotOrigin": "Fresh downloaded fixed candidate reviewed 2026-10-12; native MRS decoded with hash-bound core; semantically identical classifier retains prior exact byte representation and order",
+      "snapshotOrigin": "2026-12-05 release comparison preserved the reviewed classifier.",
       "upstreamURL": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/google@cn.yaml",
       "runtimeRevision": "FIXED_REVIEWED_COMMIT",
       "reviewDelta": {
@@ -150,7 +152,8 @@
         "added": [],
         "removed": []
       },
-      "reviewStatus": "REVIEWED: latest classifier identical to retained approved classifier"
+      "reviewStatus": "REVIEWED: released content has the same classifier as the previous pin",
+      "reviewedRelease": "54d457cd387fbc64e10b66266406389a669c8156"
     },
     {
       "id": "v12r-domain-microsoft_at_cn",
@@ -159,17 +162,17 @@
         "android",
         "clashmi"
       ],
-      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/b4d414227a182c5bc954283e4a83ee176dad671b/geo/geosite/classical/microsoft@cn.yaml",
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/54d457cd387fbc64e10b66266406389a669c8156/geo/geosite/classical/microsoft@cn.yaml",
       "format": "yaml",
       "behavior": "classical",
       "file": "data/rules/reviewed/v12r-domain-microsoft_at_cn.yaml",
       "bytes": 7397,
-      "sha256": "beaac8d2a67a31d6bd9079b30842229d97cb6d5d1826f1b7efe0a7dad881abbf",
+      "sha256": "803a99046967c20cd1ab29b10f532f8451b43d9724552ee836a169960df05829",
       "classifier": {
         "file": "data/rules/reviewed/v12r-domain-microsoft_at_cn.list",
         "sha256": "3736b0b53a5bdf25b9ddc42d7518df59f132febb48e5461f427bfdf8980c9ee5"
       },
-      "snapshotOrigin": "Fresh downloaded fixed candidate reviewed 2026-10-12; native MRS decoded with hash-bound core; semantically identical classifier retains prior exact byte representation and order",
+      "snapshotOrigin": "2026-12-05 release comparison preserved the reviewed classifier.",
       "upstreamURL": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/microsoft@cn.yaml",
       "runtimeRevision": "FIXED_REVIEWED_COMMIT",
       "reviewDelta": {
@@ -179,7 +182,8 @@
         "added": [],
         "removed": []
       },
-      "reviewStatus": "REVIEWED: latest classifier identical to retained approved classifier"
+      "reviewStatus": "REVIEWED: released content has the same classifier as the previous pin",
+      "reviewedRelease": "54d457cd387fbc64e10b66266406389a669c8156"
     },
     {
       "id": "v12r-domain-steam_at_cn",
@@ -188,7 +192,7 @@
         "android",
         "clashmi"
       ],
-      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/b4d414227a182c5bc954283e4a83ee176dad671b/geo/geosite/classical/steam@cn.yaml",
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/54d457cd387fbc64e10b66266406389a669c8156/geo/geosite/classical/steam@cn.yaml",
       "format": "yaml",
       "behavior": "classical",
       "file": "data/rules/reviewed/v12r-domain-steam_at_cn.yaml",
@@ -198,7 +202,7 @@
         "file": "data/rules/reviewed/v12r-domain-steam_at_cn.list",
         "sha256": "4ae2540001216910ec89a3c035b209654cbacfe4bc329996a775336791655602"
       },
-      "snapshotOrigin": "Fresh downloaded fixed candidate reviewed 2026-10-12; native MRS decoded with hash-bound core; semantically identical classifier retains prior exact byte representation and order",
+      "snapshotOrigin": "2026-12-05 release comparison preserved the reviewed classifier.",
       "upstreamURL": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/steam@cn.yaml",
       "runtimeRevision": "FIXED_REVIEWED_COMMIT",
       "reviewDelta": {
@@ -208,7 +212,8 @@
         "added": [],
         "removed": []
       },
-      "reviewStatus": "REVIEWED: latest classifier identical to retained approved classifier"
+      "reviewStatus": "REVIEWED: released content has the same classifier as the previous pin",
+      "reviewedRelease": "54d457cd387fbc64e10b66266406389a669c8156"
     },
     {
       "id": "v12r-domain-cn",
@@ -275,17 +280,17 @@
         "android",
         "clashmi"
       ],
-      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/b4d414227a182c5bc954283e4a83ee176dad671b/geo/geosite/classical/disney.yaml",
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/54d457cd387fbc64e10b66266406389a669c8156/geo/geosite/classical/disney.yaml",
       "format": "yaml",
       "behavior": "classical",
       "file": "data/rules/reviewed/v12r-domain-disney.yaml",
       "bytes": 8182,
-      "sha256": "544dcc0a803d4cd91281e76120c67a47697c962b3417f91656d3dac401e542d8",
+      "sha256": "d5281723959ecb2f5f64c1e8c7da167f2b6dc06e2dd862d57205e6eef1cee787",
       "classifier": {
         "file": "data/rules/reviewed/v12r-domain-disney.list",
         "sha256": "d3f46d4bdc82fdf29157c17a7765092e9b0cf4fcc8fc6652d05b72a59add4dea"
       },
-      "snapshotOrigin": "Fresh downloaded fixed candidate reviewed 2026-10-12; native MRS decoded with hash-bound core; semantically identical classifier retains prior exact byte representation and order",
+      "snapshotOrigin": "2026-12-05 release comparison preserved the reviewed classifier.",
       "upstreamURL": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/disney.yaml",
       "runtimeRevision": "FIXED_REVIEWED_COMMIT",
       "reviewDelta": {
@@ -295,7 +300,8 @@
         "added": [],
         "removed": []
       },
-      "reviewStatus": "REVIEWED: latest classifier identical to retained approved classifier"
+      "reviewStatus": "REVIEWED: released content has the same classifier as the previous pin",
+      "reviewedRelease": "54d457cd387fbc64e10b66266406389a669c8156"
     },
     {
       "id": "v12r-domain-spotify",
@@ -333,7 +339,7 @@
         "android",
         "clashmi"
       ],
-      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/b4d414227a182c5bc954283e4a83ee176dad671b/geo/geosite/classical/telegram.yaml",
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/54d457cd387fbc64e10b66266406389a669c8156/geo/geosite/classical/telegram.yaml",
       "format": "yaml",
       "behavior": "classical",
       "file": "data/rules/reviewed/v12r-domain-telegram.yaml",
@@ -343,7 +349,7 @@
         "file": "data/rules/reviewed/v12r-domain-telegram.list",
         "sha256": "a1a39e45b89ce8da3def2ed862bdeef0fa67acb9ca50ea3cb017b9a2dd4623d8"
       },
-      "snapshotOrigin": "Fresh downloaded fixed candidate reviewed 2026-10-12; native MRS decoded with hash-bound core; semantically identical classifier retains prior exact byte representation and order",
+      "snapshotOrigin": "2026-12-05 release comparison preserved the reviewed classifier.",
       "upstreamURL": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/telegram.yaml",
       "runtimeRevision": "FIXED_REVIEWED_COMMIT",
       "reviewDelta": {
@@ -353,7 +359,8 @@
         "added": [],
         "removed": []
       },
-      "reviewStatus": "REVIEWED: latest classifier identical to retained approved classifier"
+      "reviewStatus": "REVIEWED: released content has the same classifier as the previous pin",
+      "reviewedRelease": "54d457cd387fbc64e10b66266406389a669c8156"
     },
     {
       "id": "v12r-domain-discord",
@@ -362,7 +369,7 @@
         "android",
         "clashmi"
       ],
-      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/b4d414227a182c5bc954283e4a83ee176dad671b/geo/geosite/classical/discord.yaml",
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/54d457cd387fbc64e10b66266406389a669c8156/geo/geosite/classical/discord.yaml",
       "format": "yaml",
       "behavior": "classical",
       "file": "data/rules/reviewed/v12r-domain-discord.yaml",
@@ -372,7 +379,7 @@
         "file": "data/rules/reviewed/v12r-domain-discord.list",
         "sha256": "81aafa9b79a15d98167655e7d4e51baff38525b37247fbe41b74e9be7febaf59"
       },
-      "snapshotOrigin": "Fresh downloaded fixed candidate reviewed 2026-10-12; native MRS decoded with hash-bound core; semantically identical classifier retains prior exact byte representation and order",
+      "snapshotOrigin": "2026-12-05 release comparison preserved the reviewed classifier.",
       "upstreamURL": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/discord.yaml",
       "runtimeRevision": "FIXED_REVIEWED_COMMIT",
       "reviewDelta": {
@@ -382,7 +389,8 @@
         "added": [],
         "removed": []
       },
-      "reviewStatus": "REVIEWED: latest classifier identical to retained approved classifier"
+      "reviewStatus": "REVIEWED: released content has the same classifier as the previous pin",
+      "reviewedRelease": "54d457cd387fbc64e10b66266406389a669c8156"
     },
     {
       "id": "v12r-domain-tiktok",
@@ -420,7 +428,7 @@
         "android",
         "clashmi"
       ],
-      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/b4d414227a182c5bc954283e4a83ee176dad671b/geo/geosite/classical/twitter.yaml",
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/54d457cd387fbc64e10b66266406389a669c8156/geo/geosite/classical/twitter.yaml",
       "format": "yaml",
       "behavior": "classical",
       "file": "data/rules/reviewed/v12r-domain-twitter.yaml",
@@ -430,7 +438,7 @@
         "file": "data/rules/reviewed/v12r-domain-twitter.list",
         "sha256": "74f3f9f4a004ce32af096e45fdc9dcb54c781f3719d0763e2bb9778078e0256c"
       },
-      "snapshotOrigin": "Fresh downloaded fixed candidate reviewed 2026-10-12; native MRS decoded with hash-bound core; semantically identical classifier retains prior exact byte representation and order",
+      "snapshotOrigin": "2026-12-05 release comparison preserved the reviewed classifier.",
       "upstreamURL": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/twitter.yaml",
       "runtimeRevision": "FIXED_REVIEWED_COMMIT",
       "reviewDelta": {
@@ -440,7 +448,8 @@
         "added": [],
         "removed": []
       },
-      "reviewStatus": "REVIEWED: latest classifier identical to retained approved classifier"
+      "reviewStatus": "REVIEWED: released content has the same classifier as the previous pin",
+      "reviewedRelease": "54d457cd387fbc64e10b66266406389a669c8156"
     },
     {
       "id": "v12r-domain-meta",
@@ -507,7 +516,7 @@
         "android",
         "clashmi"
       ],
-      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/b4d414227a182c5bc954283e4a83ee176dad671b/geo/geosite/classical/epicgames.yaml",
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/54d457cd387fbc64e10b66266406389a669c8156/geo/geosite/classical/epicgames.yaml",
       "format": "yaml",
       "behavior": "classical",
       "file": "data/rules/reviewed/v12r-domain-epicgames.yaml",
@@ -517,7 +526,7 @@
         "file": "data/rules/reviewed/v12r-domain-epicgames.list",
         "sha256": "3831cbfabc72c22e9b6aa036c77cded0ae2c08f5e3d88c5b269551fba7893f5f"
       },
-      "snapshotOrigin": "Fresh downloaded fixed candidate reviewed 2026-10-12; native MRS decoded with hash-bound core; semantically identical classifier retains prior exact byte representation and order",
+      "snapshotOrigin": "2026-12-05 release comparison preserved the reviewed classifier.",
       "upstreamURL": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/epicgames.yaml",
       "runtimeRevision": "FIXED_REVIEWED_COMMIT",
       "reviewDelta": {
@@ -527,7 +536,8 @@
         "added": [],
         "removed": []
       },
-      "reviewStatus": "REVIEWED: latest classifier identical to retained approved classifier"
+      "reviewStatus": "REVIEWED: released content has the same classifier as the previous pin",
+      "reviewedRelease": "54d457cd387fbc64e10b66266406389a669c8156"
     },
     {
       "id": "v12r-domain-apple",
@@ -565,7 +575,7 @@
         "android",
         "clashmi"
       ],
-      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/b4d414227a182c5bc954283e4a83ee176dad671b/geo/geosite/classical/bilibili.yaml",
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/54d457cd387fbc64e10b66266406389a669c8156/geo/geosite/classical/bilibili.yaml",
       "format": "yaml",
       "behavior": "classical",
       "file": "data/rules/reviewed/v12r-domain-bilibili.yaml",
@@ -575,7 +585,7 @@
         "file": "data/rules/reviewed/v12r-domain-bilibili.list",
         "sha256": "dfc74e8b01ee1dee314735a49e4511f7e9a405414c51724195a20b345ed2a9db"
       },
-      "snapshotOrigin": "Fresh downloaded fixed candidate reviewed 2026-10-12; native MRS decoded with hash-bound core; semantically identical classifier retains prior exact byte representation and order",
+      "snapshotOrigin": "2026-12-05 release comparison preserved the reviewed classifier.",
       "upstreamURL": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/bilibili.yaml",
       "runtimeRevision": "FIXED_REVIEWED_COMMIT",
       "reviewDelta": {
@@ -585,7 +595,8 @@
         "added": [],
         "removed": []
       },
-      "reviewStatus": "REVIEWED: latest classifier identical to retained approved classifier"
+      "reviewStatus": "REVIEWED: released content has the same classifier as the previous pin",
+      "reviewedRelease": "54d457cd387fbc64e10b66266406389a669c8156"
     },
     {
       "id": "v12r-ip-netflix",
@@ -594,7 +605,7 @@
         "android",
         "clashmi"
       ],
-      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/b4d414227a182c5bc954283e4a83ee176dad671b/geo/geoip/netflix.mrs",
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/54d457cd387fbc64e10b66266406389a669c8156/geo/geoip/netflix.mrs",
       "format": "mrs",
       "behavior": "ipcidr",
       "file": "data/rules/reviewed/v12r-ip-netflix.mrs",
@@ -604,7 +615,7 @@
         "file": "data/rules/reviewed/v12r-ip-netflix.list",
         "sha256": "d7c71269113609b715d66f6986bec29774527d2d131cbc0dea9c7280dcc5c779"
       },
-      "snapshotOrigin": "Fresh downloaded fixed candidate reviewed 2026-10-12; native MRS decoded with hash-bound core; semantically identical classifier retains prior exact byte representation and order",
+      "snapshotOrigin": "2026-12-05 release comparison preserved the reviewed classifier.",
       "upstreamURL": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/netflix.mrs",
       "runtimeRevision": "FIXED_REVIEWED_COMMIT",
       "reviewDelta": {
@@ -614,7 +625,8 @@
         "added": [],
         "removed": []
       },
-      "reviewStatus": "REVIEWED: latest classifier identical to retained approved classifier"
+      "reviewStatus": "REVIEWED: released content has the same classifier as the previous pin",
+      "reviewedRelease": "54d457cd387fbc64e10b66266406389a669c8156"
     },
     {
       "id": "v12r-ip-telegram",
@@ -623,7 +635,7 @@
         "android",
         "clashmi"
       ],
-      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/b4d414227a182c5bc954283e4a83ee176dad671b/geo/geoip/telegram.mrs",
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/54d457cd387fbc64e10b66266406389a669c8156/geo/geoip/telegram.mrs",
       "format": "mrs",
       "behavior": "ipcidr",
       "file": "data/rules/reviewed/v12r-ip-telegram.mrs",
@@ -633,7 +645,7 @@
         "file": "data/rules/reviewed/v12r-ip-telegram.list",
         "sha256": "53437464eec1ac4396b00e8b6ad427ed0cf54bfac6339575a2cef48d8753e961"
       },
-      "snapshotOrigin": "Fresh downloaded fixed candidate reviewed 2026-10-12; native MRS decoded with hash-bound core; semantically identical classifier retains prior exact byte representation and order",
+      "snapshotOrigin": "2026-12-05 release comparison preserved the reviewed classifier.",
       "upstreamURL": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/telegram.mrs",
       "runtimeRevision": "FIXED_REVIEWED_COMMIT",
       "reviewDelta": {
@@ -643,7 +655,8 @@
         "added": [],
         "removed": []
       },
-      "reviewStatus": "REVIEWED: latest classifier identical to retained approved classifier"
+      "reviewStatus": "REVIEWED: released content has the same classifier as the previous pin",
+      "reviewedRelease": "54d457cd387fbc64e10b66266406389a669c8156"
     },
     {
       "id": "v12r-ip-twitter",
@@ -739,7 +752,7 @@
     },
     {
       "id": "v12r-domain-youtube",
-      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/b4d414227a182c5bc954283e4a83ee176dad671b/geo/geosite/classical/youtube.yaml",
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/54d457cd387fbc64e10b66266406389a669c8156/geo/geosite/classical/youtube.yaml",
       "file": "data/rules/reviewed/v12r-domain-youtube.yaml",
       "sha256": "c4e9bdb1ca911692a3887a950fe06cc09e3d525a4916ae78a9b5a2a9568d2ec1",
       "behavior": "classical",
@@ -752,7 +765,11 @@
         "desktop",
         "android",
         "clashmi"
-      ]
+      ],
+      "bytes": 5952,
+      "reviewedRelease": "54d457cd387fbc64e10b66266406389a669c8156",
+      "snapshotOrigin": "2026-12-05 release comparison preserved the reviewed classifier.",
+      "reviewStatus": "REVIEWED: released content has the same classifier as the previous pin"
     },
     {
       "id": "v12r-domain-google",
@@ -790,7 +807,7 @@
     },
     {
       "id": "v12r-domain-linkedin",
-      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/b4d414227a182c5bc954283e4a83ee176dad671b/geo/geosite/classical/linkedin.yaml",
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/54d457cd387fbc64e10b66266406389a669c8156/geo/geosite/classical/linkedin.yaml",
       "file": "data/rules/reviewed/v12r-domain-linkedin.yaml",
       "sha256": "bfbbaba1deb3be57ab255031152373ec7ac316fe04c89fafedce1d793e56f116",
       "behavior": "classical",
@@ -803,7 +820,11 @@
         "desktop",
         "android",
         "clashmi"
-      ]
+      ],
+      "bytes": 420,
+      "reviewedRelease": "54d457cd387fbc64e10b66266406389a669c8156",
+      "snapshotOrigin": "2026-12-05 release comparison preserved the reviewed classifier.",
+      "reviewStatus": "REVIEWED: released content has the same classifier as the previous pin"
     }
   ],
   "scope": "Full native domain/IP rules; company tables protected by inline shared namespace and exact tenant rules; fixed reviewed commits only"

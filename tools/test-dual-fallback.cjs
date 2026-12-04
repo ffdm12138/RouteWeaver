@@ -12,11 +12,19 @@ const baseline = '95cf633b9546d6d937c5a879f6f9347f6c958ff4';
 const receipt = path.join(root, 'releases/v14.3/validation/dual-fallback-baseline.json');
 const record = process.argv.includes('--record-baseline');
 const recordCurrent = process.argv.includes('--record-current');
-const expected = record || recordCurrent ? {} : JSON.parse(fs.readFileSync(receipt)).protected;
+const hash = value => crypto.createHash('sha256').update(value).digest('hex');
+const policyRef = release.openwrt?.nativeDirectPolicyProof;
+let reviewedPolicy;
+if (policyRef) {
+  const bytes = fs.readFileSync(path.join(root, policyRef.file));
+  assert.equal(hash(bytes), policyRef.sha256, 'Reviewed policy fixture digest');
+  reviewedPolicy = JSON.parse(bytes);
+}
+const expected = record || recordCurrent ? {} :
+  reviewedPolicy?.protected ?? JSON.parse(fs.readFileSync(receipt)).protected;
 const layoutReceipt = path.join(root, 'releases/v14.3/validation/merged-primary-layout.json');
 const captureLayout = process.argv.includes('--record-layout');
-const layouts = record || captureLayout ? {} : JSON.parse(fs.readFileSync(layoutReceipt));
-const hash = value => crypto.createHash('sha256').update(value).digest('hex');
+const layouts = record || captureLayout ? {} : reviewedPolicy?.layouts ?? JSON.parse(fs.readFileSync(layoutReceipt));
 const node = (name,i) => ({name,type:'socks5',server:'127.0.0.1',port:10000+i,udp:true});
 const fixtures = {
   static: {proxies:['A','B','C','D'].map(node)},

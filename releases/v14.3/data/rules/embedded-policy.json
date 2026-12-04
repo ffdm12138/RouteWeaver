@@ -2118,7 +2118,7 @@
     },
     {
       "file": "data/rule-sources.lock.json",
-      "sha256": "cd4f33e36b88aafe1e6eda4c56f63a202940aa84cd0901502b22941af4e46acb"
+      "sha256": "a186511e5b6205f5089bccc19869d78af851b1e4aad1e108c2cd533d48955f79"
     },
     {
       "file": "validation/inputs/v14.2-baseline/manifest.json",
