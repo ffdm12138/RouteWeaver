@@ -6,6 +6,8 @@
 
 全部离线静态测试（含 `test-domestic-resilience.cjs` 74,462 项、`static.cjs` 27 项、`macos-static.cjs` 11 项、`shadowrocket-lean.cjs` 6 项、`test-dual-fallback.cjs` 126 份输出与 512 节点检查、`test-openwrt.cjs`、`test-architecture.cjs` 160 项、`test-company-audit.cjs` 868 项、`test-dns-policy-order.cjs` 36 项、39 项 Python 单测）及 Mihomo v1.19.34 / FlClashCore 隔离回环回放均通过。[隔离回执](../releases/v14.3/validation/qq-media-proxy-doh-r1.json)
 
+已公开 Pre-release [v14.3.0-rc.33](https://github.com/ffdm12138/RouteWeaver/releases/tag/v14.3.0-rc.33) 与 [v14.3.0-ipv4-only-rc.24](https://github.com/ffdm12138/RouteWeaver/releases/tag/v14.3.0-ipv4-only-rc.24)，指向源码提交 `710b24be8c3d5d2e98df9cf3dfde9618bb63ef15`。源码 CI `47413957406` 与两条 Release CI（`47413975201`、`47414033502`，含 Ubuntu/Windows `bound-release`）均通过，全部 20 个公开附件匿名 HTTPS 下载与候选目录 SHA-256 逐一匹配；主版经 SubFusion 已在 AX3600 实机刷新并核验 `/dns/query` 与 `core.log`（纯 IPv4 变体未单独上机）。 [主版发布回执](releases/v14.3.0-rc.33.json) · [纯 IPv4 发布回执](releases/v14.3.0-ipv4-only-rc.24.json)
+
 ## 2026-12-03 · 前置主节点
 
 生成 rc.32 / IPv4 rc.23 的 16 个 Mihomo JS。Shadowrocket 导入文件的字节与前版一致。用 124 份输入核对有序 TCP/UDP 规则、DNS 策略和来源配置，另完成 67,390 项离线分流检查。

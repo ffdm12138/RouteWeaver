@@ -8,7 +8,7 @@
 
 ## 2026-12-05 · QQ 媒体直连补齐与海外代理纯 IP DoH
 
-针对实机观察到的 `multimedia.nt.qq.com.cn`、`gtimg.cn` 等媒体请求未进入直连保护与海外代理组经国内 DoH 回跳问题，在不改动策略组拓扑与未知 UDP 兜底保护的前提下，补齐 QQ/微信媒体域名与进程直连例外，并将海外代理组及 `漏网之鱼` DNS 迁至 `8.8.8.8` / `9.9.9.9` DoH（直连默认业务组保持 `dns.alidns.com` / `doh.pub`）。 [当前验收](docs/status/当前验收.md) · [验收记录](harness/build-log.md#2026-12-05--qq-媒体直连补齐与海外代理纯-ip-doh)
+针对实机观察到的 `multimedia.nt.qq.com.cn`、`gtimg.cn` 等媒体请求未进入直连保护与海外代理组经国内 DoH 回跳问题，在不改动策略组拓扑与未知 UDP 兜底保护的前提下，补齐 QQ/微信媒体域名与进程直连例外，并将海外代理组及 `漏网之鱼` DNS 迁至 `8.8.8.8` / `9.9.9.9` DoH（直连默认业务组保持 `dns.alidns.com` / `doh.pub`）。已推送 `main` 并公开 `v14.3.0-rc.33` / `v14.3.0-ipv4-only-rc.24`（双平台 Release CI 与 20 份附件匿名 SHA-256 复验通过，主版经 AX3600 实机 `/dns/query` 核验；其它客户端与 TUN/VPN 分开验收）。 [当前验收](docs/status/当前验收.md) · [发布记录](harness/build-log.md#2026-12-05--qq-媒体直连补齐与海外代理纯-ip-doh)
 
 ## 2026-12-03 · 前置主节点
 
