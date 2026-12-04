@@ -320,6 +320,7 @@ def verify_static():
         commands = [*suites['build'], ['node', 'tools/build-projectclash.cjs', '--check'], ['node', 'tools/test-projectclash.cjs'],
                     ['node', 'tools/test-native-fallback.cjs'], ['node', 'tools/test-tailscale-direct.cjs'],
                     ['node', 'tools/test-company-audit.cjs'], ['node', 'tools/test-dns-policy-order.cjs'],
+                     ['node', 'tools/test-current-fixture.cjs'],
                     *suites['regression'], *suites['platform']]
         release = read(snapshot / 'CURRENT_RELEASE.json')
         if release.get('dualFallback'):

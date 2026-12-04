@@ -13,24 +13,40 @@ function cidrRule(row) {
 // let the real core replay handle process identification.
 const usesProcess = rule => rule.startsWith('PROCESS-') || rule.includes('(PROCESS-NAME,');
 const modelCache = new WeakMap();
-function currentModel(model) {
-  const name = model.config?.['x-v14-generated']?.tailscalePublicProvider;
-  const tail = name ? model.sources.get(name) : undefined;
-  const cached = modelCache.get(model);
-  if (cached && cached.rules === model.rules && cached.rulesLen === model.rules.length
-      && cached.sources === model.sources && cached.tail === tail && cached.tailLen === tail?.length) {
-    return cached.prepared;
-  }
+
+function sameRows(current, saved) {
+  if (!current || !saved) return current === saved;
+  return current.length === saved.length && current.every((row, index) => row === saved[index]);
+}
+
+function prepareModel(model, name, tail) {
   const rules = model.rules.map(rule => usesProcess(rule)
     ? 'NOT,((MATCH)),' + sealed.split(rule).at(-1) : rule);
-  const sources = tail?.length ? new Map(model.sources).set(name, tail.map(cidrRule)) : model.sources;
-  const prepared = { ...model, rules, sources };
+  if (!tail?.length) return { ...model, rules };
+  const normalized = tail.map(cidrRule);
+  const sourceMap = model.sources;
+  const sources = {
+    has: key => sourceMap.has(key),
+    get: key => key === name ? normalized : sourceMap.get(key),
+  };
+  return { ...model, rules, sources };
+}
+
+function currentModel(model, useCache) {
+  const name = model.config?.['x-v14-generated']?.tailscalePublicProvider;
+  const tail = name ? model.sources.get(name) : undefined;
+  if (!useCache) return prepareModel(model, name, tail);
+  const cached = modelCache.get(model);
+  if (cached && cached.name === name && cached.sources === model.sources
+      && sameRows(model.rules, cached.rules) && sameRows(tail, cached.tail)) {
+    return cached.prepared;
+  }
+  const prepared = prepareModel(model, name, tail);
   modelCache.set(model, {
-    rules: model.rules,
-    rulesLen: model.rules.length,
+    name,
+    rules: model.rules.slice(),
     sources: model.sources,
-    tail,
-    tailLen: tail?.length,
+    tail: tail?.slice(),
     prepared,
   });
   return prepared;
@@ -40,6 +56,6 @@ module.exports = {
   ...sealed,
   cidrRule,
   matches: (rule, flow, model) => !usesProcess(rule) && sealed.matches(cidrRule(rule), flow, model),
-  route: (model, flow, options) => sealed.route(currentModel(model), flow, options),
-  routeSlow: (model, flow, options) => sealed.routeSlow(currentModel(model), flow, options),
+  route: (model, flow, options) => sealed.route(currentModel(model, true), flow, options),
+  routeSlow: (model, flow, options) => sealed.routeSlow(currentModel(model, false), flow, options),
 };

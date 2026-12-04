@@ -51,8 +51,8 @@
       "ipv4-only": "releases/v14.3-ipv4-only/src/openwrt/v14.3-openwrt-ipv4-only.js"
     },
     "releaseTags": {
-      "main": "v14.3.0-rc.34",
-      "ipv4-only": "v14.3.0-ipv4-only-rc.25"
+      "main": "v14.3.0-rc.35",
+      "ipv4-only": "v14.3.0-ipv4-only-rc.26"
     },
     "guide": "docs/guides/OpenWrt使用说明.md",
     "verification": "releases/v14.3/validation/qq-media-proxy-doh-r1.json",
@@ -97,7 +97,7 @@
   "macosReport": "docs/reports/v14.3/MacBook适配.md",
   "macos": "CURRENT_SOURCE_AND_ISOLATED_CHECKS_SEPARATE_DEVICE_NOT_RUN",
   "distribution": "public",
-  "releaseTag": "v14.3.0-rc.34",
+  "releaseTag": "v14.3.0-rc.35",
   "microsoftDefault": "高网速视频用",
   "personalRulesIncluded": false,
   "networkCompatibilityRevision": "ipv6-fallback-r2",
@@ -385,8 +385,8 @@
     "revision": "qq-media-proxy-doh-r1",
     "verification": "releases/v14.3/validation/qq-media-proxy-doh-r1.json",
     "releaseTags": {
-      "main": "v14.3.0-rc.34",
-      "ipv4-only": "v14.3.0-ipv4-only-rc.25"
+      "main": "v14.3.0-rc.35",
+      "ipv4-only": "v14.3.0-ipv4-only-rc.26"
     }
   }
 }
