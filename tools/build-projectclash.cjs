@@ -3,7 +3,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const { renameMain } = require('../releases/v14.3/tools/lib/compile-entries.cjs');
+const { renameMain, wechatProcesses } = require('../releases/v14.3/tools/lib/compile-entries.cjs');
 const { processRules } = require('../releases/v14.3/tools/lib/tailscale-policy.cjs');
 
 const root = path.resolve(__dirname, '..');
@@ -26,11 +26,11 @@ for (const [track, source] of Object.entries(sources)) {
   // can match on macOS and preserve the desktop exceptions there.
   const androidProcesses = JSON.stringify(processRules.android);
   const processField = '"processRules":' + androidProcesses;
-  const weChatField = 'const V14_WECHAT_PROCESSES = ["com.tencent.mm"];';
+  const weChatField = 'const V14_WECHAT_PROCESSES = ' + JSON.stringify(wechatProcesses.android) + ';';
   assert.equal(policy.split(processField).length, 2, 'Android process-rule anchor changed');
   assert.equal(policy.split(weChatField).length, 2, 'Android WeChat process anchor changed');
   policy = policy.replace(processField, '"processRules":' + JSON.stringify(processRules.macosFlClash))
-    .replace(weChatField, 'const V14_WECHAT_PROCESSES = ["WeChat"];');
+    .replace(weChatField, 'const V14_WECHAT_PROCESSES = ' + JSON.stringify(wechatProcesses.macosFlClash) + ';');
   const code = '// RouteWeaver for ProjectClash on iOS, iPadOS, macOS and tvOS.\n' + policy + '\n' + adapter;
   assert.ok(Buffer.byteLength(code) <= 131072, destination + ' exceeds 128 KiB');
   if (check) {

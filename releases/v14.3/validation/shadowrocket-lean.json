@@ -36,14 +36,14 @@
     "tcp": 232528,
     "udp": 232528,
     "businessDNS": 9129,
-    "criticalDomesticDNS": 6,
-    "coldRouting": 36,
+    "criticalDomesticDNS": 10,
+    "coldRouting": 60,
     "protectedFlows": 9
   },
   "sourceFiles": [
     {
       "file": "tests/shadowrocket-lean.cjs",
-      "sha256": "b4a4c06dfa501f76087e634555a1a1b38ec6a1b2b1e1f3c713e4a36eb83bfc2c"
+      "sha256": "7ec7bf796e16b609e502a8d0a03d53a4b886db729dd6a60c4f80b0d2a2d58d05"
     },
     {
       "file": "tests/domestic-contract.cjs",
@@ -59,15 +59,15 @@
     },
     {
       "file": "tools/build-shadowrocket-lean.cjs",
-      "sha256": "2decf5c2d971d25ce2b0079ec9ddb7ef757b9a82405dc69c4f1db796d32712be"
+      "sha256": "9bfb658d33a706ed0362f276a973ef3749298a0e136658bd24a046be06c540e3"
     },
     {
       "file": "metadata/shadowrocket-lean.json",
-      "sha256": "03a57c7464ed37d4aa822a0cc969a1e68a3119bbf05735de5ef53da72256da94"
+      "sha256": "52d757e899417719d3df642002404eb0bd627ab8ab05983ee77fcbdcd3da53e8"
     },
     {
       "file": "src/ios/v14.3-shadowrocket.conf",
-      "sha256": "296e85750cd6d294417d9d380e34823739b97e6024f10c2601e05b910f3371a8"
+      "sha256": "e8d8439034edc207a14e0dfd4762ec6d782cab47208f95b097b295ce5d7feb60"
     },
     {
       "file": "tools/lib/tailscale-policy.cjs",
@@ -79,19 +79,19 @@
     },
     {
       "file": "data/rules/wechat-media.json",
-      "sha256": "b041e63cc178060fd545a0bc8ef8952b7b85fcaf034b0defc32112e79edf0551"
+      "sha256": "d5eb5fbc1c8ba280f3b9a9e408032de79da9ff16d2e8bcf7b7aa4349a7d2ead8"
     },
     {
       "file": "data/rules/business-services.json",
-      "sha256": "3cf9d45f37ee0f1d4ee430e778acc9d3ed32c1a6b5288cc05b9b3612d12cf211"
+      "sha256": "bad0ceaaeeec8b8de044659e568e4cedb2ae799f8c9851fd3d6279ceb2f7c055"
     },
     {
       "file": "src/android/v14.3-android-flclash.js",
-      "sha256": "50a79b7a6e51d2ef66c8efbf75cf43a917bb9721c36d02ff25d6fae6f1f8fd12"
+      "sha256": "0f751ef5184e70f9a8fec74837eb00e314a96ac110f70c30dbddc19f69522911"
     },
     {
       "file": "data/rules/embedded-policy.json",
-      "sha256": "94fb8db4c7b8d26dcb9b70f4757de1c0927005483a5db7ae86cb6d085dbbe070"
+      "sha256": "f49fc9e63294aecfd8ea3fe67135b52a9f6a72d3830242a5dd11b2239daec5cd"
     },
     {
       "file": "validation/inputs/v14.2-baseline/manifest.json",

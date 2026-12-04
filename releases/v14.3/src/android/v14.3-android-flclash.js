@@ -17,8 +17,8 @@ function v14AddTailscaleRules(config, add) {
   return name;
 }
 
-const V14_WECHAT_DOMAINS = ["weixin.qq.com","wx.qq.com","wxs.qq.com","wxapp.tc.qq.com","vweixinf.tc.qq.com","vweixinthumb.tc.qq.com","wechat.com","weixin.com","servicewechat.com","weixinbridge.com","weixinsxy.com","wx.gtimg.com","qpic.cn","qlogo.cn"];
-const V14_WECHAT_PROCESSES = ["com.tencent.mm"];
+const V14_WECHAT_DOMAINS = ["weixin.qq.com","wx.qq.com","wxs.qq.com","tc.qq.com","wechat.com","weixin.com","servicewechat.com","weixinbridge.com","weixinsxy.com","wxamedia.com","gtimg.com","gtimg.cn","qq.com.cn","qpic.cn","qlogo.cn","photo.qq.com","daihuo.qq.com","dldir1.qq.com","dldir1v6.qq.com","down.qq.com","downv6.qq.com","cdnimg.3g.qq.com"];
+const V14_WECHAT_PROCESSES = ["com.tencent.mm","com.tencent.mobileqq","com.tencent.tim"];
 const V14_WECHAT_PATTERNS = V14_WECHAT_DOMAINS.map(domain => "+." + domain);
 
 function v14WeChatSnifferSkips(input, sniffer) {
@@ -67,8 +67,9 @@ nodeDns: [
 "https://223.6.6.6/dns-query#DIRECT",
 ],
 bootstrapDns: ["https://223.5.5.5/dns-query", "https://223.6.6.6/dns-query"],
-groupDnsUrls: ["https://dns.alidns.com/dns-query", "https://doh.pub/dns-query"],
-apiRealDns: ["https://dns.alidns.com/dns-query", "https://doh.pub/dns-query"],
+groupDnsUrls: ["https://8.8.8.8/dns-query", "https://9.9.9.9/dns-query"],
+directGroupDnsUrls: ["https://dns.alidns.com/dns-query", "https://doh.pub/dns-query"],
+apiRealDns: ["https://8.8.8.8/dns-query", "https://9.9.9.9/dns-query"],
 });
 const V14_BUILTINS = new Set(["DIRECT", "REJECT", "REJECT-DROP", "REJECT-NO-DROP", "PASS", "PASS-RULE", "COMPATIBLE", "GLOBAL"]);
 const V14_NOT_NODES = new Set(["direct", "reject", "reject-drop", "reject-no-drop", "pass", "pass-rule", "compatible", "dns", "rematch"]);
@@ -134,7 +135,10 @@ if (typeof s !== "string") return false;
 return /^[0-9a-fA-F:.%]+$/.test(s.replace(/^\[/, "").replace(/\]$/, "")) && s.includes(":");
 }
 function v14Transport(p) { return !V14_NOT_NODES.has(String(p.type || "").toLowerCase()); }
-function v14DnsFor(group) { return V14.groupDnsUrls.map(url => url + "#" + group); }
+function v14DnsFor(group, logical) {
+const urls = V14_SELECTOR_DEFAULTS[logical || group] === "DIRECT" ? V14.directGroupDnsUrls : V14.groupDnsUrls;
+return urls.map(url => url + "#" + group);
+}
 function v14Strings(xs, owner) {
 if (xs == null) return [];
 if (!Array.isArray(xs) || xs.some(x => typeof x !== "string")) v14Fail(owner + " 必须是字符串数组。");

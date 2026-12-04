@@ -70,7 +70,7 @@ for(const platform of ['desktop','android','clashmi']){
   before.dns['direct-nameserver']=directDns;
   before.dns['direct-nameserver-follow-policy']=true;
   if(platform==='desktop')before.tun['route-exclude-address']=eduBypass;
-  before.dns.nameserver=['https://dns.alidns.com/dns-query#漏网之鱼','https://doh.pub/dns-query#漏网之鱼'];
+  before.dns.nameserver=['https://8.8.8.8/dns-query#漏网之鱼','https://9.9.9.9/dns-query#漏网之鱼'];
   assert.deepEqual(after,before);
  });
  check(platform+':three-pass-idempotence-and-upgrade-from-full-V14.2',()=>{const now=f.generate(platform);assert.deepEqual(f.generate(platform,now),now);assert.deepEqual(f.generate(platform,f.generate(platform,now)),now);const previous=old.generate(platform==='desktop'?'desktop':'android');assert.deepEqual(f.generate(platform,previous),now);});

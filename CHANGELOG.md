@@ -1,3 +1,8 @@
+## v14.3.0-rc.33 / v14.3.0-ipv4-only-rc.24 · QQ 媒体直连补齐与海外代理纯 IP DoH
+
+- 将缺失的 QQ/微信媒体、下载与静态资源后缀（`qq.com.cn`、`gtimg.cn`、`gtimg.com`、`tc.qq.com`、`wxamedia.com`、`photo.qq.com`、`daihuo.qq.com`、`dldir1.qq.com`、`dldir1v6.qq.com`、`down.qq.com`、`downv6.qq.com`、`cdnimg.3g.qq.com`）与 QQ/TIM 进程兜底规则（`QQ.exe`、`TIM.exe`、`QQ`、`com.tencent.mobileqq`、`com.tencent.tim`；OpenWrt 保持关闭进程检测并自动剥离）并入四重直连保护（DIRECT 规则、关闭 Fake-IP、IPv4 阿里/DNSPod 直连 DoH 与嗅探可恢复），同时保留 `stun.*` / `turn.*` 通用守卫优先。
+- 将海外代理业务组、`api.openai.com` 实址查询与 `漏网之鱼` DNS 改用纯 IP 海外 DoH（`https://8.8.8.8/dns-query` 与 `https://9.9.9.9/dns-query`），避免国内机场节点拒绝域名型 DoH 或从海外节点回跳国内解析；`国内网站`、`Steam`、`Epic Games`、`苹果国际`、`哔哩国际` 仍保留国内 DoH（`dns.alidns.com` / `doh.pub`），确保在境内直连模式下正常解析。
+
 ## v14.3.0-rc.32 / v14.3.0-ipv4-only-rc.23 · 前置主节点
 
 在最前面的两张卡直接选择 AI 和视频的主节点。各自三档备用继续独立配置。主节点卡选择拒绝时允许健康备用接管，选择直连时按直连探测结果决定是否切到备用。业务组手选节点、直连或拒绝时固定执行该项。升级后只保存在客户端的旧主节点选择需重新选择。 [使用与迁移](docs/guides/故障转移.md)

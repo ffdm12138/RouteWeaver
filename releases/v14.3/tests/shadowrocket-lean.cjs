@@ -40,10 +40,14 @@ check('size-groups-fixed-sources-and-general-settings',()=>{
   assert.equal(pattern.test('Tokyo YouTube 01'),true);
   assert.equal(pattern.test('剩余流量 10GB'),false);
  }
- const {'always-real-ip': realIP,...general}=current.config.general;
+ const {'always-real-ip': realIP,'dns-server': dnsServer,'fallback-dns-server': fallbackDnsServer,...general}=current.config.general;
+ const {'dns-server': _dns,'fallback-dns-server': _fallback,...beforeGeneral}=before.config.general;
  assert.deepEqual(general,{
-  ...before.config.general,'direct-dns-server':'system','dns-direct-system':'true',
+  ...beforeGeneral,'direct-dns-server':'system','dns-direct-system':'true',
  });
+ const proxyFallbackDns='https://8.8.8.8/dns-query#proxy=%E6%BC%8F%E7%BD%91%E4%B9%8B%E9%B1%BC,https://9.9.9.9/dns-query#proxy=%E6%BC%8F%E7%BD%91%E4%B9%8B%E9%B1%BC';
+ assert.equal(dnsServer,proxyFallbackDns);
+ assert.equal(fallbackDnsServer,proxyFallbackDns);
  assert.deepEqual(realIP.split(','),require('../data/rules/wechat-media.json').concat(['edu.cn','ac.cn']).flatMap(domain=>[domain,'*.'+domain]));
  for(const url of sources.keys())assert.match(url,/\/[a-f0-9]{40}\//);
  assert.equal(current.rules.filter(r=>r.startsWith('RULE-SET,')).length,manifest.sources.reduce((n,s)=>n+s.uses.length,0));
@@ -68,7 +72,7 @@ check('Drive-dedicated-data-and-shared-Google-routing',()=>{
  }
 });
 check('critical-domestic-WeChat-selector-and-DNS-affinity',()=>{
- for(const host of ['baidu.com','szfile.weixin.qq.com','szextshort.weixin.qq.com','wxapp.tc.qq.com','qlogo.cn','mmbiz.qpic.cn']){
+ for(const host of ['baidu.com','szfile.weixin.qq.com','szextshort.weixin.qq.com','wxapp.tc.qq.com','qlogo.cn','mmbiz.qpic.cn','multimedia.nt.qq.com.cn','i.gtimg.cn','wxamedia.com','file.daihuo.qq.com']){
   const media=contract.mediaHost(host);
   assert.deepEqual(dns(current,host).groups,[media?'DIRECT':'国内网站'],host);report.metrics.criticalDomesticDNS++;
   for(const protocol of ['TCP','UDP'])for(const selection of ['DIRECT','高纯净度AI用','高网速视频用']){
@@ -85,10 +89,14 @@ check('critical-domestic-WeChat-selector-and-DNS-affinity',()=>{
    assert.equal(f.route(cold,{host,protocol,port:443},{selections:{'国内网站':'高纯净度AI用'}}).policy,'DIRECT',host);
   }
  }
- for(const flow of [{host:'stun.tsinghua.edu.cn',protocol:'UDP',port:443},{host:'turn.cas.ac.cn',protocol:'TCP',port:443},{host:'mirrors.tuna.tsinghua.edu.cn',protocol:'UDP',port:3478}]){
+ for(const flow of [{host:'stun.tsinghua.edu.cn',protocol:'UDP',port:443},{host:'turn.cas.ac.cn',protocol:'TCP',port:443},{host:'mirrors.tuna.tsinghua.edu.cn',protocol:'UDP',port:3478},{host:'stun.qq.com.cn',protocol:'UDP',port:443},{host:'stun.gtimg.cn',protocol:'UDP',port:443}]){
   assert.equal(f.route(current,flow).group,'漏网之鱼',flow.host);
  }
- for(const host of ['stun.tsinghua.edu.cn','turn.cas.ac.cn'])assert.deepEqual(dns(current,host).groups,['漏网之鱼'],host);
+ for(const host of ['stun.tsinghua.edu.cn','turn.cas.ac.cn','stun.qq.com.cn','stun.gtimg.cn'])assert.deepEqual(dns(current,host).groups,['漏网之鱼'],host);
+ const hostValue=host=>current.config.hosts.find(([k])=>k===host||k==='*.'+host)?.[1]||'';
+ assert.ok(hostValue('openai.com').includes('8.8.8.8')&&!hostValue('openai.com').includes('alidns.com'));
+ assert.ok(hostValue('google.com').includes('8.8.8.8')&&!hostValue('google.com').includes('doh.pub'));
+ assert.ok(hostValue('steampowered.com').includes('dns.alidns.com')&&hostValue('apple.com').includes('doh.pub'));
 });
 check('unknown-IP-STUN-company-priority-and-no-UDP-DIRECT-fallback',()=>{
  for(const flow of [{ip:'203.0.113.7',protocol:'UDP',port:443},{ip:'2001:db8::7',protocol:'UDP',port:443},{host:'relay.stun.audit.cn',protocol:'UDP',port:443},{host:'ordinary.audit.cn',protocol:'UDP',port:3478},{host:'unreviewed.protocol-audit.net',protocol:'UDP',port:49000}]){

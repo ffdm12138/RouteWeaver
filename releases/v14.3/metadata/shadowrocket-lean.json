@@ -5,8 +5,8 @@
   "domesticProtocolRevision": "domestic-protocol-r1",
   "status": "GENERATED_NATIVE_ACCEPTANCE_PENDING",
   "file": "src/ios/v14.3-shadowrocket.conf",
-  "sha256": "1aad9b3ef91d237fb29ab13d578aac69c01d311b30cbf883c35b8fdf4dcbb48b",
-  "bytes": 1807076,
+  "sha256": "e8d8439034edc207a14e0dfd4762ec6d782cab47208f95b097b295ce5d7feb60",
+  "bytes": 1770501,
   "tailscaleDerpSource": {
     "file": "data/rules/tailscale-derp-map.json",
     "url": "https://controlplane.tailscale.com/derpmap/default",
@@ -20,7 +20,7 @@
   },
   "rules": {
     "before": 116974,
-    "after": 5344,
+    "after": 5352,
     "removedDuplicateCNRows": 111400,
     "removedDominatedLiteralRows": [
       "DOMAIN-SUFFIX,firebase.google.com,谷歌服务",
@@ -678,7 +678,7 @@
   },
   "dns": {
     "beforeHostRows": 9130,
-    "afterHostRows": 10021,
+    "afterHostRows": 10091,
     "removedRedundantRows": 1039,
     "redundantRowCertificates": [
       {
@@ -5452,7 +5452,7 @@
   "inputs": [
     {
       "file": "tools/build-shadowrocket-lean.cjs",
-      "sha256": "fd18e23a20cdb89cafde82d330e220f7af7602dff8eafb0dae5d6eb604a17b30"
+      "sha256": "9bfb658d33a706ed0362f276a973ef3749298a0e136658bd24a046be06c540e3"
     },
     {
       "file": "tools/lib/tailscale-policy.cjs",
@@ -5464,7 +5464,7 @@
     },
     {
       "file": "data/rules/wechat-media.json",
-      "sha256": "b041e63cc178060fd545a0bc8ef8952b7b85fcaf034b0defc32112e79edf0551"
+      "sha256": "d5eb5fbc1c8ba280f3b9a9e408032de79da9ff16d2e8bcf7b7aa4349a7d2ead8"
     },
     {
       "file": "data/rules/business-services.json",
@@ -5472,7 +5472,7 @@
     },
     {
       "file": "src/android/v14.3-android-flclash.js",
-      "sha256": "bb0335fc414e2f3dd2888ccf65236a8c2d1184719f0c6b35b417505b36e4955c"
+      "sha256": "0f751ef5184e70f9a8fec74837eb00e314a96ac110f70c30dbddc19f69522911"
     },
     {
       "file": "data/rules/embedded-policy.json",

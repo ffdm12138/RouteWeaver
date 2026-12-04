@@ -51,11 +51,11 @@
       "ipv4-only": "releases/v14.3-ipv4-only/src/openwrt/v14.3-openwrt-ipv4-only.js"
     },
     "releaseTags": {
-      "main": "v14.3.0-rc.32",
-      "ipv4-only": "v14.3.0-ipv4-only-rc.23"
+      "main": "v14.3.0-rc.33",
+      "ipv4-only": "v14.3.0-ipv4-only-rc.24"
     },
     "guide": "docs/guides/OpenWrt使用说明.md",
-    "verification": "releases/v14.3/validation/merged-primary-controls-r1.json",
+    "verification": "releases/v14.3/validation/qq-media-proxy-doh-r1.json",
     "deviceAcceptance": "NOT_RUN"
   },
   "projectClash": {
@@ -97,7 +97,7 @@
   "macosReport": "docs/reports/v14.3/MacBook适配.md",
   "macos": "CURRENT_SOURCE_AND_ISOLATED_CHECKS_SEPARATE_DEVICE_NOT_RUN",
   "distribution": "public",
-  "releaseTag": "v14.3.0-rc.32",
+  "releaseTag": "v14.3.0-rc.33",
   "microsoftDefault": "高网速视频用",
   "personalRulesIncluded": false,
   "networkCompatibilityRevision": "ipv6-fallback-r2",
@@ -257,7 +257,7 @@
       "publicReleaseRemoteSHA256": "ALL_15_ANONYMOUS_DOWNLOADS_MATCH"
     }
   },
-  "currentRevision": "merged-primary-controls-r1",
+  "currentRevision": "qq-media-proxy-doh-r1",
   "directDohEdu": {
     "revision": "direct-doh-edu-r1",
     "directResolvers": [
@@ -382,11 +382,11 @@
   "publicReleaseCI": "https://github.com/ffdm12138/RouteWeaver/actions/runs/47120043102",
   "publicReleaseRemoteSHA256": "ALL_10_ANONYMOUS_DOWNLOADS_MATCH",
   "dualFallback": {
-    "revision": "merged-primary-controls-r1",
-    "verification": "releases/v14.3/validation/merged-primary-controls-r1.json",
+    "revision": "qq-media-proxy-doh-r1",
+    "verification": "releases/v14.3/validation/qq-media-proxy-doh-r1.json",
     "releaseTags": {
-      "main": "v14.3.0-rc.32",
-      "ipv4-only": "v14.3.0-ipv4-only-rc.23"
+      "main": "v14.3.0-rc.33",
+      "ipv4-only": "v14.3.0-ipv4-only-rc.24"
     }
   }
 }

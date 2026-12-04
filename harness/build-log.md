@@ -1,5 +1,11 @@
 # 执行记录
 
+## 2026-12-05 · QQ 媒体直连补齐与海外代理纯 IP DoH
+
+修改 `wechat-media.json`（扩展为 22 组 QQ/微信媒体、静态图床及文件传输后缀，保留 `stun.*`/`turn.*` 优先守卫）、`compile-entries.cjs` / `build-projectclash.cjs`（补充桌面与 Android 端 QQ/TIM 进程规则，OpenWrt 保持自动移除）、`preamble.js.in` / `v14DnsFor.js.in` / `main.js.in` / `build-shadowrocket-lean.cjs`（海外代理组与 `漏网之鱼` 切为 `https://8.8.8.8/dns-query`、`https://9.9.9.9/dns-query`；默认 `DIRECT` 业务组使用 `directGroupDnsUrls` 保留 `dns.alidns.com` / `doh.pub`；Shadowrocket 同步重写海外组 `[Host]` 与 `[General] dns-server`，主版文件收缩至 1,770,501 字节）。
+
+全部离线静态测试（含 `test-domestic-resilience.cjs` 74,462 项、`static.cjs` 27 项、`macos-static.cjs` 11 项、`shadowrocket-lean.cjs` 6 项、`test-dual-fallback.cjs` 126 份输出与 512 节点检查、`test-openwrt.cjs`、`test-architecture.cjs` 160 项、`test-company-audit.cjs` 868 项、`test-dns-policy-order.cjs` 36 项、39 项 Python 单测）及 Mihomo v1.19.34 / FlClashCore 隔离回环回放均通过。[隔离回执](../releases/v14.3/validation/qq-media-proxy-doh-r1.json)
+
 ## 2026-12-03 · 前置主节点
 
 生成 rc.32 / IPv4 rc.23 的 16 个 Mihomo JS。Shadowrocket 导入文件的字节与前版一致。用 124 份输入核对有序 TCP/UDP 规则、DNS 策略和来源配置，另完成 67,390 项离线分流检查。

@@ -1,1 +1,4 @@
-function v14DnsFor(group) { return V14.groupDnsUrls.map(url => url + "#" + group); }
+function v14DnsFor(group, logical) {
+  const urls = V14_SELECTOR_DEFAULTS[logical || group] === "DIRECT" ? V14.directGroupDnsUrls : V14.groupDnsUrls;
+  return urls.map(url => url + "#" + group);
+}

@@ -13,6 +13,8 @@ const release = read('CURRENT_RELEASE.json');
 const mediaDomains = read('releases/v14.3/data/rules/wechat-media.json');
 const eduDomains = ['edu.cn', 'ac.cn'];
 const directDnsUrls = ['https://223.5.5.5/dns-query#DIRECT', 'https://223.6.6.6/dns-query#DIRECT', 'https://doh.pub/dns-query#DIRECT'];
+const proxyDnsHosts = ['https://8.8.8.8/dns-query', 'https://9.9.9.9/dns-query'];
+const domesticGroupDnsHosts = ['https://dns.alidns.com/dns-query', 'https://doh.pub/dns-query'];
 const eduBypassIpv6 = ['2001:250::/32', '2001:da8::/32', '2001:cc0::/32'];
 const priorityGroups = ['高纯净度AI用', '高网速视频用', '公共基础服务', '谷歌服务', '微软生态',
   'Steam', '苹果国际', 'Google Drive', '哔哩国际', '国内网站'];
@@ -20,8 +22,10 @@ const remainingGroups = ['自动选择', '漏网之鱼', 'OpenAI 服务', 'Anthr
   'Epic Games', 'Telegram', 'TikTok', 'Twitter', 'Discord', 'OpenRouter', 'Perplexity', 'Hugging Face',
   'xAI', 'Netflix', 'Disney+', 'Spotify', 'Meta 服务'];
 const mediaProcessNames = {
-  windows: ['Weixin.exe', 'WeChat.exe'], clashVerge: ['Weixin.exe', 'WeChat.exe'],
-  android: ['com.tencent.mm'], macosFlClash: ['WeChat'],
+  windows: ['Weixin.exe', 'WeChat.exe', 'QQ.exe', 'TIM.exe'],
+  clashVerge: ['Weixin.exe', 'WeChat.exe', 'QQ.exe', 'TIM.exe'],
+  android: ['com.tencent.mm', 'com.tencent.mobileqq', 'com.tencent.tim'],
+  macosFlClash: ['WeChat', 'QQ'],
 };
 const review = read('releases/v14.3/data/rules/domestic-resilience.json');
 const newDomain = '19212021.xyz';
@@ -57,6 +61,8 @@ function remoteRows(url) {
 }
 const observed = ['api.amemv.com', 'v5.douyinvod.com', 'p3.douyinpic.com', 'v3.douyinstatic.com',
   'video.idouyinvod.com', 'szextshort.weixin.qq.com', 'wxapp.tc.qq.com', 'mmbiz.qpic.cn',
+  'multimedia.nt.qq.com.cn', 'i.gtimg.cn', 'images.qqshow.gtimg.com', 'file.daihuo.qq.com',
+  'qchannelvideo.photo.qq.com', 'wxamedia.com',
   'servicewechat.com', 'apd-pcdnwxlogin.teg.tencent-cloud.net',
   'lf-dy-sourcecdn-tos.bytegecko.com', ...review.exactHosts];
 const sourceProbes = review.sourceIds.flatMap(id => {
@@ -167,6 +173,15 @@ for (const entry of entries) {
     assert.equal(config['x-v14-generated'].wechatSniffRevision, 'wechat-media-sniff-r1');
     assert.deepEqual(config.sniffer.sniff.QUIC.ports, [80, 443, 8443, 8000]);
     assert.deepEqual(config.dns['direct-nameserver'], expectedDirect);
+    assert.deepEqual(config.dns.nameserver,
+      ipv4Mode ? proxyDnsHosts.map(u => u + '#漏网之鱼&' + ipv4Suffix.slice(1)) : proxyDnsHosts.map(u => u + '#漏网之鱼'));
+    assert.deepEqual(config.dns['nameserver-policy']['+.google.com'],
+      ipv4Mode ? proxyDnsHosts.map(u => u + '#谷歌服务&' + ipv4Suffix.slice(1)) : proxyDnsHosts.map(u => u + '#谷歌服务'));
+    assert.deepEqual(config.dns['nameserver-policy']['+.steampowered.com'],
+      ipv4Mode ? domesticGroupDnsHosts.map(u => u + '#Steam&' + ipv4Suffix.slice(1)) : domesticGroupDnsHosts.map(u => u + '#Steam'));
+    assert.deepEqual(config.dns['nameserver-policy']['rule-set:v14-domestic-protocol-seeds'],
+      ipv4Mode ? domesticGroupDnsHosts.map(u => u + '#国内网站&' + ipv4Suffix.slice(1)) : domesticGroupDnsHosts.map(u => u + '#国内网站'));
+    if (!ipv4Mode) assert.deepEqual(config.dns['nameserver-policy']['api.openai.com'], proxyDnsHosts.map(u => u + '#OpenAI 服务'));
     assert.equal(config.dns['direct-nameserver-follow-policy'], true);
     const desktop = ['windows', 'macosFlClash', 'clashVerge'].includes(entry.client);
     if (desktop && !ipv4Mode) assert.deepEqual(config.tun['route-exclude-address'], eduBypassIpv6);
@@ -248,7 +263,7 @@ for (const entry of entries) {
       {ip: '203.0.113.17', protocol: 'UDP', port: 443}, {ip: '2001:db8::17', protocol: 'UDP', port: 443}])
       check(label + ':guard:' + JSON.stringify(flow), () => assert.equal(f.route(model, flow).group,
         entry.mode === 'ipv4-only' && flow.ip?.includes(':') ? 'REJECT' : '漏网之鱼'));
-    for (const host of ['stun.amemv.com', 'stun.qpic.cn', 'stun.tsinghua.edu.cn', 'turn.cas.ac.cn', 'stun.' + newDomain])
+    for (const host of ['stun.amemv.com', 'stun.qpic.cn', 'stun.qq.com.cn', 'stun.gtimg.cn', 'stun.tsinghua.edu.cn', 'turn.cas.ac.cn', 'stun.' + newDomain])
       check(label + ':stun-dns:' + host, () => assert.deepEqual(dnsPolicyFor(host).groups, ['漏网之鱼']));
   }
 }

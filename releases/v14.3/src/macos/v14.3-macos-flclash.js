@@ -17,8 +17,8 @@ function v14AddTailscaleRules(config, add) {
   return name;
 }
 
-const V14_WECHAT_DOMAINS = ["weixin.qq.com","wx.qq.com","wxs.qq.com","wxapp.tc.qq.com","vweixinf.tc.qq.com","vweixinthumb.tc.qq.com","wechat.com","weixin.com","servicewechat.com","weixinbridge.com","weixinsxy.com","wx.gtimg.com","qpic.cn","qlogo.cn"];
-const V14_WECHAT_PROCESSES = ["WeChat"];
+const V14_WECHAT_DOMAINS = ["weixin.qq.com","wx.qq.com","wxs.qq.com","tc.qq.com","wechat.com","weixin.com","servicewechat.com","weixinbridge.com","weixinsxy.com","wxamedia.com","gtimg.com","gtimg.cn","qq.com.cn","qpic.cn","qlogo.cn","photo.qq.com","daihuo.qq.com","dldir1.qq.com","dldir1v6.qq.com","down.qq.com","downv6.qq.com","cdnimg.3g.qq.com"];
+const V14_WECHAT_PROCESSES = ["WeChat","QQ"];
 const V14_WECHAT_PATTERNS = V14_WECHAT_DOMAINS.map(domain => "+." + domain);
 
 function v14WeChatSnifferSkips(input, sniffer) {
@@ -67,8 +67,9 @@ nodeDns: [
 "https://223.6.6.6/dns-query#DIRECT",
 ],
 bootstrapDns: ["https://223.5.5.5/dns-query", "https://223.6.6.6/dns-query"],
-groupDnsUrls: ["https://dns.alidns.com/dns-query", "https://doh.pub/dns-query"],
-apiRealDns: ["https://dns.alidns.com/dns-query", "https://doh.pub/dns-query"],
+groupDnsUrls: ["https://8.8.8.8/dns-query", "https://9.9.9.9/dns-query"],
+directGroupDnsUrls: ["https://dns.alidns.com/dns-query", "https://doh.pub/dns-query"],
+apiRealDns: ["https://8.8.8.8/dns-query", "https://9.9.9.9/dns-query"],
 });
 const V14_BUILTINS = new Set(["DIRECT", "REJECT", "REJECT-DROP", "REJECT-NO-DROP", "PASS", "PASS-RULE", "COMPATIBLE", "GLOBAL"]);
 const V14_NOT_NODES = new Set(["direct", "reject", "reject-drop", "reject-no-drop", "pass", "pass-rule", "compatible", "dns", "rematch"]);
@@ -132,7 +133,10 @@ if (typeof s !== "string") return false;
 return /^[0-9a-fA-F:.%]+$/.test(s.replace(/^\[/, "").replace(/\]$/, "")) && s.includes(":");
 }
 function v14Transport(p) { return !V14_NOT_NODES.has(String(p.type || "").toLowerCase()); }
-function v14DnsFor(group) { return V14.groupDnsUrls.map(url => url + "#" + group); }
+function v14DnsFor(group, logical) {
+const urls = V14_SELECTOR_DEFAULTS[logical || group] === "DIRECT" ? V14.directGroupDnsUrls : V14.groupDnsUrls;
+return urls.map(url => url + "#" + group);
+}
 function v14Strings(xs, owner) {
 if (xs == null) return [];
 if (!Array.isArray(xs) || xs.some(x => typeof x !== "string")) v14Fail(owner + " 必须是字符串数组。");
@@ -817,33 +821,33 @@ dnsPolicy["+." + V14_TAILSCALE.publicDomain] = V14.directDns.slice();
 dnsPolicy["+." + V14_TAILSCALE.tailnetDomain] = ["system"];
 for (const d of V14.privateNames) dnsPolicy["+." + d] = ["system"];
 for (const d of V14.manualDirect) dnsPolicy["+." + d] = V14.directDns.slice();
-for (const d of V14.manualProxy) dnsPolicy["+." + d] = v14DnsFor(groupName("高纯净度AI用"));
+for (const d of V14.manualProxy) dnsPolicy["+." + d] = v14DnsFor(groupName("高纯净度AI用"), "高纯净度AI用");
 for (const host of V14.domesticStunDns)
 if (!V14_SERVICES.some(s => s.seeds.some(d => host === d || host.endsWith("."+d))))
-dnsPolicy[host] = v14DnsFor(groupName("漏网之鱼"));
-for (const suffix of V14_UNIDENTIFIED_VOICE_SUFFIXES) dnsPolicy["." + suffix] = v14DnsFor(groupName("公共基础服务"));
-for (const d of V14_GOOGLE_PLAY_DELIVERY_SEEDS) dnsPolicy["+." + d] = v14DnsFor(groupName("谷歌服务"));
+dnsPolicy[host] = v14DnsFor(groupName("漏网之鱼"), "漏网之鱼");
+for (const suffix of V14_UNIDENTIFIED_VOICE_SUFFIXES) dnsPolicy["." + suffix] = v14DnsFor(groupName("公共基础服务"), "公共基础服务");
+for (const d of V14_GOOGLE_PLAY_DELIVERY_SEEDS) dnsPolicy["+." + d] = v14DnsFor(groupName("谷歌服务"), "谷歌服务");
 for (const service of [V14_SHARED_INFRA].concat(V14_SERVICES)) {
-const servers = v14DnsFor(groupName(service.name));
+const servers = v14DnsFor(groupName(service.name), service.name);
 for (const d of service.exact || []) dnsPolicy[d] = servers;
 for (const d of service.seeds) if (service.name !== V14_SHARED_INFRA.name || d !== "webpubsub.azure.com")
 if (dnsPolicy["+." + d] === undefined) dnsPolicy["+." + d] = servers;
 }
 dnsPolicy["api.openai.com"] = V14.apiRealDns.map(url => url + "#" + groupName("OpenAI 服务"));
-dnsPolicy["rule-set:" + cdnGuardName] = v14DnsFor(groupName("公共基础服务"));
+dnsPolicy["rule-set:" + cdnGuardName] = v14DnsFor(groupName("公共基础服务"), "公共基础服务");
 for (const logical of ["OpenAI 服务", "Anthropic 服务", "公共基础服务", "谷歌服务", "微软生态"])
-dnsPolicy["rule-set:" + coreNames.get(logical)] = v14DnsFor(groupName(logical));
+dnsPolicy["rule-set:" + coreNames.get(logical)] = v14DnsFor(groupName(logical), logical);
 for (const service of V14_SERVICES)
 for (const tag of service.sets) {
-if (V14_REVIEWED_DOMAINS[tag]) dnsPolicy["rule-set:" + embeddedDomainSet(tag)] = v14DnsFor(groupName(service.name));
-dnsPolicy["rule-set:" + ruleSet("domain", tag)] = v14DnsFor(groupName(service.name));
+if (V14_REVIEWED_DOMAINS[tag]) dnsPolicy["rule-set:" + embeddedDomainSet(tag)] = v14DnsFor(groupName(service.name), service.name);
+dnsPolicy["rule-set:" + ruleSet("domain", tag)] = v14DnsFor(groupName(service.name), service.name);
 }
 let stunDNSSet = "v14-generic-stun-domain-guard", stunDNSIndex = 1;
 while (config["rule-providers"][stunDNSSet]) stunDNSSet = "v14-generic-stun-domain-guard-" + (++stunDNSIndex);
 config["rule-providers"][stunDNSSet] = {type:"inline", behavior:"classical", payload:V14.stunHostPatterns.map(d=>"DOMAIN-WILDCARD,"+d)};
-dnsPolicy["rule-set:" + stunDNSSet] = v14DnsFor(groupName("漏网之鱼"));
-dnsPolicy["rule-set:" + embeddedDomainSet("private")] = v14DnsFor(groupName("漏网之鱼"));
-dnsPolicy["rule-set:" + embeddedDomainSet("category-doh")] = v14DnsFor(groupName("漏网之鱼"));
+dnsPolicy["rule-set:" + stunDNSSet] = v14DnsFor(groupName("漏网之鱼"), "漏网之鱼");
+dnsPolicy["rule-set:" + embeddedDomainSet("private")] = v14DnsFor(groupName("漏网之鱼"), "漏网之鱼");
+dnsPolicy["rule-set:" + embeddedDomainSet("category-doh")] = v14DnsFor(groupName("漏网之鱼"), "漏网之鱼");
 const wechatDns = v14IPv4LocalResolver(V14.directDns);
 for (const pattern of V14_WECHAT_PATTERNS)
 if (!Object.prototype.hasOwnProperty.call(dnsPolicy, pattern)) dnsPolicy[pattern] = wechatDns;
@@ -853,10 +857,10 @@ if (!Object.prototype.hasOwnProperty.call(dnsPolicy, "+." + d)) dnsPolicy["+." +
 let domesticSeedsSet = "v14-domestic-protocol-seeds", domesticSetIndex = 1;
 while (config["rule-providers"][domesticSeedsSet]) domesticSeedsSet = "v14-domestic-protocol-seeds-" + (++domesticSetIndex);
 config["rule-providers"][domesticSeedsSet] = {type:"inline", behavior:"classical", payload:V14_DOMESTIC_SEEDS.concat(["cn"]).map(d=>"DOMAIN-SUFFIX,"+d)};
-dnsPolicy["rule-set:" + domesticSeedsSet] = v14DnsFor(domesticPolicy);
+dnsPolicy["rule-set:" + domesticSeedsSet] = v14DnsFor(domesticPolicy, "国内网站");
 for (const tag of V14_DOMESTIC_SETS.concat(["cn"])) {
-if (V14_REVIEWED_DOMAINS[tag]) dnsPolicy["rule-set:" + embeddedDomainSet(tag)] = v14DnsFor(domesticPolicy);
-dnsPolicy["rule-set:" + ruleSet("domain", tag)] = v14DnsFor(domesticPolicy);
+if (V14_REVIEWED_DOMAINS[tag]) dnsPolicy["rule-set:" + embeddedDomainSet(tag)] = v14DnsFor(domesticPolicy, "国内网站");
+dnsPolicy["rule-set:" + ruleSet("domain", tag)] = v14DnsFor(domesticPolicy, "国内网站");
 }
 const oldDns = v14Object(config.dns) ? config.dns : {};
 config.dns = Object.assign({}, oldDns, {
@@ -865,7 +869,7 @@ enable: true, ipv6: true, "enhanced-mode": "fake-ip", "fake-ip-range": "198.18.0
 "fake-ip-filter": V14.privateNames.concat(V14_TAILSCALE.tailnetDomain, V14.eduDomains).map(d => "+." + d).concat(["api.openai.com"], V14_WECHAT_PATTERNS), "use-hosts": true,
 "use-system-hosts": true, "respect-rules": false, "prefer-h3": false,
 "default-nameserver": V14.bootstrapDns.slice(), "proxy-server-nameserver": V14.nodeDns.slice(),
-nameserver: v14DnsFor(groupName("漏网之鱼")), fallback: [], "nameserver-policy": dnsPolicy,
+nameserver: v14DnsFor(groupName("漏网之鱼"), "漏网之鱼"), fallback: [], "nameserver-policy": dnsPolicy,
 "direct-nameserver": V14.directDns.slice(), "direct-nameserver-follow-policy": true,
 });
 delete config.dns["fallback-filter"];

@@ -318,7 +318,7 @@
     },
     {
       "file": "tools/lib/compile-entries.cjs",
-      "sha256": "4d5f5e212501cf011aaacbc1d7e27ffd7c0158262d802fcc7ffa5b3b97b4b59e"
+      "sha256": "2a56c46ea14df6385b7a517e21f00c906749706896f9ecac7c28547d395f9d17"
     },
     {
       "file": "tools/lib/render-runtime.cjs",
@@ -330,7 +330,7 @@
     },
     {
       "file": "data/rules/business-services.json",
-      "sha256": "3cf9d45f37ee0f1d4ee430e778acc9d3ed32c1a6b5288cc05b9b3612d12cf211"
+      "sha256": "bad0ceaaeeec8b8de044659e568e4cedb2ae799f8c9851fd3d6279ceb2f7c055"
     },
     {
       "file": "data/rules/domestic-direct.json",
@@ -366,11 +366,15 @@
     },
     {
       "file": "runtime/shared/v14NativeFallback.js.in",
-      "sha256": "6d07363971200b69e27a94b8ada178ccbb5a58dc50693e6123a28dfb4e39d037"
+      "sha256": "e5a717f8ebd445a55680266a1df7e52bed6ad3aa94a488552533ad396f432055"
+    },
+    {
+      "file": "runtime/shared/v14ServiceTables.js.in",
+      "sha256": "047e2114f2a2efe4c2c7bc5d71a8c79739ae63947ded3785801e5af87c302e8e"
     },
     {
       "file": "runtime/shared/v14Tailscale.js.in",
-      "sha256": "84c584f3653e113880664d69d571c4a1e4d09ebc18d34c3491301955b892404e"
+      "sha256": "b8db134bf3f68aae546b5b83bec41fd3c3d87eca0773ca1fb24e6b0b5b64819f"
     },
     {
       "file": "tools/lib/tailscale-policy.cjs",
@@ -382,7 +386,7 @@
     },
     {
       "file": "data/rules/wechat-media.json",
-      "sha256": "b041e63cc178060fd545a0bc8ef8952b7b85fcaf034b0defc32112e79edf0551"
+      "sha256": "d5eb5fbc1c8ba280f3b9a9e408032de79da9ff16d2e8bcf7b7aa4349a7d2ead8"
     },
     {
       "file": "runtime/shared/v14WeChat.js.in",
@@ -394,7 +398,7 @@
     },
     {
       "file": "runtime/platforms/desktop/preamble.js.in",
-      "sha256": "d9f1bd90943d4b5518181d018d5b198977cbcf34660f4d62e8b65b8b569a5510"
+      "sha256": "ed8ffb3f1d637fb7320af5225904b29c06c6a748c7bc252a7653d48c85863369"
     },
     {
       "file": "runtime/shared/v14Fail.js.in",
@@ -426,7 +430,7 @@
     },
     {
       "file": "runtime/shared/v14DnsFor.js.in",
-      "sha256": "2d3cd45c016403aeffd45e66a1d7dcf3fbcc4a20844f66ba71b901141aa9eea9"
+      "sha256": "3a6af9111e07c4e27d24f26213dfe2d9880f3c3f0aad564f4876297300f01f06"
     },
     {
       "file": "runtime/shared/v14Strings.js.in",
@@ -482,7 +486,7 @@
     },
     {
       "file": "runtime/shared/main.js.in",
-      "sha256": "91ae57835c6ffeacc16235d0df2a072019c636e32d704045123207dfc8667def"
+      "sha256": "20ba29a7dd74e223bddd841a8dc2c3be0dde3722c778147aa7617488a89d63f4"
     },
     {
       "file": "runtime/platforms/android/layout.json",
@@ -490,7 +494,7 @@
     },
     {
       "file": "runtime/platforms/android/preamble.js.in",
-      "sha256": "7b1fc1677929f31ba3ad062f780c37faccce28060a68d1fc0ffa24a05ec387b0"
+      "sha256": "4e760ce7762dd32be4c9bf2ac6176a6cb17ea5f3eedb5eeef26aa665826e9357"
     },
     {
       "file": "runtime/platforms/android/v14RuleRegistry.js.in",
@@ -498,7 +502,7 @@
     },
     {
       "file": "runtime/platforms/android/main.js.in",
-      "sha256": "9e857b4b50ee85620d7f7696293ddff6306b9ed77a04b74cce590b472a5a700f"
+      "sha256": "5f43df464d4b4bd64086a6e2fc9950f89150ad7fe70cda45ac367e723a6d3f0f"
     },
     {
       "file": "tools/validate-azure-async.cjs",
@@ -526,31 +530,31 @@
     },
     {
       "file": "src/windows/v14.3-windows-flclash.js",
-      "sha256": "3c443df6baca1ff744563ab7731795122abbbb17556250b5aa66cd3368e9d3e7"
+      "sha256": "6d75930b61f84949437abeaaca484bdd2209859183996e9ed9a31cfaabd3fc1e"
     },
     {
       "file": "src/android/v14.3-android-flclash.js",
-      "sha256": "50a79b7a6e51d2ef66c8efbf75cf43a917bb9721c36d02ff25d6fae6f1f8fd12"
+      "sha256": "0f751ef5184e70f9a8fec74837eb00e314a96ac110f70c30dbddc19f69522911"
     },
     {
       "file": "src/ios/v14.3-clashmi-domestic-protocol-r1.js",
-      "sha256": "f71afc8494a6eda40a14dc96d8323a1166a4d0ee676bbd14494429854f264a59"
+      "sha256": "30e279ee589ce95fb136fb9ad7fc54f193fe14e13dc8dd9dffe36ec5886a1fbb"
     },
     {
       "file": "src/macos/v14.3-macos-flclash.js",
-      "sha256": "deb25a60c4f6f58d00fba9240d14d9127fd96cb794debea461c4e6295e6b1bc9"
+      "sha256": "a0fc376fc998b0d97bf93b7ab47941c0071e5c480572131a98cd9717f1677448"
     },
     {
       "file": "src/macos/v14.3-macos-clashmi.js",
-      "sha256": "bb551fb9fd24f0bd5f2aa90f6fc18dad39519a5e8811366fec6cb2ec319e77cc"
+      "sha256": "ccc3507b3e695bf298b882b51d50c4dc176f543462b0045b9bf08b5556d88c58"
     },
     {
       "file": "src/clash-verge/v14.3-clash-verge.js",
-      "sha256": "a0a5c07a96ee1b10051adc544c5612826a7eb4bd8dd1722841d22ebdaf74b517"
+      "sha256": "7ff50cad8381d43658bf35723b63a5c7b24750ce53a19dbfac714e3db33685bb"
     },
     {
       "file": "src/ios/v14.3-shadowrocket.conf",
-      "sha256": "296e85750cd6d294417d9d380e34823739b97e6024f10c2601e05b910f3371a8"
+      "sha256": "e8d8439034edc207a14e0dfd4762ec6d782cab47208f95b097b295ce5d7feb60"
     },
     {
       "file": "tests/network-compat.cjs",

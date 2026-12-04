@@ -90,19 +90,29 @@ const rules=uncompressedRules.filter(row=>{
 });
 assert.equal(rules.at(-1),'FINAL,漏网之鱼');
 
-const hosts=new Map(section('Host').map(row=>{const at=row.indexOf('=');return [row.slice(0,at).trim(),row.slice(at+1).trim()];}));
-const defaultDNS=before.config.general['dns-server'];
+const proxyFallbackDns=data.settings.groupDnsUrls.map(u=>u+'#proxy='+encodeURIComponent('漏网之鱼')).join(',');
+const defaultDNS=proxyFallbackDns;
 const directValue='server:'+data.settings.directDns.map(u=>u.split('#')[0]).join(',');
-const valueFor=group=>group==='DIRECT'?directValue:'server:'+data.settings.groupDnsUrls.map(u=>u+'#proxy='+encodeURIComponent(group)).join(',');
-const stunDNS='server:https://dns.alidns.com/dns-query#proxy='+encodeURIComponent('漏网之鱼');
+const valueFor=group=>{
+ if(group==='DIRECT')return directValue;
+ const urls=data.selectorDefaults[group]==='DIRECT'?data.settings.directGroupDnsUrls:data.settings.groupDnsUrls;
+ return 'server:'+urls.map(u=>u+'#proxy='+encodeURIComponent(group)).join(',');
+};
+const rewriteHostValue=value=>{
+ if(!value.startsWith('server:'))return value;
+ const proxyMatch=value.match(/#proxy=([^,&]+)/);
+ return valueFor(proxyMatch?decodeURIComponent(proxyMatch[1]):'DIRECT');
+};
+const hosts=new Map(section('Host').map(row=>{const at=row.indexOf('=');return [row.slice(0,at).trim(),rewriteHostValue(row.slice(at+1).trim())];}));
+const stunDNS='server:'+data.settings.groupDnsUrls[0]+'#proxy='+encodeURIComponent('漏网之鱼');
 const put=(key,value)=>{if(!hosts.has(key))hosts.set(key,value);};
 for(const domain of [tailscale.publicDomain,'*.'+tailscale.publicDomain])hosts.set(domain,valueFor('DIRECT'));
 for(const domain of [tailscale.tailnetDomain,'*.'+tailscale.tailnetDomain])hosts.set(domain,'server:system');
 // Preserve local/private and resolver-name policies before the new .cn DNS declaration.
 for(const rows of [policy.embedded.private.payloadText.split('\n'),policy.embedded['category-doh'].payloadText.split('\n')])for(const row of rows){
  const [kind,host]=split(row);if(!['DOMAIN','DOMAIN-SUFFIX'].includes(kind))continue;
- put(host,'server:'+beforeDNS(host).servers.join(','));
- if(kind==='DOMAIN-SUFFIX')put('*.'+host,'server:'+beforeDNS('dns-scope-probe.'+host).servers.join(','));
+ put(host,rewriteHostValue('server:'+beforeDNS(host).servers.join(',')));
+ if(kind==='DOMAIN-SUFFIX')put('*.'+host,rewriteHostValue('server:'+beforeDNS('dns-scope-probe.'+host).servers.join(',')));
 }
 for(const host of data.stunNames)put(host,valueFor('漏网之鱼'));
 for(const a of companySupplement.additions){const [kind,host]=split(a.row);put(host,valueFor(a.group));if(kind==='DOMAIN-SUFFIX')put('*.'+host,valueFor(a.group));}
@@ -144,6 +154,8 @@ for(const [key,value]of hosts){
 const header=['# RouteWeaver v14.3 Shadowrocket',
  '# 保留订阅，选择「配置」路由和公共组节点。'];
 const general=section('General').map(row=>row
+ .replace(/^dns-server = .+$/, 'dns-server = '+proxyFallbackDns)
+ .replace(/^fallback-dns-server = .+$/, 'fallback-dns-server = '+proxyFallbackDns)
  .replace(/^direct-dns-server = .+$/, 'direct-dns-server = system')
  .replace(/^dns-direct-system = false$/, 'dns-direct-system = true'))
  .concat('always-real-ip = '+wechatPatterns.concat(eduPatterns).join(','));

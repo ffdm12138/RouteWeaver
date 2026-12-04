@@ -20,6 +20,10 @@ for(const [platform,file]of Object.entries(manifest.entries)){
    assert.equal(c.ipv6,true);assert.equal(c.dns.ipv6,mode!=='ipv4-local');assert.deepEqual(generate(c),c);
    assert.equal(c.dns['direct-nameserver'].length,3);assert.equal(c.dns['direct-nameserver-follow-policy'],true);
    for(const u of c.dns['direct-nameserver'])assert.ok(!u.startsWith('system'));
+   for(const u of c.dns.nameserver)assert.ok(/^https:\/\/(?:8\.8\.8\.8|9\.9\.9\.9)\/dns-query#漏网之鱼(?:&|$)/.test(u),u);
+   assert.ok(c.dns['nameserver-policy']['+.google.com'].every(u=>/^https:\/\/(?:8\.8\.8\.8|9\.9\.9\.9)\/dns-query#谷歌服务(?:&|$)/.test(u)));
+   assert.ok(c.dns['nameserver-policy']['+.steampowered.com'].every(u=>/^https:\/\/(?:dns\.alidns\.com|doh\.pub)\/dns-query#Steam(?:&|$)/.test(u)));
+   assert.ok(c.dns['fake-ip-filter'].includes('+.qq.com.cn')&&c.dns['fake-ip-filter'].includes('+.gtimg.cn'));
    assert.ok(c.dns['fake-ip-filter'].includes('+.edu.cn')&&c.dns['fake-ip-filter'].includes('+.ac.cn'));
    const policyKeys=Object.keys(c.dns['nameserver-policy']);
    const stunIdx=policyKeys.findIndex(k=>k.startsWith('rule-set:v14-generic-stun-domain-guard'));

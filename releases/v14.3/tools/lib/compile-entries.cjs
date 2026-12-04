@@ -4,12 +4,12 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const {render}=require('./render-runtime.cjs');
 const {loadTailscalePolicy,processRules}=require('./tailscale-policy.cjs');
-const windowsWeChatProcesses = ['Weixin.exe', 'WeChat.exe'];
+const windowsWeChatProcesses = ['Weixin.exe', 'WeChat.exe', 'QQ.exe', 'TIM.exe'];
 const wechatProcesses = {
  windows: windowsWeChatProcesses,
  clashVerge: windowsWeChatProcesses,
- macosFlClash: ['WeChat'],
- android: ['com.tencent.mm'],
+ macosFlClash: ['WeChat', 'QQ'],
+ android: ['com.tencent.mm', 'com.tencent.mobileqq', 'com.tencent.tim'],
 };
 function replaceOnce(code,needle,value){assert.equal(code.split(needle).length,2,'Client adapter anchor: '+needle);return code.replace(needle,value);}
 function omitExplicitTunRouteAddress(code) {
@@ -121,4 +121,4 @@ function compile(root){
  });
  return {policy,vps,tailscale,entries,inputs:[...new Set(inputs)]};
 }
-module.exports={compile,networkModes,renameMain,omitExplicitTunRouteAddress};
+module.exports={compile,networkModes,renameMain,omitExplicitTunRouteAddress,wechatProcesses};

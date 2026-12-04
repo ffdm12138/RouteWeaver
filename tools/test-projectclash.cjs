@@ -79,6 +79,7 @@ for (const [track, file] of Object.entries(release.projectClash.entries)) {
       assert.deepEqual(nonProcessRules(config), nonProcessRules(current));
       assert.ok(config.rules.includes('PROCESS-NAME,tailscaled,DIRECT'));
       assert.ok(config.rules.some(rule => rule.includes('(PROCESS-NAME,WeChat)')));
+      assert.ok(config.rules.some(rule => rule.includes('(PROCESS-NAME,QQ)')));
       assert.deepEqual(config['proxy-groups'], current['proxy-groups']);
       const front = config['proxy-groups'].slice(0, 5).map(group => group.name);
       if (fixture['proxy-providers']) {

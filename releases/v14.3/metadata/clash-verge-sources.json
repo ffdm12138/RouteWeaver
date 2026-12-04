@@ -28,7 +28,7 @@
     },
     {
       "file": "tools/lib/compile-entries.cjs",
-      "sha256": "47fcc97f2c39538c3d593ef49ad3b3043ddd0c4811d0cf3e4d88b5ff5fdb1e6d"
+      "sha256": "2a56c46ea14df6385b7a517e21f00c906749706896f9ecac7c28547d395f9d17"
     },
     {
       "file": "tools/lib/render-runtime.cjs",
@@ -96,7 +96,7 @@
     },
     {
       "file": "data/rules/wechat-media.json",
-      "sha256": "b041e63cc178060fd545a0bc8ef8952b7b85fcaf034b0defc32112e79edf0551"
+      "sha256": "d5eb5fbc1c8ba280f3b9a9e408032de79da9ff16d2e8bcf7b7aa4349a7d2ead8"
     },
     {
       "file": "runtime/shared/v14WeChat.js.in",
@@ -108,7 +108,7 @@
     },
     {
       "file": "runtime/platforms/desktop/preamble.js.in",
-      "sha256": "d7f50ebcd8bfd98a548a148a0aa54645886f42ee1ee293fdb4de0cc134eff1f8"
+      "sha256": "ed8ffb3f1d637fb7320af5225904b29c06c6a748c7bc252a7653d48c85863369"
     },
     {
       "file": "runtime/shared/v14Fail.js.in",
@@ -140,7 +140,7 @@
     },
     {
       "file": "runtime/shared/v14DnsFor.js.in",
-      "sha256": "2d3cd45c016403aeffd45e66a1d7dcf3fbcc4a20844f66ba71b901141aa9eea9"
+      "sha256": "3a6af9111e07c4e27d24f26213dfe2d9880f3c3f0aad564f4876297300f01f06"
     },
     {
       "file": "runtime/shared/v14Strings.js.in",
@@ -196,7 +196,7 @@
     },
     {
       "file": "runtime/shared/main.js.in",
-      "sha256": "74155fe66abdabaa713acbdfdb62c852a43003e9246c49288cf426fb5cf0a70a"
+      "sha256": "20ba29a7dd74e223bddd841a8dc2c3be0dde3722c778147aa7617488a89d63f4"
     },
     {
       "file": "runtime/platforms/android/layout.json",
@@ -204,7 +204,7 @@
     },
     {
       "file": "runtime/platforms/android/preamble.js.in",
-      "sha256": "6f74d6596a04c4c3883b08b2e2bcb42c2a924fa6d1b594794858c7e306e5cbc2"
+      "sha256": "4e760ce7762dd32be4c9bf2ac6176a6cb17ea5f3eedb5eeef26aa665826e9357"
     },
     {
       "file": "runtime/platforms/android/v14RuleRegistry.js.in",
@@ -243,9 +243,9 @@
     {
       "platform": "clashVerge",
       "file": "src/clash-verge/v14.3-clash-verge.js",
-      "sha256": "2c5eac476ef8576246d9c9080476d0f3ee1cffda6f7f0b7de55810942db827ea",
-      "bytes": 121440,
-      "generatedConfigBytes": 189951,
+      "sha256": "7ff50cad8381d43658bf35723b63a5c7b24750ce53a19dbfac714e3db33685bb",
+      "bytes": 121997,
+      "generatedConfigBytes": 190709,
       "inlineRows": 1098,
       "remoteSources": 30
     }

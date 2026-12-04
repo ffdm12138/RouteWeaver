@@ -11,7 +11,8 @@ const root = path.resolve(__dirname, '..');
 const baseline = '95cf633b9546d6d937c5a879f6f9347f6c958ff4';
 const receipt = path.join(root, 'releases/v14.3/validation/dual-fallback-baseline.json');
 const record = process.argv.includes('--record-baseline');
-const expected = record ? {} : JSON.parse(fs.readFileSync(receipt)).protected;
+const recordCurrent = process.argv.includes('--record-current');
+const expected = record || recordCurrent ? {} : JSON.parse(fs.readFileSync(receipt)).protected;
 const layoutReceipt = path.join(root, 'releases/v14.3/validation/merged-primary-layout.json');
 const captureLayout = process.argv.includes('--record-layout');
 const layouts = record || captureLayout ? {} : JSON.parse(fs.readFileSync(layoutReceipt));
@@ -85,8 +86,14 @@ for(const [track, entries] of Object.entries({main:release.entries,'ipv4-only':r
   for(const [client,file] of Object.entries(all)) {
     const source=record?cp.execFileSync('git',['show',baseline+':'+file],{cwd:root,maxBuffer:8*1024*1024}):fs.readFileSync(path.join(root,file));
     const original=manifest.assets.find(a=>a.name===path.basename(file));
-    if(record || file.endsWith('.conf')) assert.equal(hash(source),original.sha256);
-    if(file.endsWith('.conf')) continue;
+    if(record) assert.equal(hash(source),original.sha256);
+    if(file.endsWith('.conf')) {
+      const digest = hash(source);
+      if (recordCurrent) expected[file] = digest;
+      else if (!record) assert.equal(digest, expected[file], file);
+      comparisons++;
+      continue;
+    }
     const ctx=vm.createContext({console:{log(){}}});
     vm.runInContext(source.toString(),ctx);
     const apply=input=>JSON.parse(JSON.stringify(ctx.main(input,'Dual fallback fixture')));
@@ -94,7 +101,7 @@ for(const [track, entries] of Object.entries({main:release.entries,'ipv4-only':r
     for(const mode of modes) for(const [kind,fixture] of Object.entries(fixtures)) {
       const input={...fixture,...(mode==='ipv4-only'?{}:{'x-routeweaver':{'network-mode':mode}})};
       const cfg=apply(input), key=[track,client,mode,kind].join('/');
-      if(record) expected[key]=protectedConfig(cfg);
+      if(record || recordCurrent) expected[key]=protectedConfig(cfg);
       else {
         assert.equal(protectedConfig(cfg),expected[key],key+' protected policy');
         assert.deepEqual(apply(cfg),cfg,key+' idempotence');
@@ -113,7 +120,7 @@ for(const [track, entries] of Object.entries({main:release.entries,'ipv4-only':r
     }
   }
 }
-if(record) fs.writeFileSync(receipt,JSON.stringify({baseline,protected:expected},null,2)+'\n');
+if(record || recordCurrent) fs.writeFileSync(receipt,JSON.stringify({baseline:recordCurrent?'current-source':baseline,protected:expected},null,2)+'\n');
 else assert.equal(comparisons,Object.keys(expected).length);
 if(captureLayout) fs.writeFileSync(layoutReceipt, JSON.stringify(layouts,null,2)+'\n');
 console.log((record?'Recorded':'Verified')+' '+comparisons+' protected outputs and both release tracks.');

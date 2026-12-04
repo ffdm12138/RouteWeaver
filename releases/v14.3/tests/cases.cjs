@@ -866,6 +866,6 @@ for(const t of cases){
  if(t.dnsGroup==='漏网之鱼')t.dnsGroup='国内网站';
  if(t.flow.protocol==='UDP'&&!protocolStunPort(t.flow.port)&&(t.policy==='漏网之鱼'||t.name.startsWith('domestic-site-no-udp-')||t.policy==='REJECT'&&t.dnsGroup==='国内网站'))t.policy=t.options?.selections?.['国内网站']?(t.options.udpSupported===false&&t.options.selections['国内网站']!=='DIRECT'?'REJECT':t.options.selections['国内网站']):'DIRECT';
 }
-for(const host of ['szfile.weixin.qq.com','szextshort.weixin.qq.com','wxapp.tc.qq.com','qlogo.cn','mmbiz.qpic.cn'])for(const protocol of ['TCP','UDP']){
+for(const host of ['szfile.weixin.qq.com','szextshort.weixin.qq.com','wxapp.tc.qq.com','qlogo.cn','mmbiz.qpic.cn','multimedia.nt.qq.com.cn','i.gtimg.cn','images.qqshow.gtimg.com','file.daihuo.qq.com','qchannelvideo.photo.qq.com','wxamedia.com'])for(const protocol of ['TCP','UDP']){
  add('wechat-media-direct-with-domestic-proxy-'+host+'-'+protocol,host,443,protocol,'DIRECT',{selections:{'国内网站':'国内网站'},udpSupported:false},'DIRECT');
 }
