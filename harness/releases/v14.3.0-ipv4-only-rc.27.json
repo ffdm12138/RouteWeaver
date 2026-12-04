@@ -1,0 +1,173 @@
+{
+  "tag": "v14.3.0-ipv4-only-rc.27",
+  "releaseUrl": "https://github.com/ffdm12138/RouteWeaver/releases/tag/v14.3.0-ipv4-only-rc.27",
+  "prerelease": true,
+  "sourceCommit": "78ea2029f2f22c26a13fd870485e90b33bbcb064",
+  "remoteTagCommit": "78ea2029f2f22c26a13fd870485e90b33bbcb064",
+  "publishedAtUTC": "2026-12-04T23:47:07Z",
+  "assets": [
+    {
+      "name": "SHA256SUMS.txt",
+      "bytes": 902,
+      "sha256": "ccde93119fb7c5acf4add7e35e277cb07d2f47d52b5c38ddbf250043d0fe5083",
+      "url": "https://github.com/ffdm12138/RouteWeaver/releases/download/v14.3.0-ipv4-only-rc.27/SHA256SUMS.txt"
+    },
+    {
+      "name": "v14.3-android-flclash-ipv4-only.js",
+      "bytes": 121729,
+      "sha256": "fc01e862c5e94d1cb48ed945189ea4a52d6cd3e97824c382d36d5a4b311c4c98",
+      "url": "https://github.com/ffdm12138/RouteWeaver/releases/download/v14.3.0-ipv4-only-rc.27/v14.3-android-flclash-ipv4-only.js"
+    },
+    {
+      "name": "v14.3-clash-verge-ipv4-only.js",
+      "bytes": 124561,
+      "sha256": "edfcbead0604aac91d34b72afd175095660fb99afac9b88d1c452567c0a89830",
+      "url": "https://github.com/ffdm12138/RouteWeaver/releases/download/v14.3.0-ipv4-only-rc.27/v14.3-clash-verge-ipv4-only.js"
+    },
+    {
+      "name": "v14.3-clashmi-domestic-protocol-r1-ipv4-only.js",
+      "bytes": 123714,
+      "sha256": "b7c6ff194fa3be8f9e4bf7ce3333b2f63c28fe9195bae206585b72864e4cea02",
+      "url": "https://github.com/ffdm12138/RouteWeaver/releases/download/v14.3.0-ipv4-only-rc.27/v14.3-clashmi-domestic-protocol-r1-ipv4-only.js"
+    },
+    {
+      "name": "v14.3-macos-clashmi-ipv4-only.js",
+      "bytes": 123712,
+      "sha256": "30df7043751e7b481107c1584e6779c60c42720b208f427fe3b3abb501a1004f",
+      "url": "https://github.com/ffdm12138/RouteWeaver/releases/download/v14.3.0-ipv4-only-rc.27/v14.3-macos-clashmi-ipv4-only.js"
+    },
+    {
+      "name": "v14.3-macos-flclash-ipv4-only.js",
+      "bytes": 124409,
+      "sha256": "5d962426183659a7b6105e49fd0aa9ac34261a73844770f1efaf8e435ec88a2a",
+      "url": "https://github.com/ffdm12138/RouteWeaver/releases/download/v14.3.0-ipv4-only-rc.27/v14.3-macos-flclash-ipv4-only.js"
+    },
+    {
+      "name": "v14.3-openwrt-ipv4-only.js",
+      "bytes": 129454,
+      "sha256": "54975cc10b4cd0db84f02a2044da3e6619ecb43f84c0d6282f53bbb5c65e695d",
+      "url": "https://github.com/ffdm12138/RouteWeaver/releases/download/v14.3.0-ipv4-only-rc.27/v14.3-openwrt-ipv4-only.js"
+    },
+    {
+      "name": "v14.3-projectclash-ipv4-only.js",
+      "bytes": 123776,
+      "sha256": "974f4d763876d2cecf600ad56db8b87cb7e2955f62cc39f65c9df4f104947e04",
+      "url": "https://github.com/ffdm12138/RouteWeaver/releases/download/v14.3.0-ipv4-only-rc.27/v14.3-projectclash-ipv4-only.js"
+    },
+    {
+      "name": "v14.3-shadowrocket-ipv4-only.conf",
+      "bytes": 1770432,
+      "sha256": "134aeb845ee393de7ecee2ea240c4ab3c155411297fe3022e173baa4fdc7dd56",
+      "url": "https://github.com/ffdm12138/RouteWeaver/releases/download/v14.3.0-ipv4-only-rc.27/v14.3-shadowrocket-ipv4-only.conf"
+    },
+    {
+      "name": "v14.3-windows-flclash-ipv4-only.js",
+      "bytes": 122692,
+      "sha256": "eb647dd32548f628f05e3e1f21aadc3d46ba347a7e225ff1050850105fb2c1ea",
+      "url": "https://github.com/ffdm12138/RouteWeaver/releases/download/v14.3.0-ipv4-only-rc.27/v14.3-windows-flclash-ipv4-only.js"
+    }
+  ],
+  "releaseCI": [
+    {
+      "id": 47448869473,
+      "url": "https://github.com/ffdm12138/RouteWeaver/actions/runs/47448869473",
+      "status": "completed",
+      "headSha": "78ea2029f2f22c26a13fd870485e90b33bbcb064",
+      "name": "Verify public source",
+      "jobs": [
+        {
+          "name": "verify (ubuntu-24.04)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/ffdm12138/RouteWeaver/actions/runs/47448869473/job/145445225187"
+        },
+        {
+          "name": "javascript-engines (windows-latest, routeweaver-engine-check.exe)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/ffdm12138/RouteWeaver/actions/runs/47448869473/job/145445225551"
+        },
+        {
+          "name": "javascript-engines (ubuntu-latest, routeweaver-engine-check)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/ffdm12138/RouteWeaver/actions/runs/47448869473/job/145445225566"
+        },
+        {
+          "name": "projectclash-javascriptcore",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/ffdm12138/RouteWeaver/actions/runs/47448869473/job/145445225603"
+        },
+        {
+          "name": "verify (windows-latest)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/ffdm12138/RouteWeaver/actions/runs/47448869473/job/145445225606"
+        },
+        {
+          "name": "bound-release",
+          "status": "completed",
+          "conclusion": "skipped",
+          "url": "https://github.com/ffdm12138/RouteWeaver/actions/runs/47448869473/job/145445227454"
+        }
+      ],
+      "conclusion": "success",
+      "headBranch": "main"
+    },
+    {
+      "id": 47449474064,
+      "url": "https://github.com/ffdm12138/RouteWeaver/actions/runs/47449474064",
+      "status": "completed",
+      "headSha": "78ea2029f2f22c26a13fd870485e90b33bbcb064",
+      "name": "Verify public source",
+      "jobs": [
+        {
+          "name": "javascript-engines (windows-latest, routeweaver-engine-check.exe)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/ffdm12138/RouteWeaver/actions/runs/47449474064/job/145447268892"
+        },
+        {
+          "name": "bound-release (windows-latest)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/ffdm12138/RouteWeaver/actions/runs/47449474064/job/145447269159"
+        },
+        {
+          "name": "verify (windows-latest)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/ffdm12138/RouteWeaver/actions/runs/47449474064/job/145447269181"
+        },
+        {
+          "name": "verify (ubuntu-24.04)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/ffdm12138/RouteWeaver/actions/runs/47449474064/job/145447269194"
+        },
+        {
+          "name": "bound-release (ubuntu-24.04)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/ffdm12138/RouteWeaver/actions/runs/47449474064/job/145447269290"
+        },
+        {
+          "name": "javascript-engines (ubuntu-latest, routeweaver-engine-check)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/ffdm12138/RouteWeaver/actions/runs/47449474064/job/145447269432"
+        },
+        {
+          "name": "projectclash-javascriptcore",
+          "status": "completed",
+          "conclusion": "skipped",
+          "url": "https://github.com/ffdm12138/RouteWeaver/actions/runs/47449474064/job/145447271601"
+        }
+      ],
+      "conclusion": "success",
+      "headBranch": "v14.3.0-ipv4-only-rc.27"
+    }
+  ],
+  "anonymousDownloadVerification": "PASS"
+}
