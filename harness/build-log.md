@@ -1,5 +1,9 @@
 # 执行记录
 
+## 2026-12-05 · 离线验证提速预发布
+
+离线回归使用缓存与并行执行，预发布源码绑定提交 `7227d4d2b0b308248fd0eccd0983cccef1f037a7`。两个标签和 20 份公开附件均已复核，每份附件的匿名下载 SHA-256 与本地候选一致。Windows 和 Ubuntu 的附件校验通过。[主版回执](releases/v14.3.0-rc.34.json) · [纯 IPv4 回执](releases/v14.3.0-ipv4-only-rc.25.json)
+
 ## 2026-12-05 · QQ 媒体直连补齐与海外代理纯 IP DoH
 
 修改 `wechat-media.json`（扩展为 22 组 QQ/微信媒体、静态图床及文件传输后缀，保留 `stun.*`/`turn.*` 优先守卫）、`compile-entries.cjs` / `build-projectclash.cjs`（补充桌面与 Android 端 QQ/TIM 进程规则，OpenWrt 保持自动移除）、`preamble.js.in` / `v14DnsFor.js.in` / `main.js.in` / `build-shadowrocket-lean.cjs`（海外代理组与 `漏网之鱼` 切为 `https://8.8.8.8/dns-query`、`https://9.9.9.9/dns-query`；默认 `DIRECT` 业务组使用 `directGroupDnsUrls` 保留 `dns.alidns.com` / `doh.pub`；Shadowrocket 同步重写海外组 `[Host]` 与 `[General] dns-server`，主版文件收缩至 1,770,501 字节）。
