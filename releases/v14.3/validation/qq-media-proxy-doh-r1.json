@@ -28,7 +28,7 @@
     "tools/test-dual-fallback.cjs": "3566049ef4d7d4b14955cd5c11ea2d1b593992af9e138f4fb7888c72698a8cae",
     "tools/replay-projectclash.py": "ac657e5cb4b48b1f4578851723ae0914acf87b22a83c30e76e7b75c4d037f963",
     "tools/stock-core-host.py": "a02cbf358822c5e7fbcf7d6b4497c3f49ed43e2e95f68485c9bd6e10c2a82ce2",
-    "tools/test-domestic-resilience.cjs": "b5b21f05eddde45b0d850e16250eb29605bcd0313517b7375af87ad891337037",
+    "tools/test-domestic-resilience.cjs": "d3ad3cb28e1b44288cb6226b29e04afcadb427f61b9f1264f55bbfea76c7b033",
     "releases/v14.3/validation/dual-fallback-baseline.json": "bf0ef4bc3989c9f6bdd03a5b6621e99db1f963edfe915a84620f9f066f9b311c",
     "releases/v14.3/validation/merged-primary-layout.json": "22c67df49df4c76facc8e097d0a31c3ca15fed9b381075354e85af7bdb482334"
   },
@@ -347,7 +347,7 @@
           "fallbacks": 4,
           "phases": {
             "cold": {
-              "peakRssBytes": 62676992,
+              "peakRssBytes": 62144512,
               "fast": {
                 "requests": 0,
                 "peakConcurrent": 0
@@ -358,7 +358,7 @@
               }
             },
             "idle": {
-              "peakRssBytes": 62676992,
+              "peakRssBytes": 62144512,
               "fast": {
                 "requests": 0,
                 "peakConcurrent": 0
@@ -369,7 +369,7 @@
               }
             },
             "traffic": {
-              "peakRssBytes": 63152128,
+              "peakRssBytes": 62767104,
               "fast": {
                 "requests": 1,
                 "peakConcurrent": 1
@@ -380,9 +380,9 @@
               }
             },
             "reload": {
-              "peakRssBytes": 81461248,
+              "peakRssBytes": 81088512,
               "fast": {
-                "requests": 2,
+                "requests": 1,
                 "peakConcurrent": 1
               },
               "auto": {
@@ -399,7 +399,7 @@
           "fallbacks": 4,
           "phases": {
             "cold": {
-              "peakRssBytes": 63938560,
+              "peakRssBytes": 76828672,
               "fast": {
                 "requests": 0,
                 "peakConcurrent": 0
@@ -410,7 +410,7 @@
               }
             },
             "idle": {
-              "peakRssBytes": 63938560,
+              "peakRssBytes": 45072384,
               "fast": {
                 "requests": 0,
                 "peakConcurrent": 0
@@ -421,7 +421,7 @@
               }
             },
             "traffic": {
-              "peakRssBytes": 64409600,
+              "peakRssBytes": 45678592,
               "fast": {
                 "requests": 1,
                 "peakConcurrent": 1
@@ -432,10 +432,10 @@
               }
             },
             "reload": {
-              "peakRssBytes": 80961536,
+              "peakRssBytes": 80011264,
               "fast": {
-                "requests": 2,
-                "peakConcurrent": 1
+                "requests": 0,
+                "peakConcurrent": 0
               },
               "auto": {
                 "requests": 50,
@@ -451,7 +451,7 @@
           "fallbacks": 4,
           "phases": {
             "cold": {
-              "peakRssBytes": 66342912,
+              "peakRssBytes": 63737856,
               "fast": {
                 "requests": 0,
                 "peakConcurrent": 0
@@ -462,7 +462,7 @@
               }
             },
             "idle": {
-              "peakRssBytes": 66342912,
+              "peakRssBytes": 63737856,
               "fast": {
                 "requests": 0,
                 "peakConcurrent": 0
@@ -473,7 +473,7 @@
               }
             },
             "traffic": {
-              "peakRssBytes": 66842624,
+              "peakRssBytes": 63868928,
               "fast": {
                 "requests": 1,
                 "peakConcurrent": 1
@@ -484,9 +484,9 @@
               }
             },
             "reload": {
-              "peakRssBytes": 93220864,
+              "peakRssBytes": 81227776,
               "fast": {
-                "requests": 1,
+                "requests": 2,
                 "peakConcurrent": 1
               },
               "auto": {
@@ -503,7 +503,7 @@
           "fallbacks": 4,
           "phases": {
             "cold": {
-              "peakRssBytes": 64716800,
+              "peakRssBytes": 65359872,
               "fast": {
                 "requests": 0,
                 "peakConcurrent": 0
@@ -514,7 +514,7 @@
               }
             },
             "idle": {
-              "peakRssBytes": 50561024,
+              "peakRssBytes": 50249728,
               "fast": {
                 "requests": 0,
                 "peakConcurrent": 0
@@ -525,7 +525,7 @@
               }
             },
             "traffic": {
-              "peakRssBytes": 50937856,
+              "peakRssBytes": 50704384,
               "fast": {
                 "requests": 1,
                 "peakConcurrent": 1
@@ -536,10 +536,10 @@
               }
             },
             "reload": {
-              "peakRssBytes": 87953408,
+              "peakRssBytes": 87977984,
               "fast": {
-                "requests": 0,
-                "peakConcurrent": 0
+                "requests": 1,
+                "peakConcurrent": 1
               },
               "auto": {
                 "requests": 300,
@@ -555,7 +555,7 @@
           "fallbacks": 4,
           "phases": {
             "cold": {
-              "peakRssBytes": 54546432,
+              "peakRssBytes": 62439424,
               "fast": {
                 "requests": 0,
                 "peakConcurrent": 0
@@ -566,7 +566,7 @@
               }
             },
             "idle": {
-              "peakRssBytes": 50569216,
+              "peakRssBytes": 53088256,
               "fast": {
                 "requests": 0,
                 "peakConcurrent": 0
@@ -577,7 +577,7 @@
               }
             },
             "traffic": {
-              "peakRssBytes": 50987008,
+              "peakRssBytes": 53473280,
               "fast": {
                 "requests": 1,
                 "peakConcurrent": 1
@@ -588,9 +588,9 @@
               }
             },
             "reload": {
-              "peakRssBytes": 77221888,
+              "peakRssBytes": 81637376,
               "fast": {
-                "requests": 2,
+                "requests": 1,
                 "peakConcurrent": 1
               },
               "auto": {
@@ -607,7 +607,7 @@
           "fallbacks": 4,
           "phases": {
             "cold": {
-              "peakRssBytes": 58474496,
+              "peakRssBytes": 65454080,
               "fast": {
                 "requests": 0,
                 "peakConcurrent": 0
@@ -618,7 +618,7 @@
               }
             },
             "idle": {
-              "peakRssBytes": 52846592,
+              "peakRssBytes": 52711424,
               "fast": {
                 "requests": 0,
                 "peakConcurrent": 0
@@ -629,7 +629,7 @@
               }
             },
             "traffic": {
-              "peakRssBytes": 53415936,
+              "peakRssBytes": 53030912,
               "fast": {
                 "requests": 1,
                 "peakConcurrent": 1
@@ -640,7 +640,7 @@
               }
             },
             "reload": {
-              "peakRssBytes": 82034688,
+              "peakRssBytes": 84606976,
               "fast": {
                 "requests": 1,
                 "peakConcurrent": 1

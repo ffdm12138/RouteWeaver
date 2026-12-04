@@ -1,29 +1,78 @@
 'use strict';
 // Finite native-config model, independent of the generator's row deletion logic.
 // This is not Shadowrocket parser, DNS or VPN acceptance.
-const fs=require('node:fs'),assert=require('node:assert/strict'),f=require('./fixture.cjs'),index=require('./domain-index.cjs'),contract=require('./domestic-contract.cjs');
-const old=require('../validation/inputs/v14.2-baseline/tests/fixture.cjs'),before=old.load('shadowrocket');
+const fs=require('node:fs'),os=require('node:os'),assert=require('node:assert/strict'),f=require('./fixture.cjs'),index=require('./domain-index.cjs'),contract=require('./domestic-contract.cjs');
+const {Worker,isMainThread,parentPort,workerData}=require('node:worker_threads');
+const old=require('../validation/inputs/v14.2-baseline/tests/fixture.cjs');
 const manifest=JSON.parse(fs.readFileSync(f.local('metadata/shadowrocket-lean.json'),'utf8'));
 const raw=fs.readFileSync(f.local(manifest.file),'utf8');
 const section=name=>raw.split('['+name+']')[1].split(/\r?\n\[/)[0].split(/\r?\n/).map(s=>s.trim()).filter(s=>s&&!s.startsWith('#'));
-const sources=new Map(manifest.sources.map(e=>{assert.equal(f.sha(f.local(e.file)),e.sha256);assert.equal(f.sha(f.local(e.classifier.file)),e.classifier.sha256);return [e.url,fs.readFileSync(f.local(e.classifier.file),'utf8').split(/\r?\n/).filter(Boolean)];}));
+const sources=new Map(manifest.sources.map(e=>{if(isMainThread){assert.equal(f.sha(f.local(e.file)),e.sha256);assert.equal(f.sha(f.local(e.classifier.file)),e.classifier.sha256);}return [e.url,fs.readFileSync(f.local(e.classifier.file),'utf8').split(/\r?\n/).filter(Boolean)];}));
 const pairs=rows=>rows.map(s=>{const at=s.indexOf('=');return [s.slice(0,at).trim(),s.slice(at+1).trim()];});
 const current={platform:'shadowrocket',rules:section('Rule'),sources,config:{general:Object.fromEntries(pairs(section('General'))),hosts:pairs(section('Host'))}};
+
+function checkHostSlice(hostsSlice){
+ const before=old.load('shadowrocket'),oldRoute=index.indexRoute(before),route=index.indexRoute(current);
+ const mismatches=[];let tcp=0,udp=0;
+ for(let i=0;i<hostsSlice.length;i++){
+  const host=hostsSlice[i];
+  const a=contract.expectedRoute(host,'TCP',true,oldRoute),b=route(host);
+  if(a.group!==b.group&&mismatches.length<12)mismatches.push({host,expected:a.group,actual:b.group});tcp++;
+  const expected=contract.expectedRoute(host,'UDP',true,oldRoute).group,actual=route(host,'UDP');
+  if(expected!==actual.group&&mismatches.length<12)mismatches.push({host,protocol:'UDP',expected,actual:actual.group});udp++;
+ }
+ return {mismatches,tcp,udp};
+}
+
+if(!isMainThread){
+ parentPort.postMessage(checkHostSlice(workerData.hostsSlice));
+}else{
+const before=old.load('shadowrocket');
 const dnsIndexes=new WeakMap();
 function dns(model,host){
- let lookup=dnsIndexes.get(model);if(!lookup){lookup={exact:new Map(),suffix:new Map(),wild:[]};for(const row of model.config.hosts){const [key,value]=row;if(!value.startsWith('server:'))continue;
-  if(!key.includes('*'))lookup.exact.set(key,row);else if(/^\*\.[^*]+$/.test(key))lookup.suffix.set(key.slice(2),row);else lookup.wild.push({row,regex:new RegExp('^'+key.replace(/[.+^${}()|[\]\\]/g,'\\$&').replace(/\*/g,'.*')+'$','i')});
- }dnsIndexes.set(model,lookup);}
- const matched=lookup.exact.has(host)?[lookup.exact.get(host)]:[],labels=host.split('.');for(let i=1;i<labels.length;i++){const row=lookup.suffix.get(labels.slice(i).join('.'));if(row)matched.push(row);}for(const entry of lookup.wild)if(entry.regex.test(host))matched.push(entry.row);
- matched.sort((a,b)=>(b[0]===host?1e6:b[0].length)-(a[0]===host?1e6:a[0].length));
- const entry=matched[0],servers=(entry?entry[1].slice(7):model.config.general['dns-server']).split(',');
- return {key:entry?.[0]||'default',groups:[...new Set(servers.map(s=>decodeURIComponent(s.split('#proxy=')[1]?.split('&')[0]||'DIRECT')))]};
+ let lookup=dnsIndexes.get(model);if(!lookup){lookup={exact:new Map(),suffix:new Map(),wild:[],def:null};
+  const parseGroups=servers=>[...new Set(servers.map(s=>decodeURIComponent(s.split('#proxy=')[1]?.split('&')[0]||'DIRECT')))];
+  const defServers=model.config.general['dns-server'].split(',');
+  lookup.def={key:'default',groups:parseGroups(defServers)};
+  for(let order=0;order<model.config.hosts.length;order++){const [key,value]=model.config.hosts[order];if(!value.startsWith('server:'))continue;
+   const servers=value.slice(7).split(','),entry={key,groups:parseGroups(servers),score:key.length,order};
+   if(!key.includes('*'))lookup.exact.set(key,entry);
+   else if(/^\*\.[^*]+$/.test(key))lookup.suffix.set(key.slice(2),entry);
+   else lookup.wild.push({...entry,regex:new RegExp('^'+key.replace(/[.+^${}()|[\]\\]/g,'\\$&').replace(/\*/g,'.*')+'$','i')});
+  }dnsIndexes.set(model,lookup);}
+ const ex=lookup.exact.get(host);if(ex)return {key:ex.key,groups:ex.groups};
+ let best=null,pos=host.indexOf('.');
+ while(pos!==-1){const e=lookup.suffix.get(host.slice(pos+1));if(e&&(!best||e.score>best.score||(e.score===best.score&&e.order<best.order)))best=e;pos=host.indexOf('.',pos+1);}
+ for(let i=0;i<lookup.wild.length;i++){const e=lookup.wild[i];if((!best||e.score>best.score||(e.score===best.score&&e.order<best.order))&&e.regex.test(host))best=e;}
+ return best?{key:best.key,groups:best.groups}:lookup.def;
 }
 const oldRoute=index.indexRoute(before),route=index.indexRoute(current),hosts=new Set(),businessDNSHosts=new Set();
 for(const row of [...before.rules,...[...sources.values()].flat()]){const [kind,host]=f.split(row);if(['DOMAIN','DOMAIN-SUFFIX'].includes(kind)){hosts.add(host);if(kind==='DOMAIN-SUFFIX')hosts.add('lean-audit.'+host);}}
 for(const [key,value]of before.config.hosts)if(value.startsWith('server:')){businessDNSHosts.add(key.replace(/\*/g,'lean-audit'));}
+const hostsArr=[...hosts];
+const cpus=os.availableParallelism?os.availableParallelism():os.cpus().length;
+const envWorkers=Number(process.env.ROUTEWEAVER_TEST_WORKERS);
+const workerLimit=Number.isInteger(envWorkers)&&envWorkers>0?envWorkers:Math.min(cpus,4);
+const workerCount=Math.max(1,Math.min(workerLimit,4));
+function runWorkers(){
+ if(workerCount===1)return Promise.resolve([checkHostSlice(hostsArr)]);
+ const promises=[];
+ for(let w=0;w<workerCount;w++){
+  const slice=hostsArr.slice(Math.floor(w*hostsArr.length/workerCount),Math.floor((w+1)*hostsArr.length/workerCount));
+  promises.push(new Promise((resolve,reject)=>{
+   const worker=new Worker(__filename,{workerData:{hostsSlice:slice}});
+   worker.once('message',resolve);
+   worker.once('error',reject);
+   worker.once('exit',code=>{if(code!==0)reject(Error('Worker exited '+code));});
+  }));
+ }
+ return Promise.all(promises);
+}
 const report={version:'14.3',date:'2026-10-13',revision:manifest.revision,domesticProtocolRevision:manifest.domesticProtocolRevision,status:'RUNNING',checks:[],failures:[],metrics:{routingHosts:hosts.size,tcp:0,udp:0,businessDNS:0,criticalDomesticDNS:0,coldRouting:0,protectedFlows:0},sourceFiles:[],scope:'Finite domain/selector/Host model and SHA verification only; native parsing, DNS order/remote resolution and iOS VPN NOT_RUN',nativeAcceptance:'NOT_RUN',deviceAcceptance:'NOT_RUN',clientDeployment:false};
 function check(name,body){try{body();report.checks.push({name,status:'PASS'});}catch(e){report.failures.push({name,error:e.stack});report.checks.push({name,status:'FAIL'});}}
+runWorkers().then(chunks=>{
+const mismatches=[];
+for(const ch of chunks){report.metrics.tcp+=ch.tcp;report.metrics.udp+=ch.udp;for(const x of ch.mismatches)if(mismatches.length<12)mismatches.push(x);}
 check('size-groups-fixed-sources-and-general-settings',()=>{
  assert.equal(f.sha(f.local(manifest.file)),manifest.sha256);assert.equal(Buffer.byteLength(raw),manifest.bytes);assert.ok(manifest.bytes<1810000&&manifest.bytes<manifest.before.bytes*0.3);
  assert.equal(manifest.groups.length,30);assert.equal(sources.size,15);assert.equal(section('Proxy Group').length,30);
@@ -53,9 +102,7 @@ check('size-groups-fixed-sources-and-general-settings',()=>{
  assert.equal(current.rules.filter(r=>r.startsWith('RULE-SET,')).length,manifest.sources.reduce((n,s)=>n+s.uses.length,0));
 });
 check('all-reviewed-domain-TCP-preserved-and-ordinary-UDP-follows-domestic',()=>{
- const mismatches=[];for(const host of hosts){const a=contract.expectedRoute(host,'TCP',true,oldRoute),b=route(host);if(a.group!==b.group&&mismatches.length<12)mismatches.push({host,expected:a.group,actual:b.group});report.metrics.tcp++;
-  const expected=contract.expectedRoute(host,'UDP',true,oldRoute).group,actual=route(host,'UDP');if(expected!==actual.group&&mismatches.length<12)mismatches.push({host,protocol:'UDP',expected,actual:actual.group});report.metrics.udp++;
- }assert.deepEqual(mismatches,[]);
+ assert.deepEqual(mismatches,[]);
 });
 check('business-Host-DNS-preserved-except-authorized-domestic-keys',()=>{
  const mismatches=[];for(const host of businessDNSHosts){const a=dns(before,host),b=dns(current,host);const group=contract.addedServiceGroup(host),expected=group?[group]:contract.mediaDirect(host,oldRoute)?['DIRECT']:a.groups;if(JSON.stringify(expected)!==JSON.stringify(b.groups)&&(group||!contract.known(host,oldRoute)||contract.mediaDirect(host,oldRoute))&&mismatches.length<12)mismatches.push({host,expected,after:b});report.metrics.businessDNS++;}assert.deepEqual(mismatches,[]);
@@ -112,3 +159,5 @@ report.status=report.failures.length?'FAIL':'SHADOWROCKET_LEAN_STATIC_PASS_NATIV
 fs.writeFileSync(f.local('validation/shadowrocket-lean.json'),JSON.stringify(report,null,2)+'\n');
 console.log(JSON.stringify({status:report.status,checks:report.checks.length,metrics:report.metrics,failures:report.failures.map(e=>({name:e.name,error:e.error.split('\n').slice(0,14).join(' ')})),nativeAcceptance:'NOT_RUN'}));
 if(report.failures.length)process.exitCode=1;
+}).catch(e=>{console.error(e.stack);process.exitCode=1;});
+}

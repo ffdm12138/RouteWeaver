@@ -1,8 +1,9 @@
 'use strict';
 // Independent route/DNS observations, including unavailable remote providers.
 // Native traffic and device acceptance are recorded separately.
-const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm');
+const fs = require('node:fs'), path = require('node:path'), os = require('node:os'), vm = require('node:vm');
 const crypto = require('node:crypto'), assert = require('node:assert/strict');
+const { Worker, isMainThread, parentPort, workerData } = require('node:worker_threads');
 const root = path.resolve(__dirname, '..'), releaseRoot = path.join(root, 'releases/v14.3');
 const f = require(path.join(releaseRoot, 'tests/current-fixture.cjs'));
 const { indexDNS } = require(path.join(releaseRoot, 'tests/domain-index.cjs'));
@@ -74,18 +75,27 @@ const sourceProbes = review.sourceIds.flatMap(id => {
   });
 });
 const hosts = [...new Set([...authorizedHosts, ...observed, ...sourceProbes, ...review.suffixes.concat(mediaDomains, eduDomains, ['mirrors.tuna.tsinghua.edu.cn', 'www.ucas.ac.cn']).flatMap(h => [h, 'media.' + h])])];
+const hostsMeta = hosts.map(host => {
+  const edu = eduHost(host);
+  const media = mediaHost(host);
+  const group = media || edu ? 'DIRECT' : '国内网站';
+  return {
+    host,
+    group,
+    dnsDefault: media ? ['DIRECT'] : edu ? ['system', 'DIRECT'] : [group],
+    dnsSr: media || edu ? ['DIRECT'] : [group],
+  };
+});
+const sameStrArr = (a, b) => a.length === b.length && a.every((v, i) => v === b[i]);
+
+function runEntries(entriesSlice) {
 const sources = {}, failures = [], counts = {}, sizes = [];
 let checks = 0;
 function check(name, body) {
   checks++;
   try { body(); } catch (e) { failures.push({name, error: String(e.message).slice(0, 500)}); }
 }
-const entries = [
-  ...Object.entries(release.entries).flatMap(([client, file]) =>
-    (file.endsWith('.js') ? ['auto', 'dual-stack', 'ipv4-local'] : ['native']).map(mode => ({client, file, mode}))),
-  ...Object.entries(release.variants['ipv4-only'].entries).map(([client, file]) => ({client, file, mode: 'ipv4-only'})),
-];
-for (const entry of entries) {
+for (const entry of entriesSlice) {
   const file = path.join(root, entry.file), source = fs.readFileSync(file, 'utf8');
   sources[entry.file] = hash(file);
   let config, rules, providers, groups, platform = entry.client;
@@ -93,14 +103,14 @@ for (const entry of entries) {
     const input = {proxies: [{name: 'Synthetic', type: 'socks5', server: '127.0.0.1', port: 1080, udp: true}],
       'x-routeweaver': {'network-mode': entry.mode === 'ipv4-only' ? 'ipv4-local' : entry.mode}};
     const ctx = vm.createContext({input, console: {log() {}}});
-    config = JSON.parse(JSON.stringify(vm.runInContext(source + '\nmain(input)', ctx, {timeout: 5000})));
+    config = structuredClone(vm.runInContext(source + '\nmain(input)', ctx, {timeout: 5000}));
     check(entry.client + ':' + entry.mode + ':media-sniffer-upgrade', () => {
       const userSkips = ['+.keep.example.net', 'mmbiz.qpic.cn'];
-      const previous = JSON.parse(JSON.stringify(config));
+      const previous = structuredClone(config);
       delete previous['x-v14-generated'].wechatSniffRevision;
       previous.sniffer['skip-domain'].push(...mediaDomains.map(h => '+.' + h), ...userSkips);
       ctx.input = previous;
-      const upgraded = JSON.parse(JSON.stringify(vm.runInContext('main(input)', ctx, {timeout: 5000})));
+      const upgraded = vm.runInContext('main(input)', ctx, {timeout: 5000});
       for (const pattern of mediaDomains.map(h => '+.' + h)) assert.ok(!upgraded.sniffer['skip-domain'].includes(pattern));
       for (const pattern of userSkips) assert.ok(upgraded.sniffer['skip-domain'].includes(pattern));
     });
@@ -220,18 +230,26 @@ for (const entry of entries) {
         });
       }
     }
-    for (const host of hosts) {
-      const edu = eduHost(host);
-      const group = mediaHost(host) || edu ? 'DIRECT' : '国内网站';
-      const dnsGroups = mediaHost(host) ? ['DIRECT'] : edu ? (platform === 'shadowrocket' ? ['DIRECT'] : ['system', 'DIRECT']) : [group];
-      check(label + ':dns:' + host, () => assert.deepEqual(dnsPolicyFor(host).groups, dnsGroups));
+    for (let hi = 0; hi < hostsMeta.length; hi++) {
+      const { host, group, dnsDefault, dnsSr } = hostsMeta[hi];
+      const dnsGroups = platform === 'shadowrocket' ? dnsSr : dnsDefault;
+      check(label + ':dns:' + host, () => {
+        const got = dnsPolicyFor(host).groups;
+        if (!sameStrArr(got, dnsGroups)) assert.deepEqual(got, dnsGroups);
+      });
       for (const protocol of ['TCP', 'UDP']) {
         check(label + ':' + protocol + ':' + host, () => {
+          const flow = {host, protocol, port: 443};
           for (const choice of ['DIRECT', '高纯净度AI用', '高网速视频用', 'Synthetic']) {
-            const flow = {host, protocol, port: 443}, options = {selections: {'国内网站': choice}};
+            const options = {selections: {'国内网站': choice}};
             const result = f.route(model, flow, options);
-            assert.equal(result.group, group); assert.equal(result.policy, group === 'DIRECT' ? 'DIRECT' : choice);
-            if (protocol === 'UDP' && group === '国内网站' && choice !== 'DIRECT') assert.equal(f.route(model, flow, {...options, udpSupported: false}).policy, 'REJECT');
+            const expPolicy = group === 'DIRECT' ? 'DIRECT' : choice;
+            if (result.group !== group) assert.equal(result.group, group);
+            if (result.policy !== expPolicy) assert.equal(result.policy, expPolicy);
+            if (protocol === 'UDP' && group === '国内网站' && choice !== 'DIRECT') {
+              const udpRes = f.route(model, flow, {...options, udpSupported: false}).policy;
+              if (udpRes !== 'REJECT') assert.equal(udpRes, 'REJECT');
+            }
           }
         });
       }
@@ -267,13 +285,57 @@ for (const entry of entries) {
       check(label + ':stun-dns:' + host, () => assert.deepEqual(dnsPolicyFor(host).groups, ['漏网之鱼']));
   }
 }
-const result = {revision: 'direct-doh-edu-r1', scope: 'OFFLINE_MODELS_NOT_DEVICE_ACCEPTANCE',
-  edition: release.vpsDirectRevision ? 'personal' : 'public', status: failures.length ? 'FAIL' : 'PASS',
-  checks, failed: failures.length, stages: counts, sources, sizes,
-  testSHA256: hash(__filename), dataSHA256: hash(path.join(releaseRoot, 'data/rules/domestic-resilience.json')),
-  mediaDomainsSHA256: hash(path.join(releaseRoot, 'data/rules/wechat-media.json')),
-  failures: failures.slice(0, 30)};
-const at = process.argv.indexOf('--output');
-if (at >= 0) { const out = path.resolve(process.argv[at + 1]); fs.mkdirSync(path.dirname(out), {recursive: true}); fs.writeFileSync(out, JSON.stringify(result, null, 2) + '\n'); }
-console.log(JSON.stringify({status: result.status, checks, failed: result.failed, stages: counts, failures: failures.slice(0, 5)}));
-if (failures.length) process.exitCode = 1;
+return {sources, failures, counts, sizes, checks};
+}
+
+if (!isMainThread) {
+  parentPort.postMessage(runEntries(workerData.entriesSlice));
+} else {
+const entries = [
+  ...Object.entries(release.entries).flatMap(([client, file]) =>
+    (file.endsWith('.js') ? ['auto', 'dual-stack', 'ipv4-local'] : ['native']).map(mode => ({client, file, mode}))),
+  ...Object.entries(release.variants['ipv4-only'].entries).map(([client, file]) => ({client, file, mode: 'ipv4-only'})),
+];
+const cpus = os.availableParallelism ? os.availableParallelism() : os.cpus().length;
+const envWorkers = Number(process.env.ROUTEWEAVER_TEST_WORKERS);
+const workerLimit = Number.isInteger(envWorkers) && envWorkers > 0 ? envWorkers : Math.min(cpus, 16);
+const workerCount = Math.max(1, Math.min(workerLimit, entries.length));
+
+function runAll() {
+  if (workerCount === 1) return Promise.resolve([runEntries(entries)]);
+  const promises = [];
+  for (let w = 0; w < workerCount; w++) {
+    const start = Math.floor(w * entries.length / workerCount);
+    const end = Math.floor((w + 1) * entries.length / workerCount);
+    promises.push(new Promise((resolve, reject) => {
+      const worker = new Worker(__filename, {workerData: {entriesSlice: entries.slice(start, end)}});
+      worker.once('message', resolve);
+      worker.once('error', reject);
+      worker.once('exit', code => { if (code !== 0) reject(Error('Worker exited ' + code)); });
+    }));
+  }
+  return Promise.all(promises);
+}
+
+runAll().then(parts => {
+  const sources = {}, failures = [], counts = {}, sizes = [];
+  let checks = 0;
+  for (const part of parts) {
+    Object.assign(sources, part.sources);
+    failures.push(...part.failures);
+    for (const [k, v] of Object.entries(part.counts)) counts[k] = (counts[k] || 0) + v;
+    sizes.push(...part.sizes);
+    checks += part.checks;
+  }
+  const result = {revision: 'direct-doh-edu-r1', scope: 'OFFLINE_MODELS_NOT_DEVICE_ACCEPTANCE',
+    edition: release.vpsDirectRevision ? 'personal' : 'public', status: failures.length ? 'FAIL' : 'PASS',
+    checks, failed: failures.length, stages: counts, sources, sizes,
+    testSHA256: hash(__filename), dataSHA256: hash(path.join(releaseRoot, 'data/rules/domestic-resilience.json')),
+    mediaDomainsSHA256: hash(path.join(releaseRoot, 'data/rules/wechat-media.json')),
+    failures: failures.slice(0, 30)};
+  const at = process.argv.indexOf('--output');
+  if (at >= 0) { const out = path.resolve(process.argv[at + 1]); fs.mkdirSync(path.dirname(out), {recursive: true}); fs.writeFileSync(out, JSON.stringify(result, null, 2) + '\n'); }
+  console.log(JSON.stringify({status: result.status, checks, failed: result.failed, stages: counts, failures: failures.slice(0, 5)}));
+  if (failures.length) process.exitCode = 1;
+}).catch(e => { console.error(e.stack); process.exitCode = 1; });
+}

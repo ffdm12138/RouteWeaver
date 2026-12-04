@@ -3,8 +3,10 @@
 const net=require('node:net');
 const mediaDomains=require('../data/rules/wechat-media.json');
 const eduDomains=['edu.cn','ac.cn'];
-const mediaHost=host=>mediaDomains.some(domain=>host===domain||host.endsWith('.'+domain));
-const eduHost=host=>eduDomains.some(domain=>host===domain||host.endsWith('.'+domain));
+const mediaSet=new Set(mediaDomains),eduSet=new Set(eduDomains);
+const hasDomainOrSuffix=(set,host)=>{if(!host)return false;if(set.has(host))return true;let pos=host.indexOf('.');while(pos!==-1){if(set.has(host.slice(pos+1)))return true;pos=host.indexOf('.',pos+1);}return false;};
+const mediaHost=host=>hasDomainOrSuffix(mediaSet,host);
+const eduHost=host=>hasDomainOrSuffix(eduSet,host);
 const stunName=host=>/(^|\.)(?:stun|turn)\./i.test(host||'');
 const stunPort=port=>Number(port)===3478||Number(port)===5349||Number(port)>=19302&&Number(port)<=19309;
 const known=(host,beforeRoute)=>!!host&&!net.isIP(host)&&!stunName(host)&&beforeRoute(host).group==='国内网站';
@@ -18,14 +20,14 @@ const driveExactHosts = [
  'driveactivity.googleapis.com', 'drivefrontend-pa.clients6.google.com', 'drivefrontend-pa.googleapis.com',
  'drivelabels.googleapis.com', 'drivesharefrontend-pa.clients6.google.com', 'drivesharefrontend-pa.googleapis.com',
 ];
+const youtubeSuffixSet=new Set(['youtube.com','youtu.be','googlevideo.com','ytimg.com','youtube-nocookie.com']);
+const driveExactSet=new Set(driveExactHosts),driveSuffixSet=new Set(['drive.google.com','googledrive.com']);
+const ubuntuSuffixSet=new Set(['archive.ubuntu.com','security.ubuntu.com','ports.ubuntu.com','old-releases.ubuntu.com']);
 function addedServiceGroup(host){
  if(host==='accounts.youtube.com')return '谷歌服务';
- if(host==='youtubei.googleapis.com'||['youtube.com','youtu.be','googlevideo.com','ytimg.com','youtube-nocookie.com']
-   .some(domain=>host===domain||host.endsWith('.'+domain)))return 'YouTube';
- if(driveExactHosts.includes(host)||['drive.google.com','googledrive.com']
-   .some(domain=>host===domain||host.endsWith('.'+domain)))return 'Google Drive';
- if(['archive.ubuntu.com','security.ubuntu.com','ports.ubuntu.com','old-releases.ubuntu.com']
-   .some(domain=>host===domain||host.endsWith('.'+domain)))return '高网速视频用';
+ if(host==='youtubei.googleapis.com'||hasDomainOrSuffix(youtubeSuffixSet,host))return 'YouTube';
+ if(driveExactSet.has(host)||hasDomainOrSuffix(driveSuffixSet,host))return 'Google Drive';
+ if(hasDomainOrSuffix(ubuntuSuffixSet,host))return '高网速视频用';
 }
 function expectedRoute(host,protocol,supported,beforeRoute){
  const group=addedServiceGroup(host);

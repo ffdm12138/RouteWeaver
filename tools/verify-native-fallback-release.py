@@ -5,6 +5,7 @@ import argparse
 from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256
 import json
+import os
 from pathlib import Path
 import re
 import runpy
@@ -332,14 +333,50 @@ def verify_static():
             commands.append(['python', '-B', 'tools/standard_business_doh.py'])
         elif revision == DIRECT_DOH_EDU_REVISION:
             commands.append(['python', '-B', 'tools/verify_direct_doh_edu.py'])
+        build_commands = []
+        verify_commands = []
         for command in commands:
-            subprocess.run(command, cwd=snapshot, check=True, timeout=90)
-        subprocess.run(['node', 'tools/test-domestic-resilience.cjs'], cwd=snapshot, check=True, timeout=900)
-        with ThreadPoolExecutor(max_workers=2) as pool:
-            runs = [pool.submit(subprocess.run, command, cwd=snapshot, check=True, timeout=480)
-                    for command in suites['static'] + suites['macos']]
+            if '--check' in command:
+                build_commands.append(command)
+            else:
+                verify_commands.append(command)
+        cpus = os.cpu_count() or 4
+        per_heavy_workers = max(2, min(8, cpus // 3))
+        worker_env = os.environ.copy()
+        worker_env.setdefault('ROUTEWEAVER_TEST_WORKERS', str(per_heavy_workers))
+
+        def run_captured(cmd, timeout):
+            proc = subprocess.run(cmd, cwd=snapshot, capture_output=True, text=True, encoding='utf-8', env=worker_env, timeout=timeout)
+            if proc.returncode != 0:
+                detail = (proc.stdout or '')[-1500:] + '\n' + (proc.stderr or '')[-1500:]
+                raise subprocess.CalledProcessError(proc.returncode, cmd, output=proc.stdout, stderr=detail)
+            return proc.stdout
+
+        if build_commands:
+            with ThreadPoolExecutor(max_workers=min(len(build_commands), 4)) as pool:
+                for fut in [pool.submit(run_captured, cmd, 90) for cmd in build_commands]:
+                    out = fut.result()
+                    if out:
+                        print(out, end='')
+        heavy_commands = [
+            ['node', 'tools/test-domestic-resilience.cjs'],
+            *suites['static'],
+            *suites['macos'],
+        ]
+        all_verify = heavy_commands + verify_commands
+        with ThreadPoolExecutor(max_workers=min(len(all_verify), max(4, cpus))) as pool:
+            runs = [
+                pool.submit(
+                    run_captured,
+                    command,
+                    900 if command == ['node', 'tools/test-domestic-resilience.cjs'] else 480,
+                )
+                for command in all_verify
+            ]
             for run in runs:
-                run.result()
+                out = run.result()
+                if out:
+                    print(out, end='')
 
 
 def sums(files):
