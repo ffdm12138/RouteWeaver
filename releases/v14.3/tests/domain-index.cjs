@@ -85,11 +85,11 @@ function indexDNS(fixture){
   for(const r of segment.literals){
    const key=r.key.toLowerCase();r.score=key.length;
    if(key.startsWith('+.'))add(segment.suffix,key.slice(2),{...r,apex:true});
-   else if(/^\*\.[^*]+$/.test(key))add(segment.suffix,key.slice(2),{...r,apex:false});
+   else if(ios&&/^\*\.[^*]+$/.test(key))add(segment.suffix,key.slice(2),{...r,apex:false});
    else if(key.startsWith('.'))add(segment.suffix,key.slice(1),{...r,apex:false});
    else if(key.includes('*')){
     const tail=key.slice(key.lastIndexOf('*')+1),bucket=tail.startsWith('.')?tail.slice(1):'';
-    add(segment.wild,bucket,{...r,re:new RegExp('^'+key.split('*').map(p=>p.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('.*')+'$','i')});
+    add(segment.wild,bucket,{...r,re:new RegExp('^'+key.split('*').map(p=>p.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join(ios?'.*':'[^.]+')+'$','i')});
    }else add(segment.exact,key,{...r,score:1e6});
   }
  }

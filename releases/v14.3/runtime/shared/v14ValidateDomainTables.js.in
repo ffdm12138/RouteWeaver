@@ -1,6 +1,6 @@
 function v14ValidateDomainTables() {
   for (const [tag, snapshot] of Object.entries(V14_REVIEWED_DOMAINS)) {
-    if (!V14_DOMAIN_TAGS.has(tag) || !v14Object(snapshot) ||
+    if (!(V14_DOMAIN_TAGS.has(tag) || tag === "private-gateway-dns") || !v14Object(snapshot) ||
         snapshot.behavior !== (tag === "cn" ? "domain" : "classical") ||
         typeof snapshot.payloadText !== "string" || !snapshot.payloadText)
       v14Fail("无效内嵌分类器：" + tag);

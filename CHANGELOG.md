@@ -1,3 +1,8 @@
+## v14.3.0-rc.37 / v14.3.0-ipv4-only-rc.28 · 局域网解析与国内依赖
+
+- 已识别的私网管理域名与直连规则使用同一 DNS 出口，远程规则集缺失时继续在本地识别饿了么 CDN、闲鱼和小米联网检查域名。
+- 将 OpenWrt DNS 模型中的单标签通配符限制为单个标签，为主版和纯 IPv4 增加对应回归。
+
 ## v14.3.0-rc.33 / v14.3.0-ipv4-only-rc.24 · QQ 媒体直连补齐与海外代理纯 IP DoH
 
 - 将缺失的 QQ/微信媒体、下载与静态资源后缀（`qq.com.cn`、`gtimg.cn`、`gtimg.com`、`tc.qq.com`、`wxamedia.com`、`photo.qq.com`、`daihuo.qq.com`、`dldir1.qq.com`、`dldir1v6.qq.com`、`down.qq.com`、`downv6.qq.com`、`cdnimg.3g.qq.com`）与 QQ/TIM 进程兜底规则（`QQ.exe`、`TIM.exe`、`QQ`、`com.tencent.mobileqq`、`com.tencent.tim`；OpenWrt 保持关闭进程检测并自动剥离）并入四重直连保护（DIRECT 规则、关闭 Fake-IP、IPv4 阿里/DNSPod 直连 DoH 与嗅探可恢复），同时保留 `stun.*` / `turn.*` 通用守卫优先。

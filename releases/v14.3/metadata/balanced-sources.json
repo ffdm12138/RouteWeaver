@@ -13,28 +13,28 @@
     {
       "platform": "windows",
       "file": "src/windows/v14.3-windows-flclash.js",
-      "sha256": "0a4e9931eda9f7d939adff09e05c5999e2d83e4ee771e2d18bf2404dbb705389",
-      "bytes": 119980,
-      "generatedConfigBytes": 189975,
-      "inlineRows": 1094,
+      "sha256": "6fa253fdacd969a88c5e172e3ca63f9b306f02f5b5358247e19b3f1b8b18e4ec",
+      "bytes": 120691,
+      "generatedConfigBytes": 190848,
+      "inlineRows": 1115,
       "remoteSources": 30
     },
     {
       "platform": "android",
       "file": "src/android/v14.3-android-flclash.js",
-      "sha256": "b6a17922d0a0c4a626fe412992295dc8e95bcb0a7f82a8eac641b500971f9889",
-      "bytes": 119017,
-      "generatedConfigBytes": 189575,
-      "inlineRows": 1094,
+      "sha256": "ce557ab1a8509dbbe88158600296d2f0387503adcabaf7ce51ab77caef602ea5",
+      "bytes": 119728,
+      "generatedConfigBytes": 190448,
+      "inlineRows": 1115,
       "remoteSources": 29
     },
     {
       "platform": "clashmi",
       "file": "src/ios/v14.3-clashmi-domestic-protocol-r1.js",
-      "sha256": "cdaeba51428b8036bafe7f98de9f90d3d381131ccbf8ff4a0b65ec0dac7e1ea9",
-      "bytes": 121131,
-      "generatedConfigBytes": 190305,
-      "inlineRows": 1094,
+      "sha256": "b157020053079b762467ecb9611c9a5ec61cce622b1f195d9b4f1ce0a9b60b9c",
+      "bytes": 121842,
+      "generatedConfigBytes": 191178,
+      "inlineRows": 1115,
       "remoteSources": 29
     }
   ],
@@ -45,7 +45,7 @@
   },
   "policy": {
     "file": "data/rules/embedded-policy.json",
-    "sha256": "ec32730d4b3ad70f43898039ac9758de64bbcaec4c67fc51935c271f25d25caf"
+    "sha256": "a5592784c058ac933b5962b0f2f1d23638f61f18499eef75214b86f59f6468ac"
   },
   "tailscaleDerpSource": {
     "file": "data/rules/tailscale-derp-map.json",
@@ -84,7 +84,7 @@
     },
     {
       "file": "tools/lib/reviewed-policy.cjs",
-      "sha256": "0e843cab6856efb070b303c44586445afccbdf5b514662f7e8738dea7950e3ce"
+      "sha256": "89e6243932ce78e7315ea7337749c50458b6d8af2951ecfa5cadfe200c893c68"
     },
     {
       "file": "data/rules/business-services.json",
@@ -96,7 +96,7 @@
     },
     {
       "file": "data/rules/domestic-resilience.json",
-      "sha256": "c2cd89bda7b9deb2170825d8fc66627bf6c2450870e14bcce0db538c4bf6d9a6"
+      "sha256": "a0a453ff7e108a25f4af1fc1a9d07c79b70a8922df67a3c240249ab23d4cbde5"
     },
     {
       "file": "tools/clashmi-adapter.js",
@@ -240,11 +240,11 @@
     },
     {
       "file": "runtime/shared/v14ValidateDomainTables.js.in",
-      "sha256": "ee028e3419753312b6b99d6970b8032aba198c873cbdcd940cd2f6bd836eb941"
+      "sha256": "166357e072eb762bc4077c63c7c8035973ddd085b455be79b0a695e1e2b1234c"
     },
     {
       "file": "runtime/shared/main.js.in",
-      "sha256": "20ba29a7dd74e223bddd841a8dc2c3be0dde3722c778147aa7617488a89d63f4"
+      "sha256": "e5a6dfba8d1b205b0c54c2b29f23136e94a52e8c0c71e43af28da5b610f92293"
     },
     {
       "file": "runtime/platforms/android/layout.json",
@@ -260,7 +260,7 @@
     },
     {
       "file": "runtime/platforms/android/main.js.in",
-      "sha256": "5f43df464d4b4bd64086a6e2fc9950f89150ad7fe70cda45ac367e723a6d3f0f"
+      "sha256": "6302aad34eff77d746be82e06e735e8f024fce49536239fdd1c116f615175850"
     },
     {
       "file": "tools/validate-azure-async.cjs",

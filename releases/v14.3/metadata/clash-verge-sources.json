@@ -36,7 +36,7 @@
     },
     {
       "file": "tools/lib/reviewed-policy.cjs",
-      "sha256": "0e843cab6856efb070b303c44586445afccbdf5b514662f7e8738dea7950e3ce"
+      "sha256": "89e6243932ce78e7315ea7337749c50458b6d8af2951ecfa5cadfe200c893c68"
     },
     {
       "file": "data/rules/business-services.json",
@@ -48,7 +48,7 @@
     },
     {
       "file": "data/rules/domestic-resilience.json",
-      "sha256": "c2cd89bda7b9deb2170825d8fc66627bf6c2450870e14bcce0db538c4bf6d9a6"
+      "sha256": "a0a453ff7e108a25f4af1fc1a9d07c79b70a8922df67a3c240249ab23d4cbde5"
     },
     {
       "file": "tools/clashmi-adapter.js",
@@ -192,11 +192,11 @@
     },
     {
       "file": "runtime/shared/v14ValidateDomainTables.js.in",
-      "sha256": "ee028e3419753312b6b99d6970b8032aba198c873cbdcd940cd2f6bd836eb941"
+      "sha256": "166357e072eb762bc4077c63c7c8035973ddd085b455be79b0a695e1e2b1234c"
     },
     {
       "file": "runtime/shared/main.js.in",
-      "sha256": "20ba29a7dd74e223bddd841a8dc2c3be0dde3722c778147aa7617488a89d63f4"
+      "sha256": "e5a6dfba8d1b205b0c54c2b29f23136e94a52e8c0c71e43af28da5b610f92293"
     },
     {
       "file": "runtime/platforms/android/layout.json",
@@ -212,7 +212,7 @@
     },
     {
       "file": "runtime/platforms/android/main.js.in",
-      "sha256": "5f43df464d4b4bd64086a6e2fc9950f89150ad7fe70cda45ac367e723a6d3f0f"
+      "sha256": "6302aad34eff77d746be82e06e735e8f024fce49536239fdd1c116f615175850"
     },
     {
       "file": "tools/validate-azure-async.cjs",
@@ -243,10 +243,10 @@
     {
       "platform": "clashVerge",
       "file": "src/clash-verge/v14.3-clash-verge.js",
-      "sha256": "603aab385a75c6e1a513684f7e534c76841a99b6dae448c95df73663e17f785f",
-      "bytes": 121849,
-      "generatedConfigBytes": 190553,
-      "inlineRows": 1094,
+      "sha256": "b09fab23021e13f99684a8fdb4f20e31ac785323dae91255ad62c9710639845a",
+      "bytes": 122560,
+      "generatedConfigBytes": 191426,
+      "inlineRows": 1115,
       "remoteSources": 30
     }
   ],

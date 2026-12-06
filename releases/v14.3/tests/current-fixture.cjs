@@ -13,6 +13,7 @@ function cidrRule(row) {
 // let the real core replay handle process identification.
 const usesProcess = rule => rule.startsWith('PROCESS-') || rule.includes('(PROCESS-NAME,');
 const modelCache = new WeakMap();
+const dnsWithoutBareWildcard = new WeakMap();
 
 function sameRows(current, saved) {
   if (!current || !saved) return current === saved;
@@ -52,8 +53,24 @@ function currentModel(model, useCache) {
   return prepared;
 }
 
+function dnsPolicyFor(model, host) {
+  const entries = model.config?.dns?.['nameserver-policy'];
+  if (!host.includes('.') || !entries || !Object.hasOwn(entries, '*')) return sealed.dnsPolicyFor(model, host);
+  // The frozen fixture treats the bare wildcard as spanning dots. In Mihomo it covers one label.
+  let policy = dnsWithoutBareWildcard.get(entries);
+  if (!policy) {
+    const { '*': singleLabel, ...qualified } = entries;
+    policy = qualified;
+    dnsWithoutBareWildcard.set(entries, policy);
+  }
+  return sealed.dnsPolicyFor({ ...model, config: { ...model.config, dns: {
+    ...model.config.dns, 'nameserver-policy': policy,
+  } } }, host);
+}
+
 module.exports = {
   ...sealed,
+  dnsPolicyFor,
   cidrRule,
   matches: (rule, flow, model) => !usesProcess(rule) && sealed.matches(cidrRule(rule), flow, model),
   route: (model, flow, options) => sealed.route(currentModel(model, true), flow, options),

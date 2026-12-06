@@ -50,6 +50,16 @@ def verify(root, release):
                      "ai-recovered", "video-recovered", "removed-ai-main", "reject-primary-uses-configured-backup"):
             if one["cases"][case]["udpAndDNS"] is not True:
                 raise ValueError("Missing TCP/UDP/DNS evidence: " + case)
+    if meta.get("ipv4Replay"):
+        result = proof["ipv4Replay"]
+        one, = result["measurements"]
+        entry = tracks(release)["ipv4-only"]["openwrt"]
+        if (result["coreSha256"] != CORE or one["cache"] != "empty" or one["mode"] != "ipv4-only"
+                or one["source"] != Path(entry).name or one["sha256"] != files[entry]
+                or set(one["cases"]) != CASES
+                or not all(one["cases"][case]["udpAndDNS"] for case in (
+                    "primaries", "ai-skip-two", "both-main-down", "ai-recovered", "video-recovered"))):
+            raise ValueError("Unbound or incomplete pure IPv4 core replay")
     for variant in ("old", "new"):
         metrics = proof["scale"][variant]
         if metrics["coreSha256"] != CORE or [r["nodes"] for r in metrics["measurements"]] != SIZES:
@@ -107,6 +117,8 @@ def record(root, directory):
              "scale": {"new": read(directory / "size-new.json"),
                        "old": read(root / VALIDATION / "dual-reviewed-policy-r1.json")["scale"]["old"]},
              "flclash": read(directory / "fl-select.json"), "manual": read(directory / "manual.json")}
+    if meta.get("ipv4Replay"):
+        proof["ipv4Replay"] = read(directory / "native-ipv4-empty.json")
     (root / meta["verification"]).write_bytes((json.dumps(proof, ensure_ascii=False, indent=2) + "\n").encode())
     verify(root, release)
 

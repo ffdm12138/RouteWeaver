@@ -108,7 +108,19 @@ const stunDNS='server:'+data.settings.groupDnsUrls[0]+'#proxy='+encodeURICompone
 const put=(key,value)=>{if(!hosts.has(key))hosts.set(key,value);};
 for(const domain of [tailscale.publicDomain,'*.'+tailscale.publicDomain])hosts.set(domain,valueFor('DIRECT'));
 for(const domain of [tailscale.tailnetDomain,'*.'+tailscale.tailnetDomain])hosts.set(domain,'server:system');
-// Preserve local/private and resolver-name policies before the new .cn DNS declaration.
+// Private DIRECT routes also resolve directly. Keep explicit local system
+// resolvers, hosts entries and higher-priority non-private matches.
+for(const row of policy.embedded['private-gateway-dns'].payloadText.split('\n')){
+ const [kind,host]=split(row);if(!['DOMAIN','DOMAIN-SUFFIX'].includes(kind))continue;
+ const probes=kind==='DOMAIN'?[host]:[host,'dns-scope-probe.'+host];
+ for(const sample of probes){
+  const key=sample===host?host:'*.'+host;
+  const current=hosts.get(key), dns=beforeDNS(sample);
+  if(beforeRoute(sample).group==='DIRECT'&&dns.groups.includes('漏网之鱼')&&(!current||current.startsWith('server:')))
+   hosts.set(key,valueFor('DIRECT'));
+  else put(key,rewriteHostValue('server:'+dns.servers.join(',')));
+ }
+}
 for(const rows of [policy.embedded.private.payloadText.split('\n'),policy.embedded['category-doh'].payloadText.split('\n')])for(const row of rows){
  const [kind,host]=split(row);if(!['DOMAIN','DOMAIN-SUFFIX'].includes(kind))continue;
  put(host,rewriteHostValue('server:'+beforeDNS(host).servers.join(',')));

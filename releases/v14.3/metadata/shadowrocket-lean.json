@@ -5,8 +5,8 @@
   "domesticProtocolRevision": "domestic-protocol-r1",
   "status": "GENERATED_NATIVE_ACCEPTANCE_PENDING",
   "file": "src/ios/v14.3-shadowrocket.conf",
-  "sha256": "2eedb12bd281910927ea2c5d5f2c81026d8c26feb53ec513e81fbbe28805bfc2",
-  "bytes": 1770247,
+  "sha256": "a9d6addae5831b7f251c5c770131681e617174807d1f3cec01a1f6eb728472f3",
+  "bytes": 1775167,
   "tailscaleDerpSource": {
     "file": "data/rules/tailscale-derp-map.json",
     "url": "https://controlplane.tailscale.com/derpmap/default",
@@ -20,8 +20,8 @@
   },
   "rules": {
     "before": 116974,
-    "after": 5348,
-    "removedDuplicateCNRows": 111400,
+    "after": 5351,
+    "removedDuplicateCNRows": 111398,
     "removedDominatedLiteralRows": [
       "DOMAIN-SUFFIX,firebase.google.com,谷歌服务",
       "DOMAIN-SUFFIX,cloud.google.com,谷歌服务",
@@ -663,6 +663,8 @@
       "DOMAIN-SUFFIX,weixinbridge.com",
       "DOMAIN-SUFFIX,weixinsxy.com",
       "DOMAIN-SUFFIX,wechatpay.com",
+      "DOMAIN-SUFFIX,elemecdn.com",
+      "DOMAIN-SUFFIX,goofish.com",
       "DOMAIN,apd-pcdnwxlogin.teg.tencent-cloud.net",
       "DOMAIN,apd-pcdnwxstat.teg.tencent-cloud.net",
       "DOMAIN,dig.bdurl.net",
@@ -673,13 +675,14 @@
       "DOMAIN,n98-lf-effect-302-sub.byteeffecttos.com",
       "DOMAIN,live-player-log-service.bytedance.com",
       "DOMAIN,lf-dy-sourcecdn-tos.bytegecko.com",
-      "DOMAIN,lf-webcast-gr-sourcecdn.bytegecko.com"
+      "DOMAIN,lf-webcast-gr-sourcecdn.bytegecko.com",
+      "DOMAIN,connect.rom.miui.com"
     ]
   },
   "dns": {
     "beforeHostRows": 9130,
-    "afterHostRows": 10091,
-    "removedRedundantRows": 1039,
+    "afterHostRows": 10135,
+    "removedRedundantRows": 1016,
     "redundantRowCertificates": [
       {
         "key": "go.microsoft.com",
@@ -3230,50 +3233,6 @@
         "parent": "default"
       },
       {
-        "key": "instant.arubanetworks.com",
-        "parent": "default"
-      },
-      {
-        "key": "setmeup.arubanetworks.com",
-        "parent": "default"
-      },
-      {
-        "key": "asusrouter.com",
-        "parent": "default"
-      },
-      {
-        "key": "router.asus.com",
-        "parent": "default"
-      },
-      {
-        "key": "www.asusrouter.com",
-        "parent": "default"
-      },
-      {
-        "key": "oasisauth.h3c.com",
-        "parent": "default"
-      },
-      {
-        "key": "routerlogin.com",
-        "parent": "default"
-      },
-      {
-        "key": "www.routerlogin.com",
-        "parent": "default"
-      },
-      {
-        "key": "miwifi.com",
-        "parent": "default"
-      },
-      {
-        "key": "www.miwifi.com",
-        "parent": "default"
-      },
-      {
-        "key": "local.adguard.org",
-        "parent": "default"
-      },
-      {
         "key": "internal",
         "parent": "default"
       },
@@ -3366,59 +3325,11 @@
         "parent": "default"
       },
       {
-        "key": "tplinkwifi.net",
-        "parent": "default"
-      },
-      {
-        "key": "*.tplinkwifi.net",
-        "parent": "default"
-      },
-      {
-        "key": "tendawifi.com",
-        "parent": "default"
-      },
-      {
-        "key": "*.tendawifi.com",
-        "parent": "default"
-      },
-      {
         "key": "plex.direct",
         "parent": "default"
       },
       {
         "key": "*.plex.direct",
-        "parent": "default"
-      },
-      {
-        "key": "hiwifi.com",
-        "parent": "default"
-      },
-      {
-        "key": "*.hiwifi.com",
-        "parent": "default"
-      },
-      {
-        "key": "phicomm.me",
-        "parent": "default"
-      },
-      {
-        "key": "*.phicomm.me",
-        "parent": "default"
-      },
-      {
-        "key": "peiluyou.com",
-        "parent": "default"
-      },
-      {
-        "key": "*.peiluyou.com",
-        "parent": "default"
-      },
-      {
-        "key": "leike.cc",
-        "parent": "default"
-      },
-      {
-        "key": "*.leike.cc",
         "parent": "default"
       },
       {
@@ -5125,6 +5036,10 @@
       "*.weixinsxy.com",
       "wechatpay.com",
       "*.wechatpay.com",
+      "elemecdn.com",
+      "*.elemecdn.com",
+      "goofish.com",
+      "*.goofish.com",
       "apd-pcdnwxlogin.teg.tencent-cloud.net",
       "apd-pcdnwxstat.teg.tencent-cloud.net",
       "dig.bdurl.net",
@@ -5135,7 +5050,8 @@
       "n98-lf-effect-302-sub.byteeffecttos.com",
       "live-player-log-service.bytedance.com",
       "lf-dy-sourcecdn-tos.bytegecko.com",
-      "lf-webcast-gr-sourcecdn.bytegecko.com"
+      "lf-webcast-gr-sourcecdn.bytegecko.com",
+      "connect.rom.miui.com"
     ],
     "fullBusinessTable": "RETAINED",
     "fullDomesticDNS": "NATIVE_DIRECT_OR_SELECTED_PROXY_REMOTE_RESOLUTION_REQUIRES_DEVICE_ACCEPTANCE",
@@ -5452,7 +5368,7 @@
   "inputs": [
     {
       "file": "tools/build-shadowrocket-lean.cjs",
-      "sha256": "9bfb658d33a706ed0362f276a973ef3749298a0e136658bd24a046be06c540e3"
+      "sha256": "e39f2305a01b713e1ecd1e94c1813286c8d8acdfcec1d8d6ae82891b86983ab3"
     },
     {
       "file": "tools/lib/tailscale-policy.cjs",
@@ -5472,11 +5388,11 @@
     },
     {
       "file": "src/android/v14.3-android-flclash.js",
-      "sha256": "b6a17922d0a0c4a626fe412992295dc8e95bcb0a7f82a8eac641b500971f9889"
+      "sha256": "ce557ab1a8509dbbe88158600296d2f0387503adcabaf7ce51ab77caef602ea5"
     },
     {
       "file": "data/rules/embedded-policy.json",
-      "sha256": "ec32730d4b3ad70f43898039ac9758de64bbcaec4c67fc51935c271f25d25caf"
+      "sha256": "a5592784c058ac933b5962b0f2f1d23638f61f18499eef75214b86f59f6468ac"
     },
     {
       "file": "validation/inputs/v14.2-baseline/manifest.json",

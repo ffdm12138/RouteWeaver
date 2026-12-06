@@ -23,6 +23,12 @@ const driveExactHosts = [
 const youtubeSuffixSet=new Set(['youtube.com','youtu.be','googlevideo.com','ytimg.com','youtube-nocookie.com']);
 const driveExactSet=new Set(driveExactHosts),driveSuffixSet=new Set(['drive.google.com','googledrive.com']);
 const ubuntuSuffixSet=new Set(['archive.ubuntu.com','security.ubuntu.com','ports.ubuntu.com','old-releases.ubuntu.com']);
+const gatewayDnsExact=new Set([
+ 'instant.arubanetworks.com','setmeup.arubanetworks.com','asusrouter.com','router.asus.com',
+ 'www.asusrouter.com','oasisauth.h3c.com','routerlogin.com','www.routerlogin.com',
+ 'tplogin.cn','miwifi.com','www.miwifi.com','local.adguard.org',
+]);
+const gatewayDnsSuffixes=new Set(['tplinkwifi.net','tendawifi.com','hiwifi.com','phicomm.me','peiluyou.com','leike.cc']);
 function addedServiceGroup(host){
  if(host==='accounts.youtube.com')return '谷歌服务';
  if(host==='youtubei.googleapis.com'||hasDomainOrSuffix(youtubeSuffixSet,host))return 'YouTube';
@@ -42,6 +48,8 @@ function expectedDNS(host,beforeRoute,beforeDNS){
  const old=beforeDNS(host);
  if(mediaDirect(host,beforeRoute))return ['DIRECT'];
  if(eduDirect(host,beforeRoute))return ['system','DIRECT'];
+ if(old.groups.length===1&&old.groups[0]==='漏网之鱼'&&beforeRoute(host).group==='DIRECT'&&
+    (gatewayDnsExact.has(host)||hasDomainOrSuffix(gatewayDnsSuffixes,host)))return ['DIRECT'];
  return known(host,beforeRoute)&&old.groups.length===1&&old.groups[0]==='漏网之鱼'?['国内网站']:old.groups;
 }
 module.exports={known,mediaHost,mediaDirect,eduDomains,eduHost,eduDirect,stunName,stunPort,driveExactHosts,addedServiceGroup,expectedRoute,expectedDNS};

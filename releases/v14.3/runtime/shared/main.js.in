@@ -286,8 +286,9 @@ function main(input) {
   while (config["rule-providers"][stunDNSSet]) stunDNSSet = "v14-generic-stun-domain-guard-" + (++stunDNSIndex);
   config["rule-providers"][stunDNSSet] = {type:"inline", behavior:"classical", payload:V14.stunHostPatterns.map(d=>"DOMAIN-WILDCARD,"+d)};
   dnsPolicy["rule-set:" + stunDNSSet] = v14DnsFor(groupName("漏网之鱼"), "漏网之鱼");
-  // Preserve existing local/private-name fallback unless an earlier corporate
-  // policy or explicit system/manual literal already identifies it.
+  // Match the DIRECT management host route without changing internal names
+  // or reverse lookups. Earlier corporate and STUN policies still win.
+  dnsPolicy["rule-set:" + embeddedDomainSet("private-gateway-dns")] = V14.directDns.slice();
   dnsPolicy["rule-set:" + embeddedDomainSet("private")] = v14DnsFor(groupName("漏网之鱼"), "漏网之鱼");
   dnsPolicy["rule-set:" + embeddedDomainSet("category-doh")] = v14DnsFor(groupName("漏网之鱼"), "漏网之鱼");
   // Keep ordered company and STUN DNS policies before the media exception.

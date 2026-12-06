@@ -273,6 +273,7 @@ function main(input) {
   dnsPolicy["rule-set:" + stunDNSSet] = v14DnsFor(groupName("漏网之鱼"));
   // Preserve existing local/private-name fallback unless an earlier corporate
   // policy or explicit system/manual literal already identifies it.
+  dnsPolicy["rule-set:" + embeddedDomainSet("private-gateway-dns")] = V14.directDns.slice();
   dnsPolicy["rule-set:" + embeddedDomainSet("private")] = v14DnsFor(groupName("漏网之鱼"));
   dnsPolicy["rule-set:" + embeddedDomainSet("category-doh")] = v14DnsFor(groupName("漏网之鱼"));
   // Keep ordered company and STUN DNS policies before the media exception.

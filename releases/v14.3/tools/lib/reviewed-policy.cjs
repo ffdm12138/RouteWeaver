@@ -78,8 +78,14 @@ for(const addition of supplement.additions){
  assert.ok(core[addition.group]);assert.match(addition.row,/^DOMAIN(?:-SUFFIX)?,[a-z0-9.-]+$/);
  if(!core[addition.group].includes(addition.row))core[addition.group].push(addition.row);
 }
+const privateGatewaySuffixes=new Set(['tplinkwifi.net','tendawifi.com','hiwifi.com','phicomm.me','peiluyou.com','leike.cc']);
+const privateGatewayDns=reviewed.groups.private.payload.filter(row=>{
+ const [kind,host]=row.split(',');
+ return kind==='DOMAIN'||kind==='DOMAIN-SUFFIX'&&privateGatewaySuffixes.has(host);
+});
 const embedded={
   private:{behavior:'classical',payloadText:reviewed.groups.private.payload.join('\n')},
+  'private-gateway-dns':{behavior:'classical',payloadText:privateGatewayDns.join('\n')},
   'category-doh':{behavior:'classical',payloadText:reviewed.groups['category-doh'].payload.join('\n')},
   cn:{behavior:'domain',payloadText:[...domainRows].join('\n')}
 };

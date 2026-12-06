@@ -51,16 +51,16 @@
       "ipv4-only": "releases/v14.3-ipv4-only/src/openwrt/v14.3-openwrt-ipv4-only.js"
     },
     "releaseTags": {
-      "main": "v14.3.0-rc.36",
-      "ipv4-only": "v14.3.0-ipv4-only-rc.27"
+      "main": "v14.3.0-rc.37",
+      "ipv4-only": "v14.3.0-ipv4-only-rc.28"
     },
     "guide": "docs/guides/OpenWrt使用说明.md",
-    "verification": "releases/v14.3/validation/qq-media-proxy-doh-r1.json",
+    "verification": "releases/v14.3/validation/subscription-chain-routing-r1.json",
     "deviceAcceptance": "NOT_RUN",
     "nativeDirectSchema": 1,
     "nativeDirectPolicyProof": {
-      "file": "releases/v14.3/validation/native-direct-layout.json",
-      "sha256": "862ad2203072875645ba64cbbfff7fbc3af58490fa0966df9ec3c88cd904dbd8"
+      "file": "releases/v14.3/validation/subscription-chain-protected-r1.json",
+      "sha256": "ff9083683f83181344279f0725bb56cd91b8759a14a4c59c41ade449bbd8cebd"
     }
   },
   "projectClash": {
@@ -102,7 +102,7 @@
   "macosReport": "docs/reports/v14.3/MacBook适配.md",
   "macos": "CURRENT_SOURCE_AND_ISOLATED_CHECKS_SEPARATE_DEVICE_NOT_RUN",
   "distribution": "public",
-  "releaseTag": "v14.3.0-rc.36",
+  "releaseTag": "v14.3.0-rc.37",
   "microsoftDefault": "高网速视频用",
   "personalRulesIncluded": false,
   "networkCompatibilityRevision": "ipv6-fallback-r2",
@@ -262,7 +262,7 @@
       "publicReleaseRemoteSHA256": "ALL_15_ANONYMOUS_DOWNLOADS_MATCH"
     }
   },
-  "currentRevision": "ax3600-native-direct-r1",
+  "currentRevision": "subscription-chain-routing-r1",
   "directDohEdu": {
     "revision": "direct-doh-edu-r1",
     "directResolvers": [
@@ -387,11 +387,12 @@
   "publicReleaseCI": "https://github.com/ffdm12138/RouteWeaver/actions/runs/47449424888",
   "publicReleaseRemoteSHA256": "ALL_10_ANONYMOUS_DOWNLOADS_MATCH",
   "dualFallback": {
-    "revision": "ax3600-native-direct-r1",
-    "verification": "releases/v14.3/validation/ax3600-native-direct-r1.json",
+    "revision": "subscription-chain-routing-r1",
+    "verification": "releases/v14.3/validation/subscription-chain-routing-r1.json",
+    "ipv4Replay": true,
     "releaseTags": {
-      "main": "v14.3.0-rc.36",
-      "ipv4-only": "v14.3.0-ipv4-only-rc.27"
+      "main": "v14.3.0-rc.37",
+      "ipv4-only": "v14.3.0-ipv4-only-rc.28"
     }
   }
 }
