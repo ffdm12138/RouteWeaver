@@ -51,8 +51,8 @@
       "ipv4-only": "releases/v14.3-ipv4-only/src/openwrt/v14.3-openwrt-ipv4-only.js"
     },
     "releaseTags": {
-      "main": "v14.3.0-rc.39",
-      "ipv4-only": "v14.3.0-ipv4-only-rc.30"
+      "main": "v14.3.0-rc.40",
+      "ipv4-only": "v14.3.0-ipv4-only-rc.31"
     },
     "guide": "docs/guides/OpenWrt使用说明.md",
     "verification": "releases/v14.3/validation/routing-reaudit-r1.json",
@@ -102,7 +102,7 @@
   "macosReport": "docs/reports/v14.3/MacBook适配.md",
   "macos": "CURRENT_SOURCE_AND_ISOLATED_CHECKS_SEPARATE_DEVICE_NOT_RUN",
   "distribution": "public",
-  "releaseTag": "v14.3.0-rc.39",
+  "releaseTag": "v14.3.0-rc.40",
   "microsoftDefault": "高网速视频用",
   "personalRulesIncluded": false,
   "networkCompatibilityRevision": "ipv6-fallback-r2",
@@ -156,14 +156,10 @@
       "wholeDeviceIPv4Requires": "APP_OS_IPV6_BLOCK_AND_IPV4_SYSTEM_DNS",
       "shadowrocket": "NODE_IPV4_PINNING_REQUIRED_NATIVE_NOT_RUN",
       "priorReleasesPreserved": 6,
-      "publicReleaseTag": "v14.3.0-ipv4-only-rc.30",
-      "publicReleaseURL": "https://github.com/ffdm12138/RouteWeaver/releases/tag/v14.3.0-ipv4-only-rc.30",
-      "publicReleaseStatus": "PUBLISHED_PRE_RELEASE_DEVICE_NOT_RUN",
-      "publicReleaseAssets": 10,
-      "publicReleaseCommit": "2fbb53476869e1f19a13ef572474d6773b4d7c38",
-      "publicReleaseCI": "https://github.com/ffdm12138/RouteWeaver/actions/runs/47648493320",
-      "publicReleaseRemoteSHA256": "ALL_10_ANONYMOUS_DOWNLOADS_MATCH",
-      "publicationManifest": "harness/releases/v14.3.0-ipv4-only-rc.30.json"
+      "publicReleaseTag": "v14.3.0-ipv4-only-rc.31",
+      "publicReleaseURL": "https://github.com/ffdm12138/RouteWeaver/releases/tag/v14.3.0-ipv4-only-rc.31",
+      "publicReleaseStatus": "PENDING_PUBLICATION_DEVICE_NOT_RUN",
+      "publicReleaseAssets": 10
     }
   },
   "nativeEvidenceSnapshot": "validation/inputs/api-doh-before/manifest.json",
@@ -361,9 +357,9 @@
     "crossPlatformAudit": "docs/reports/v14.3/两轨七端复审与微信媒体链路.md",
     "deviceAcceptance": "NOT_RUN"
   },
-  "publicReleaseTag": "v14.3.0-rc.39",
-  "publicReleaseURL": "https://github.com/ffdm12138/RouteWeaver/releases/tag/v14.3.0-rc.39",
-  "publicReleaseStatus": "PUBLISHED_PRE_RELEASE_DEVICE_NOT_RUN",
+  "publicReleaseTag": "v14.3.0-rc.40",
+  "publicReleaseURL": "https://github.com/ffdm12138/RouteWeaver/releases/tag/v14.3.0-rc.40",
+  "publicReleaseStatus": "PENDING_PUBLICATION_DEVICE_NOT_RUN",
   "publicReleaseAssets": 10,
   "embeddedDomesticExactHosts": 11,
   "cloudRuleAudit": {
@@ -387,12 +383,8 @@
     "verification": "releases/v14.3/validation/routing-reaudit-r1.json",
     "ipv4Replay": true,
     "releaseTags": {
-      "main": "v14.3.0-rc.39",
-      "ipv4-only": "v14.3.0-ipv4-only-rc.30"
+      "main": "v14.3.0-rc.40",
+      "ipv4-only": "v14.3.0-ipv4-only-rc.31"
     }
-  },
-  "publicReleaseCommit": "2fbb53476869e1f19a13ef572474d6773b4d7c38",
-  "publicationManifest": "harness/releases/v14.3.0-rc.39.json",
-  "publicReleaseCI": "https://github.com/ffdm12138/RouteWeaver/actions/runs/47648391192",
-  "publicReleaseRemoteSHA256": "ALL_10_ANONYMOUS_DOWNLOADS_MATCH"
+  }
 }

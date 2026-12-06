@@ -313,7 +313,8 @@ def verify_static():
     # temporary directory so the older tracked receipts keep their bytes.
     with tempfile.TemporaryDirectory(prefix='routeweaver-release-') as temp:
         snapshot = Path(temp)
-        subprocess.run(['git', 'checkout-index', '--all', '--prefix=' + snapshot.as_posix() + '/'],
+        subprocess.run(['git', '-c', 'core.longpaths=true', 'checkout-index', '--all',
+                        '--prefix=' + snapshot.as_posix() + '/'],
                        cwd=ROOT, check=True, timeout=60)
         verify_source(snapshot)
         suites = runpy.run_path(str(snapshot / 'tools/run-architecture-audit.py'))['SUITES']
