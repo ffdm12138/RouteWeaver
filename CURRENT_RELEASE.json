@@ -158,8 +158,12 @@
       "priorReleasesPreserved": 6,
       "publicReleaseTag": "v14.3.0-ipv4-only-rc.29",
       "publicReleaseURL": "https://github.com/ffdm12138/RouteWeaver/releases/tag/v14.3.0-ipv4-only-rc.29",
-      "publicReleaseStatus": "PENDING_PUBLICATION_DEVICE_NOT_RUN",
-      "publicReleaseAssets": 10
+      "publicReleaseStatus": "PUBLISHED_PRE_RELEASE_DEVICE_NOT_RUN",
+      "publicReleaseAssets": 10,
+      "publicReleaseCommit": "ae9c73429e13d244d298579d13406c9979fc29e7",
+      "publicationManifest": "harness/releases/v14.3.0-ipv4-only-rc.29.json",
+      "publicReleaseCI": "https://github.com/ffdm12138/RouteWeaver/actions/runs/47640762761",
+      "publicReleaseRemoteSHA256": "ALL_10_ANONYMOUS_DOWNLOADS_MATCH"
     }
   },
   "nativeEvidenceSnapshot": "validation/inputs/api-doh-before/manifest.json",
@@ -359,7 +363,7 @@
   },
   "publicReleaseTag": "v14.3.0-rc.38",
   "publicReleaseURL": "https://github.com/ffdm12138/RouteWeaver/releases/tag/v14.3.0-rc.38",
-  "publicReleaseStatus": "PENDING_PUBLICATION_DEVICE_NOT_RUN",
+  "publicReleaseStatus": "PUBLISHED_PRE_RELEASE_DEVICE_NOT_RUN",
   "publicReleaseAssets": 10,
   "embeddedDomesticExactHosts": 11,
   "cloudRuleAudit": {
@@ -386,5 +390,9 @@
       "main": "v14.3.0-rc.38",
       "ipv4-only": "v14.3.0-ipv4-only-rc.29"
     }
-  }
+  },
+  "publicReleaseCommit": "ae9c73429e13d244d298579d13406c9979fc29e7",
+  "publicationManifest": "harness/releases/v14.3.0-rc.38.json",
+  "publicReleaseCI": "https://github.com/ffdm12138/RouteWeaver/actions/runs/47640684628",
+  "publicReleaseRemoteSHA256": "ALL_10_ANONYMOUS_DOWNLOADS_MATCH"
 }
