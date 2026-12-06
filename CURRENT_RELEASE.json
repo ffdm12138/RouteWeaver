@@ -51,11 +51,11 @@
       "ipv4-only": "releases/v14.3-ipv4-only/src/openwrt/v14.3-openwrt-ipv4-only.js"
     },
     "releaseTags": {
-      "main": "v14.3.0-rc.40",
-      "ipv4-only": "v14.3.0-ipv4-only-rc.31"
+      "main": "v14.3.0-rc.41",
+      "ipv4-only": "v14.3.0-ipv4-only-rc.32"
     },
     "guide": "docs/guides/OpenWrt使用说明.md",
-    "verification": "releases/v14.3/validation/routing-reaudit-r1.json",
+    "verification": "releases/v14.3/validation/qq-media-global-direct-r1.json",
     "deviceAcceptance": "NOT_RUN",
     "nativeDirectSchema": 1,
     "nativeDirectPolicyProof": {
@@ -102,7 +102,7 @@
   "macosReport": "docs/reports/v14.3/MacBook适配.md",
   "macos": "CURRENT_SOURCE_AND_ISOLATED_CHECKS_SEPARATE_DEVICE_NOT_RUN",
   "distribution": "public",
-  "releaseTag": "v14.3.0-rc.40",
+  "releaseTag": "v14.3.0-rc.41",
   "microsoftDefault": "高网速视频用",
   "personalRulesIncluded": false,
   "networkCompatibilityRevision": "ipv6-fallback-r2",
@@ -156,14 +156,10 @@
       "wholeDeviceIPv4Requires": "APP_OS_IPV6_BLOCK_AND_IPV4_SYSTEM_DNS",
       "shadowrocket": "NODE_IPV4_PINNING_REQUIRED_NATIVE_NOT_RUN",
       "priorReleasesPreserved": 6,
-      "publicReleaseTag": "v14.3.0-ipv4-only-rc.31",
-      "publicReleaseURL": "https://github.com/ffdm12138/RouteWeaver/releases/tag/v14.3.0-ipv4-only-rc.31",
-      "publicReleaseStatus": "PUBLISHED_PRE_RELEASE_DEVICE_NOT_RUN",
-      "publicReleaseAssets": 10,
-      "publicReleaseCommit": "c03bd209551abe7ec0f9937511a0451e5355409e",
-      "publicationManifest": "harness/releases/v14.3.0-ipv4-only-rc.31.json",
-      "publicReleaseCI": "https://github.com/ffdm12138/RouteWeaver/actions/runs/47658845312",
-      "publicReleaseRemoteSHA256": "ALL_10_ANONYMOUS_DOWNLOADS_MATCH"
+      "publicReleaseTag": "v14.3.0-ipv4-only-rc.32",
+      "publicReleaseURL": "https://github.com/ffdm12138/RouteWeaver/releases/tag/v14.3.0-ipv4-only-rc.32",
+      "publicReleaseStatus": "PENDING_PUBLICATION_DEVICE_NOT_RUN",
+      "publicReleaseAssets": 10
     }
   },
   "nativeEvidenceSnapshot": "validation/inputs/api-doh-before/manifest.json",
@@ -262,7 +258,7 @@
       "publicReleaseRemoteSHA256": "ALL_15_ANONYMOUS_DOWNLOADS_MATCH"
     }
   },
-  "currentRevision": "routing-reaudit-r1",
+  "currentRevision": "qq-media-global-direct-r1",
   "directDohEdu": {
     "revision": "direct-doh-edu-r1",
     "directResolvers": [
@@ -361,9 +357,9 @@
     "crossPlatformAudit": "docs/reports/v14.3/两轨七端复审与微信媒体链路.md",
     "deviceAcceptance": "NOT_RUN"
   },
-  "publicReleaseTag": "v14.3.0-rc.40",
-  "publicReleaseURL": "https://github.com/ffdm12138/RouteWeaver/releases/tag/v14.3.0-rc.40",
-  "publicReleaseStatus": "PUBLISHED_PRE_RELEASE_DEVICE_NOT_RUN",
+  "publicReleaseTag": "v14.3.0-rc.41",
+  "publicReleaseURL": "https://github.com/ffdm12138/RouteWeaver/releases/tag/v14.3.0-rc.41",
+  "publicReleaseStatus": "PENDING_PUBLICATION_DEVICE_NOT_RUN",
   "publicReleaseAssets": 10,
   "embeddedDomesticExactHosts": 11,
   "cloudRuleAudit": {
@@ -383,16 +379,12 @@
   "historicalEmbeddedDomainRows": 309,
   "embeddedCompanyRows": 482,
   "dualFallback": {
-    "revision": "routing-reaudit-r1",
-    "verification": "releases/v14.3/validation/routing-reaudit-r1.json",
+    "revision": "qq-media-global-direct-r1",
+    "verification": "releases/v14.3/validation/qq-media-global-direct-r1.json",
     "ipv4Replay": true,
     "releaseTags": {
-      "main": "v14.3.0-rc.40",
-      "ipv4-only": "v14.3.0-ipv4-only-rc.31"
+      "main": "v14.3.0-rc.41",
+      "ipv4-only": "v14.3.0-ipv4-only-rc.32"
     }
-  },
-  "publicReleaseCommit": "c03bd209551abe7ec0f9937511a0451e5355409e",
-  "publicationManifest": "harness/releases/v14.3.0-rc.40.json",
-  "publicReleaseCI": "https://github.com/ffdm12138/RouteWeaver/actions/runs/47658751006",
-  "publicReleaseRemoteSHA256": "ALL_10_ANONYMOUS_DOWNLOADS_MATCH"
+  }
 }

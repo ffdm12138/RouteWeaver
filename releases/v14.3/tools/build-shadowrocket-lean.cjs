@@ -26,6 +26,7 @@ const googleExceptions=policy.services.find(service=>service.name==='谷歌服�
 const authorizedSuffixes=new Set(policy.authorizedDomesticSuffixes);
 const isDomestic=host=>host==='cn'||authorizedSuffixes.has(host)||beforeRoute(host).group==='国内网站';
 const wechatFile='data/rules/wechat-media.json',wechatDomains=read(wechatFile);
+const qqMediaFile='data/rules/qq-media-ipv4.json';
 const wechatPatterns=wechatDomains.flatMap(domain=>[domain,'*.'+domain]);
 const tailscale=require('./lib/tailscale-policy.cjs').loadTailscalePolicy(root);
 const tailscaleIP=network=>(network.includes(':')?'IP-CIDR6,':'IP-CIDR,')+network+',DIRECT,no-resolve';
@@ -76,8 +77,9 @@ const guard=kept.findIndex(r=>r==='AND,((PROTOCOL,UDP),(NOT,((PROTOCOL,TCP)))),�
 const udpStun=[];for(const port of data.settings.stunPorts)udpStun.push('AND,((PROTOCOL,UDP),(DST-PORT,'+port+')),漏网之鱼');
 for(const host of data.stunNames)udpStun.push('AND,((PROTOCOL,UDP),(DOMAIN-WILDCARD,'+host+')),漏网之鱼');
 const wechatRules=wechatDomains.map(domain=>'DOMAIN-SUFFIX,'+domain+',DIRECT');
+const qqMediaRules=read(qqMediaFile).map(cidr=>'AND,((PROTOCOL,UDP),(DST-PORT,443),(IP-CIDR,'+cidr+',no-resolve)),DIRECT');
 const eduRules=data.settings.eduDomains.map(domain=>'DOMAIN-SUFFIX,'+domain+',DIRECT');
-const uncompressedRules=['DOMAIN,lh3.googleusercontent.com,谷歌服务',...tailscaleRules,...kept.slice(0,guard),...udpStun,...wechatRules,...eduRules,...domestic,kept[guard],...geographic,...kept.slice(guard+1)];
+const uncompressedRules=['DOMAIN,lh3.googleusercontent.com,谷歌服务',...tailscaleRules,...kept.slice(0,guard),...udpStun,...wechatRules,...qqMediaRules,...eduRules,...domestic,kept[guard],...geographic,...kept.slice(guard+1)];
 // Remove only rows already dominated by an earlier literal suffix with the
 // identical group. No provider, wildcard or cross-group precedence is inferred.
 const priorSuffixes=new Map(), redundantRules=[];
@@ -230,7 +232,7 @@ const manifest={version:'14.3',date:'2026-10-13',revision:'shadowrocket-lean-r1'
   standaloneDomesticDNSAffinity:'NOT_NATIVE_VERIFIED'},
  groups:groups.map(r=>r.split(' = ')[0]),sources,
  sourceContract:{file:'docs/需求.md',sha256:sha(contractPath)},
- inputs:['tools/build-shadowrocket-lean.cjs','tools/lib/tailscale-policy.cjs',tailscale.source.file,wechatFile,businessFile,'src/android/v14.3-android-flclash.js','data/rules/embedded-policy.json',prefix+'manifest.json',prefix+'metadata/shadowrocket-sources.json',prefix+'data/rule-sources.lock.json'].map(file=>({file,sha256:sha(local(file))})),
+ inputs:['tools/build-shadowrocket-lean.cjs','tools/lib/tailscale-policy.cjs',tailscale.source.file,wechatFile,qqMediaFile,businessFile,'src/android/v14.3-android-flclash.js','data/rules/embedded-policy.json',prefix+'manifest.json',prefix+'metadata/shadowrocket-sources.json',prefix+'data/rule-sources.lock.json'].map(file=>({file,sha256:sha(local(file))})),
  clientDeployment:false,nativeCompilation:'NOT_RUN',nativeDNSAffinity:'NOT_RUN',deviceAcceptance:'NOT_RUN'};
 const text=JSON.stringify(manifest,null,2)+'\n';
 if(process.argv.includes('--check')){assert.equal(fs.readFileSync(local(file),'utf8'),output);assert.equal(fs.readFileSync(local('metadata/shadowrocket-lean.json'),'utf8'),text);}

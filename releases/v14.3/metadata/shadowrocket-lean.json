@@ -5,8 +5,8 @@
   "domesticProtocolRevision": "domestic-protocol-r1",
   "status": "GENERATED_NATIVE_ACCEPTANCE_PENDING",
   "file": "src/ios/v14.3-shadowrocket.conf",
-  "sha256": "a9d6addae5831b7f251c5c770131681e617174807d1f3cec01a1f6eb728472f3",
-  "bytes": 1775167,
+  "sha256": "0021c8a5ef4bef3f8fd61765bd51ca5acfbbcd5f4d0c5c00d856c7795ca6b265",
+  "bytes": 1775327,
   "tailscaleDerpSource": {
     "file": "data/rules/tailscale-derp-map.json",
     "url": "https://controlplane.tailscale.com/derpmap/default",
@@ -20,7 +20,7 @@
   },
   "rules": {
     "before": 116974,
-    "after": 5351,
+    "after": 5353,
     "removedDuplicateCNRows": 111398,
     "removedDominatedLiteralRows": [
       "DOMAIN-SUFFIX,firebase.google.com,谷歌服务",
@@ -5363,12 +5363,12 @@
   ],
   "sourceContract": {
     "file": "docs/需求.md",
-    "sha256": "b26aa17abeb9289cb24103ca4e514cedcd608876751a446ddfb77e9c9ad4389f"
+    "sha256": "2288abdb593571fd3c1e54976109acf59eabad7741f0149679602e342838d4f3"
   },
   "inputs": [
     {
       "file": "tools/build-shadowrocket-lean.cjs",
-      "sha256": "e39f2305a01b713e1ecd1e94c1813286c8d8acdfcec1d8d6ae82891b86983ab3"
+      "sha256": "896f5e9dcdf724fda9d1b957a537e007fbf1bb5a4ca4158a811889b6055d5cbe"
     },
     {
       "file": "tools/lib/tailscale-policy.cjs",
@@ -5383,12 +5383,16 @@
       "sha256": "d5eb5fbc1c8ba280f3b9a9e408032de79da9ff16d2e8bcf7b7aa4349a7d2ead8"
     },
     {
+      "file": "data/rules/qq-media-ipv4.json",
+      "sha256": "dadb11167b91b60eb7fe9237c16e4f520c900c558c7a74b3f77f11f666cae242"
+    },
+    {
       "file": "data/rules/business-services.json",
       "sha256": "bad0ceaaeeec8b8de044659e568e4cedb2ae799f8c9851fd3d6279ceb2f7c055"
     },
     {
       "file": "src/android/v14.3-android-flclash.js",
-      "sha256": "3a0ed6f5f0486f769706ffb7e497ae120587a23231b0d7c13eaa076a662cac12"
+      "sha256": "7ba9936df48664cb28e56e23a7cd8b3f4f9d3d35e3885afaacbf4603b45b4d90"
     },
     {
       "file": "data/rules/embedded-policy.json",

@@ -11,9 +11,9 @@
       "platform": "macosFlClash",
       "client": "FlClash",
       "file": "src/macos/v14.3-macos-flclash.js",
-      "sha256": "74df2c27e9d9586ced6e78162c3b3463389033fa99508558092c93f518ec7003",
-      "bytes": 122582,
-      "generatedConfigBytes": 190930,
+      "sha256": "92b9051fd24c8fe8da2ed88d5c368cb265244ad6e7bd70147544bfed5d44b4ee",
+      "bytes": 122793,
+      "generatedConfigBytes": 191092,
       "inlineRows": 1115,
       "remoteSources": 30
     },
@@ -21,9 +21,9 @@
       "platform": "macosClashMi",
       "client": "Clash Mi",
       "file": "src/macos/v14.3-macos-clashmi.js",
-      "sha256": "49dc20576f2d94d983396c0746d4c65e79df2535f0360d31f608fd8126dd62ac",
-      "bytes": 122021,
-      "generatedConfigBytes": 191070,
+      "sha256": "1f2edb0162b054971cb2a098258fc5bbbe4be2170962f707494c77799609e06d",
+      "bytes": 122232,
+      "generatedConfigBytes": 191232,
       "inlineRows": 1115,
       "remoteSources": 29
     }
@@ -52,7 +52,7 @@
     },
     {
       "file": "tools/lib/compile-entries.cjs",
-      "sha256": "2a56c46ea14df6385b7a517e21f00c906749706896f9ecac7c28547d395f9d17"
+      "sha256": "ab7c8691e86efdad84bf1ed4009d9682782fc4ff27a3395ed6aa7722adac8a8a"
     },
     {
       "file": "tools/lib/render-runtime.cjs",
@@ -124,7 +124,11 @@
     },
     {
       "file": "runtime/shared/v14WeChat.js.in",
-      "sha256": "41d739b9f8bc0833508517e9859ce6e37d037d64fe0ad3e07ab1de2d34fbc120"
+      "sha256": "b32dcdee2d2d57f161801b2b0274bab80de1013f96adf6348817b1aee743e34f"
+    },
+    {
+      "file": "data/rules/qq-media-ipv4.json",
+      "sha256": "dadb11167b91b60eb7fe9237c16e4f520c900c558c7a74b3f77f11f666cae242"
     },
     {
       "file": "runtime/platforms/desktop/layout.json",

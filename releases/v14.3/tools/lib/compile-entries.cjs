@@ -56,6 +56,7 @@ function compile(root){
  const tailscaleRuntime='runtime/shared/v14Tailscale.js.in';
  const wechatFile='data/rules/wechat-media.json', wechatRuntime='runtime/shared/v14WeChat.js.in';
  const wechatDomains=JSON.parse(read(wechatFile));
+ const qqMediaFile='data/rules/qq-media-ipv4.json';
  const directFile='data/rules/manual-direct-ip.json';
  const vps=fs.existsSync(path.join(root,directFile))?JSON.parse(read(directFile)):null;
  if(vps)assert.equal(vps.rule,'IP-CIDR,'+vps.address+',DIRECT,no-resolve');
@@ -64,6 +65,7 @@ function compile(root){
  const tableFile='runtime/shared/v14ServiceTables.js.in';
  const serviceTables=render(read(tableFile), {CORE:JSON.stringify(core),SERVICES:JSON.stringify(packServiceHosts(services,core))});
  const values={SERVICE_TABLES:serviceTables,EMBEDDED:JSON.stringify(embedded),PINS:JSON.stringify(pins),
+  QQ_MEDIA_CIDRS:JSON.stringify(JSON.parse(read(qqMediaFile))),
   DOMESTIC_SEEDS:JSON.stringify(policy.domesticSeeds), SELECTOR_DEFAULTS:JSON.stringify(policy.selectorDefaults),
   GROUP_DISPLAY_PRIORITY:JSON.stringify(policy.groupDisplayPriority),
   DIRECT_RULE_INITIALIZER:vps?'  // Explicit user-authorized IPv4 exception, all protocols/ports, before all other rules.\n  const rules = ['+JSON.stringify(vps.rule)+', "DOMAIN,v14-runtime-check.invalid,REJECT"], emitted = new Set(['+JSON.stringify('IP-CIDR,'+vps.address+',no-resolve')+']);':'  const rules = ["DOMAIN,v14-runtime-check.invalid,REJECT"], emitted = new Set();',
@@ -72,7 +74,7 @@ function compile(root){
  const fallbackFile='runtime/shared/v14NativeFallback.js.in',fallback=read(fallbackFile);
  inputs.push(fallbackFile,tableFile);
  inputs.push(tailscaleRuntime,'tools/lib/tailscale-policy.cjs',tailscale.source.file);
- inputs.push(wechatFile,wechatRuntime);
+ inputs.push(wechatFile,wechatRuntime,qqMediaFile);
  const shared={};
  for(const platform of ['desktop','android']){
   const file='runtime/platforms/'+platform+'/layout.json',layout=JSON.parse(read(file));inputs.push(file,layout.preamble);
@@ -114,7 +116,7 @@ function compile(root){
     .replace(/^[\t ]+/gm,'').replace(/\n{2,}/g,'\n');
   const raw='const V14_TAILSCALE = '+JSON.stringify(runtimePolicy)+';\n'+read(tailscaleRuntime)+'\n'+
    'const V14_WECHAT_DOMAINS = '+JSON.stringify(wechatDomains)+';\n'+
-   'const V14_WECHAT_PROCESSES = '+JSON.stringify(wechatProcesses[entry.platform] || [])+';\n'+read(wechatRuntime)+'\n'+base;
+   'const V14_WECHAT_PROCESSES = '+JSON.stringify(wechatProcesses[entry.platform] || [])+';\n'+render(read(wechatRuntime),values)+'\n'+base;
   return {...entry,code:networkModes(raw,
     entry.platform === 'macosFlClash' ? omitExplicitTunRouteAddress(optional) : optional,
     ['clashmi','macosClashMi'].includes(entry.platform),read('tools/auto-local-adapter.js'))};

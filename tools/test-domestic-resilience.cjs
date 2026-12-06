@@ -220,6 +220,18 @@ for (const entry of entriesSlice) {
     const label = entry.client + ':' + entry.mode + ':' + stage;
     counts[stage] = (counts[stage] || 0) + 1;
     const dnsPolicyFor = indexDNS(model);
+    check(label + ':qq-media-ipv4', () => {
+      const options = {selections: {'国内网站': 'Synthetic', '漏网之鱼': 'Synthetic'}};
+      for (const ip of ['111.51.129.1', '111.51.129.254', '120.233.38.1', '120.233.38.254']) {
+        assert.equal(f.route(model, {ip, protocol: 'UDP', port: 443}, options).policy, 'DIRECT');
+        assert.notEqual(f.route(model, {ip, protocol: 'UDP', port: 80}, options).policy, 'DIRECT');
+        assert.notEqual(f.route(model, {ip, protocol: 'TCP', port: 443}, options).policy, 'DIRECT');
+      }
+      for (const ip of ['111.51.128.254', '111.51.130.1', '120.233.37.254', '120.233.39.1'])
+        assert.equal(f.route(model, {ip, protocol: 'UDP', port: 443}, options).group, '漏网之鱼');
+      assert.equal(f.route(model, {host: 'stun.example.com', ip: '120.233.38.114', protocol: 'UDP', port: 443}, options).group, '漏网之鱼');
+      assert.equal(f.route(model, {host: 'accounts.google.com', ip: '120.233.38.114', protocol: 'UDP', port: 443}, options).group, '谷歌服务');
+    });
     for (const [group, probes] of Object.entries(driveRoutes)) {
       for (const host of probes) {
         check(label + ':drive:' + host, () => {

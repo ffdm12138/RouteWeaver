@@ -31,6 +31,8 @@ function v14WeChatSnifferSkips(input, sniffer) {
 
 function v14AddWeChatRules(config, add) {
   for (const domain of V14_WECHAT_DOMAINS) add("DOMAIN-SUFFIX," + domain, "DIRECT");
+  for (const cidr of ["111.51.129.0/24","120.233.38.0/24"])
+    add("AND,((NETWORK,UDP),(DST-PORT,443),(IP-CIDR," + cidr + ",no-resolve))", "DIRECT");
   for (const name of V14_WECHAT_PROCESSES)
     add("AND,((DOMAIN-REGEX,^$),(IP-CIDR,0.0.0.0/0,no-resolve),(PROCESS-NAME," + name + "))", "DIRECT");
   if (V14_WECHAT_PROCESSES.length && config["find-process-mode"] !== "always")

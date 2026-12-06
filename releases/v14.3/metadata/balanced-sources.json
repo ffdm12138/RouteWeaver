@@ -13,27 +13,27 @@
     {
       "platform": "windows",
       "file": "src/windows/v14.3-windows-flclash.js",
-      "sha256": "9d659e45d95d0462645d07a96e92ab547b179a164cb5dcd8e1b41fd4b3586b06",
-      "bytes": 120810,
-      "generatedConfigBytes": 190742,
+      "sha256": "06642643561ee1e22a7e4a166b09c91df4227e22d7fda5e0a67195a48549f088",
+      "bytes": 121021,
+      "generatedConfigBytes": 190904,
       "inlineRows": 1115,
       "remoteSources": 30
     },
     {
       "platform": "android",
       "file": "src/android/v14.3-android-flclash.js",
-      "sha256": "3a0ed6f5f0486f769706ffb7e497ae120587a23231b0d7c13eaa076a662cac12",
-      "bytes": 119909,
-      "generatedConfigBytes": 190342,
+      "sha256": "7ba9936df48664cb28e56e23a7cd8b3f4f9d3d35e3885afaacbf4603b45b4d90",
+      "bytes": 120120,
+      "generatedConfigBytes": 190504,
       "inlineRows": 1115,
       "remoteSources": 29
     },
     {
       "platform": "clashmi",
       "file": "src/ios/v14.3-clashmi-domestic-protocol-r1.js",
-      "sha256": "e1673920fc81e63c85b130305ff64bad6483b328fbfe5e7707ac0dd5a9b7f773",
-      "bytes": 122023,
-      "generatedConfigBytes": 191072,
+      "sha256": "1a414539d9aa9dcf1f6b9ff9fdf8d3fc4cf4c8f861c44ec6f95e86f17637e70f",
+      "bytes": 122234,
+      "generatedConfigBytes": 191234,
       "inlineRows": 1115,
       "remoteSources": 29
     }
@@ -76,7 +76,7 @@
     },
     {
       "file": "tools/lib/compile-entries.cjs",
-      "sha256": "2a56c46ea14df6385b7a517e21f00c906749706896f9ecac7c28547d395f9d17"
+      "sha256": "ab7c8691e86efdad84bf1ed4009d9682782fc4ff27a3395ed6aa7722adac8a8a"
     },
     {
       "file": "tools/lib/render-runtime.cjs",
@@ -148,7 +148,11 @@
     },
     {
       "file": "runtime/shared/v14WeChat.js.in",
-      "sha256": "41d739b9f8bc0833508517e9859ce6e37d037d64fe0ad3e07ab1de2d34fbc120"
+      "sha256": "b32dcdee2d2d57f161801b2b0274bab80de1013f96adf6348817b1aee743e34f"
+    },
+    {
+      "file": "data/rules/qq-media-ipv4.json",
+      "sha256": "dadb11167b91b60eb7fe9237c16e4f520c900c558c7a74b3f77f11f666cae242"
     },
     {
       "file": "runtime/platforms/desktop/layout.json",

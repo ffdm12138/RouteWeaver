@@ -24,6 +24,9 @@ const expected = record || recordCurrent ? {} :
   reviewedPolicy?.protected ?? JSON.parse(fs.readFileSync(receipt)).protected;
 const layoutReceipt = path.join(root, 'releases/v14.3/validation/merged-primary-layout.json');
 const captureLayout = process.argv.includes('--record-layout');
+const qqMediaRevision = release.currentRevision === 'qq-media-global-direct-r1';
+const qqCidrs = require('../releases/v14.3/data/rules/qq-media-ipv4.json');
+const qqRule = (cidr, kind) => 'AND,(('+kind+',UDP),(DST-PORT,443),(IP-CIDR,'+cidr+',no-resolve)),DIRECT';
 const layouts = record || captureLayout ? {} : reviewedPolicy?.layouts ?? JSON.parse(fs.readFileSync(layoutReceipt));
 const node = (name,i) => ({name,type:'socks5',server:'127.0.0.1',port:10000+i,udp:true});
 const fixtures = {
@@ -51,6 +54,16 @@ function beforeRoutingReaudit(config, client) {
     }
   }
   return baseline;
+}
+function beforeQQMediaDirect(config, client) {
+  const rules = new Set(qqCidrs.map(cidr => qqRule(cidr, 'NETWORK')));
+  const original = config.rules.filter(rule => !rules.has(rule));
+  assert.equal(config.rules.length - original.length, rules.size);
+  config.rules = original;
+  if (client === 'openwrt') {
+    config['x-routeweaver-qq-media-direct'] = {schema: 1, ipv4Destinations: qqCidrs, protocol: 'udp', port: 443};
+  }
+  return config;
 }
 function checkGroups(config,input) {
   const groups=config['proxy-groups'], mark=config['x-v14-generated'].dualFallback;
@@ -110,7 +123,16 @@ for(const [track, entries] of Object.entries({main:release.entries,'ipv4-only':r
     const original=manifest.assets.find(a=>a.name===path.basename(file));
     if(record) assert.equal(hash(source),original.sha256);
     if(file.endsWith('.conf')) {
-      const digest = hash(source);
+      let prior = source.toString('utf8');
+      if (qqMediaRevision && !record) {
+        for (const cidr of qqCidrs) {
+          const row = qqRule(cidr, 'PROTOCOL');
+          const eol = prior.includes(row+'\r\n') ? '\r\n' : '\n';
+          assert.equal(prior.split(row+eol).length, 2);
+          prior = prior.replace(row+eol, '');
+        }
+      }
+      const digest = hash(prior);
       if (recordCurrent) expected[file] = digest;
       else if (!record) assert.equal(digest, expected[file], file);
       comparisons++;
@@ -125,7 +147,8 @@ for(const [track, entries] of Object.entries({main:release.entries,'ipv4-only':r
       const cfg=apply(input), key=[track,client,mode,kind].join('/');
       if(record || recordCurrent) expected[key]=protectedConfig(cfg);
       else {
-        const prior = release.currentRevision === 'routing-reaudit-r1' ? beforeRoutingReaudit(cfg, client) : cfg;
+        const prior = release.currentRevision === 'routing-reaudit-r1' || qqMediaRevision ? beforeRoutingReaudit(cfg, client) : cfg;
+        if (qqMediaRevision) beforeQQMediaDirect(prior, client);
         assert.equal(protectedConfig(prior),expected[key],key+' protected policy');
         assert.deepEqual(apply(cfg),cfg,key+' idempotence');
         checkGroups(cfg,input);
