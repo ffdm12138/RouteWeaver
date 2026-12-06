@@ -6,12 +6,34 @@ const RW_OPENWRT_DEVICE_FIELDS = [
   "external-controller-cors", "external-ui", "external-ui-name", "external-ui-url", "secret",
 ];
 
+const RW_OPENWRT_QQ_MEDIA_DIRECT = {
+  schema: 1,
+  ipv4Destinations: ["111.51.129.0/24", "120.233.38.0/24"],
+  protocol: "udp",
+  port: 443,
+};
+
+function rwOpenWrtQQMediaDirect(config, source) {
+  const scope = RW_OPENWRT_QQ_MEDIA_DIRECT;
+  config["x-routeweaver-qq-media-direct"] = v14Copy(scope);
+  if (source === undefined) return;
+  if (typeof source !== "string" || !/^(10\.|172\.(1[6-9]|2[0-9]|3[01])\.|192\.168\.)/.test(source) ||
+      !/^(0|[1-9][0-9]{0,2})(\.(0|[1-9][0-9]{0,2})){3}$/.test(source) || source.split(".").some(octet => +octet > 255)) {
+    v14Fail("qq-media-direct-source 需要私有 IPv4。");
+  }
+
+  const catchall = config.rules.findIndex(rule => rule.startsWith("AND,((NETWORK,UDP),(NOT,((IN-TYPE,INNER)))),"));
+  if (catchall < 0) v14Fail("无法定位 OpenWrt UDP 兜底规则。");
+  const addresses = scope.ipv4Destinations.map(cidr => `(IP-CIDR,${cidr},no-resolve)`).join(",");
+  config.rules.splice(catchall, 0, `AND,((SRC-IP-CIDR,${source}/32),(OR,(${addresses})),(NETWORK,UDP),(DST-PORT,${scope.port})),DIRECT`);
+}
+
 function main(input, profileName) {
   if (!v14Object(input)) v14Fail("OpenWrt 覆写需要配置对象。");
   const prepared = v14Copy(input);
+  const options = v14Object(prepared["x-routeweaver"]) ? prepared["x-routeweaver"] : {};
   for (const key of RW_OPENWRT_DEVICE_FIELDS) delete prepared[key];
   if (!RW_OPENWRT_IPV4_ONLY) {
-    const options = v14Object(prepared["x-routeweaver"]) ? prepared["x-routeweaver"] : {};
     const prior = prepared["x-v14-generated"];
     const mode = options["network-mode"] || (prior?.platform === "openwrt" && prior.networkMode) || "ipv4-local";
     if (mode !== "ipv4-local" && mode !== "dual-stack") v14Fail("OpenWrt 主版支持 ipv4-local 和 dual-stack。");
@@ -46,6 +68,7 @@ function main(input, profileName) {
   config.dns["proxy-server-nameserver"] = config.dns["proxy-server-nameserver"].map(server =>
     server.replace(/#DIRECT(&|$)/, (_, suffix) => suffix ? "#" : ""));
   config["x-routeweaver-native-direct"] = v14Copy(RW_OPENWRT_NATIVE_DIRECT);
+  rwOpenWrtQQMediaDirect(config, options["qq-media-direct-source"]);
 
   const marker = config["x-v14-generated"];
   marker.platform = "openwrt";

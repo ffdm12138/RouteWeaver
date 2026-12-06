@@ -19,6 +19,12 @@
 - OpenClash 的域名嗅探开关会重建 `sniffer`。如需保留 RouteWeaver 的原始 IP 域名恢复及 QUIC UDP/80 嗅探，将下载 YAML 中的整个 `sniffer:` 段放入 OpenClash 的自定义嗅探配置，并启用该项。核对最终 YAML 中端口、跳过项与模式对应的 `override-destination`。
 - 连续核对原有规则、组名、用户主动选择的 DIRECT、三档备用组和 `empty-fallback: REJECT`。公开版的预设分流会直连部分业务。自动备用链使用代理节点、跳过和拒绝项。
 
+## QQ 图片的按设备直连
+
+两轨 OpenWrt 专用订阅均提供 `x-routeweaver-qq-media-direct`。它列出观察到的 `111.51.129.0/24` 和 `120.233.38.0/24`，仅覆盖 UDP 目的端口 443。支持这项配置的网关需在本机选定设备，再生成对应的转发规则。
+
+直接调用 OpenWrt 覆写生成配置时，也可在输入的 `x-routeweaver.qq-media-direct-source` 指定单个设备的私有 IPv4。覆写会在未知 UDP 兜底前添加该设备的 `DIRECT` 规则。建议为该设备保留 DHCP 地址。常规 SubFusion 链接只下发网段和端口，设备标识留在路由器。
+
 ## 局域网与 WAN
 
 私人 Wi-Fi 与有线端口使用同一个受信任 LAN 桥，关闭私人 AP 的客户端隔离。LAN 使用原生 DHCP、dnsmasq 本地解析、ARP、IPv6 邻居发现、广播和组播。若本地使用 `.lan`、`.local`、`.home.arpa` 或自定义后缀，按各名称的协议由 dnsmasq 或 mDNS 在 LAN 内处理。使用 Tailscale MagicDNS 时，由本地解析器按实际尾网设置转发。

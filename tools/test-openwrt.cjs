@@ -32,6 +32,20 @@ for (const [track, entry] of Object.entries(release.openwrt.entries)) {
     assert.deepEqual(config['x-routeweaver-native-direct'], {
       schema: 1, source: derp.source.url, sha256: derp.source.sha256, ipv4Hosts: derp.ipv4Hosts,
     });
+    assert.deepEqual(config['x-routeweaver-qq-media-direct'], {
+      schema: 1, ipv4Destinations: ['111.51.129.0/24', '120.233.38.0/24'], protocol: 'udp', port: 443,
+    });
+    assert.ok(config.rules.every(rule => !rule.includes('111.51.129.0/24') && !rule.includes('120.233.38.0/24')));
+    const scoped = apply({...input, 'x-routeweaver': {
+      ...(mode && {'network-mode': mode}), 'qq-media-direct-source': '192.168.8.22',
+    }});
+    const catchall = config.rules.findIndex(rule => rule.startsWith('AND,((NETWORK,UDP),(NOT,((IN-TYPE,INNER)))),'));
+    assert.ok(catchall > 0);
+    const direct = 'AND,((SRC-IP-CIDR,192.168.8.22/32),(OR,((IP-CIDR,111.51.129.0/24,no-resolve),(IP-CIDR,120.233.38.0/24,no-resolve))),(NETWORK,UDP),(DST-PORT,443)),DIRECT';
+    const expectedRules = config.rules.slice();
+    expectedRules.splice(catchall, 0, direct);
+    assert.deepEqual(scoped.rules, expectedRules);
+    assert.deepEqual(apply(scoped), scoped);
     const publicProvider = config.rules.find(rule => /^RULE-SET,v14-tailscale-public-ips(?:-\d+)?,DIRECT,no-resolve$/.test(rule));
     assert.ok(publicProvider);
     const publicPayload = new Set(config['rule-providers'][publicProvider.split(',')[1]].payload);
@@ -53,6 +67,9 @@ for (const [track, entry] of Object.entries(release.openwrt.entries)) {
     assert.ok(config.dns['nameserver-policy']['+.google.com'].every(server => /#谷歌服务/.test(server)));
     assert.ok(config.dns['proxy-server-nameserver'].every(server => server.startsWith('https://') && !server.includes('#DIRECT')));
     assert.deepEqual(apply(config), config, track + '/' + mode + ' regeneration');
+  }
+  for (const source of ['0.0.0.0', '192.168.8.0/24', '192.168.8.256', '192.168.08.22', '1.1.1.1', '::1', null]) {
+    assert.throws(() => apply({...input, 'x-routeweaver': {'qq-media-direct-source': source}}), /私有 IPv4/);
   }
 }
 assert.throws(() => policy(release.openwrt.entries.main)({...input, 'x-routeweaver': {'network-mode': 'auto'}}), /OpenWrt/);
