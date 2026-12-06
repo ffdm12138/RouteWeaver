@@ -13,27 +13,27 @@
     {
       "platform": "windows",
       "file": "src/windows/v14.3-windows-flclash.js",
-      "sha256": "6fa253fdacd969a88c5e172e3ca63f9b306f02f5b5358247e19b3f1b8b18e4ec",
-      "bytes": 120691,
-      "generatedConfigBytes": 190848,
+      "sha256": "9d659e45d95d0462645d07a96e92ab547b179a164cb5dcd8e1b41fd4b3586b06",
+      "bytes": 120810,
+      "generatedConfigBytes": 190742,
       "inlineRows": 1115,
       "remoteSources": 30
     },
     {
       "platform": "android",
       "file": "src/android/v14.3-android-flclash.js",
-      "sha256": "ce557ab1a8509dbbe88158600296d2f0387503adcabaf7ce51ab77caef602ea5",
-      "bytes": 119728,
-      "generatedConfigBytes": 190448,
+      "sha256": "3a0ed6f5f0486f769706ffb7e497ae120587a23231b0d7c13eaa076a662cac12",
+      "bytes": 119909,
+      "generatedConfigBytes": 190342,
       "inlineRows": 1115,
       "remoteSources": 29
     },
     {
       "platform": "clashmi",
       "file": "src/ios/v14.3-clashmi-domestic-protocol-r1.js",
-      "sha256": "b157020053079b762467ecb9611c9a5ec61cce622b1f195d9b4f1ce0a9b60b9c",
-      "bytes": 121842,
-      "generatedConfigBytes": 191178,
+      "sha256": "e1673920fc81e63c85b130305ff64bad6483b328fbfe5e7707ac0dd5a9b7f773",
+      "bytes": 122023,
+      "generatedConfigBytes": 191072,
       "inlineRows": 1115,
       "remoteSources": 29
     }
@@ -132,7 +132,7 @@
     },
     {
       "file": "runtime/shared/v14Tailscale.js.in",
-      "sha256": "b8db134bf3f68aae546b5b83bec41fd3c3d87eca0773ca1fb24e6b0b5b64819f"
+      "sha256": "84c584f3653e113880664d69d571c4a1e4d09ebc18d34c3491301955b892404e"
     },
     {
       "file": "tools/lib/tailscale-policy.cjs",
@@ -244,7 +244,7 @@
     },
     {
       "file": "runtime/shared/main.js.in",
-      "sha256": "e5a6dfba8d1b205b0c54c2b29f23136e94a52e8c0c71e43af28da5b610f92293"
+      "sha256": "1eb6ea3ae69764e0932b5b386609489a5553ee1af32a2b3afa8f927a2a46b3d5"
     },
     {
       "file": "runtime/platforms/android/layout.json",
@@ -260,7 +260,7 @@
     },
     {
       "file": "runtime/platforms/android/main.js.in",
-      "sha256": "6302aad34eff77d746be82e06e735e8f024fce49536239fdd1c116f615175850"
+      "sha256": "49a3fa2bcf129ed41b7cfd1ca47149e4f35505a33c6fff9dbd41f46a7cb583e7"
     },
     {
       "file": "tools/validate-azure-async.cjs",

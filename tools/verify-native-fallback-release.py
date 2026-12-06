@@ -328,6 +328,8 @@ def verify_static():
         revision = release.get('currentRevision')
         if 'openwrt' in release:
             commands.extend((['node', 'tools/build-openwrt.cjs', '--check'], ['node', 'tools/test-openwrt.cjs']))
+        if revision == 'routing-reaudit-r1':
+            commands.append(['node', 'tools/test-routing-reaudit.cjs'])
         if 'microsoftDefault' in release:
             commands.append(['node', 'tools/test-microsoft-default.cjs'])
         if revision in (DOH_REVISION, WECHAT_REVISION, DRIVE_REVISION, WECHAT_QUIC80_REVISION):

@@ -82,7 +82,7 @@ const hostsMeta = hosts.map(host => {
   return {
     host,
     group,
-    dnsDefault: media ? ['DIRECT'] : edu ? ['system', 'DIRECT'] : [group],
+    dnsDefault: media ? ['DIRECT'] : edu ? ['system'] : [group],
     dnsSr: media || edu ? ['DIRECT'] : [group],
   };
 });
@@ -178,7 +178,7 @@ for (const entry of entriesSlice) {
     const ipv4Mode = entry.mode === 'ipv4-local' || entry.mode === 'ipv4-only';
     const ipv4Suffix = '&disable-ipv6=true&disable-qtype-64=true&disable-qtype-65=true';
     const expectedDirect = ipv4Mode ? directDnsUrls.map(u => u + ipv4Suffix) : directDnsUrls;
-    const expectedEdu = [ipv4Mode ? 'system://#' + ipv4Suffix.slice(1) : 'system://', ...expectedDirect];
+    const expectedEdu = platform === 'openwrt' ? expectedDirect : [ipv4Mode ? 'system://#' + ipv4Suffix.slice(1) : 'system://'];
     assert.equal(config.dns['fake-ip-filter-mode'], 'blacklist');
     assert.equal(config['x-v14-generated'].wechatSniffRevision, 'wechat-media-sniff-r1');
     assert.deepEqual(config.sniffer.sniff.QUIC.ports, [80, 443, 8443, 8000]);

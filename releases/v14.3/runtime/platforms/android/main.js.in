@@ -182,6 +182,8 @@ function main(input) {
     emitted.add(key); rules.push(match + "," + policy + suffix);
     if (policy !== "DIRECT" && policy !== "REJECT") rules.push(match + ",REJECT" + suffix);
   }
+  const googleAvatarHost = "lh3.googleusercontent.com";
+  add("DOMAIN," + googleAvatarHost, groupName("谷歌服务"));
   const tailscalePublicProvider = v14AddTailscaleRules(config, add);
   for (const d of V14.privateNames) add("DOMAIN-SUFFIX," + d, "DIRECT");
   for (const d of V14.manualDirect) add("DOMAIN-SUFFIX," + d, "DIRECT");
@@ -236,6 +238,7 @@ function main(input) {
   add("MATCH", groupName("漏网之鱼")); config.rules = rules; config.mode = "rule";
 
   const dnsPolicy = {};
+  dnsPolicy[googleAvatarHost] = v14DnsFor(groupName("谷歌服务"), "谷歌服务");
   dnsPolicy["+." + V14_TAILSCALE.publicDomain] = V14.directDns.slice();
   dnsPolicy["+." + V14_TAILSCALE.tailnetDomain] = ["system"];
   for (const d of V14.privateNames) dnsPolicy["+." + d] = ["system"];
@@ -280,7 +283,8 @@ function main(input) {
   const wechatDns = v14IPv4LocalResolver(V14.directDns);
   for (const pattern of V14_WECHAT_PATTERNS)
     if (!Object.prototype.hasOwnProperty.call(dnsPolicy, pattern)) dnsPolicy[pattern] = wechatDns;
-  const eduDns = ["system://"].concat(V14.directDns);
+  // OpenWrt uses dnsmasq for LAN names and its existing direct DoH for campus domains.
+  const eduDns = typeof RW_OPENWRT_IPV4_ONLY === "undefined" ? ["system://"] : V14.directDns;
   for (const d of V14.eduDomains)
     if (!Object.prototype.hasOwnProperty.call(dnsPolicy, "+." + d)) dnsPolicy["+." + d] = eduDns.slice();
   let domesticSeedsSet = "v14-domestic-protocol-seeds", domesticSetIndex = 1;

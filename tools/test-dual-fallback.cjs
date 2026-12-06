@@ -38,6 +38,20 @@ function protectedConfig(config) {
   delete fields['x-v14-generated'];
   return hash(JSON.stringify(fields)); // includes ordered routing and resolver policy, classifier bytes and all device fields
 }
+function beforeRoutingReaudit(config, client) {
+  const baseline = JSON.parse(JSON.stringify(config));
+  const dns = baseline.dns;
+  const policy = dns['nameserver-policy'];
+  assert.ok(Object.hasOwn(policy, 'lh3.googleusercontent.com'));
+  delete policy['lh3.googleusercontent.com'];
+  if (client !== 'openwrt') {
+    for (const campus of ['+.edu.cn', '+.ac.cn']) {
+      assert.equal(policy[campus].length, 1);
+      policy[campus].push(...dns['direct-nameserver']);
+    }
+  }
+  return baseline;
+}
 function checkGroups(config,input) {
   const groups=config['proxy-groups'], mark=config['x-v14-generated'].dualFallback;
   const byName=new Map(groups.map(group=>[group.name,group]));
@@ -111,12 +125,12 @@ for(const [track, entries] of Object.entries({main:release.entries,'ipv4-only':r
       const cfg=apply(input), key=[track,client,mode,kind].join('/');
       if(record || recordCurrent) expected[key]=protectedConfig(cfg);
       else {
-        assert.equal(protectedConfig(cfg),expected[key],key+' protected policy');
+        const prior = release.currentRevision === 'routing-reaudit-r1' ? beforeRoutingReaudit(cfg, client) : cfg;
+        assert.equal(protectedConfig(prior),expected[key],key+' protected policy');
         assert.deepEqual(apply(cfg),cfg,key+' idempotence');
         checkGroups(cfg,input);
-        const digest = hash(JSON.stringify(cfg));
-        if (captureLayout) layouts[key] = digest;
-        else assert.equal(digest, layouts[key], key + ' full merged-primary configuration');
+        if (captureLayout) layouts[key] = hash(JSON.stringify(cfg));
+        else assert.equal(hash(JSON.stringify(prior)), layouts[key], key + ' full merged-primary configuration');
       }
       comparisons++;
     }

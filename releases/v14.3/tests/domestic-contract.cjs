@@ -47,7 +47,7 @@ function expectedDNS(host,beforeRoute,beforeDNS){
  if(group)return [group];
  const old=beforeDNS(host);
  if(mediaDirect(host,beforeRoute))return ['DIRECT'];
- if(eduDirect(host,beforeRoute))return ['system','DIRECT'];
+ if(eduDirect(host,beforeRoute))return ['system'];
  if(old.groups.length===1&&old.groups[0]==='漏网之鱼'&&beforeRoute(host).group==='DIRECT'&&
     (gatewayDnsExact.has(host)||hasDomainOrSuffix(gatewayDnsSuffixes,host)))return ['DIRECT'];
  return known(host,beforeRoute)&&old.groups.length===1&&old.groups[0]==='漏网之鱼'?['国内网站']:old.groups;

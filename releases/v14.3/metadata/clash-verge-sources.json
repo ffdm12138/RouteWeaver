@@ -84,7 +84,7 @@
     },
     {
       "file": "runtime/shared/v14Tailscale.js.in",
-      "sha256": "b8db134bf3f68aae546b5b83bec41fd3c3d87eca0773ca1fb24e6b0b5b64819f"
+      "sha256": "84c584f3653e113880664d69d571c4a1e4d09ebc18d34c3491301955b892404e"
     },
     {
       "file": "tools/lib/tailscale-policy.cjs",
@@ -196,7 +196,7 @@
     },
     {
       "file": "runtime/shared/main.js.in",
-      "sha256": "e5a6dfba8d1b205b0c54c2b29f23136e94a52e8c0c71e43af28da5b610f92293"
+      "sha256": "1eb6ea3ae69764e0932b5b386609489a5553ee1af32a2b3afa8f927a2a46b3d5"
     },
     {
       "file": "runtime/platforms/android/layout.json",
@@ -212,7 +212,7 @@
     },
     {
       "file": "runtime/platforms/android/main.js.in",
-      "sha256": "6302aad34eff77d746be82e06e735e8f024fce49536239fdd1c116f615175850"
+      "sha256": "49a3fa2bcf129ed41b7cfd1ca47149e4f35505a33c6fff9dbd41f46a7cb583e7"
     },
     {
       "file": "tools/validate-azure-async.cjs",
@@ -243,9 +243,9 @@
     {
       "platform": "clashVerge",
       "file": "src/clash-verge/v14.3-clash-verge.js",
-      "sha256": "b09fab23021e13f99684a8fdb4f20e31ac785323dae91255ad62c9710639845a",
-      "bytes": 122560,
-      "generatedConfigBytes": 191426,
+      "sha256": "68c75293c14ac31a6e5904655a86c1d6d2a30804ab4d7d2563468e0a2c10378d",
+      "bytes": 122679,
+      "generatedConfigBytes": 191320,
       "inlineRows": 1115,
       "remoteSources": 30
     }

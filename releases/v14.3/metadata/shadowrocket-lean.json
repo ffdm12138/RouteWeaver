@@ -5363,7 +5363,7 @@
   ],
   "sourceContract": {
     "file": "docs/需求.md",
-    "sha256": "08df79b65fb28421786061b94a195717d7db4c6c4d2092fbc723a51e8e334680"
+    "sha256": "b26aa17abeb9289cb24103ca4e514cedcd608876751a446ddfb77e9c9ad4389f"
   },
   "inputs": [
     {
@@ -5388,7 +5388,7 @@
     },
     {
       "file": "src/android/v14.3-android-flclash.js",
-      "sha256": "ce557ab1a8509dbbe88158600296d2f0387503adcabaf7ce51ab77caef602ea5"
+      "sha256": "3a0ed6f5f0486f769706ffb7e497ae120587a23231b0d7c13eaa076a662cac12"
     },
     {
       "file": "data/rules/embedded-policy.json",
