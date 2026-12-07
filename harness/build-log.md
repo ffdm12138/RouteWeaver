@@ -1,5 +1,9 @@
 # 执行记录
 
+## 2026-12-08 · 向日葵（Sunlogin / AweSun）分流优化与 SNI 防断连
+
+已公开 Pre-release [v14.3.0-rc.43](https://github.com/ffdm12138/RouteWeaver/releases/tag/v14.3.0-rc.43) 与 [v14.3.0-ipv4-only-rc.34](https://github.com/ffdm12138/RouteWeaver/releases/tag/v14.3.0-ipv4-only-rc.34)，指向源码提交 `e9f801a09230d06c12644bef9ce2fc6bc90b89d5`。源码 CI（`47890701183`）与两条 Release CI（`47890818100`、`47890865923`）均通过；两轨共 20 份公开附件匿名 HTTPS 下载 SHA-256 与本地构建件逐一匹配。实机与 SubFusion / AX3600 同步分开登记。 [主版发布回执](releases/v14.3.0-rc.43.json) · [纯 IPv4 发布回执](releases/v14.3.0-ipv4-only-rc.34.json)
+
 ## 2026-12-07 · RustDesk 归入国内组、直连规则收口与海外五路纯 IP DoH
 
 已公开 Pre-release [v14.3.0-rc.42](https://github.com/ffdm12138/RouteWeaver/releases/tag/v14.3.0-rc.42) 与 [v14.3.0-ipv4-only-rc.33](https://github.com/ffdm12138/RouteWeaver/releases/tag/v14.3.0-ipv4-only-rc.33)，指向源码提交 `8f33141fdccf684ec4290a17a99f26cabb2b3f84`。源码 CI（`47776967191`，含 Windows/Ubuntu 校验、`javascript-engines` 与 `projectclash-javascriptcore`）与两条 Release CI（`47777828502`、`47777938817`，含双平台 `bound-release`）均通过；两轨共 20 份公开附件匿名 HTTPS 下载 SHA-256 与本地构建件逐一匹配。真机、SubFusion 与 AX3600 验收分开登记。 [主版发布回执](releases/v14.3.0-rc.42.json) · [纯 IPv4 发布回执](releases/v14.3.0-ipv4-only-rc.33.json)
