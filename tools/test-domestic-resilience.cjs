@@ -13,6 +13,7 @@ const hash = file => crypto.createHash('sha256').update(fs.readFileSync(file)).d
 const release = read('CURRENT_RELEASE.json');
 const mediaDomains = read('releases/v14.3/data/rules/wechat-media.json');
 const rustdesk = read('releases/v14.3/data/rules/rustdesk.json');
+const sunlogin = read('releases/v14.3/data/rules/sunlogin.json');
 const eduDomains = ['edu.cn', 'ac.cn'];
 const directDnsUrls = ['https://223.5.5.5/dns-query#DIRECT', 'https://223.6.6.6/dns-query#DIRECT', 'https://doh.pub/dns-query#DIRECT'];
 const proxyDnsHosts = ['https://94.140.14.140/dns-query', 'https://185.222.222.222/dns-query', 'https://101.101.101.101/dns-query', 'https://8.8.8.8/dns-query', 'https://9.9.9.9/dns-query'];
@@ -35,6 +36,7 @@ const rustdeskProcessNames = {
   android: rustdesk.desktopProcesses.android,
   macosFlClash: rustdesk.desktopProcesses.macosFlClash,
 };
+const sunloginProcessNames = sunlogin.processes;
 const review = read('releases/v14.3/data/rules/domestic-resilience.json');
 const newDomain = '19212021.xyz';
 assert.ok(review.authorizedSuffixes.includes(newDomain));
@@ -120,6 +122,7 @@ for (const entry of entriesSlice) {
       const upgraded = vm.runInContext('main(input)', ctx, {timeout: 5000});
       for (const pattern of mediaDomains.map(h => '+.' + h)) assert.ok(!upgraded.sniffer['skip-domain'].includes(pattern));
       for (const pattern of userSkips) assert.ok(upgraded.sniffer['skip-domain'].includes(pattern));
+      for (const pattern of sunlogin.snifferSkipDomains) assert.ok(upgraded.sniffer['skip-domain'].includes(pattern));
     });
     rules = config.rules;
     groups = new Map(config['proxy-groups'].map(group => [group.name, group]));
@@ -190,6 +193,13 @@ for (const entry of entriesSlice) {
     assert.equal(config.dns['fake-ip-filter-mode'], 'blacklist');
     assert.equal(config['x-v14-generated'].wechatSniffRevision, 'wechat-media-sniff-r1');
     assert.deepEqual(config.sniffer.sniff.QUIC.ports, [80, 443, 8443, 8000]);
+    for (const pattern of sunlogin.snifferSkipDomains) assert.ok(config.sniffer['skip-domain'].includes(pattern));
+    const catchallIdx = rules.findIndex(rule => rule.startsWith('AND,((NETWORK,UDP),(NOT,((IN-TYPE,INNER)))),'));
+    assert.ok(catchallIdx > 0);
+    for (const target of ['国内网站', 'REJECT']) {
+      const idx = rules.indexOf('AND,((NETWORK,UDP),(DST-PORT,' + sunlogin.udpRelayPort + '),(RULE-SET,v12r-ip-cn,no-resolve)),' + target);
+      assert.ok(idx >= 0 && idx < catchallIdx, target);
+    }
     assert.deepEqual(config.dns['direct-nameserver'], expectedDirect);
     assert.deepEqual(config.dns.nameserver,
       ipv4Mode ? proxyDnsHosts.map(u => u + '#漏网之鱼&' + ipv4Suffix.slice(1)) : proxyDnsHosts.map(u => u + '#漏网之鱼'));
@@ -232,7 +242,7 @@ for (const entry of entriesSlice) {
         ipv4Mode ? proxyDnsHosts.map(u => u + '#漏网之鱼&' + ipv4Suffix.slice(1)) : proxyDnsHosts.map(u => u + '#漏网之鱼'));
     }
     const processRules = rules.filter(rule => rule.includes('(PROCESS-NAME,'));
-    const expectedProcesses = [...(mediaProcessNames[entry.client] || []), ...(rustdeskProcessNames[entry.client] || [])];
+    const expectedProcesses = [...(mediaProcessNames[entry.client] || []), ...(rustdeskProcessNames[entry.client] || []), ...(sunloginProcessNames[entry.client] || [])];
     assert.deepEqual(processRules, expectedProcesses.flatMap(name =>
       ['国内网站', 'REJECT'].map(target => 'AND,((DOMAIN-REGEX,^$),(IP-CIDR,0.0.0.0/0,no-resolve),(PROCESS-NAME,' + name + ')),' + target)));
     if (processRules.length) assert.equal(config['find-process-mode'], 'strict');
@@ -283,6 +293,22 @@ for (const entry of entriesSlice) {
         const ip = cidr.split('/')[0];
         assert.equal(f.route(model, {ip, protocol: 'TCP', port: 443}).group, '漏网之鱼');
       }
+    });
+    check(label + ':sunlogin', () => {
+      const options = {selections: {'国内网站': 'Synthetic', '漏网之鱼': 'Synthetic'}};
+      const expectedGroup = platform === 'shadowrocket' || stage === 'empty' ? '漏网之鱼' : '国内网站';
+      for (const ip of ['58.221.28.19', '60.163.191.2']) {
+        assert.equal(f.route(model, {ip, protocol: 'UDP', port: sunlogin.udpRelayPort}).group, expectedGroup);
+        assert.equal(f.route(model, {ip, protocol: 'UDP', port: sunlogin.udpRelayPort}, options).policy, 'Synthetic');
+        if (platform !== 'shadowrocket' && stage !== 'empty') {
+          assert.equal(f.route(model, {ip, protocol: 'UDP', port: sunlogin.udpRelayPort}).policy, 'DIRECT');
+          assert.equal(f.route(model, {ip, protocol: 'UDP', port: sunlogin.udpRelayPort}, {...options, udpSupported: false}).policy, 'REJECT');
+        }
+        assert.equal(f.route(model, {ip, protocol: 'UDP', port: 9999}, options).group, '漏网之鱼');
+        assert.equal(f.route(model, {ip, protocol: 'UDP', port: 3478}, options).group, '漏网之鱼');
+      }
+      assert.equal(f.route(model, {ip: '203.0.113.17', protocol: 'UDP', port: sunlogin.udpRelayPort}, options).group, '漏网之鱼');
+      assert.equal(f.route(model, {host: 'stun.audit.cn', protocol: 'UDP', port: sunlogin.udpRelayPort}, options).group, '漏网之鱼');
     });
     for (const [group, probes] of Object.entries(driveRoutes)) {
       for (const host of probes) {

@@ -6,6 +6,10 @@
 
 # 执行计划
 
+## 2026-12-08 · 向日葵（Sunlogin / AweSun）分流优化与 SNI 防断连
+
+针对 AX3600 实机排查发现的向日葵 UDP/4118 信令误落「漏网之鱼」与 TLS SNI `slp2p-*.oray.net`（NXDOMAIN）触发 `override-destination: true` 断连，同时在不扩大通用 CN UDP 直连的前提下优化有进程能力端的随机打洞直连：1）在通用 UDP 兜底前加入 `AND,((NETWORK,UDP),(DST-PORT,4118),(RULE-SET,v12r-ip-cn,no-resolve)),国内网站`（及配对 `,REJECT`）；2）在 `sniffer.skip-domain` 加入 `+.oray.net`；3）通过 `sunlogin.json` 为桌面（Windows / macOS / ProjectClash）与 Android 端接入向日葵进程纯 IPv4 兜底（OpenWrt 自动剥离）。构建、静态回归与隔离核心回环全部核验后推送 `main` 并发布 `v14.3.0-rc.43` / `v14.3.0-ipv4-only-rc.34`；真实手机/macOS 设备导入另行验收。 [当前验收](docs/status/当前验收.md) · [发布记录](harness/build-log.md)
+
 ## 2026-12-07 · RustDesk 归入国内组、直连规则收口与海外五路纯 IP DoH
 
 针对海外代理 DoH 在部分住宅节点失败与 RustDesk / 既有可切换直连规则收口需求：1）将海外代理组、`漏网之鱼` 与 `api.openai.com` 实址 DNS 改为五路纯 IP DoH（`94.140.14.140`、`185.222.222.222`、`101.101.101.101`、`8.8.8.8`、`9.9.9.9`）；2）将 `shiyi.click`、微信/QQ 媒体域名与 UDP/443 网段、微信/QQ 进程兜底规则收归「国内网站」（保持 `fake-ip-filter`、IPv4 抑制与默认 `DIRECT`，保留 Tailscale、`edu.cn`/`ac.cn`、LAN 为 `DIRECT`）；3）在通用 STUN 守卫之后加入 RustDesk 域名/直连 IP/桌面进程至「国内网站」，保持 `api.rustdesk.com` / `admin.rustdesk.com` / STUN 与共享 Cloudflare IP 在「漏网之鱼」，并将三个公网服务器域名写入 `fake-ip-filter` / `always-real-ip`。已推送 `main` 并公开 `v14.3.0-rc.42` / `v14.3.0-ipv4-only-rc.33`（源码与双轨 Release CI 及 20 份匿名下载 SHA-256 全部通过；实体设备与后端/路由器更新分开验收）。 [当前验收](docs/status/当前验收.md) · [发布记录](harness/build-log.md)

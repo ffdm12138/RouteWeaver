@@ -1,24 +1,24 @@
 {
   "revision": "architecture-audit-r1",
-  "executedAt": "2026-12-07T07:43:10.151Z",
+  "executedAt": "2026-12-07T18:24:46.582Z",
   "scope": "OFFLINE_SOURCE_REGRESSION_NOT_NATIVE_OR_DEVICE",
   "flavor": "public",
   "status": "PASS",
   "passed": 160,
   "failed": 0,
   "sources": {
-    "releases/v14.3/src/windows/v14.3-windows-flclash.js": "75c7d7707fd50f546b364b75e3c3b8a4379b95db82b9782a075924cc4d06064d",
-    "releases/v14.3-ipv4-only/src/windows/v14.3-windows-flclash-ipv4-only.js": "c70da9932ffbcb5e3274c2d6597884f79683f5f3b3697a5eaa01e02aa95936d1",
-    "releases/v14.3/src/android/v14.3-android-flclash.js": "c43ac388e91a59dfd91059bd85e505d060e6be3a547e13daba0915da840e6152",
-    "releases/v14.3-ipv4-only/src/android/v14.3-android-flclash-ipv4-only.js": "afb94f0f8526bc4e361487beba9a4bccb914a8d0111c86eb796bfb28f31deebc",
-    "releases/v14.3/src/ios/v14.3-clashmi-domestic-protocol-r1.js": "b818ebe71b0fa31cf9669327574b80f2afd7a76753e67a46edb8c7fc46717e4b",
-    "releases/v14.3-ipv4-only/src/ios/v14.3-clashmi-domestic-protocol-r1-ipv4-only.js": "bff77e89ac301032d3858a354493e933c7422e0286b0af60f6383d9fd56779dc",
-    "releases/v14.3/src/macos/v14.3-macos-flclash.js": "d7a15bd38fefa2000014e13dec375511f469b4fab2db502114b5e3611a3f07f0",
-    "releases/v14.3-ipv4-only/src/macos/v14.3-macos-flclash-ipv4-only.js": "81d8f4bb59be860ecae2a677140f087cc5c709fc75384113c2e057bd6d79574c",
-    "releases/v14.3/src/macos/v14.3-macos-clashmi.js": "48c88864c87b96daa9da7a1e8f4f7e958dc6375d681a410fe4a1783a75fe36c7",
-    "releases/v14.3-ipv4-only/src/macos/v14.3-macos-clashmi-ipv4-only.js": "dd98cde6437b3a3a0348e398f00dfb5bbad3616f3b06d21dc9bb24571d390771",
-    "releases/v14.3/src/clash-verge/v14.3-clash-verge.js": "c0cd1638a96ac31603c31fb288a36361668b1fe053153bedee6355fb5331b009",
-    "releases/v14.3-ipv4-only/src/clash-verge/v14.3-clash-verge-ipv4-only.js": "edb3cbe1bcd7d234f6483c181609f88cd7bf6985c316426d8e5877097f6458cb"
+    "releases/v14.3/src/windows/v14.3-windows-flclash.js": "b4ab047025a271617af54de1fb264914ad04d4977ac207cd02fbfde9d0ef52f3",
+    "releases/v14.3-ipv4-only/src/windows/v14.3-windows-flclash-ipv4-only.js": "ccc68c01cddbe9f111fa146e3db4c8cd8b88335aec3d2ef126b348ec239419af",
+    "releases/v14.3/src/android/v14.3-android-flclash.js": "b36ecfe614e662a49c8dab2c1580da28e79b72b5154f9a1c3ece46f408b23959",
+    "releases/v14.3-ipv4-only/src/android/v14.3-android-flclash-ipv4-only.js": "fa68f369f3fdd66a618008b50203e930f91a3398a03bbf2477debeb977da5002",
+    "releases/v14.3/src/ios/v14.3-clashmi-domestic-protocol-r1.js": "17b1229b2fd189b62e6da123f3360c327d32be7a14e000aa46c135a92c310b18",
+    "releases/v14.3-ipv4-only/src/ios/v14.3-clashmi-domestic-protocol-r1-ipv4-only.js": "29112d45bf42ea6406af74e11577dc8b7e3ab8214e7b7530291d0eba7a55330f",
+    "releases/v14.3/src/macos/v14.3-macos-flclash.js": "f76e0fa4fef77f990f60564bac5a5f8138d26b2db800cbfb885295d7670b1bce",
+    "releases/v14.3-ipv4-only/src/macos/v14.3-macos-flclash-ipv4-only.js": "5592d4129bc8674af715e9d24dca3fdfc5633dafdfc919a3916e4518b865fab9",
+    "releases/v14.3/src/macos/v14.3-macos-clashmi.js": "636eafcfe04ffa451fd88400dd2339b36781a39125040e61804d4bdb375ba1c2",
+    "releases/v14.3-ipv4-only/src/macos/v14.3-macos-clashmi-ipv4-only.js": "228550fc3ff8966c316f31dcc51776443305620653ea5f018a69645f67a9779d",
+    "releases/v14.3/src/clash-verge/v14.3-clash-verge.js": "a7f13bceae0d115e1585e7456138caae69b27857701368f4d14654024c912327",
+    "releases/v14.3-ipv4-only/src/clash-verge/v14.3-clash-verge-ipv4-only.js": "6a77812ac06541baf33eba7aea00a7e9c0cf1b146616ea4d7fe56cd17a19b992"
   },
   "tests": [
     {

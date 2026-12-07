@@ -63,7 +63,7 @@
     },
     {
       "file": "metadata/shadowrocket-lean.json",
-      "sha256": "b8383ece938ddfaaa9d39d840cc5fa3cd87e0c7ea9b6478e72e4f9fe918c2d07"
+      "sha256": "d3e8865be3344c3ee40b5bb78ec63a2296b83f5d24b1aa22d0b5201d1f340f3a"
     },
     {
       "file": "src/ios/v14.3-shadowrocket.conf",
@@ -95,7 +95,7 @@
     },
     {
       "file": "src/android/v14.3-android-flclash.js",
-      "sha256": "c43ac388e91a59dfd91059bd85e505d060e6be3a547e13daba0915da840e6152"
+      "sha256": "b36ecfe614e662a49c8dab2c1580da28e79b72b5154f9a1c3ece46f408b23959"
     },
     {
       "file": "data/rules/embedded-policy.json",

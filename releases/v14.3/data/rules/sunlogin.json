@@ -1,0 +1,28 @@
+{
+  "udpRelayPort": 4118,
+  "snifferSkipDomains": [
+    "+.oray.net"
+  ],
+  "processes": {
+    "windows": [
+      "AweSun.exe",
+      "awesun_guard.exe",
+      "SunloginClient.exe"
+    ],
+    "clashVerge": [
+      "AweSun.exe",
+      "awesun_guard.exe",
+      "SunloginClient.exe"
+    ],
+    "macosFlClash": [
+      "AweSun",
+      "AweSun_Desktop",
+      "SunloginClient"
+    ],
+    "android": [
+      "com.oray.sunlogin",
+      "com.oray.sunlogin.service",
+      "com.aweray.remote"
+    ]
+  }
+}

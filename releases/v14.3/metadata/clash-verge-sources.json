@@ -28,7 +28,7 @@
     },
     {
       "file": "tools/lib/compile-entries.cjs",
-      "sha256": "cff7fa7e65a200d9e2684820f69ce2eb37aeec93988aef75a53e7c89c0a4642f"
+      "sha256": "dfbfe2876939a91353e641e5e1a3fe04238d104bc5a9a06f251a4ecc8a6e84a5"
     },
     {
       "file": "tools/lib/render-runtime.cjs",
@@ -100,7 +100,7 @@
     },
     {
       "file": "runtime/shared/v14WeChat.js.in",
-      "sha256": "fa5c1921078fdc46199717d06eb220c1733d608e26672920c6407e4cf2d62250"
+      "sha256": "14cf77d872cc444b1c1e16ef2fa1f7ef8b4b0ea60109f1ad573efa7b07dc2acc"
     },
     {
       "file": "data/rules/qq-media-ipv4.json",
@@ -109,6 +109,10 @@
     {
       "file": "data/rules/rustdesk.json",
       "sha256": "c8508e0e16d074dee5d939c3a57cee8d62a3c159d8560cc0dc8f0c2415241050"
+    },
+    {
+      "file": "data/rules/sunlogin.json",
+      "sha256": "99a5ce8c1da82157d01ad147a7104b5e8baa879bb4ba21c132bdb2c40a0d5fa6"
     },
     {
       "file": "runtime/platforms/desktop/layout.json",
@@ -204,7 +208,7 @@
     },
     {
       "file": "runtime/shared/main.js.in",
-      "sha256": "4d3bb8304bc24a0d18456e9a6e5891965caa799ba087f7445dcbd0018de055a9"
+      "sha256": "c33ca5b74cb145156a73ff7119ada779e976a3f8893f50fe820f8e35f2704afc"
     },
     {
       "file": "runtime/platforms/android/layout.json",
@@ -220,7 +224,7 @@
     },
     {
       "file": "runtime/platforms/android/main.js.in",
-      "sha256": "2ce5a5bc11a5a34100c8076792422f2edc2f2c61a94eaf1dbe2c01dabd81c4fc"
+      "sha256": "db545eb1f4848933005c38091570b0c1e2807e9017e728419be4dcfa97b663ac"
     },
     {
       "file": "tools/validate-azure-async.cjs",
@@ -251,9 +255,9 @@
     {
       "platform": "clashVerge",
       "file": "src/clash-verge/v14.3-clash-verge.js",
-      "sha256": "c0cd1638a96ac31603c31fb288a36361668b1fe053153bedee6355fb5331b009",
-      "bytes": 124468,
-      "generatedConfigBytes": 241694,
+      "sha256": "a7f13bceae0d115e1585e7456138caae69b27857701368f4d14654024c912327",
+      "bytes": 124900,
+      "generatedConfigBytes": 242455,
       "inlineRows": 1116,
       "remoteSources": 30
     }

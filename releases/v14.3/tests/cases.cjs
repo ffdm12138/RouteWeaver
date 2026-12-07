@@ -888,3 +888,13 @@ for(const host of ['szfile.weixin.qq.com','szextshort.weixin.qq.com','wxapp.tc.q
  add('wechat-media-domestic-proxy-'+host+'-TCP',host,443,'TCP','国内网站',{selections:{'国内网站':'国内网站'},udpSupported:false},'国内网站');
  add('wechat-media-domestic-proxy-'+host+'-UDP',host,443,'UDP','REJECT',{selections:{'国内网站':'国内网站'},udpSupported:false},'国内网站');
 }
+for(const host of ['oray.com','slapi.oray.net','slp2p-east-std15.oray.net','ws-std04.sunlogin.oray.com']){
+ add('sunlogin-domain-default-'+host,host,443,'TCP','DIRECT',undefined,'国内网站');
+ add('sunlogin-domain-proxy-udp-reject-'+host,host,4118,'UDP','REJECT',{selections:{'国内网站':'高纯净度AI用'},udpSupported:false},'国内网站');
+}
+for(const ip of ['58.221.28.19','60.163.191.2']){
+ add('sunlogin-udp-4118-cn-default-'+ip,ip,4118,'UDP','DIRECT');
+ add('sunlogin-udp-4118-cn-proxy-'+ip,ip,4118,'UDP','高纯净度AI用',{selections:{'国内网站':'高纯净度AI用'}});
+ add('sunlogin-udp-4118-cn-reject-'+ip,ip,4118,'UDP','REJECT',{selections:{'国内网站':'高纯净度AI用'},udpSupported:false});
+ add('sunlogin-udp-other-port-guarded-'+ip,ip,9999,'UDP','漏网之鱼');
+}

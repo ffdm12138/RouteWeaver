@@ -78,10 +78,12 @@ for (const [track, file] of Object.entries(release.projectClash.entries)) {
       const nonProcessRules = value => value.rules.filter(rule => !rule.includes('PROCESS-'));
       assert.deepEqual(nonProcessRules(config), nonProcessRules(current));
       assert.ok(config.rules.includes('PROCESS-NAME,tailscaled,DIRECT'));
-      for (const proc of ['WeChat', 'QQ', 'RustDesk', 'rustdesk']) {
+      for (const proc of ['WeChat', 'QQ', 'RustDesk', 'rustdesk', 'AweSun', 'AweSun_Desktop', 'SunloginClient']) {
         assert.ok(config.rules.some(rule => rule.includes('(PROCESS-NAME,' + proc + ')),国内网站')), proc);
         assert.ok(config.rules.some(rule => rule.includes('(PROCESS-NAME,' + proc + ')),REJECT')), proc);
       }
+      assert.ok(config.sniffer['skip-domain'].includes('+.oray.net'));
+      assert.ok(config.rules.includes('AND,((NETWORK,UDP),(DST-PORT,4118),(RULE-SET,v12r-ip-cn,no-resolve)),国内网站'));
       assert.deepEqual(config['proxy-groups'], current['proxy-groups']);
       const front = config['proxy-groups'].slice(0, 5).map(group => group.name);
       if (fixture['proxy-providers']) {

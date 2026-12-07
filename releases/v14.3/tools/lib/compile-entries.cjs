@@ -59,6 +59,9 @@ function compile(root){
  const qqMediaFile='data/rules/qq-media-ipv4.json';
  const rustdeskFile='data/rules/rustdesk.json', rustdesk=JSON.parse(read(rustdeskFile));
  const rustdeskMeta={suffix:rustdesk.suffix,proxyHosts:rustdesk.proxyHosts,realIpHosts:rustdesk.realIpHosts,serverIpv4s:rustdesk.serverIpv4s};
+ const sunloginFile='data/rules/sunlogin.json', sunlogin=JSON.parse(read(sunloginFile));
+ assert.equal(sunlogin.udpRelayPort,4118,'Unexpected Sunlogin UDP port');
+ assert.ok(Array.isArray(sunlogin.snifferSkipDomains)&&sunlogin.snifferSkipDomains.length>0,'Missing Sunlogin sniffer skips');
  const directFile='data/rules/manual-direct-ip.json';
  const vps=fs.existsSync(path.join(root,directFile))?JSON.parse(read(directFile)):null;
  if(vps)assert.equal(vps.rule,'IP-CIDR,'+vps.address+',DIRECT,no-resolve');
@@ -76,7 +79,7 @@ function compile(root){
  const fallbackFile='runtime/shared/v14NativeFallback.js.in',fallback=read(fallbackFile);
  inputs.push(fallbackFile,tableFile);
  inputs.push(tailscaleRuntime,'tools/lib/tailscale-policy.cjs',tailscale.source.file);
- inputs.push(wechatFile,wechatRuntime,qqMediaFile,rustdeskFile);
+ inputs.push(wechatFile,wechatRuntime,qqMediaFile,rustdeskFile,sunloginFile);
  const shared={};
  for(const platform of ['desktop','android']){
   const file='runtime/platforms/'+platform+'/layout.json',layout=JSON.parse(read(file));inputs.push(file,layout.preamble);
@@ -120,11 +123,14 @@ function compile(root){
    'const V14_WECHAT_DOMAINS = '+JSON.stringify(wechatDomains)+';\n'+
    'const V14_WECHAT_PROCESSES = '+JSON.stringify(wechatProcesses[entry.platform] || [])+';\n'+
    'const V14_RUSTDESK = '+JSON.stringify(rustdeskMeta)+';\n'+
-   'const V14_RUSTDESK_PROCESSES = '+JSON.stringify(rustdesk.desktopProcesses[entry.platform] || [])+';\n'+render(read(wechatRuntime),values)+'\n'+base;
+   'const V14_RUSTDESK_PROCESSES = '+JSON.stringify(rustdesk.desktopProcesses[entry.platform] || [])+';\n'+
+   'const V14_SUNLOGIN_UDP_PORT = '+JSON.stringify(sunlogin.udpRelayPort)+';\n'+
+   'const V14_SUNLOGIN_SNIFFER_SKIPS = '+JSON.stringify(sunlogin.snifferSkipDomains)+';\n'+
+   'const V14_SUNLOGIN_PROCESSES = '+JSON.stringify(sunlogin.processes[entry.platform] || [])+';\n'+render(read(wechatRuntime),values)+'\n'+base;
   return {...entry,code:networkModes(raw,
     entry.platform === 'macosFlClash' ? omitExplicitTunRouteAddress(optional) : optional,
     ['clashmi','macosClashMi'].includes(entry.platform),read('tools/auto-local-adapter.js'))};
  });
  return {policy,vps,tailscale,entries,inputs:[...new Set(inputs)]};
 }
-module.exports={compile,networkModes,renameMain,omitExplicitTunRouteAddress,wechatProcesses,rustdeskProcesses:JSON.parse(fs.readFileSync(path.join(__dirname,'../../data/rules/rustdesk.json'),'utf8')).desktopProcesses};
+module.exports={compile,networkModes,renameMain,omitExplicitTunRouteAddress,wechatProcesses,rustdeskProcesses:JSON.parse(fs.readFileSync(path.join(__dirname,'../../data/rules/rustdesk.json'),'utf8')).desktopProcesses,sunloginProcesses:JSON.parse(fs.readFileSync(path.join(__dirname,'../../data/rules/sunlogin.json'),'utf8')).processes};

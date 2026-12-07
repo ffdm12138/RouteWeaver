@@ -17,7 +17,7 @@ const recordProof = proofArg >= 0 ? path.resolve(process.argv[proofArg + 1]) : n
 const hash = value => crypto.createHash('sha256').update(value).digest('hex');
 const policyRef = release.openwrt?.nativeDirectPolicyProof;
 let reviewedPolicy;
-if (policyRef) {
+if (policyRef && !recordProof) {
   const bytes = fs.readFileSync(path.join(root, policyRef.file));
   assert.equal(hash(bytes), policyRef.sha256, 'Reviewed policy fixture digest');
   reviewedPolicy = JSON.parse(bytes);
@@ -26,7 +26,8 @@ const expected = record || recordCurrent || recordProof ? {} :
   reviewedPolicy?.protected ?? JSON.parse(fs.readFileSync(receipt)).protected;
 const layoutReceipt = path.join(root, 'releases/v14.3/validation/merged-primary-layout.json');
 const captureLayout = process.argv.includes('--record-layout');
-const rustdeskDohRevision = release.currentRevision === 'rustdesk-doh-domestic-r1';
+const sunloginRevision = release.currentRevision === 'sunlogin-routing-r1';
+const rustdeskDohRevision = release.currentRevision === 'rustdesk-doh-domestic-r1' || sunloginRevision;
 const qqMediaRevision = release.currentRevision === 'qq-media-global-direct-r1';
 const qqCidrs = require('../releases/v14.3/data/rules/qq-media-ipv4.json');
 const qqRule = (cidr, kind) => 'AND,(('+kind+',UDP),(DST-PORT,443),(IP-CIDR,'+cidr+',no-resolve)),DIRECT';
@@ -176,7 +177,7 @@ for(const [track, entries] of Object.entries({main:release.entries,'ipv4-only':r
 }
 if(recordProof) {
   assert.equal(rustdeskDohRevision || process.argv.includes('--force-proof'), true, 'Update currentRevision or pass --force-proof');
-  fs.writeFileSync(recordProof,JSON.stringify({baseline:'rustdesk-doh-domestic-r1',protected:expected,layouts},null,2)+'\n');
+  fs.writeFileSync(recordProof,JSON.stringify({baseline:release.currentRevision,protected:expected,layouts},null,2)+'\n');
 } else {
   if(record || recordCurrent) fs.writeFileSync(receipt,JSON.stringify({baseline:recordCurrent?'current-source':baseline,protected:expected},null,2)+'\n');
   else assert.equal(comparisons,Object.keys(expected).length);

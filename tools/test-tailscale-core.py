@@ -108,7 +108,8 @@ def replay(home, core, entries):
     shutil.copyfile(sys.executable, renamed)
     wechat_probes = [home / name for name in ('Weixin.exe', 'WeChat.exe')]
     rustdesk_probes = [home / name for name in ('rustdesk.exe', 'RustDesk.exe', 'RuntimeBroker_rustdesk.exe')]
-    for executable in wechat_probes + rustdesk_probes:
+    sunlogin_probes = [home / name for name in ('AweSun.exe', 'awesun_guard.exe', 'SunloginClient.exe')]
+    for executable in wechat_probes + rustdesk_probes + sunlogin_probes:
         shutil.copyfile(sys.executable, executable)
     for library in Path(sys.base_prefix).glob('*.dll'):
         if library.name.startswith(('python', 'vcruntime')):
@@ -137,7 +138,18 @@ def replay(home, core, entries):
                     continue
                 folder = home / (mode + '-' + platform)
                 folder.mkdir()
-                mixed = NET['unused_port']()
+                mixed = 0
+                for _ in range(200):
+                    candidate = NET['unused_port']()
+                    try:
+                        with socket.socket() as tcp, socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as udp:
+                            tcp.bind(('127.0.0.1', candidate))
+                            udp.bind(('127.0.0.1', candidate))
+                        mixed = candidate
+                        break
+                    except OSError:
+                        continue
+                assert mixed, 'No free TCP+UDP port'
                 config = local_configuration(file, mode, mixed, relays, f'127.0.0.1:{resolver.server_address[1]}')
                 (folder / 'config.yaml').write_text(json.dumps(config, ensure_ascii=False), encoding='utf-8')
                 core_instance = stock_core(core, folder)
@@ -188,7 +200,7 @@ def replay(home, core, entries):
                             ('TCP', 'unclassified.example.net', 443, PROXY),
                             ('UDP', '2001:db8::77', 443, None if mode == 'ipv4-only' else PROXY),
                         ]
-                        for executable in wechat_probes + rustdesk_probes:
+                        for executable in wechat_probes + rustdesk_probes + sunlogin_probes:
                             for protocol, target, port, expected in process_cases:
                                 events = {label: relay.udp.events if protocol == 'UDP' else relay.events
                                           for label, relay in relays.items()}
@@ -204,7 +216,7 @@ def replay(home, core, entries):
                                 assert actual == ([expected] if expected else []), (name, executable.name, target, port, actual)
                                 checks.append([protocol, target, port, (expected or 'REJECT') + ' via ' + executable.name])
                         core_instance.call('config.setup', {'selected-map': {'国内网站': COMPANY}})
-                        for executable in (wechat_probes[0], rustdesk_probes[0]):
+                        for executable in (wechat_probes[0], rustdesk_probes[0], sunlogin_probes[0]):
                             for protocol, target, port, expected in (
                                 ('TCP', '198.51.100.77', 443, COMPANY),
                                 ('UDP', '198.51.100.77', 443, COMPANY),

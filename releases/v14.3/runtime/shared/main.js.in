@@ -250,6 +250,8 @@ function main(input) {
   for (const tag of V14_DOMESTIC_SETS) addDomainSet(tag, domesticPolicy);
   addDomainSet("cn", domesticPolicy);
   add("DOMAIN-SUFFIX,cn", domesticPolicy);
+  // P2P control/relay servers (e.g. Sunlogin UDP/4118) connect by literal CN IP after STUN guards.
+  add("AND,((NETWORK,UDP),(DST-PORT," + V14_SUNLOGIN_UDP_PORT + "),(RULE-SET," + ruleSet("ip", "cn") + ",no-resolve))", domesticPolicy);
   // Unclassified IP-only public UDP cannot reach geographic TCP shortcuts.
   add("AND,((NETWORK,UDP),(NOT,((IN-TYPE,INNER))))", groupName("漏网之鱼"));
   add("RULE-SET," + ruleSet("ip", "cn"), domesticPolicy, true);

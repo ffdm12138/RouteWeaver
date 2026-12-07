@@ -46,7 +46,7 @@
   "sourceFiles": [
     {
       "file": "src/clash-verge/v14.3-clash-verge.js",
-      "sha256": "c0cd1638a96ac31603c31fb288a36361668b1fe053153bedee6355fb5331b009"
+      "sha256": "a7f13bceae0d115e1585e7456138caae69b27857701368f4d14654024c912327"
     },
     {
       "file": "tests/clash-verge.cjs",
@@ -58,7 +58,7 @@
     },
     {
       "file": "metadata/clash-verge-sources.json",
-      "sha256": "217cf2d8147f75d418881115305d94bd47ac0271b093f79f0970084131f61d55"
+      "sha256": "f31eb47012073fbdbcf71a799af7e53a6b2de13eca24292b12e8bfe029a6fa60"
     }
   ],
   "nativeClientAcceptance": "NOT_RUN",

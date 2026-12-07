@@ -11,9 +11,9 @@
       "platform": "macosFlClash",
       "client": "FlClash",
       "file": "src/macos/v14.3-macos-flclash.js",
-      "sha256": "d7a15bd38fefa2000014e13dec375511f469b4fab2db502114b5e3611a3f07f0",
-      "bytes": 124334,
-      "generatedConfigBytes": 240873,
+      "sha256": "f76e0fa4fef77f990f60564bac5a5f8138d26b2db800cbfb885295d7670b1bce",
+      "bytes": 124756,
+      "generatedConfigBytes": 241614,
       "inlineRows": 1116,
       "remoteSources": 30
     },
@@ -21,9 +21,9 @@
       "platform": "macosClashMi",
       "client": "Clash Mi",
       "file": "src/macos/v14.3-macos-clashmi.js",
-      "sha256": "48c88864c87b96daa9da7a1e8f4f7e958dc6375d681a410fe4a1783a75fe36c7",
-      "bytes": 123752,
-      "generatedConfigBytes": 240469,
+      "sha256": "636eafcfe04ffa451fd88400dd2339b36781a39125040e61804d4bdb375ba1c2",
+      "bytes": 124132,
+      "generatedConfigBytes": 240644,
       "inlineRows": 1116,
       "remoteSources": 29
     }
@@ -52,7 +52,7 @@
     },
     {
       "file": "tools/lib/compile-entries.cjs",
-      "sha256": "cff7fa7e65a200d9e2684820f69ce2eb37aeec93988aef75a53e7c89c0a4642f"
+      "sha256": "dfbfe2876939a91353e641e5e1a3fe04238d104bc5a9a06f251a4ecc8a6e84a5"
     },
     {
       "file": "tools/lib/render-runtime.cjs",
@@ -124,7 +124,7 @@
     },
     {
       "file": "runtime/shared/v14WeChat.js.in",
-      "sha256": "fa5c1921078fdc46199717d06eb220c1733d608e26672920c6407e4cf2d62250"
+      "sha256": "14cf77d872cc444b1c1e16ef2fa1f7ef8b4b0ea60109f1ad573efa7b07dc2acc"
     },
     {
       "file": "data/rules/qq-media-ipv4.json",
@@ -133,6 +133,10 @@
     {
       "file": "data/rules/rustdesk.json",
       "sha256": "c8508e0e16d074dee5d939c3a57cee8d62a3c159d8560cc0dc8f0c2415241050"
+    },
+    {
+      "file": "data/rules/sunlogin.json",
+      "sha256": "99a5ce8c1da82157d01ad147a7104b5e8baa879bb4ba21c132bdb2c40a0d5fa6"
     },
     {
       "file": "runtime/platforms/desktop/layout.json",
@@ -228,7 +232,7 @@
     },
     {
       "file": "runtime/shared/main.js.in",
-      "sha256": "4d3bb8304bc24a0d18456e9a6e5891965caa799ba087f7445dcbd0018de055a9"
+      "sha256": "c33ca5b74cb145156a73ff7119ada779e976a3f8893f50fe820f8e35f2704afc"
     },
     {
       "file": "runtime/platforms/android/layout.json",
@@ -244,7 +248,7 @@
     },
     {
       "file": "runtime/platforms/android/main.js.in",
-      "sha256": "2ce5a5bc11a5a34100c8076792422f2edc2f2c61a94eaf1dbe2c01dabd81c4fc"
+      "sha256": "db545eb1f4848933005c38091570b0c1e2807e9017e728419be4dcfa97b663ac"
     },
     {
       "file": "tools/validate-azure-async.cjs",

@@ -20,24 +20,28 @@ const V14_WECHAT_DOMAINS = ["weixin.qq.com","wx.qq.com","wxs.qq.com","tc.qq.com"
 const V14_WECHAT_PROCESSES = [];
 const V14_RUSTDESK = {"suffix":"rustdesk.com","proxyHosts":["api.rustdesk.com","admin.rustdesk.com"],"realIpHosts":["rs-ny.rustdesk.com","rs-us.rustdesk.com","ovh-west2.rustdesk.com"],"serverIpv4s":["209.250.254.15/32","15.204.87.212/32"]};
 const V14_RUSTDESK_PROCESSES = [];
+const V14_SUNLOGIN_UDP_PORT = 4118;
+const V14_SUNLOGIN_SNIFFER_SKIPS = ["+.oray.net"];
+const V14_SUNLOGIN_PROCESSES = [];
 const V14_WECHAT_PATTERNS = V14_WECHAT_DOMAINS.map(domain => "+." + domain);
 
 function v14WeChatSnifferSkips(input, sniffer) {
   const domains = v14Unique(v14Strings(sniffer["skip-domain"], "sniffer.skip-domain"));
   const previous = input["x-v14-generated"], filter = input.dns?.["fake-ip-filter"];
-  if (previous?.version === V14.version && !previous.wechatSniffRevision &&
-      Array.isArray(filter) && V14_WECHAT_PATTERNS.every(domain => filter.includes(domain)))
-    return domains.filter(domain => !V14_WECHAT_PATTERNS.includes(domain));
-  return domains;
+  const cleaned = previous?.version === V14.version && !previous.wechatSniffRevision &&
+      Array.isArray(filter) && V14_WECHAT_PATTERNS.every(domain => filter.includes(domain))
+    ? domains.filter(domain => !V14_WECHAT_PATTERNS.includes(domain))
+    : domains;
+  return v14Unique(cleaned.concat(V14_SUNLOGIN_SNIFFER_SKIPS));
 }
 
 function v14AddWeChatRules(config, add, domesticPolicy) {
   for (const domain of V14_WECHAT_DOMAINS) add("DOMAIN-SUFFIX," + domain, domesticPolicy);
   for (const cidr of ["111.51.129.0/24","120.233.38.0/24"])
     add("AND,((NETWORK,UDP),(DST-PORT,443),(IP-CIDR," + cidr + ",no-resolve))", domesticPolicy);
-  for (const name of V14_WECHAT_PROCESSES.concat(V14_RUSTDESK_PROCESSES))
+  for (const name of V14_WECHAT_PROCESSES.concat(V14_RUSTDESK_PROCESSES, V14_SUNLOGIN_PROCESSES))
     add("AND,((DOMAIN-REGEX,^$),(IP-CIDR,0.0.0.0/0,no-resolve),(PROCESS-NAME," + name + "))", domesticPolicy);
-  if ((V14_WECHAT_PROCESSES.length || V14_RUSTDESK_PROCESSES.length) && config["find-process-mode"] !== "always")
+  if ((V14_WECHAT_PROCESSES.length || V14_RUSTDESK_PROCESSES.length || V14_SUNLOGIN_PROCESSES.length) && config["find-process-mode"] !== "always")
     config["find-process-mode"] = "strict";
 }
 
@@ -819,6 +823,7 @@ for (const d of V14_DOMESTIC_SEEDS) add("DOMAIN-SUFFIX," + d, domesticPolicy);
 for (const tag of V14_DOMESTIC_SETS) addDomainSet(tag, domesticPolicy);
 addDomainSet("cn", domesticPolicy);
 add("DOMAIN-SUFFIX,cn", domesticPolicy);
+add("AND,((NETWORK,UDP),(DST-PORT," + V14_SUNLOGIN_UDP_PORT + "),(RULE-SET," + ruleSet("ip", "cn") + ",no-resolve))", domesticPolicy);
 add("AND,((NETWORK,UDP),(NOT,((IN-TYPE,INNER))))", groupName("漏网之鱼"));
 add("RULE-SET," + ruleSet("ip", "cn"), domesticPolicy, true);
 add("MATCH", groupName("漏网之鱼")); config.rules = rules; config.mode = "rule";

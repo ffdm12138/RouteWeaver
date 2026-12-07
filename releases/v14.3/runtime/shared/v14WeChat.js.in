@@ -5,10 +5,11 @@ function v14WeChatSnifferSkips(input, sniffer) {
   const previous = input["x-v14-generated"], filter = input.dns?.["fake-ip-filter"];
   // Older generated profiles folded the media exclusions into user settings.
   // Readable HTTP Host or TLS/QUIC SNI should reach the existing domain rules.
-  if (previous?.version === V14.version && !previous.wechatSniffRevision &&
-      Array.isArray(filter) && V14_WECHAT_PATTERNS.every(domain => filter.includes(domain)))
-    return domains.filter(domain => !V14_WECHAT_PATTERNS.includes(domain));
-  return domains;
+  const cleaned = previous?.version === V14.version && !previous.wechatSniffRevision &&
+      Array.isArray(filter) && V14_WECHAT_PATTERNS.every(domain => filter.includes(domain))
+    ? domains.filter(domain => !V14_WECHAT_PATTERNS.includes(domain))
+    : domains;
+  return v14Unique(cleaned.concat(V14_SUNLOGIN_SNIFFER_SKIPS));
 }
 
 function v14AddWeChatRules(config, add, domesticPolicy) {
@@ -17,8 +18,8 @@ function v14AddWeChatRules(config, add, domesticPolicy) {
   for (const cidr of {{QQ_MEDIA_CIDRS}})
     add("AND,((NETWORK,UDP),(DST-PORT,443),(IP-CIDR," + cidr + ",no-resolve))", domesticPolicy);
   // The process exception covers IPv4 literals after company, LAN and STUN rules.
-  for (const name of V14_WECHAT_PROCESSES.concat(V14_RUSTDESK_PROCESSES))
+  for (const name of V14_WECHAT_PROCESSES.concat(V14_RUSTDESK_PROCESSES, V14_SUNLOGIN_PROCESSES))
     add("AND,((DOMAIN-REGEX,^$),(IP-CIDR,0.0.0.0/0,no-resolve),(PROCESS-NAME," + name + "))", domesticPolicy);
-  if ((V14_WECHAT_PROCESSES.length || V14_RUSTDESK_PROCESSES.length) && config["find-process-mode"] !== "always")
+  if ((V14_WECHAT_PROCESSES.length || V14_RUSTDESK_PROCESSES.length || V14_SUNLOGIN_PROCESSES.length) && config["find-process-mode"] !== "always")
     config["find-process-mode"] = "strict";
 }

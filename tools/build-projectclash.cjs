@@ -3,7 +3,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const { renameMain, wechatProcesses, rustdeskProcesses } = require('../releases/v14.3/tools/lib/compile-entries.cjs');
+const { renameMain, wechatProcesses, rustdeskProcesses, sunloginProcesses } = require('../releases/v14.3/tools/lib/compile-entries.cjs');
 const { processRules } = require('../releases/v14.3/tools/lib/tailscale-policy.cjs');
 
 const root = path.resolve(__dirname, '..');
@@ -28,12 +28,15 @@ for (const [track, source] of Object.entries(sources)) {
   const processField = '"processRules":' + androidProcesses;
   const weChatField = 'const V14_WECHAT_PROCESSES = ' + JSON.stringify(wechatProcesses.android) + ';';
   const rustdeskField = 'const V14_RUSTDESK_PROCESSES = [];';
+  const sunloginField = 'const V14_SUNLOGIN_PROCESSES = ' + JSON.stringify(sunloginProcesses.android) + ';';
   assert.equal(policy.split(processField).length, 2, 'Android process-rule anchor changed');
   assert.equal(policy.split(weChatField).length, 2, 'Android WeChat process anchor changed');
   assert.equal(policy.split(rustdeskField).length, 2, 'Android RustDesk process anchor changed');
+  assert.equal(policy.split(sunloginField).length, 2, 'Android Sunlogin process anchor changed');
   policy = policy.replace(processField, '"processRules":' + JSON.stringify(processRules.macosFlClash))
     .replace(weChatField, 'const V14_WECHAT_PROCESSES = ' + JSON.stringify(wechatProcesses.macosFlClash) + ';')
-    .replace(rustdeskField, 'const V14_RUSTDESK_PROCESSES = ' + JSON.stringify(rustdeskProcesses.macosFlClash) + ';');
+    .replace(rustdeskField, 'const V14_RUSTDESK_PROCESSES = ' + JSON.stringify(rustdeskProcesses.macosFlClash) + ';')
+    .replace(sunloginField, 'const V14_SUNLOGIN_PROCESSES = ' + JSON.stringify(sunloginProcesses.macosFlClash) + ';');
   const code = '// RouteWeaver for ProjectClash on iOS, iPadOS, macOS and tvOS.\n' + policy + '\n' + adapter;
   assert.ok(Buffer.byteLength(code) <= 131072, destination + ' exceeds 128 KiB');
   if (check) {

@@ -42,6 +42,12 @@ for (const [track, entry] of Object.entries(release.openwrt.entries)) {
         assert.ok(rule >= 0 && rule < catchall, policyRule);
       }
     }
+    for (const target of ['国内网站', 'REJECT']) {
+      const sunloginRule = 'AND,((NETWORK,UDP),(DST-PORT,4118),(RULE-SET,v12r-ip-cn,no-resolve)),' + target;
+      const rule = config.rules.findIndex(row => row === sunloginRule);
+      assert.ok(rule >= 0 && rule < catchall, sunloginRule);
+    }
+    assert.ok(config.sniffer['skip-domain'].includes('+.oray.net'));
     const rustdeskProxy = config.rules.findIndex(row => row === 'DOMAIN,api.rustdesk.com,漏网之鱼');
     const rustdeskAdmin = config.rules.findIndex(row => row === 'DOMAIN,admin.rustdesk.com,漏网之鱼');
     const rustdeskSuffix = config.rules.findIndex(row => row === 'DOMAIN-SUFFIX,rustdesk.com,国内网站');

@@ -42,7 +42,7 @@
       "normalDNS": 233447,
       "criticalColdRouting": 4704,
       "criticalColdDNS": 1176,
-      "existingCases": 1115
+      "existingCases": 1131
     },
     {
       "platform": "android",
@@ -51,7 +51,7 @@
       "normalDNS": 233447,
       "criticalColdRouting": 4704,
       "criticalColdDNS": 1176,
-      "existingCases": 1115
+      "existingCases": 1131
     },
     {
       "platform": "clashmi",
@@ -60,7 +60,7 @@
       "normalDNS": 233447,
       "criticalColdRouting": 4704,
       "criticalColdDNS": 1176,
-      "existingCases": 1115
+      "existingCases": 1131
     }
   ],
   "sourceFiles": [
@@ -94,7 +94,7 @@
     },
     {
       "file": "tests/cases.cjs",
-      "sha256": "473e26fcdaae713bcfcec3ae4fb2f5ff1ea2d159bb65d34a6b78be50281736ca"
+      "sha256": "6f464d57166d74062bdfc6102d4ff444e93cacc0d6c75290dbb95a3afaff4b27"
     },
     {
       "file": "data/rules/embedded-policy.json",
@@ -114,7 +114,7 @@
     },
     {
       "file": "metadata/balanced-sources.json",
-      "sha256": "4d0c950c60cd956c9403c53c0a2758dcd5884d05df82fea1382849d00ec2dd8b"
+      "sha256": "ba8535b75cdf4553d39298aca1c725098ab888051e2e5e04fddde0c29bd7073a"
     },
     {
       "file": "metadata/source-comparison.json",
@@ -146,15 +146,15 @@
     },
     {
       "file": "src/windows/v14.3-windows-flclash.js",
-      "sha256": "75c7d7707fd50f546b364b75e3c3b8a4379b95db82b9782a075924cc4d06064d"
+      "sha256": "b4ab047025a271617af54de1fb264914ad04d4977ac207cd02fbfde9d0ef52f3"
     },
     {
       "file": "src/android/v14.3-android-flclash.js",
-      "sha256": "c43ac388e91a59dfd91059bd85e505d060e6be3a547e13daba0915da840e6152"
+      "sha256": "b36ecfe614e662a49c8dab2c1580da28e79b72b5154f9a1c3ece46f408b23959"
     },
     {
       "file": "src/ios/v14.3-clashmi-domestic-protocol-r1.js",
-      "sha256": "b818ebe71b0fa31cf9669327574b80f2afd7a76753e67a46edb8c7fc46717e4b"
+      "sha256": "17b1229b2fd189b62e6da123f3360c327d32be7a14e000aa46c135a92c310b18"
     },
     {
       "file": "data/rules/reviewed/v12r-domain-private.yaml",

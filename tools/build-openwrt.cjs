@@ -10,7 +10,10 @@ const release = require('../CURRENT_RELEASE.json');
 const root = path.resolve(__dirname, '..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const sources = {main: release.entries.android, 'ipv4-only': release.variants['ipv4-only'].entries.android};
-const adapter = read('tools/openwrt-adapter.js');
+const adapter = read('tools/openwrt-adapter.js')
+  .replace(/^[\t ]*\/\/[^\r\n]*(?:\r?\n|$)/gm, '')
+  .replace(/^[\t ]+/gm, '')
+  .replace(/\n{2,}/g, '\n');
 const {source: derpSource, ipv4Hosts} = loadTailscalePolicy(path.join(root, 'releases/v14.3'));
 // Share the host suffix to keep the standalone IPv4 entry below 128 KiB.
 const hostSuffix = '.tailscale.com';
