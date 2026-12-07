@@ -51,16 +51,16 @@
       "ipv4-only": "releases/v14.3-ipv4-only/src/openwrt/v14.3-openwrt-ipv4-only.js"
     },
     "releaseTags": {
-      "main": "v14.3.0-rc.41",
-      "ipv4-only": "v14.3.0-ipv4-only-rc.32"
+      "main": "v14.3.0-rc.42",
+      "ipv4-only": "v14.3.0-ipv4-only-rc.33"
     },
     "guide": "docs/guides/OpenWrt使用说明.md",
-    "verification": "releases/v14.3/validation/qq-media-global-direct-r1.json",
+    "verification": "releases/v14.3/validation/rustdesk-doh-domestic-r1.json",
     "deviceAcceptance": "NOT_RUN",
     "nativeDirectSchema": 1,
     "nativeDirectPolicyProof": {
-      "file": "releases/v14.3/validation/qq-media-direct-protected-r1.json",
-      "sha256": "740106674dbeaf145c7c68c1a3c54397cd8bea325531a8e4eccc44b846854cd3"
+      "file": "releases/v14.3/validation/rustdesk-protected-r1.json",
+      "sha256": "6aebad9b99144ab0ee4cd7f397a0b8ee07941a07e8189fc1ad0a8140e6e4feb5"
     }
   },
   "projectClash": {
@@ -262,7 +262,7 @@
       "publicReleaseRemoteSHA256": "ALL_15_ANONYMOUS_DOWNLOADS_MATCH"
     }
   },
-  "currentRevision": "qq-media-global-direct-r1",
+  "currentRevision": "rustdesk-doh-domestic-r1",
   "directDohEdu": {
     "revision": "direct-doh-edu-r1",
     "directResolvers": [
@@ -383,16 +383,12 @@
   "historicalEmbeddedDomainRows": 309,
   "embeddedCompanyRows": 482,
   "dualFallback": {
-    "revision": "qq-media-global-direct-r1",
-    "verification": "releases/v14.3/validation/qq-media-global-direct-r1.json",
+    "revision": "rustdesk-doh-domestic-r1",
+    "verification": "releases/v14.3/validation/rustdesk-doh-domestic-r1.json",
     "ipv4Replay": true,
     "releaseTags": {
-      "main": "v14.3.0-rc.41",
-      "ipv4-only": "v14.3.0-ipv4-only-rc.32"
+      "main": "v14.3.0-rc.42",
+      "ipv4-only": "v14.3.0-ipv4-only-rc.33"
     }
-  },
-  "publicReleaseCommit": "f1301acc3277b047a59a80f0a17a2c005ec4e9b6",
-  "publicationManifest": "harness/releases/v14.3.0-rc.41.json",
-  "publicReleaseCI": "https://github.com/ffdm12138/RouteWeaver/actions/runs/47689418765",
-  "publicReleaseRemoteSHA256": "ALL_10_ANONYMOUS_DOWNLOADS_MATCH"
+  }
 }

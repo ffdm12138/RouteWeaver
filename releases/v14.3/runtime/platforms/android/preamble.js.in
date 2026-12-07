@@ -19,7 +19,7 @@ const V14 = Object.freeze({
   domesticStunDns: ["stun.chat.bilibili.com", "stun.hitv.com"],
   stunDns: ["stun.l.google.com", "stun.services.mozilla.com", "stun.cloudflare.com"],
   infoPattern: "剩余流量|距离下次|套餐到期|建议.*更新|超时.*重启|官网|公告|客服|订阅|流量[:：]|到期[:：]",
-  manualDirect: ["shiyi.click"],
+  manualDirect: [],
   manualProxy: ["net.coffee", "browserleaks.com", "browserleaks.org", "dnsleaktest.com", "dnscheck.tools", "ipleak.net"],
   privateNames: ["localhost", "lan", "local", "localdomain", "home.arpa"],
   eduDomains: ["edu.cn", "ac.cn"],
@@ -33,12 +33,24 @@ const V14 = Object.freeze({
     "https://223.6.6.6/dns-query#DIRECT",
   ],
   bootstrapDns: ["https://223.5.5.5/dns-query", "https://223.6.6.6/dns-query"],
-  // IP-addressed overseas DoH for proxy groups avoids domain-DoH node blocks and mainland detours.
-  groupDnsUrls: ["https://8.8.8.8/dns-query", "https://9.9.9.9/dns-query"],
+  // Unfiltered IP-addressed overseas DoH with Google/Quad9 fallbacks avoids domain-DoH node blocks, filtering and mainland detours.
+  groupDnsUrls: [
+    "https://94.140.14.140/dns-query",
+    "https://185.222.222.222/dns-query",
+    "https://101.101.101.101/dns-query",
+    "https://8.8.8.8/dns-query",
+    "https://9.9.9.9/dns-query",
+  ],
   // Domestic DoH for selectors whose default route is DIRECT inside mainland China.
   directGroupDnsUrls: ["https://dns.alidns.com/dns-query", "https://doh.pub/dns-query"],
   // Preserve the explicit IP DoH policy for OpenAI real answers over the proxy group.
-  apiRealDns: ["https://8.8.8.8/dns-query", "https://9.9.9.9/dns-query"],
+  apiRealDns: [
+    "https://94.140.14.140/dns-query",
+    "https://185.222.222.222/dns-query",
+    "https://101.101.101.101/dns-query",
+    "https://8.8.8.8/dns-query",
+    "https://9.9.9.9/dns-query",
+  ],
 });
 
 const V14_BUILTINS = new Set(["DIRECT", "REJECT", "REJECT-DROP", "REJECT-NO-DROP", "PASS", "PASS-RULE", "COMPATIBLE", "GLOBAL"]);

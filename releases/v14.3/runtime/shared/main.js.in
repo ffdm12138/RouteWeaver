@@ -240,9 +240,12 @@ function main(input) {
     for (const port of V14.stunPorts) add("AND,((NETWORK," + network + "),(DST-PORT," + port + "),(NOT,((IN-TYPE,INNER))))", groupName("漏网之鱼"));
     for (const host of V14.stunHostPatterns) add("AND,((NETWORK," + network + "),(DOMAIN-WILDCARD," + host + "),(NOT,((IN-TYPE,INNER))))", groupName("漏网之鱼"));
   }
-  v14AddWeChatRules(config, add);
-  for (const d of V14.eduDomains) add("DOMAIN-SUFFIX," + d, "DIRECT");
   const domesticPolicy = groupName("国内网站");
+  for (const host of V14_RUSTDESK.proxyHosts) add("DOMAIN," + host, groupName("漏网之鱼"));
+  add("DOMAIN-SUFFIX," + V14_RUSTDESK.suffix, domesticPolicy);
+  for (const cidr of V14_RUSTDESK.serverIpv4s) add("IP-CIDR," + cidr, domesticPolicy, true);
+  v14AddWeChatRules(config, add, domesticPolicy);
+  for (const d of V14.eduDomains) add("DOMAIN-SUFFIX," + d, "DIRECT");
   for (const d of V14_DOMESTIC_SEEDS) add("DOMAIN-SUFFIX," + d, domesticPolicy);
   for (const tag of V14_DOMESTIC_SETS) addDomainSet(tag, domesticPolicy);
   addDomainSet("cn", domesticPolicy);
@@ -294,8 +297,17 @@ function main(input) {
   dnsPolicy["rule-set:" + embeddedDomainSet("private-gateway-dns")] = V14.directDns.slice();
   dnsPolicy["rule-set:" + embeddedDomainSet("private")] = v14DnsFor(groupName("漏网之鱼"), "漏网之鱼");
   dnsPolicy["rule-set:" + embeddedDomainSet("category-doh")] = v14DnsFor(groupName("漏网之鱼"), "漏网之鱼");
-  // Keep ordered company and STUN DNS policies before the media exception.
-  const wechatDns = v14IPv4LocalResolver(V14.directDns);
+  // Keep ordered company and STUN DNS policies before the RustDesk and media exceptions.
+  const domesticDns = v14DnsFor(domesticPolicy, "国内网站");
+  for (const host of V14_RUSTDESK.proxyHosts)
+    if (!Object.prototype.hasOwnProperty.call(dnsPolicy, host)) dnsPolicy[host] = v14DnsFor(groupName("漏网之鱼"), "漏网之鱼");
+  for (const label of ["stun", "turn"]) {
+    dnsPolicy[label + "." + V14_RUSTDESK.suffix] = v14DnsFor(groupName("漏网之鱼"), "漏网之鱼");
+    dnsPolicy["+." + label + "." + V14_RUSTDESK.suffix] = v14DnsFor(groupName("漏网之鱼"), "漏网之鱼");
+  }
+  if (!Object.prototype.hasOwnProperty.call(dnsPolicy, "+." + V14_RUSTDESK.suffix))
+    dnsPolicy["+." + V14_RUSTDESK.suffix] = domesticDns.slice();
+  const wechatDns = v14IPv4LocalResolver(domesticDns);
   for (const pattern of V14_WECHAT_PATTERNS)
     if (!Object.prototype.hasOwnProperty.call(dnsPolicy, pattern)) dnsPolicy[pattern] = wechatDns;
   // Public resolvers race the campus resolver in the same Mihomo policy list.
@@ -318,7 +330,7 @@ function main(input) {
     // Chromium treats the IPv6 Fake-IP ULA as local network access. Return
     // real A/AAAA for this public API (resolved over DoH/443 above); company
     // rules still retain fail-closed routing.
-    "fake-ip-filter": V14.privateNames.concat(V14_TAILSCALE.tailnetDomain, V14.eduDomains).map(d => "+." + d).concat(["api.openai.com"], V14_WECHAT_PATTERNS), "use-hosts": true,
+    "fake-ip-filter": V14.privateNames.concat(V14_TAILSCALE.tailnetDomain, V14.eduDomains).map(d => "+." + d).concat(["api.openai.com"], V14_WECHAT_PATTERNS, V14_RUSTDESK.realIpHosts), "use-hosts": true,
     "use-system-hosts": true, "respect-rules": false, "prefer-h3": false,
     "default-nameserver": V14.bootstrapDns.slice(), "proxy-server-nameserver": V14.nodeDns.slice(),
     nameserver: v14DnsFor(groupName("漏网之鱼"), "漏网之鱼"), fallback: [], "nameserver-policy": dnsPolicy,

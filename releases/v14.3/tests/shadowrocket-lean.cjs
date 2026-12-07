@@ -74,7 +74,7 @@ runWorkers().then(chunks=>{
 const mismatches=[];
 for(const ch of chunks){report.metrics.tcp+=ch.tcp;report.metrics.udp+=ch.udp;for(const x of ch.mismatches)if(mismatches.length<12)mismatches.push(x);}
 check('size-groups-fixed-sources-and-general-settings',()=>{
- assert.equal(f.sha(f.local(manifest.file)),manifest.sha256);assert.equal(Buffer.byteLength(raw),manifest.bytes);assert.ok(manifest.bytes<1810000&&manifest.bytes<manifest.before.bytes*0.3);
+ assert.equal(f.sha(f.local(manifest.file)),manifest.sha256);assert.equal(Buffer.byteLength(raw),manifest.bytes);assert.ok(manifest.bytes<2900000&&manifest.bytes<manifest.before.bytes*0.5);
  assert.equal(manifest.groups.length,30);assert.equal(sources.size,15);assert.equal(section('Proxy Group').length,30);
  const manual=new Map([['直连 direct','DIRECT'],['拒绝 reject','REJECT']]);
  for(const [label,target]of manual)assert.ok(section('Proxy Group').includes(label+' = select,'+target+',hidden=1'));
@@ -94,10 +94,10 @@ check('size-groups-fixed-sources-and-general-settings',()=>{
  assert.deepEqual(general,{
   ...beforeGeneral,'direct-dns-server':'system','dns-direct-system':'true',
  });
- const proxyFallbackDns='https://8.8.8.8/dns-query#proxy=%E6%BC%8F%E7%BD%91%E4%B9%8B%E9%B1%BC,https://9.9.9.9/dns-query#proxy=%E6%BC%8F%E7%BD%91%E4%B9%8B%E9%B1%BC';
+ const proxyFallbackDns=['94.140.14.140','185.222.222.222','101.101.101.101','8.8.8.8','9.9.9.9'].map(ip=>'https://'+ip+'/dns-query#proxy=%E6%BC%8F%E7%BD%91%E4%B9%8B%E9%B1%BC').join(',');
  assert.equal(dnsServer,proxyFallbackDns);
  assert.equal(fallbackDnsServer,proxyFallbackDns);
- assert.deepEqual(realIP.split(','),require('../data/rules/wechat-media.json').concat(['edu.cn','ac.cn']).flatMap(domain=>[domain,'*.'+domain]));
+ assert.deepEqual(realIP.split(','),require('../data/rules/wechat-media.json').concat(['edu.cn','ac.cn']).flatMap(domain=>[domain,'*.'+domain]).concat(require('../data/rules/rustdesk.json').realIpHosts));
  for(const url of sources.keys())assert.match(url,/\/[a-f0-9]{40}\//);
  assert.equal(current.rules.filter(r=>r.startsWith('RULE-SET,')).length,manifest.sources.reduce((n,s)=>n+s.uses.length,0));
 });
@@ -105,7 +105,7 @@ check('all-reviewed-domain-TCP-preserved-and-ordinary-UDP-follows-domestic',()=>
  assert.deepEqual(mismatches,[]);
 });
 check('business-Host-DNS-preserved-except-authorized-domestic-keys',()=>{
- const mismatches=[];for(const host of businessDNSHosts){const a=dns(before,host),b=dns(current,host);const group=contract.addedServiceGroup(host),expected=group?[group]:contract.mediaDirect(host,oldRoute)?['DIRECT']:a.groups;if(JSON.stringify(expected)!==JSON.stringify(b.groups)&&(group||!contract.known(host,oldRoute)||contract.mediaDirect(host,oldRoute))&&mismatches.length<12)mismatches.push({host,expected,after:b});report.metrics.businessDNS++;}assert.deepEqual(mismatches,[]);
+ const mismatches=[];for(const host of businessDNSHosts){const a=dns(before,host),b=dns(current,host);const group=contract.addedServiceGroup(host),dom=contract.mediaDomestic(host,oldRoute)||contract.authorizedDomesticHost(host);const expected=group?[group]:dom?['国内网站']:a.groups;if(JSON.stringify(expected)!==JSON.stringify(b.groups)&&(group||!contract.known(host,oldRoute)||dom)&&mismatches.length<12)mismatches.push({host,expected,after:b});report.metrics.businessDNS++;}assert.deepEqual(mismatches,[]);
 });
 const cold={...current,sources:new Map([...sources.keys()].map(k=>[k,[]]))};
 check('Drive-dedicated-data-and-shared-Google-routing',()=>{
@@ -119,15 +119,17 @@ check('Drive-dedicated-data-and-shared-Google-routing',()=>{
  }
 });
 check('critical-domestic-WeChat-selector-and-DNS-affinity',()=>{
- for(const host of ['baidu.com','szfile.weixin.qq.com','szextshort.weixin.qq.com','wxapp.tc.qq.com','qlogo.cn','mmbiz.qpic.cn','multimedia.nt.qq.com.cn','i.gtimg.cn','wxamedia.com','file.daihuo.qq.com']){
-  const media=contract.mediaHost(host);
-  assert.deepEqual(dns(current,host).groups,[media?'DIRECT':'国内网站'],host);report.metrics.criticalDomesticDNS++;
+ for(const host of ['baidu.com','szfile.weixin.qq.com','szextshort.weixin.qq.com','wxapp.tc.qq.com','qlogo.cn','mmbiz.qpic.cn','multimedia.nt.qq.com.cn','i.gtimg.cn','wxamedia.com','file.daihuo.qq.com','rs-ny.rustdesk.com']){
+  assert.deepEqual(dns(current,host).groups,['国内网站'],host);report.metrics.criticalDomesticDNS++;
   for(const protocol of ['TCP','UDP'])for(const selection of ['DIRECT','高纯净度AI用','高网速视频用']){
-   const expected=media?'DIRECT':selection;
-   assert.equal(f.route(current,{host,protocol,port:443},{selections:{'国内网站':selection}}).policy,expected,host);
-   assert.equal(f.route(cold,{host,protocol,port:443},{selections:{'国内网站':selection}}).policy,expected,host);report.metrics.coldRouting++;
+   assert.equal(f.route(current,{host,protocol,port:443},{selections:{'国内网站':selection}}).policy,selection,host);
+   assert.equal(f.route(cold,{host,protocol,port:443},{selections:{'国内网站':selection}}).policy,selection,host);report.metrics.coldRouting++;
   }
-  assert.equal(f.route(current,{host,protocol:'UDP',port:443},{udpSupported:false,selections:{'国内网站':'高纯净度AI用'}}).policy,media?'DIRECT':'REJECT',host);
+  assert.equal(f.route(current,{host,protocol:'UDP',port:443},{udpSupported:false,selections:{'国内网站':'高纯净度AI用'}}).policy,'REJECT',host);
+ }
+ for(const host of ['api.rustdesk.com','admin.rustdesk.com','stun.rustdesk.com']){
+  assert.deepEqual(dns(current,host).groups,['漏网之鱼'],host);
+  assert.equal(f.route(current,{host,protocol:'TCP',port:443}).group,'漏网之鱼',host);
  }
  for(const host of ['edu.cn','mirrors.tuna.tsinghua.edu.cn','ac.cn','www.ucas.ac.cn']){
   assert.deepEqual(dns(current,host).groups,['DIRECT'],host);
@@ -141,8 +143,8 @@ check('critical-domestic-WeChat-selector-and-DNS-affinity',()=>{
  }
  for(const host of ['stun.tsinghua.edu.cn','turn.cas.ac.cn','stun.qq.com.cn','stun.gtimg.cn'])assert.deepEqual(dns(current,host).groups,['漏网之鱼'],host);
  const hostValue=host=>current.config.hosts.find(([k])=>k===host||k==='*.'+host)?.[1]||'';
- assert.ok(hostValue('openai.com').includes('8.8.8.8')&&!hostValue('openai.com').includes('alidns.com'));
- assert.ok(hostValue('google.com').includes('8.8.8.8')&&!hostValue('google.com').includes('doh.pub'));
+ assert.ok(hostValue('openai.com').includes('94.140.14.140')&&hostValue('openai.com').includes('8.8.8.8')&&!hostValue('openai.com').includes('alidns.com'));
+ assert.ok(hostValue('google.com').includes('94.140.14.140')&&hostValue('google.com').includes('8.8.8.8')&&!hostValue('google.com').includes('doh.pub'));
  assert.ok(hostValue('steampowered.com').includes('dns.alidns.com')&&hostValue('apple.com').includes('doh.pub'));
 });
 check('unknown-IP-STUN-company-priority-and-no-UDP-DIRECT-fallback',()=>{

@@ -7,14 +7,15 @@ const { Worker, isMainThread, parentPort, workerData } = require('node:worker_th
 const root = path.resolve(__dirname, '..'), releaseRoot = path.join(root, 'releases/v14.3');
 const f = require(path.join(releaseRoot, 'tests/current-fixture.cjs'));
 const { indexDNS } = require(path.join(releaseRoot, 'tests/domain-index.cjs'));
-const { driveExactHosts, eduHost, mediaHost } = require(path.join(releaseRoot, 'tests/domestic-contract.cjs'));
+const { driveExactHosts, eduHost, mediaHost, rustdeskHost, rustdeskProxyHost, rustdeskDomesticHost } = require(path.join(releaseRoot, 'tests/domestic-contract.cjs'));
 const read = file => JSON.parse(fs.readFileSync(path.join(root, file), 'utf8'));
 const hash = file => crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
 const release = read('CURRENT_RELEASE.json');
 const mediaDomains = read('releases/v14.3/data/rules/wechat-media.json');
+const rustdesk = read('releases/v14.3/data/rules/rustdesk.json');
 const eduDomains = ['edu.cn', 'ac.cn'];
 const directDnsUrls = ['https://223.5.5.5/dns-query#DIRECT', 'https://223.6.6.6/dns-query#DIRECT', 'https://doh.pub/dns-query#DIRECT'];
-const proxyDnsHosts = ['https://8.8.8.8/dns-query', 'https://9.9.9.9/dns-query'];
+const proxyDnsHosts = ['https://94.140.14.140/dns-query', 'https://185.222.222.222/dns-query', 'https://101.101.101.101/dns-query', 'https://8.8.8.8/dns-query', 'https://9.9.9.9/dns-query'];
 const domesticGroupDnsHosts = ['https://dns.alidns.com/dns-query', 'https://doh.pub/dns-query'];
 const eduBypassIpv6 = ['2001:250::/32', '2001:da8::/32', '2001:cc0::/32'];
 const priorityGroups = ['高纯净度AI用', '高网速视频用', '公共基础服务', '谷歌服务', '微软生态',
@@ -27,6 +28,12 @@ const mediaProcessNames = {
   clashVerge: ['Weixin.exe', 'WeChat.exe', 'QQ.exe', 'TIM.exe'],
   android: ['com.tencent.mm', 'com.tencent.mobileqq', 'com.tencent.tim'],
   macosFlClash: ['WeChat', 'QQ'],
+};
+const rustdeskProcessNames = {
+  windows: rustdesk.desktopProcesses.windows,
+  clashVerge: rustdesk.desktopProcesses.clashVerge,
+  android: rustdesk.desktopProcesses.android,
+  macosFlClash: rustdesk.desktopProcesses.macosFlClash,
 };
 const review = read('releases/v14.3/data/rules/domestic-resilience.json');
 const newDomain = '19212021.xyz';
@@ -78,12 +85,12 @@ const hosts = [...new Set([...authorizedHosts, ...observed, ...sourceProbes, ...
 const hostsMeta = hosts.map(host => {
   const edu = eduHost(host);
   const media = mediaHost(host);
-  const group = media || edu ? 'DIRECT' : '国内网站';
+  const group = edu ? 'DIRECT' : '国内网站';
   return {
     host,
     group,
-    dnsDefault: media ? ['DIRECT'] : edu ? ['system'] : [group],
-    dnsSr: media || edu ? ['DIRECT'] : [group],
+    dnsDefault: edu ? ['system'] : [group],
+    dnsSr: edu ? ['DIRECT'] : [group],
   };
 });
 const sameStrArr = (a, b) => a.length === b.length && a.every((v, i) => v === b[i]);
@@ -171,7 +178,8 @@ for (const entry of entriesSlice) {
   });
   check(entry.client + ':' + entry.mode + ':media-config', () => {
     if (platform === 'shadowrocket') {
-      assert.deepEqual(config.general['always-real-ip'].split(','), mediaDomains.concat(eduDomains).flatMap(h => [h, '*.' + h]));
+      assert.deepEqual(config.general['always-real-ip'].split(','),
+        mediaDomains.concat(eduDomains).flatMap(h => [h, '*.' + h]).concat(rustdesk.realIpHosts));
       assert.ok(!rules.some(rule => rule.includes('PROCESS-NAME')));
       return;
     }
@@ -201,16 +209,32 @@ for (const entry of entriesSlice) {
       assert.equal(config.dns['fake-ip-filter'].filter(x => x === pattern).length, 1);
       assert.ok(!config.sniffer['skip-domain'].includes(pattern));
       assert.deepEqual(config.dns['nameserver-policy'][pattern],
-        directDnsUrls.map(u => u + ipv4Suffix));
+        domesticGroupDnsHosts.map(u => u + '#国内网站' + ipv4Suffix));
     }
     for (const domain of eduDomains) {
       const pattern = '+.' + domain;
       assert.equal(config.dns['fake-ip-filter'].filter(x => x === pattern).length, 1);
       assert.deepEqual(config.dns['nameserver-policy'][pattern], expectedEdu);
     }
+    for (const host of rustdesk.realIpHosts) {
+      assert.equal(config.dns['fake-ip-filter'].filter(x => x === host).length, 1);
+      assert.ok(!config.sniffer['skip-domain'].includes(host));
+    }
+    for (const host of rustdesk.proxyHosts) {
+      assert.ok(!config.dns['fake-ip-filter'].includes(host));
+      assert.deepEqual(config.dns['nameserver-policy'][host],
+        ipv4Mode ? proxyDnsHosts.map(u => u + '#漏网之鱼&' + ipv4Suffix.slice(1)) : proxyDnsHosts.map(u => u + '#漏网之鱼'));
+    }
+    assert.deepEqual(config.dns['nameserver-policy']['+.' + rustdesk.suffix],
+      ipv4Mode ? domesticGroupDnsHosts.map(u => u + '#国内网站&' + ipv4Suffix.slice(1)) : domesticGroupDnsHosts.map(u => u + '#国内网站'));
+    for (const host of ['stun.' + rustdesk.suffix, 'turn.' + rustdesk.suffix]) {
+      assert.deepEqual(config.dns['nameserver-policy'][host],
+        ipv4Mode ? proxyDnsHosts.map(u => u + '#漏网之鱼&' + ipv4Suffix.slice(1)) : proxyDnsHosts.map(u => u + '#漏网之鱼'));
+    }
     const processRules = rules.filter(rule => rule.includes('(PROCESS-NAME,'));
-    assert.deepEqual(processRules, (mediaProcessNames[entry.client] || []).map(name =>
-      'AND,((DOMAIN-REGEX,^$),(IP-CIDR,0.0.0.0/0,no-resolve),(PROCESS-NAME,' + name + ')),DIRECT'));
+    const expectedProcesses = [...(mediaProcessNames[entry.client] || []), ...(rustdeskProcessNames[entry.client] || [])];
+    assert.deepEqual(processRules, expectedProcesses.flatMap(name =>
+      ['国内网站', 'REJECT'].map(target => 'AND,((DOMAIN-REGEX,^$),(IP-CIDR,0.0.0.0/0,no-resolve),(PROCESS-NAME,' + name + ')),' + target)));
     if (processRules.length) assert.equal(config['find-process-mode'], 'strict');
   });
   const full = {platform, config, rules, sources: new Map(providers.map(p => [p.name, p.rows]))};
@@ -223,14 +247,42 @@ for (const entry of entriesSlice) {
     check(label + ':qq-media-ipv4', () => {
       const options = {selections: {'国内网站': 'Synthetic', '漏网之鱼': 'Synthetic'}};
       for (const ip of ['111.51.129.1', '111.51.129.254', '120.233.38.1', '120.233.38.254']) {
-        assert.equal(f.route(model, {ip, protocol: 'UDP', port: 443}, options).policy, 'DIRECT');
-        assert.notEqual(f.route(model, {ip, protocol: 'UDP', port: 80}, options).policy, 'DIRECT');
-        assert.notEqual(f.route(model, {ip, protocol: 'TCP', port: 443}, options).policy, 'DIRECT');
+        assert.equal(f.route(model, {ip, protocol: 'UDP', port: 443}).policy, 'DIRECT');
+        assert.equal(f.route(model, {ip, protocol: 'UDP', port: 443}, options).group, '国内网站');
+        assert.equal(f.route(model, {ip, protocol: 'UDP', port: 443}, options).policy, 'Synthetic');
+        assert.equal(f.route(model, {ip, protocol: 'UDP', port: 443}, {...options, udpSupported: false}).policy, 'REJECT');
+        assert.equal(f.route(model, {ip, protocol: 'UDP', port: 80}, options).group, '漏网之鱼');
+        assert.equal(f.route(model, {ip, protocol: 'TCP', port: 443}, options).group, stage === 'empty' ? '漏网之鱼' : '国内网站');
       }
       for (const ip of ['111.51.128.254', '111.51.130.1', '120.233.37.254', '120.233.39.1'])
         assert.equal(f.route(model, {ip, protocol: 'UDP', port: 443}, options).group, '漏网之鱼');
       assert.equal(f.route(model, {host: 'stun.example.com', ip: '120.233.38.114', protocol: 'UDP', port: 443}, options).group, '漏网之鱼');
       assert.equal(f.route(model, {host: 'accounts.google.com', ip: '120.233.38.114', protocol: 'UDP', port: 443}, options).group, '谷歌服务');
+    });
+    check(label + ':rustdesk', () => {
+      for (const host of ['rustdesk.com', 'rs-ny.rustdesk.com', 'rs-us.rustdesk.com', 'ovh-west2.rustdesk.com']) {
+        assert.deepEqual(dnsPolicyFor(host).groups, ['国内网站']);
+        for (const protocol of ['TCP', 'UDP']) {
+          assert.equal(f.route(model, {host, protocol, port: 21116}).group, '国内网站');
+          assert.equal(f.route(model, {host, protocol, port: 21116}, {selections: {'国内网站': 'Synthetic'}}).policy, 'Synthetic');
+        }
+        assert.equal(f.route(model, {host, protocol: 'UDP', port: 21116}, {selections: {'国内网站': 'Synthetic'}, udpSupported: false}).policy, 'REJECT');
+      }
+      for (const host of rustdesk.proxyHosts.concat(['stun.rustdesk.com'])) {
+        assert.deepEqual(dnsPolicyFor(host).groups, ['漏网之鱼']);
+        assert.equal(f.route(model, {host, protocol: 'TCP', port: 443}).group, '漏网之鱼');
+        assert.equal(f.route(model, {host, protocol: 'UDP', port: 443}).group, '漏网之鱼');
+      }
+      for (const cidr of rustdesk.serverIpv4s) {
+        const ip = cidr.split('/')[0];
+        assert.equal(f.route(model, {ip, protocol: 'UDP', port: 21116}).group, '国内网站');
+        assert.equal(f.route(model, {ip, protocol: 'TCP', port: 21116}, {selections: {'国内网站': 'Synthetic'}}).policy, 'Synthetic');
+        assert.equal(f.route(model, {ip, protocol: 'UDP', port: 21116}, {selections: {'国内网站': 'Synthetic'}, udpSupported: false}).policy, 'REJECT');
+      }
+      for (const cidr of rustdesk.excludedSharedCdnIpv4s) {
+        const ip = cidr.split('/')[0];
+        assert.equal(f.route(model, {ip, protocol: 'TCP', port: 443}).group, '漏网之鱼');
+      }
     });
     for (const [group, probes] of Object.entries(driveRoutes)) {
       for (const host of probes) {

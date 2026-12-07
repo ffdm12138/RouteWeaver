@@ -36,50 +36,58 @@
     "tcp": 232528,
     "udp": 232528,
     "businessDNS": 9129,
-    "criticalDomesticDNS": 10,
-    "coldRouting": 60,
+    "criticalDomesticDNS": 11,
+    "coldRouting": 66,
     "protectedFlows": 9
   },
   "sourceFiles": [
     {
       "file": "tests/shadowrocket-lean.cjs",
-      "sha256": "7ec7bf796e16b609e502a8d0a03d53a4b886db729dd6a60c4f80b0d2a2d58d05"
+      "sha256": "122985eabdbee893d1459e47a419a7123a3e3fda80fefbe7ef85a3342ea1067f"
     },
     {
       "file": "tests/domestic-contract.cjs",
-      "sha256": "5e140f885ff01f18979356ad6794eee1dc4bab46de13327dd8ef5185a57ddcbf"
+      "sha256": "2dacee67d9622ca263f5eb206c6b66178c51fe7d025f885430d9dab15a17b4a3"
     },
     {
       "file": "tests/fixture.cjs",
-      "sha256": "40d9c211de3d062b9cc22b79098e9a6ff35755adf73c0e2d9597c18ebe327e2d"
+      "sha256": "f8a64100478e8790d1139b93b8e4558a277f507f1ed8b65934f3edabd8441612"
     },
     {
       "file": "tests/domain-index.cjs",
-      "sha256": "4f96b7bf21882b470911c8b5824d398a05e4635d277bb7d8b085dcc4f72248da"
+      "sha256": "94aa044f50517ca6a75820e0c0eff8f8797f9d62e833b79b612c23d72cea4a7b"
     },
     {
       "file": "tools/build-shadowrocket-lean.cjs",
-      "sha256": "9bfb658d33a706ed0362f276a973ef3749298a0e136658bd24a046be06c540e3"
+      "sha256": "bc094e09d17f5d6396fd1bcdad6f3961d08a71a634cd0db1dd30d56ec1a3eec7"
     },
     {
       "file": "metadata/shadowrocket-lean.json",
-      "sha256": "52d757e899417719d3df642002404eb0bd627ab8ab05983ee77fcbdcd3da53e8"
+      "sha256": "b8383ece938ddfaaa9d39d840cc5fa3cd87e0c7ea9b6478e72e4f9fe918c2d07"
     },
     {
       "file": "src/ios/v14.3-shadowrocket.conf",
-      "sha256": "e8d8439034edc207a14e0dfd4762ec6d782cab47208f95b097b295ce5d7feb60"
+      "sha256": "14b6bdf0c457351bfb6186b61766917b4dd420c42644d6afc1ee89859809eed8"
     },
     {
       "file": "tools/lib/tailscale-policy.cjs",
-      "sha256": "2502faa83ec8d23d9344fb3e2bb6c1a6b9092193f660e6ecad55f0b5790a3eac"
+      "sha256": "4218e455e2e4745ad93ab84ea585ae6b53cf8c7ff0773896b68f0da78f80946a"
     },
     {
       "file": "data/rules/tailscale-derp-map.json",
-      "sha256": "0c8d3433db696e18e26a1ce8464c1c29d75963ecf81b28e280341bfd323cdb3a"
+      "sha256": "b25870fc049d5006ae765729c0477c1157d2ab9b8a6892ebe0b350d0c80ca90c"
     },
     {
       "file": "data/rules/wechat-media.json",
       "sha256": "d5eb5fbc1c8ba280f3b9a9e408032de79da9ff16d2e8bcf7b7aa4349a7d2ead8"
+    },
+    {
+      "file": "data/rules/qq-media-ipv4.json",
+      "sha256": "dadb11167b91b60eb7fe9237c16e4f520c900c558c7a74b3f77f11f666cae242"
+    },
+    {
+      "file": "data/rules/rustdesk.json",
+      "sha256": "c8508e0e16d074dee5d939c3a57cee8d62a3c159d8560cc0dc8f0c2415241050"
     },
     {
       "file": "data/rules/business-services.json",
@@ -87,11 +95,11 @@
     },
     {
       "file": "src/android/v14.3-android-flclash.js",
-      "sha256": "0f751ef5184e70f9a8fec74837eb00e314a96ac110f70c30dbddc19f69522911"
+      "sha256": "c43ac388e91a59dfd91059bd85e505d060e6be3a547e13daba0915da840e6152"
     },
     {
       "file": "data/rules/embedded-policy.json",
-      "sha256": "f49fc9e63294aecfd8ea3fe67135b52a9f6a72d3830242a5dd11b2239daec5cd"
+      "sha256": "e5d894a65b3a81256f76ba76abb6b70f77485f0bd5fd4a82a392fd9b0f116062"
     },
     {
       "file": "validation/inputs/v14.2-baseline/manifest.json",

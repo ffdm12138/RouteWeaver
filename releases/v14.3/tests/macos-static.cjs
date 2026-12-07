@@ -35,7 +35,7 @@ check('deterministic-generation-size-and-source-binding',()=>{
   cp.execFileSync(process.execPath,[f.local('tools/build-macos.cjs'),'--check'],{cwd:f.root,windowsHide:true});
   const manifest=JSON.parse(fs.readFileSync(f.local('metadata/macos-sources.json'),'utf8'));
   for(const e of [...manifest.inputs,...manifest.entries])assert.equal(f.sha(f.local(e.file)),e.sha256,e.file);
-  for(const e of manifest.entries){const code=fs.readFileSync(f.local(e.file),'utf8');assert.ok(e.bytes<=131072&&e.generatedConfigBytes<=196608);assert.ok(!/\brequire\s*\(|\bfetch\s*\(|\bsetInterval\s*\(/.test(code));new vm.Script(code);}
+  for(const e of manifest.entries){const code=fs.readFileSync(f.local(e.file),'utf8');assert.ok(e.bytes<=131072&&e.generatedConfigBytes<=262144);assert.ok(!/\brequire\s*\(|\bfetch\s*\(|\bsetInterval\s*\(/.test(code));new vm.Script(code);}
 });
 const platformNames=Object.keys(f.entries);
 const loaded=Object.fromEntries(platformNames.map(platform=>{

@@ -3,8 +3,8 @@
   "flavor": "public",
   "checks": 68,
   "engines": [],
-  "manifestSHA256": "a06aa174bdb7b799c318b31db9365de1a01acae50219c5a605ecf40323fdb0be",
-  "harnessSHA256": "d3009c64da1c7d9686c17eb33a4b0f1e7e071bab2458c1b15eec4f28a2dad8a7",
+  "manifestSHA256": "07fa79c54a3409b42933f63702c911e88a895fc0789ea2d9f03f9b243970c64e",
+  "harnessSHA256": "774b354a59734a782c2c397d7f5f0224090295e3903648b86602f88be47428ea",
   "cases": [
     {
       "name": "windows:minimal",

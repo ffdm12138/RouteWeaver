@@ -1,3 +1,9 @@
+## v14.3.0-rc.42 / v14.3.0-ipv4-only-rc.33 · RustDesk 归入国内组、直连规则收口与海外五路纯 IP DoH
+
+- **RustDesk 分流归入「国内网站」并保留控管面与 STUN 边界**：在通用 STUN/TURN 守卫之后、`AND,((NETWORK,UDP),(NOT,((IN-TYPE,INNER)))),漏网之鱼` 之前，将 `api.rustdesk.com` 和 `admin.rustdesk.com` 路由并解析到 `漏网之鱼`（同步保留 `stun.rustdesk.com` / `turn.rustdesk.com` 的 STUN 规则与 DNS 至 `漏网之鱼`），将其余 `rustdesk.com` 及子域、`209.250.254.15/32`、`15.204.87.212/32`（不含共享 Cloudflare CDN IP `104.21.77.102`、`172.67.206.178`），以及桌面端 RustDesk 纯 IPv4 进程兜底（Windows `rustdesk.exe`、`RustDesk.exe`、`RuntimeBroker_rustdesk.exe`；macOS `RustDesk`、`rustdesk`；OpenWrt 与移动/Clash Mi 保持无进程匹配）统一交由 `国内网站`（并配对 `,REJECT` 防无 UDP 节点回落）；将 `rs-ny.rustdesk.com`、`rs-us.rustdesk.com`、`ovh-west2.rustdesk.com` 加入 `fake-ip-filter` / `always-real-ip`（不把 `api.rustdesk.com`、`admin.rustdesk.com` 纳入 `fake-ip-filter`）。
+- **既有直连例外收口至「国内网站」**：将 `shiyi.click`、微信/QQ 媒体域名（`wechat-media.json` 22 组域名）及其 `qq-media-ipv4.json` 两个 UDP/443 网段、微信/QQ/TIM 进程规则从 `DIRECT` 并入 `国内网站`（默认仍为 `DIRECT`，可在需要时统一跟组切至代理，并配对 `,REJECT`）；保留 `fake-ip-filter` / `always-real-ip` 与 `v14IPv4LocalResolver`（AAAA/HTTPS/SVCB 过滤，DNS 跟随 `国内网站`）。`Tailscale`、`edu.cn`/`ac.cn` 与私有局域网维持显式 `DIRECT`。
+- **海外代理 DoH 升级为五路纯 IP 上游**：将 `groupDnsUrls` 与 `apiRealDns`（含 Shadowrocket 海外 `[Host]` 与默认 `dns-server`）调整为 `https://94.140.14.140/dns-query`（AdGuard Unfiltered）、`https://185.222.222.222/dns-query`（DNS.SB）、`https://101.101.101.101/dns-query`（TWNIC Quad101）、`https://8.8.8.8/dns-query`、`https://9.9.9.9/dns-query`；前置三路用于绕开部分节点对 8.8.8.8 / 9.9.9.9 / 1.1.1.1 及域名型 DoH 的拦截，`8.8.8.8` / `9.9.9.9` 保留为后备。同步放宽标准合成配置（256 KiB）、兼容合成配置（384 KiB）和 Shadowrocket 精简配置（2,900,000 字节）容量预算，保持单端 JS 不超 128 KiB。
+
 ## v14.3.0-rc.41 / v14.3.0-ipv4-only-rc.32 · QQ 图片 UDP 直连
 
 - 将已观测的 QQ 图片目的网段 `111.51.129.0/24` 和 `120.233.38.0/24` 的 UDP/443 直接交给 DIRECT。规则在通用 UDP 兜底之前匹配，保留公司与 STUN 规则的优先级。

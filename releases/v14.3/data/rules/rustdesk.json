@@ -1,0 +1,36 @@
+{
+  "suffix": "rustdesk.com",
+  "proxyHosts": [
+    "api.rustdesk.com",
+    "admin.rustdesk.com"
+  ],
+  "realIpHosts": [
+    "rs-ny.rustdesk.com",
+    "rs-us.rustdesk.com",
+    "ovh-west2.rustdesk.com"
+  ],
+  "serverIpv4s": [
+    "209.250.254.15/32",
+    "15.204.87.212/32"
+  ],
+  "excludedSharedCdnIpv4s": [
+    "104.21.77.102/32",
+    "172.67.206.178/32"
+  ],
+  "desktopProcesses": {
+    "windows": [
+      "rustdesk.exe",
+      "RustDesk.exe",
+      "RuntimeBroker_rustdesk.exe"
+    ],
+    "clashVerge": [
+      "rustdesk.exe",
+      "RustDesk.exe",
+      "RuntimeBroker_rustdesk.exe"
+    ],
+    "macosFlClash": [
+      "RustDesk",
+      "rustdesk"
+    ]
+  }
+}

@@ -1,9 +1,9 @@
 {
-  "revision": "domestic-resilience-r1",
+  "revision": "direct-doh-edu-r1",
   "scope": "OFFLINE_MODELS_NOT_DEVICE_ACCEPTANCE",
   "edition": "public",
   "status": "PASS",
-  "checks": 55224,
+  "checks": 77166,
   "failed": 0,
   "stages": {
     "full": 26,
@@ -12,168 +12,169 @@
     "restored": 26
   },
   "sources": {
-    "releases/v14.3/src/windows/v14.3-windows-flclash.js": "eee417ae617cbb004621dac71e2763f4bd256f7a589c7a90dbeb5df0089b2c32",
-    "releases/v14.3/src/android/v14.3-android-flclash.js": "730ad118388b743f60f28e43b5500672ebf339e2b4f362adaa4a0c3e7af8dbf0",
-    "releases/v14.3/src/ios/v14.3-clashmi-domestic-protocol-r1.js": "1060a7b23e26a5cc85dd56368110df8842d9645f4ce332fe0b296e9f7e5892c3",
-    "releases/v14.3/src/ios/v14.3-shadowrocket.conf": "e0220fd31d1394a90cdd4d4ff3e4bc0ebf7daa762c68b192ef627eb53379bbfc",
-    "releases/v14.3/src/macos/v14.3-macos-flclash.js": "fab2698de44c05f43605dcb4e2a339f4051bb48ae4520d3bc10163d2bfe7e8c3",
-    "releases/v14.3/src/macos/v14.3-macos-clashmi.js": "d246c3fdd107b2a55bd7763709dace13fef2ca8dfc4e980ae0feaa0288769bba",
-    "releases/v14.3/src/clash-verge/v14.3-clash-verge.js": "43cb7f2a2653b70c217bd22c893d1d494b0a3df8c1cdef5b4701ffb1516dd988",
-    "releases/v14.3-ipv4-only/src/windows/v14.3-windows-flclash-ipv4-only.js": "740dd90a4890d986335d1f96df75d19f688c1e19e63616da5efecbcd654f094d",
-    "releases/v14.3-ipv4-only/src/android/v14.3-android-flclash-ipv4-only.js": "65d21b3cb0157b7e974b4d24d05ce2a12f3994228fd2d2f13428430c094793b5",
-    "releases/v14.3-ipv4-only/src/ios/v14.3-clashmi-domestic-protocol-r1-ipv4-only.js": "c5be0c19d9b241f99c0e9aeadb3e5ed4533620eb593ce148b20de9f381bfa705",
-    "releases/v14.3-ipv4-only/src/ios/v14.3-shadowrocket-ipv4-only.conf": "d88ca1232691de9e3b23eb8d3d0c2dd7fb647007a07165f21f651a1b9b883286",
-    "releases/v14.3-ipv4-only/src/macos/v14.3-macos-flclash-ipv4-only.js": "6ce348183cbeb6e9ca57d2fbd9782de653761cb92748196821f048c2e5aedbe7",
-    "releases/v14.3-ipv4-only/src/macos/v14.3-macos-clashmi-ipv4-only.js": "59e051ab06f3e1af98d5b79427708b72b24341c29e3f3de38921d98e9ed7f8ed",
-    "releases/v14.3-ipv4-only/src/clash-verge/v14.3-clash-verge-ipv4-only.js": "260289272cb3872c18e8d36a758c4fad6c414af2800bb647d6fd358bf146a877"
+    "releases/v14.3/src/windows/v14.3-windows-flclash.js": "75c7d7707fd50f546b364b75e3c3b8a4379b95db82b9782a075924cc4d06064d",
+    "releases/v14.3/src/android/v14.3-android-flclash.js": "c43ac388e91a59dfd91059bd85e505d060e6be3a547e13daba0915da840e6152",
+    "releases/v14.3/src/ios/v14.3-clashmi-domestic-protocol-r1.js": "b818ebe71b0fa31cf9669327574b80f2afd7a76753e67a46edb8c7fc46717e4b",
+    "releases/v14.3/src/ios/v14.3-shadowrocket.conf": "14b6bdf0c457351bfb6186b61766917b4dd420c42644d6afc1ee89859809eed8",
+    "releases/v14.3/src/macos/v14.3-macos-flclash.js": "d7a15bd38fefa2000014e13dec375511f469b4fab2db502114b5e3611a3f07f0",
+    "releases/v14.3/src/macos/v14.3-macos-clashmi.js": "48c88864c87b96daa9da7a1e8f4f7e958dc6375d681a410fe4a1783a75fe36c7",
+    "releases/v14.3/src/clash-verge/v14.3-clash-verge.js": "c0cd1638a96ac31603c31fb288a36361668b1fe053153bedee6355fb5331b009",
+    "releases/v14.3-ipv4-only/src/windows/v14.3-windows-flclash-ipv4-only.js": "c70da9932ffbcb5e3274c2d6597884f79683f5f3b3697a5eaa01e02aa95936d1",
+    "releases/v14.3-ipv4-only/src/android/v14.3-android-flclash-ipv4-only.js": "afb94f0f8526bc4e361487beba9a4bccb914a8d0111c86eb796bfb28f31deebc",
+    "releases/v14.3-ipv4-only/src/ios/v14.3-clashmi-domestic-protocol-r1-ipv4-only.js": "bff77e89ac301032d3858a354493e933c7422e0286b0af60f6383d9fd56779dc",
+    "releases/v14.3-ipv4-only/src/ios/v14.3-shadowrocket-ipv4-only.conf": "7ae6a8b5960177ec8044822dd2868c8d030a40d32225f8462d6139678aceec62",
+    "releases/v14.3-ipv4-only/src/macos/v14.3-macos-flclash-ipv4-only.js": "81d8f4bb59be860ecae2a677140f087cc5c709fc75384113c2e057bd6d79574c",
+    "releases/v14.3-ipv4-only/src/macos/v14.3-macos-clashmi-ipv4-only.js": "dd98cde6437b3a3a0348e398f00dfb5bbad3616f3b06d21dc9bb24571d390771",
+    "releases/v14.3-ipv4-only/src/clash-verge/v14.3-clash-verge-ipv4-only.js": "edb3cbe1bcd7d234f6483c181609f88cd7bf6985c316426d8e5877097f6458cb"
   },
   "sizes": [
     {
       "client": "windows",
       "mode": "auto",
-      "scriptBytes": 125821,
-      "configBytes": 181452
+      "scriptBytes": 122599,
+      "configBytes": 240946
     },
     {
       "client": "windows",
       "mode": "dual-stack",
-      "scriptBytes": 125821,
-      "configBytes": 180182
+      "scriptBytes": 122599,
+      "configBytes": 239601
     },
     {
       "client": "windows",
       "mode": "ipv4-local",
-      "scriptBytes": 125821,
-      "configBytes": 240527
+      "scriptBytes": 122599,
+      "configBytes": 365340
     },
     {
       "client": "android",
       "mode": "auto",
-      "scriptBytes": 125538,
-      "configBytes": 181263
+      "scriptBytes": 121640,
+      "configBytes": 239878
     },
     {
       "client": "android",
       "mode": "dual-stack",
-      "scriptBytes": 125538,
-      "configBytes": 179993
+      "scriptBytes": 121640,
+      "configBytes": 238533
     },
     {
       "client": "android",
       "mode": "ipv4-local",
-      "scriptBytes": 125538,
-      "configBytes": 240383
+      "scriptBytes": 121640,
+      "configBytes": 364391
     },
     {
       "client": "clashmi",
       "mode": "auto",
-      "scriptBytes": 128560,
-      "configBytes": 182351
+      "scriptBytes": 123754,
+      "configBytes": 240301
     },
     {
       "client": "clashmi",
       "mode": "dual-stack",
-      "scriptBytes": 128560,
-      "configBytes": 181080
+      "scriptBytes": 123754,
+      "configBytes": 238955
     },
     {
       "client": "clashmi",
       "mode": "ipv4-local",
-      "scriptBytes": 128560,
-      "configBytes": 241384
+      "scriptBytes": 123754,
+      "configBytes": 364727
     },
     {
       "client": "macosFlClash",
       "mode": "auto",
-      "scriptBytes": 127616,
-      "configBytes": 181735
+      "scriptBytes": 124334,
+      "configBytes": 240703
     },
     {
       "client": "macosFlClash",
       "mode": "dual-stack",
-      "scriptBytes": 127616,
-      "configBytes": 180465
+      "scriptBytes": 124334,
+      "configBytes": 239358
     },
     {
       "client": "macosFlClash",
       "mode": "ipv4-local",
-      "scriptBytes": 127616,
-      "configBytes": 240810
+      "scriptBytes": 124334,
+      "configBytes": 365097
     },
     {
       "client": "macosClashMi",
       "mode": "auto",
-      "scriptBytes": 128562,
-      "configBytes": 182349
+      "scriptBytes": 123752,
+      "configBytes": 240299
     },
     {
       "client": "macosClashMi",
       "mode": "dual-stack",
-      "scriptBytes": 128562,
-      "configBytes": 181078
+      "scriptBytes": 123752,
+      "configBytes": 238953
     },
     {
       "client": "macosClashMi",
       "mode": "ipv4-local",
-      "scriptBytes": 128562,
-      "configBytes": 241382
+      "scriptBytes": 123752,
+      "configBytes": 364725
     },
     {
       "client": "clashVerge",
       "mode": "auto",
-      "scriptBytes": 128182,
-      "configBytes": 182030
+      "scriptBytes": 124468,
+      "configBytes": 241524
     },
     {
       "client": "clashVerge",
       "mode": "dual-stack",
-      "scriptBytes": 128182,
-      "configBytes": 180759
+      "scriptBytes": 124468,
+      "configBytes": 240178
     },
     {
       "client": "clashVerge",
       "mode": "ipv4-local",
-      "scriptBytes": 128182,
-      "configBytes": 241105
+      "scriptBytes": 124468,
+      "configBytes": 365918
     },
     {
       "client": "windows",
       "mode": "ipv4-only",
-      "scriptBytes": 119646,
-      "configBytes": 240879
+      "scriptBytes": 125251,
+      "configBytes": 365692
     },
     {
       "client": "android",
       "mode": "ipv4-only",
-      "scriptBytes": 119273,
-      "configBytes": 240735
+      "scriptBytes": 124292,
+      "configBytes": 364743
     },
     {
       "client": "clashmi",
       "mode": "ipv4-only",
-      "scriptBytes": 121502,
-      "configBytes": 241736
+      "scriptBytes": 126277,
+      "configBytes": 365079
     },
     {
       "client": "macosFlClash",
       "mode": "ipv4-only",
-      "scriptBytes": 121403,
-      "configBytes": 241162
+      "scriptBytes": 126931,
+      "configBytes": 365449
     },
     {
       "client": "macosClashMi",
       "mode": "ipv4-only",
-      "scriptBytes": 121500,
-      "configBytes": 241734
+      "scriptBytes": 126275,
+      "configBytes": 365077
     },
     {
       "client": "clashVerge",
       "mode": "ipv4-only",
-      "scriptBytes": 121584,
-      "configBytes": 241303
+      "scriptBytes": 127120,
+      "configBytes": 366116
     }
   ],
-  "testSHA256": "7643ad0eaa62b327fa874c242b448bb1a911ac904594cd19c7ec0e811bbd5d53",
-  "dataSHA256": "e9b69ec8f63de96fc106ca8240e2e0564a62b5529549e12892c02759eef74420",
+  "testSHA256": "a6ca9db7a17e85be4586c892fe0237f17f7aeab4ac8a081cfe5d045ce25346e1",
+  "dataSHA256": "acb65089cc84ac0a44a9903410353bde53bb3147b879aa4dd98ddc078757c920",
+  "mediaDomainsSHA256": "d5eb5fbc1c8ba280f3b9a9e408032de79da9ff16d2e8bcf7b7aa4349a7d2ead8",
   "failures": []
 }

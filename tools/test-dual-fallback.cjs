@@ -12,6 +12,8 @@ const baseline = '95cf633b9546d6d937c5a879f6f9347f6c958ff4';
 const receipt = path.join(root, 'releases/v14.3/validation/dual-fallback-baseline.json');
 const record = process.argv.includes('--record-baseline');
 const recordCurrent = process.argv.includes('--record-current');
+const proofArg = process.argv.indexOf('--record-proof');
+const recordProof = proofArg >= 0 ? path.resolve(process.argv[proofArg + 1]) : null;
 const hash = value => crypto.createHash('sha256').update(value).digest('hex');
 const policyRef = release.openwrt?.nativeDirectPolicyProof;
 let reviewedPolicy;
@@ -20,14 +22,15 @@ if (policyRef) {
   assert.equal(hash(bytes), policyRef.sha256, 'Reviewed policy fixture digest');
   reviewedPolicy = JSON.parse(bytes);
 }
-const expected = record || recordCurrent ? {} :
+const expected = record || recordCurrent || recordProof ? {} :
   reviewedPolicy?.protected ?? JSON.parse(fs.readFileSync(receipt)).protected;
 const layoutReceipt = path.join(root, 'releases/v14.3/validation/merged-primary-layout.json');
 const captureLayout = process.argv.includes('--record-layout');
+const rustdeskDohRevision = release.currentRevision === 'rustdesk-doh-domestic-r1';
 const qqMediaRevision = release.currentRevision === 'qq-media-global-direct-r1';
 const qqCidrs = require('../releases/v14.3/data/rules/qq-media-ipv4.json');
 const qqRule = (cidr, kind) => 'AND,(('+kind+',UDP),(DST-PORT,443),(IP-CIDR,'+cidr+',no-resolve)),DIRECT';
-const layouts = record || captureLayout ? {} : reviewedPolicy?.layouts ?? JSON.parse(fs.readFileSync(layoutReceipt));
+const layouts = record || captureLayout || recordProof ? {} : reviewedPolicy?.layouts ?? JSON.parse(fs.readFileSync(layoutReceipt));
 const node = (name,i) => ({name,type:'socks5',server:'127.0.0.1',port:10000+i,udp:true});
 const fixtures = {
   static: {proxies:['A','B','C','D'].map(node)},
@@ -124,7 +127,7 @@ for(const [track, entries] of Object.entries({main:release.entries,'ipv4-only':r
     if(record) assert.equal(hash(source),original.sha256);
     if(file.endsWith('.conf')) {
       let prior = source.toString('utf8');
-      if (qqMediaRevision && !record) {
+      if (qqMediaRevision && !record && !recordProof) {
         for (const cidr of qqCidrs) {
           const row = qqRule(cidr, 'PROTOCOL');
           const eol = prior.includes(row+'\r\n') ? '\r\n' : '\n';
@@ -133,7 +136,7 @@ for(const [track, entries] of Object.entries({main:release.entries,'ipv4-only':r
         }
       }
       const digest = hash(prior);
-      if (recordCurrent) expected[file] = digest;
+      if (recordCurrent || recordProof) expected[file] = digest;
       else if (!record) assert.equal(digest, expected[file], file);
       comparisons++;
       continue;
@@ -145,8 +148,14 @@ for(const [track, entries] of Object.entries({main:release.entries,'ipv4-only':r
     for(const mode of modes) for(const [kind,fixture] of Object.entries(fixtures)) {
       const input={...fixture,...(mode==='ipv4-only'?{}:{'x-routeweaver':{'network-mode':mode}})};
       const cfg=apply(input), key=[track,client,mode,kind].join('/');
-      if(record || recordCurrent) expected[key]=protectedConfig(cfg);
-      else {
+      if(record || recordCurrent || recordProof) {
+        expected[key]=protectedConfig(cfg);
+        if (recordProof) {
+          assert.deepEqual(apply(cfg),cfg,key+' idempotence');
+          checkGroups(cfg,input);
+          layouts[key] = hash(JSON.stringify(cfg));
+        }
+      } else {
         const prior = release.currentRevision === 'routing-reaudit-r1' || qqMediaRevision ? beforeRoutingReaudit(cfg, client) : cfg;
         if (qqMediaRevision) beforeQQMediaDirect(prior, client);
         assert.equal(protectedConfig(prior),expected[key],key+' protected policy');
@@ -165,7 +174,12 @@ for(const [track, entries] of Object.entries({main:release.entries,'ipv4-only':r
     }
   }
 }
-if(record || recordCurrent) fs.writeFileSync(receipt,JSON.stringify({baseline:recordCurrent?'current-source':baseline,protected:expected},null,2)+'\n');
-else assert.equal(comparisons,Object.keys(expected).length);
-if(captureLayout) fs.writeFileSync(layoutReceipt, JSON.stringify(layouts,null,2)+'\n');
-console.log((record?'Recorded':'Verified')+' '+comparisons+' protected outputs and both release tracks.');
+if(recordProof) {
+  assert.equal(rustdeskDohRevision || process.argv.includes('--force-proof'), true, 'Update currentRevision or pass --force-proof');
+  fs.writeFileSync(recordProof,JSON.stringify({baseline:'rustdesk-doh-domestic-r1',protected:expected,layouts},null,2)+'\n');
+} else {
+  if(record || recordCurrent) fs.writeFileSync(receipt,JSON.stringify({baseline:recordCurrent?'current-source':baseline,protected:expected},null,2)+'\n');
+  else assert.equal(comparisons,Object.keys(expected).length);
+  if(captureLayout) fs.writeFileSync(layoutReceipt, JSON.stringify(layouts,null,2)+'\n');
+}
+console.log((record||recordProof?'Recorded':'Verified')+' '+comparisons+' protected outputs and both release tracks.');

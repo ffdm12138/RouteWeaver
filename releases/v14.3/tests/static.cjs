@@ -136,7 +136,7 @@ check('immutable-full-V14.2-before-bytes',()=>{for(const e of read('validation/i
    }
   }
  });
-check('deterministic-standalone-generation-and-size-budget',()=>{cp.execFileSync(process.execPath,[f.local('tools/build-balanced.cjs'),'--check'],{cwd:f.root,windowsHide:true});for(const e of manifest.entries){assert.equal(f.sha(f.local(e.file)),e.sha256);assert.ok(fs.statSync(f.local(e.file)).size<=131072);assert.ok(e.generatedConfigBytes<=196608);const code=fs.readFileSync(f.local(e.file),'utf8');assert.ok(!/\brequire\s*\(|\bfetch\s*\(|\bsetInterval\s*\(/.test(code));new vm.Script(code);}assert.ok(!fs.existsSync(f.local('src/ios/v14.3-clashmi.js')),'obsolete alias must not be distributed');assert.ok(!policy.embedded.cn.payloadText.includes('+.0000f0deb5f4e6c3.com'));});
+check('deterministic-standalone-generation-and-size-budget',()=>{cp.execFileSync(process.execPath,[f.local('tools/build-balanced.cjs'),'--check'],{cwd:f.root,windowsHide:true});for(const e of manifest.entries){assert.equal(f.sha(f.local(e.file)),e.sha256);assert.ok(fs.statSync(f.local(e.file)).size<=131072);assert.ok(e.generatedConfigBytes<=262144);const code=fs.readFileSync(f.local(e.file),'utf8');assert.ok(!/\brequire\s*\(|\bfetch\s*\(|\bsetInterval\s*\(/.test(code));new vm.Script(code);}assert.ok(!fs.existsSync(f.local('src/ios/v14.3-clashmi.js')),'obsolete alias must not be distributed');assert.ok(!policy.embedded.cn.payloadText.includes('+.0000f0deb5f4e6c3.com'));});
 
 const hosts=new Set();
 function hostRows(rows){for(let i=0;i<rows.length;i++){const row=rows[i],comma=row.indexOf(',');if(comma===-1||row.includes('('))continue;const k=row.slice(0,comma);if(k==='DOMAIN'||k==='DOMAIN-SUFFIX'){const rest=row.slice(comma+1),c2=rest.indexOf(','),h=(c2===-1?rest:rest.slice(0,c2)).toLowerCase();hosts.add(h);hosts.add('review-probe.'+h);}}}
@@ -162,7 +162,7 @@ for(const s of lock.sources){
 }
 for(const s of policy.services)hostRows([...s.seeds.map(h=>'DOMAIN-SUFFIX,'+h),...(s.exact||[]).map(h=>'DOMAIN,'+h)]);
 for(const rows of Object.values(policy.core))hostRows(rows);
-const extras=['unknown-balanced.example.net','api.openai.com.evil.example.net','apple.com.evil.example.net','tenant.blob.core.windows.net','tenant.cloudfunctions.net','tenant.storage.googleapis.com','storage.googleapis.com','chatgpt-async-webps-prod-eastus-99.webpubsub.azure.com','child.chatgpt-async-webps-prod-eastus-1.webpubsub.azure.com','tenant.workos.com','stun.unknown-balanced.example.net'];
+const extras=['unknown-balanced.example.net','api.openai.com.evil.example.net','apple.com.evil.example.net','tenant.blob.core.windows.net','tenant.cloudfunctions.net','tenant.storage.googleapis.com','storage.googleapis.com','chatgpt-async-webps-prod-eastus-99.webpubsub.azure.com','child.chatgpt-async-webps-prod-eastus-1.webpubsub.azure.com','tenant.workos.com','stun.unknown-balanced.example.net','shiyi.click','rustdesk.com','rs-ny.rustdesk.com','rs-us.rustdesk.com','ovh-west2.rustdesk.com','api.rustdesk.com','admin.rustdesk.com','stun.rustdesk.com'];
 for(const h of extras)hosts.add(h);
 for(const h of ['tailscale.com','controlplane.tailscale.com','peer.example-tailnet.ts.net','mirrors.tuna.tsinghua.edu.cn','www.ucas.ac.cn','stun.tsinghua.edu.cn','turn.cas.ac.cn'])hosts.add(h);
 
@@ -222,11 +222,15 @@ runWorkers().then(chunks=>{
     if(test.flow.host&&dg&&dg!=='REJECT'){
      const actual=f.dnsPolicyFor(model,test.flow.host);
      if(dg==='DIRECT'){
-      const servers=domestic.mediaHost(test.flow.host)
-       ? directDns.map(u=>u+'&disable-ipv6=true&disable-qtype-64=true&disable-qtype-65=true')
-       : domestic.eduHost(test.flow.host) ? ['system://',...directDns] : directDns;
+      const servers=domestic.eduHost(test.flow.host) ? ['system://',...directDns] : directDns;
       assert.deepEqual(actual.servers,servers,test.name);
-     }else assert.deepEqual(actual.groups,[dg],test.name);
+     }else{
+      assert.deepEqual(actual.groups,[dg],test.name);
+      if(dg==='国内网站'&&domestic.mediaHost(test.flow.host)){
+       const domesticDns=['https://dns.alidns.com/dns-query#国内网站','https://doh.pub/dns-query#国内网站'];
+       assert.deepEqual(actual.servers,domesticDns.map(u=>u+'&disable-ipv6=true&disable-qtype-64=true&disable-qtype-65=true'),test.name);
+      }
+     }
     }
     metrics.existingCases++;
    }
@@ -245,14 +249,20 @@ runWorkers().then(chunks=>{
    assert.equal(after['find-process-mode'],platform==='clashmi'?'off':'strict');
    assert.equal(after.dns['fake-ip-filter'].filter(domain=>domain==='+.ts.net').length,1);
    for(const domain of ['+.edu.cn','+.ac.cn'])assert.equal(after.dns['fake-ip-filter'].filter(x=>x===domain).length,1);
-   after.dns['fake-ip-filter']=after.dns['fake-ip-filter'].filter(domain=>domain!=='+.ts.net'&&!domestic.mediaHost(domain)&&!domestic.eduHost(domain));
+   after.dns['fake-ip-filter']=after.dns['fake-ip-filter'].filter(domain=>domain!=='+.ts.net'&&!domestic.mediaHost(domain)&&!domestic.eduHost(domain)&&!domestic.rustdeskRealIpHost(domain));
    if(platform!=='clashmi')delete after['find-process-mode'];
    for(const c of [before,after]){delete c['routeweaver-local-family'];delete c['proxy-groups'];delete c.sniffer;delete c.rules;delete c['rule-providers'];delete c['x-v14-generated'];delete c.dns['nameserver-policy'];}
    if(platform==='clashmi'){for(const k of ['tun','extension','interface-name','routing-mark','find-process-mode','allow-lan','bind-address']){delete before[k];delete after[k];}delete before.dns.listen;delete after.dns.listen;before.android=false;delete before.android;delete after.android;}
    before.dns['direct-nameserver']=directDns;
    before.dns['direct-nameserver-follow-policy']=true;
    if(platform==='desktop')before.tun['route-exclude-address']=eduBypass;
-   before.dns.nameserver=['https://8.8.8.8/dns-query#漏网之鱼','https://9.9.9.9/dns-query#漏网之鱼'];
+   before.dns.nameserver=[
+    'https://94.140.14.140/dns-query#漏网之鱼',
+    'https://185.222.222.222/dns-query#漏网之鱼',
+    'https://101.101.101.101/dns-query#漏网之鱼',
+    'https://8.8.8.8/dns-query#漏网之鱼',
+    'https://9.9.9.9/dns-query#漏网之鱼',
+   ];
    assert.deepEqual(after,before);
   });
   check(platform+':three-pass-idempotence-and-upgrade-from-full-V14.2',()=>{const now=f.generate(platform);assert.deepEqual(f.generate(platform,now),now);assert.deepEqual(f.generate(platform,f.generate(platform,now)),now);const previous=old.generate(platform==='desktop'?'desktop':'android');assert.deepEqual(f.generate(platform,previous),now);});

@@ -19,9 +19,9 @@
 - OpenClash 的域名嗅探开关会重建 `sniffer`。如需保留 RouteWeaver 的原始 IP 域名恢复及 QUIC UDP/80 嗅探，将下载 YAML 中的整个 `sniffer:` 段放入 OpenClash 的自定义嗅探配置，并启用该项。核对最终 YAML 中端口、跳过项与模式对应的 `override-destination`。
 - 连续核对原有规则、组名、用户主动选择的 DIRECT、三档备用组和 `empty-fallback: REJECT`。公开版的预设分流会直连部分业务。自动备用链使用代理节点、跳过和拒绝项。
 
-## QQ 图片 UDP 直连
+## QQ 图片 UDP 与 RustDesk
 
-两轨订阅都将发往 `111.51.129.0/24` 和 `120.233.38.0/24` 的 UDP/443 交给 Mihomo 的 `DIRECT`。匹配依据是目的 IPv4、协议和目标端口，适用于网关接管的所有设备。已识别的公司业务和通用 STUN 规则优先于这个例外。
+两轨订阅都将发往 `111.51.129.0/24` 和 `120.233.38.0/24` 的 UDP/443，以及 RustDesk 服务域（排除 `api.rustdesk.com`、`admin.rustdesk.com` 与 STUN，保留在「漏网之鱼」）和已确认服务器 IPv4（`209.250.254.15/32`、`15.204.87.212/32`）交给「国内网站」（默认 `DIRECT`，切为代理时配对 `,REJECT`）。匹配依据是域名/目的 IPv4、协议与端口（OpenWrt 不启用进程匹配），适用于网关接管的所有设备。已识别的公司业务和通用 STUN 规则优先于这些例外。
 
 ## 局域网与 WAN
 

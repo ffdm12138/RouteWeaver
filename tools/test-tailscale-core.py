@@ -88,7 +88,7 @@ def local_configuration(file, mode, mixed, relays, resolver):
                      'nameserver': [resolver], 'default-nameserver': [resolver]}
     config['proxy-groups'] = [
         {'name': group['name'], 'type': 'select',
-         'proxies': [COMPANY if group['name'] in ('OpenAI 服务', '谷歌服务') else PROXY]}
+         'proxies': [PROXY, COMPANY] if group['name'] == '国内网站' else [COMPANY if group['name'] in ('OpenAI 服务', '谷歌服务') else PROXY]}
         for group in config['proxy-groups']
     ]
     # Mark DIRECT's selected route with a local relay so no rule can dial a
@@ -107,7 +107,8 @@ def replay(home, core, entries):
     renamed = home / 'tailscaled.exe'
     shutil.copyfile(sys.executable, renamed)
     wechat_probes = [home / name for name in ('Weixin.exe', 'WeChat.exe')]
-    for executable in wechat_probes:
+    rustdesk_probes = [home / name for name in ('rustdesk.exe', 'RustDesk.exe', 'RuntimeBroker_rustdesk.exe')]
+    for executable in wechat_probes + rustdesk_probes:
         shutil.copyfile(sys.executable, executable)
     for library in Path(sys.base_prefix).glob('*.dll'):
         if library.name.startswith(('python', 'vcruntime')):
@@ -181,13 +182,13 @@ def replay(home, core, entries):
                         assert (len(relays[DIRECT].udp.events), len(relays[PROXY].udp.events)) == (before[0] + 1, before[1]), name
                         checks.append(['UDP', '198.51.100.77', 41641, 'Fixture Direct via tailscaled.exe'])
                         process_cases = [
-                            ('TCP', '198.51.100.77', 443, DIRECT),
-                            ('UDP', '198.51.100.77', 443, DIRECT),
+                            ('TCP', '198.51.100.77', 443, PROXY),
+                            ('UDP', '198.51.100.77', 443, PROXY),
                             ('UDP', '198.51.100.77', 3478, PROXY),
                             ('TCP', 'unclassified.example.net', 443, PROXY),
                             ('UDP', '2001:db8::77', 443, None if mode == 'ipv4-only' else PROXY),
                         ]
-                        for executable in wechat_probes:
+                        for executable in wechat_probes + rustdesk_probes:
                             for protocol, target, port, expected in process_cases:
                                 events = {label: relay.udp.events if protocol == 'UDP' else relay.events
                                           for label, relay in relays.items()}
@@ -202,6 +203,25 @@ def replay(home, core, entries):
                                 actual = [label for label, items in events.items() if len(items) > before[label]]
                                 assert actual == ([expected] if expected else []), (name, executable.name, target, port, actual)
                                 checks.append([protocol, target, port, (expected or 'REJECT') + ' via ' + executable.name])
+                        core_instance.call('config.setup', {'selected-map': {'国内网站': COMPANY}})
+                        for executable in (wechat_probes[0], rustdesk_probes[0]):
+                            for protocol, target, port, expected in (
+                                ('TCP', '198.51.100.77', 443, COMPANY),
+                                ('UDP', '198.51.100.77', 443, COMPANY),
+                                ('UDP', '198.51.100.77', 3478, PROXY),
+                            ):
+                                events = {label: relay.udp.events if protocol == 'UDP' else relay.events
+                                          for label, relay in relays.items()}
+                                before = {label: len(items) for label, items in events.items()}
+                                probe = subprocess.run(
+                                    [str(executable), '-B', str(Path(__file__).resolve()),
+                                     '--wechat-probe', str(mixed), protocol, target, str(port), 'allow'],
+                                    env=python_env, capture_output=True, timeout=12,
+                                )
+                                assert probe.returncode == 0, probe.stderr.decode('utf-8', errors='replace')
+                                actual = [label for label, items in events.items() if len(items) > before[label]]
+                                assert actual == [expected], (name, executable.name, target, port, actual)
+                                checks.append([protocol, target, port, expected + ' switched via ' + executable.name])
                 except Exception:
                     print((folder / 'core.log').read_text(encoding='utf-8', errors='replace')[-3000:], file=sys.stderr)
                     raise

@@ -1472,6 +1472,12 @@
     },
     {
       "group": "国内网站",
+      "domain": "shiyi.click",
+      "match": "suffix",
+      "decision": "ADD_USER_APPROVED_SUFFIX"
+    },
+    {
+      "group": "国内网站",
       "domain": "activity-wbsj.com",
       "match": "suffix",
       "decision": "KEEP_OFFLINE_REVIEWED",
@@ -2110,11 +2116,12 @@
   ],
   "limits": {
     "maxScriptBytes": 131072,
-    "maxGeneratedConfigBytes": 196608
+    "maxGeneratedConfigBytes": 262144
   },
   "resilienceRevision": "domestic-resilience-r1",
   "authorizedDomesticSuffixes": [
-    "19212021.xyz"
+    "19212021.xyz",
+    "shiyi.click"
   ],
   "inputs": [
     {
@@ -2131,7 +2138,7 @@
     },
     {
       "file": "data/rules/domestic-resilience.json",
-      "sha256": "a0a453ff7e108a25f4af1fc1a9d07c79b70a8922df67a3c240249ab23d4cbde5"
+      "sha256": "acb65089cc84ac0a44a9903410353bde53bb3147b879aa4dd98ddc078757c920"
     },
     {
       "file": "data/rules/company-supplement.json",

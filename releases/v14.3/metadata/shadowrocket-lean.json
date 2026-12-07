@@ -5,8 +5,8 @@
   "domesticProtocolRevision": "domestic-protocol-r1",
   "status": "GENERATED_NATIVE_ACCEPTANCE_PENDING",
   "file": "src/ios/v14.3-shadowrocket.conf",
-  "sha256": "0021c8a5ef4bef3f8fd61765bd51ca5acfbbcd5f4d0c5c00d856c7795ca6b265",
-  "bytes": 1775327,
+  "sha256": "14b6bdf0c457351bfb6186b61766917b4dd420c42644d6afc1ee89859809eed8",
+  "bytes": 2839841,
   "tailscaleDerpSource": {
     "file": "data/rules/tailscale-derp-map.json",
     "url": "https://controlplane.tailscale.com/derpmap/default",
@@ -20,7 +20,7 @@
   },
   "rules": {
     "before": 116974,
-    "after": 5353,
+    "after": 5352,
     "removedDuplicateCNRows": 111398,
     "removedDominatedLiteralRows": [
       "DOMAIN-SUFFIX,firebase.google.com,谷歌服务",
@@ -504,6 +504,12 @@
       "DOMAIN-SUFFIX,qishuimusic.cn,国内网站",
       "DOMAIN-SUFFIX,qishui.com.cn,国内网站",
       "DOMAIN-SUFFIX,qishuimusic.com.cn,国内网站",
+      "DOMAIN-SUFFIX,gtimg.com,国内网站",
+      "DOMAIN-SUFFIX,servicewechat.com,国内网站",
+      "DOMAIN-SUFFIX,wechat.com,国内网站",
+      "DOMAIN-SUFFIX,weixin.com,国内网站",
+      "DOMAIN-SUFFIX,weixinbridge.com,国内网站",
+      "DOMAIN-SUFFIX,weixinsxy.com,国内网站",
       "DOMAIN-SUFFIX,qpic.cn,国内网站",
       "DOMAIN-SUFFIX,weixin.qq.com,国内网站",
       "DOMAIN-SUFFIX,weibo.cn,国内网站",
@@ -536,6 +542,7 @@
       "DOMAIN-SUFFIX,baidustatic.com",
       "DOMAIN-SUFFIX,didi-labs.com",
       "DOMAIN-SUFFIX,19212021.xyz",
+      "DOMAIN-SUFFIX,shiyi.click",
       "DOMAIN-SUFFIX,cn",
       "DOMAIN-SUFFIX,baidu.com",
       "DOMAIN-SUFFIX,bdstatic.com",
@@ -681,8 +688,8 @@
   },
   "dns": {
     "beforeHostRows": 9130,
-    "afterHostRows": 10135,
-    "removedRedundantRows": 1016,
+    "afterHostRows": 10125,
+    "removedRedundantRows": 1046,
     "redundantRowCertificates": [
       {
         "key": "go.microsoft.com",
@@ -4621,6 +4628,22 @@
         "parent": "*.cn"
       },
       {
+        "key": "qpic.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.qpic.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "weixin.qq.com",
+        "parent": "*.qq.com"
+      },
+      {
+        "key": "*.weixin.qq.com",
+        "parent": "*.qq.com"
+      },
+      {
         "key": "weibo.cn",
         "parent": "*.cn"
       },
@@ -4747,6 +4770,110 @@
       {
         "key": "*.qishuimusic.com.cn",
         "parent": "*.cn"
+      },
+      {
+        "key": "wx.qq.com",
+        "parent": "*.qq.com"
+      },
+      {
+        "key": "*.wx.qq.com",
+        "parent": "*.qq.com"
+      },
+      {
+        "key": "wxs.qq.com",
+        "parent": "*.qq.com"
+      },
+      {
+        "key": "*.wxs.qq.com",
+        "parent": "*.qq.com"
+      },
+      {
+        "key": "tc.qq.com",
+        "parent": "*.qq.com"
+      },
+      {
+        "key": "*.tc.qq.com",
+        "parent": "*.qq.com"
+      },
+      {
+        "key": "gtimg.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.gtimg.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "qq.com.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.qq.com.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "qlogo.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.qlogo.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "photo.qq.com",
+        "parent": "*.qq.com"
+      },
+      {
+        "key": "*.photo.qq.com",
+        "parent": "*.qq.com"
+      },
+      {
+        "key": "daihuo.qq.com",
+        "parent": "*.qq.com"
+      },
+      {
+        "key": "*.daihuo.qq.com",
+        "parent": "*.qq.com"
+      },
+      {
+        "key": "dldir1.qq.com",
+        "parent": "*.qq.com"
+      },
+      {
+        "key": "*.dldir1.qq.com",
+        "parent": "*.qq.com"
+      },
+      {
+        "key": "dldir1v6.qq.com",
+        "parent": "*.qq.com"
+      },
+      {
+        "key": "*.dldir1v6.qq.com",
+        "parent": "*.qq.com"
+      },
+      {
+        "key": "down.qq.com",
+        "parent": "*.qq.com"
+      },
+      {
+        "key": "*.down.qq.com",
+        "parent": "*.qq.com"
+      },
+      {
+        "key": "downv6.qq.com",
+        "parent": "*.qq.com"
+      },
+      {
+        "key": "*.downv6.qq.com",
+        "parent": "*.qq.com"
+      },
+      {
+        "key": "cdnimg.3g.qq.com",
+        "parent": "*.qq.com"
+      },
+      {
+        "key": "*.cdnimg.3g.qq.com",
+        "parent": "*.qq.com"
       }
     ],
     "domesticLiteralKeys": [
@@ -4782,6 +4909,8 @@
       "*.didi-labs.com",
       "19212021.xyz",
       "*.19212021.xyz",
+      "shiyi.click",
+      "*.shiyi.click",
       "cn",
       "*.cn",
       "baidu.com",
@@ -5363,12 +5492,12 @@
   ],
   "sourceContract": {
     "file": "docs/需求.md",
-    "sha256": "2288abdb593571fd3c1e54976109acf59eabad7741f0149679602e342838d4f3"
+    "sha256": "6b324773c4566ac1294646cbb141a39f0887ee354e33d45f12b11bf61473ea8c"
   },
   "inputs": [
     {
       "file": "tools/build-shadowrocket-lean.cjs",
-      "sha256": "896f5e9dcdf724fda9d1b957a537e007fbf1bb5a4ca4158a811889b6055d5cbe"
+      "sha256": "bc094e09d17f5d6396fd1bcdad6f3961d08a71a634cd0db1dd30d56ec1a3eec7"
     },
     {
       "file": "tools/lib/tailscale-policy.cjs",
@@ -5387,16 +5516,20 @@
       "sha256": "dadb11167b91b60eb7fe9237c16e4f520c900c558c7a74b3f77f11f666cae242"
     },
     {
+      "file": "data/rules/rustdesk.json",
+      "sha256": "c8508e0e16d074dee5d939c3a57cee8d62a3c159d8560cc0dc8f0c2415241050"
+    },
+    {
       "file": "data/rules/business-services.json",
       "sha256": "bad0ceaaeeec8b8de044659e568e4cedb2ae799f8c9851fd3d6279ceb2f7c055"
     },
     {
       "file": "src/android/v14.3-android-flclash.js",
-      "sha256": "7ba9936df48664cb28e56e23a7cd8b3f4f9d3d35e3885afaacbf4603b45b4d90"
+      "sha256": "c43ac388e91a59dfd91059bd85e505d060e6be3a547e13daba0915da840e6152"
     },
     {
       "file": "data/rules/embedded-policy.json",
-      "sha256": "a5592784c058ac933b5962b0f2f1d23638f61f18499eef75214b86f59f6468ac"
+      "sha256": "e5d894a65b3a81256f76ba76abb6b70f77485f0bd5fd4a82a392fd9b0f116062"
     },
     {
       "file": "validation/inputs/v14.2-baseline/manifest.json",

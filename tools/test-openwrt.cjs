@@ -36,10 +36,24 @@ for (const [track, entry] of Object.entries(release.openwrt.entries)) {
     const catchall = config.rules.findIndex(rule => rule.startsWith('AND,((NETWORK,UDP),(NOT,((IN-TYPE,INNER)))),'));
     assert.ok(catchall > 0);
     for (const cidr of ['111.51.129.0/24', '120.233.38.0/24']) {
-      const direct = 'AND,((NETWORK,UDP),(DST-PORT,443),(IP-CIDR,' + cidr + ',no-resolve)),DIRECT';
-      const rule = config.rules.findIndex(row => row === direct);
-      assert.ok(rule >= 0 && rule < catchall, direct);
+      for (const target of ['国内网站', 'REJECT']) {
+        const policyRule = 'AND,((NETWORK,UDP),(DST-PORT,443),(IP-CIDR,' + cidr + ',no-resolve)),' + target;
+        const rule = config.rules.findIndex(row => row === policyRule);
+        assert.ok(rule >= 0 && rule < catchall, policyRule);
+      }
     }
+    const rustdeskProxy = config.rules.findIndex(row => row === 'DOMAIN,api.rustdesk.com,漏网之鱼');
+    const rustdeskAdmin = config.rules.findIndex(row => row === 'DOMAIN,admin.rustdesk.com,漏网之鱼');
+    const rustdeskSuffix = config.rules.findIndex(row => row === 'DOMAIN-SUFFIX,rustdesk.com,国内网站');
+    assert.ok(rustdeskProxy >= 0 && rustdeskAdmin >= 0 && rustdeskSuffix > Math.max(rustdeskProxy, rustdeskAdmin) && rustdeskSuffix < catchall);
+    for (const ip of ['209.250.254.15/32', '15.204.87.212/32']) {
+      const rule = config.rules.findIndex(row => row === 'IP-CIDR,' + ip + ',国内网站,no-resolve');
+      assert.ok(rule >= 0 && rule < catchall, ip);
+    }
+    assert.ok(config.dns['fake-ip-filter'].includes('rs-ny.rustdesk.com'));
+    assert.ok(!config.dns['fake-ip-filter'].includes('api.rustdesk.com'));
+    assert.ok(config.dns['nameserver-policy']['api.rustdesk.com'].every(server => /#漏网之鱼(?:&|$)/.test(server)));
+    assert.ok(config.dns['nameserver-policy']['+.rustdesk.com'].every(server => /#国内网站(?:&|$)/.test(server)));
     const legacy = apply({...config, 'x-routeweaver-qq-media-direct': {schema: 1}, 'x-routeweaver': {
       ...config['x-routeweaver'], 'qq-media-direct-source': '192.168.8.22',
     }});

@@ -11,20 +11,20 @@
       "platform": "macosFlClash",
       "client": "FlClash",
       "file": "src/macos/v14.3-macos-flclash.js",
-      "sha256": "92b9051fd24c8fe8da2ed88d5c368cb265244ad6e7bd70147544bfed5d44b4ee",
-      "bytes": 122793,
-      "generatedConfigBytes": 191092,
-      "inlineRows": 1115,
+      "sha256": "d7a15bd38fefa2000014e13dec375511f469b4fab2db502114b5e3611a3f07f0",
+      "bytes": 124334,
+      "generatedConfigBytes": 240873,
+      "inlineRows": 1116,
       "remoteSources": 30
     },
     {
       "platform": "macosClashMi",
       "client": "Clash Mi",
       "file": "src/macos/v14.3-macos-clashmi.js",
-      "sha256": "1f2edb0162b054971cb2a098258fc5bbbe4be2170962f707494c77799609e06d",
-      "bytes": 122232,
-      "generatedConfigBytes": 191232,
-      "inlineRows": 1115,
+      "sha256": "48c88864c87b96daa9da7a1e8f4f7e958dc6375d681a410fe4a1783a75fe36c7",
+      "bytes": 123752,
+      "generatedConfigBytes": 240469,
+      "inlineRows": 1116,
       "remoteSources": 29
     }
   ],
@@ -48,11 +48,11 @@
     },
     {
       "file": "tools/lib/build-entries.cjs",
-      "sha256": "90304e489fb5c71d409a140f2117dc9fefa11b426092a92a71ae177f4e78f07f"
+      "sha256": "b77bd287697ae3c10cfc460cd7b2b313fb67d2c26c0716e16e07d3c8ae8a2d41"
     },
     {
       "file": "tools/lib/compile-entries.cjs",
-      "sha256": "ab7c8691e86efdad84bf1ed4009d9682782fc4ff27a3395ed6aa7722adac8a8a"
+      "sha256": "cff7fa7e65a200d9e2684820f69ce2eb37aeec93988aef75a53e7c89c0a4642f"
     },
     {
       "file": "tools/lib/render-runtime.cjs",
@@ -60,7 +60,7 @@
     },
     {
       "file": "tools/lib/reviewed-policy.cjs",
-      "sha256": "89e6243932ce78e7315ea7337749c50458b6d8af2951ecfa5cadfe200c893c68"
+      "sha256": "d8cd4af8c2203df182ccf80be2700f0650c251c77c547e7bd3d314047d4e5820"
     },
     {
       "file": "data/rules/business-services.json",
@@ -72,7 +72,7 @@
     },
     {
       "file": "data/rules/domestic-resilience.json",
-      "sha256": "a0a453ff7e108a25f4af1fc1a9d07c79b70a8922df67a3c240249ab23d4cbde5"
+      "sha256": "acb65089cc84ac0a44a9903410353bde53bb3147b879aa4dd98ddc078757c920"
     },
     {
       "file": "tools/clashmi-adapter.js",
@@ -124,11 +124,15 @@
     },
     {
       "file": "runtime/shared/v14WeChat.js.in",
-      "sha256": "b32dcdee2d2d57f161801b2b0274bab80de1013f96adf6348817b1aee743e34f"
+      "sha256": "fa5c1921078fdc46199717d06eb220c1733d608e26672920c6407e4cf2d62250"
     },
     {
       "file": "data/rules/qq-media-ipv4.json",
       "sha256": "dadb11167b91b60eb7fe9237c16e4f520c900c558c7a74b3f77f11f666cae242"
+    },
+    {
+      "file": "data/rules/rustdesk.json",
+      "sha256": "c8508e0e16d074dee5d939c3a57cee8d62a3c159d8560cc0dc8f0c2415241050"
     },
     {
       "file": "runtime/platforms/desktop/layout.json",
@@ -136,7 +140,7 @@
     },
     {
       "file": "runtime/platforms/desktop/preamble.js.in",
-      "sha256": "ed8ffb3f1d637fb7320af5225904b29c06c6a748c7bc252a7653d48c85863369"
+      "sha256": "4f0925a9c259a76e45f6ac3bc15fed1114743f0370ce52f8bf32e096e3fe241e"
     },
     {
       "file": "runtime/shared/v14Fail.js.in",
@@ -224,7 +228,7 @@
     },
     {
       "file": "runtime/shared/main.js.in",
-      "sha256": "1eb6ea3ae69764e0932b5b386609489a5553ee1af32a2b3afa8f927a2a46b3d5"
+      "sha256": "4d3bb8304bc24a0d18456e9a6e5891965caa799ba087f7445dcbd0018de055a9"
     },
     {
       "file": "runtime/platforms/android/layout.json",
@@ -232,7 +236,7 @@
     },
     {
       "file": "runtime/platforms/android/preamble.js.in",
-      "sha256": "4e760ce7762dd32be4c9bf2ac6176a6cb17ea5f3eedb5eeef26aa665826e9357"
+      "sha256": "365d3e2081cdf543db191d724afa14cf1554c508ca6b275e12d678544712ad71"
     },
     {
       "file": "runtime/platforms/android/v14RuleRegistry.js.in",
@@ -240,7 +244,7 @@
     },
     {
       "file": "runtime/platforms/android/main.js.in",
-      "sha256": "49a3fa2bcf129ed41b7cfd1ca47149e4f35505a33c6fff9dbd41f46a7cb583e7"
+      "sha256": "2ce5a5bc11a5a34100c8076792422f2edc2f2c61a94eaf1dbe2c01dabd81c4fc"
     },
     {
       "file": "tools/validate-azure-async.cjs",

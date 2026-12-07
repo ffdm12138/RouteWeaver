@@ -9,7 +9,7 @@ function build(root,check){
   const ctx=vm.createContext({console:{log(){}}});vm.runInContext(entry.code,ctx,{timeout:3000});
   const config=JSON.parse(JSON.stringify(ctx.main({proxies:[{name:'Build-only node',type:'socks5',server:'192.0.2.1',port:1080,udp:true}]})));
   assert.ok(config&&typeof config==='object'&&!Array.isArray(config));assert.equal(config['x-v14-generated'].version,'14.3');
-  assert.equal(config.ipv6,true);assert.ok(Buffer.byteLength(entry.code)<=131072,entry.file+' script budget');assert.ok(Buffer.byteLength(JSON.stringify(config))<=196608);
+  assert.equal(config.ipv6,true);assert.ok(Buffer.byteLength(entry.code)<=policy.selected.limits.maxScriptBytes,entry.file+' script budget');assert.ok(Buffer.byteLength(JSON.stringify(config))<=policy.selected.limits.maxGeneratedConfigBytes);
   metadata.push({platform:entry.platform,...(entry.client?{client:entry.client}:{}),file:entry.file,sha256:hash(entry.code),bytes:Buffer.byteLength(entry.code),generatedConfigBytes:Buffer.byteLength(JSON.stringify(config)),inlineRows:Object.values(config['rule-providers']).filter(p=>p.type==='inline').reduce((n,p)=>n+p.payload.length,0),remoteSources:config['x-v14-generated'].ruleSources.length});
  }
  const sourceInputs=[...new Set(['tools/build-balanced.cjs','tools/build-macos.cjs','tools/build-clash-verge.cjs','tools/build-network-compat.cjs','tools/lib/build-entries.cjs',...inputs,'tools/validate-azure-async.cjs','tools/validate-cdn-regex.cjs','data/rule-sources.lock.json','data/rules/azure-async-review.json','data/rules/cdn-regex-review.json','metadata/clashmi-compatibility.json'])].map(file=>({file,sha256:sha(file)}));

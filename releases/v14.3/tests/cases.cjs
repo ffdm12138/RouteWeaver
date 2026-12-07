@@ -76,7 +76,25 @@ for(const host of ['google.cn','gemini.google.com','api.openai.com','tenant.chin
   const expected=host==='api.openai.com'?'OpenAI 服务':host==='tenant.chinacloudapp.cn'?'公共基础服务':host==='steamserver.net'?'Steam':'谷歌服务';
   add('domestic-selector-preserves-company-'+host,host,443,'TCP',expected,{selections:{'国内网站':'国内网站'}},expected);
 }
-add('explicit-manual-direct','shiyi.click',49000,'UDP','DIRECT');
+add('explicit-manual-domestic','shiyi.click',49000,'UDP','DIRECT',undefined,'国内网站');
+add('explicit-manual-domestic-proxy-tcp','shiyi.click',443,'TCP','高纯净度AI用',{selections:{'国内网站':'高纯净度AI用'}},'国内网站');
+add('explicit-manual-domestic-proxy-udp-reject','shiyi.click',49000,'UDP','REJECT',{selections:{'国内网站':'高纯净度AI用'},udpSupported:false},'国内网站');
+for(const host of ['rs-ny.rustdesk.com','rs-us.rustdesk.com','ovh-west2.rustdesk.com','rustdesk.com']){
+ add('rustdesk-domestic-default-'+host,host,21116,'TCP','DIRECT',undefined,'国内网站');
+ add('rustdesk-domestic-proxy-'+host,host,21116,'UDP','高纯净度AI用',{selections:{'国内网站':'高纯净度AI用'}},'国内网站');
+}
+for(const host of ['api.rustdesk.com','admin.rustdesk.com']){
+ add('rustdesk-proxy-tcp-'+host,host,443,'TCP','漏网之鱼',undefined,'漏网之鱼');
+ add('rustdesk-proxy-udp-reject-'+host,host,443,'UDP','REJECT',{udpSupported:false},'漏网之鱼');
+}
+add('rustdesk-stun-proxy','stun.rustdesk.com',3478,'UDP','漏网之鱼',undefined,'漏网之鱼');
+for(const ip of ['209.250.254.15','15.204.87.212']){
+ add('rustdesk-server-ip-default-'+ip,ip,21116,'UDP','DIRECT');
+ add('rustdesk-server-ip-proxy-'+ip,ip,21116,'TCP','高纯净度AI用',{selections:{'国内网站':'高纯净度AI用'}});
+}
+for(const ip of ['104.21.77.102','172.67.206.178']){
+ add('rustdesk-excluded-cdn-ip-'+ip,ip,443,'TCP','漏网之鱼');
+}
 add('dot-rejected','unknown.example.net',853,'TCP','REJECT',{},'漏网之鱼');
 for(const ip of ['223.5.5.5','2400:3200::1','fdfe:dcba:9876::42'])for(const protocol of ['TCP','UDP']){
   cases.push({name:'protected-host-with-address-'+ip+'-'+protocol,flow:{host:'chatgpt.com',ip,port:443,protocol},policy:'OpenAI 服务',options:{},dnsGroup:'OpenAI 服务',staticOnly:true});
@@ -866,6 +884,7 @@ for(const t of cases){
  if(t.dnsGroup==='漏网之鱼')t.dnsGroup='国内网站';
  if(t.flow.protocol==='UDP'&&!protocolStunPort(t.flow.port)&&(t.policy==='漏网之鱼'||t.name.startsWith('domestic-site-no-udp-')||t.policy==='REJECT'&&t.dnsGroup==='国内网站'))t.policy=t.options?.selections?.['国内网站']?(t.options.udpSupported===false&&t.options.selections['国内网站']!=='DIRECT'?'REJECT':t.options.selections['国内网站']):'DIRECT';
 }
-for(const host of ['szfile.weixin.qq.com','szextshort.weixin.qq.com','wxapp.tc.qq.com','qlogo.cn','mmbiz.qpic.cn','multimedia.nt.qq.com.cn','i.gtimg.cn','images.qqshow.gtimg.com','file.daihuo.qq.com','qchannelvideo.photo.qq.com','wxamedia.com'])for(const protocol of ['TCP','UDP']){
- add('wechat-media-direct-with-domestic-proxy-'+host+'-'+protocol,host,443,protocol,'DIRECT',{selections:{'国内网站':'国内网站'},udpSupported:false},'DIRECT');
+for(const host of ['szfile.weixin.qq.com','szextshort.weixin.qq.com','wxapp.tc.qq.com','qlogo.cn','mmbiz.qpic.cn','multimedia.nt.qq.com.cn','i.gtimg.cn','images.qqshow.gtimg.com','file.daihuo.qq.com','qchannelvideo.photo.qq.com','wxamedia.com']){
+ add('wechat-media-domestic-proxy-'+host+'-TCP',host,443,'TCP','国内网站',{selections:{'国内网站':'国内网站'},udpSupported:false},'国内网站');
+ add('wechat-media-domestic-proxy-'+host+'-UDP',host,443,'UDP','REJECT',{selections:{'国内网站':'国内网站'},udpSupported:false},'国内网站');
 }

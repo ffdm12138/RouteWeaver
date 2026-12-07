@@ -27,6 +27,7 @@ const authorizedSuffixes=new Set(policy.authorizedDomesticSuffixes);
 const isDomestic=host=>host==='cn'||authorizedSuffixes.has(host)||beforeRoute(host).group==='国内网站';
 const wechatFile='data/rules/wechat-media.json',wechatDomains=read(wechatFile);
 const qqMediaFile='data/rules/qq-media-ipv4.json';
+const rustdeskFile='data/rules/rustdesk.json',rustdesk=read(rustdeskFile);
 const wechatPatterns=wechatDomains.flatMap(domain=>[domain,'*.'+domain]);
 const tailscale=require('./lib/tailscale-policy.cjs').loadTailscalePolicy(root);
 const tailscaleIP=network=>(network.includes(':')?'IP-CIDR6,':'IP-CIDR,')+network+',DIRECT,no-resolve';
@@ -46,6 +47,7 @@ for(const rule of all){
  const a=split(rule),tail=a.at(-1)==='no-resolve'?-2:-1,group=a.at(tail),match=a.slice(0,tail).join(',');
  if(group==='谷歌服务'&&['DOMAIN','DOMAIN-SUFFIX'].includes(a[0])&&
     isDedicatedGoogleDomain(a[1],a[0]==='DOMAIN')&&!googleExceptions.includes(a[1]))continue;
+ if(group==='DIRECT'&&a[0]==='DOMAIN-SUFFIX'&&authorizedSuffixes.has(a[1])){domestic.push('DOMAIN-SUFFIX,'+a[1]+',国内网站');continue;}
  if(group==='国内网站'&&cnRows.has(match)&&!critical.has(match)){removed++;continue;}
  if(group==='国内网站'){
   const e=a[0]==='RULE-SET'?sources.find(s=>s.url===a[1]):null;
@@ -76,10 +78,15 @@ kept.splice(tailnetStart,1,...tailscale.tailnetNetworks.map(tailscaleIP));
 const guard=kept.findIndex(r=>r==='AND,((PROTOCOL,UDP),(NOT,((PROTOCOL,TCP)))),漏网之鱼');assert.ok(guard>=0);
 const udpStun=[];for(const port of data.settings.stunPorts)udpStun.push('AND,((PROTOCOL,UDP),(DST-PORT,'+port+')),漏网之鱼');
 for(const host of data.stunNames)udpStun.push('AND,((PROTOCOL,UDP),(DOMAIN-WILDCARD,'+host+')),漏网之鱼');
-const wechatRules=wechatDomains.map(domain=>'DOMAIN-SUFFIX,'+domain+',DIRECT');
-const qqMediaRules=read(qqMediaFile).map(cidr=>'AND,((PROTOCOL,UDP),(DST-PORT,443),(IP-CIDR,'+cidr+',no-resolve)),DIRECT');
+const rustdeskRules=[
+ ...rustdesk.proxyHosts.map(host=>'DOMAIN,'+host+',漏网之鱼'),
+ 'DOMAIN-SUFFIX,'+rustdesk.suffix+',国内网站',
+ ...rustdesk.serverIpv4s.map(cidr=>'IP-CIDR,'+cidr+',国内网站,no-resolve'),
+];
+const wechatRules=wechatDomains.map(domain=>'DOMAIN-SUFFIX,'+domain+',国内网站');
+const qqMediaRules=read(qqMediaFile).map(cidr=>'AND,((PROTOCOL,UDP),(DST-PORT,443),(IP-CIDR,'+cidr+',no-resolve)),国内网站');
 const eduRules=data.settings.eduDomains.map(domain=>'DOMAIN-SUFFIX,'+domain+',DIRECT');
-const uncompressedRules=['DOMAIN,lh3.googleusercontent.com,谷歌服务',...tailscaleRules,...kept.slice(0,guard),...udpStun,...wechatRules,...qqMediaRules,...eduRules,...domestic,kept[guard],...geographic,...kept.slice(guard+1)];
+const uncompressedRules=['DOMAIN,lh3.googleusercontent.com,谷歌服务',...tailscaleRules,...kept.slice(0,guard),...udpStun,...rustdeskRules,...wechatRules,...qqMediaRules,...eduRules,...domestic,kept[guard],...geographic,...kept.slice(guard+1)];
 // Remove only rows already dominated by an earlier literal suffix with the
 // identical group. No provider, wildcard or cross-group precedence is inferred.
 const priorSuffixes=new Map(), redundantRules=[];
@@ -143,11 +150,16 @@ const domesticDNSKeys=[];
 for(const match of critical){
  const [kind,host]=split(match);
  if(!isDomestic(host))continue;
- for(const key of kind==='DOMAIN'?[host]:[host,'*.'+host]){put(key,valueFor('国内网站'));domesticDNSKeys.push(key);}
+ for(const key of kind==='DOMAIN'?[host]:[host,'*.'+host]){if(authorizedSuffixes.has(host))hosts.set(key,valueFor('国内网站'));else put(key,valueFor('国内网站'));domesticDNSKeys.push(key);}
  // Keep generic named STUN on the fallback, without taking company-owned roots.
  if(host!=='cn'&&kind==='DOMAIN-SUFFIX')for(const name of ['stun','turn'])for(const key of [name+'.'+host,'*.'+name+'.'+host,name+'.*.'+host,'*.'+name+'.*.'+host])put(key,stunDNS);
 }
-for(const pattern of wechatPatterns)hosts.set(pattern,valueFor('DIRECT'));
+hosts.set(rustdesk.suffix,valueFor('国内网站'));
+hosts.set('*.'+rustdesk.suffix,valueFor('国内网站'));
+for(const label of ['stun','turn'])
+ for(const key of [label+'.'+rustdesk.suffix,'*.'+label+'.'+rustdesk.suffix,label+'.*.'+rustdesk.suffix,'*.'+label+'.*.'+rustdesk.suffix])put(key,stunDNS);
+for(const host of rustdesk.proxyHosts)hosts.set(host,valueFor('漏网之鱼'));
+for(const pattern of wechatPatterns)hosts.set(pattern,valueFor('国内网站'));
 for(const domain of wechatDomains)for(const label of ['stun','turn'])
  for(const key of [label+'.'+domain,'*.'+label+'.'+domain,label+'.*.'+domain,'*.'+label+'.*.'+domain])put(key,stunDNS);
 const eduPatterns=data.settings.eduDomains.flatMap(domain=>[domain,'*.'+domain]);
@@ -172,7 +184,7 @@ const general=section('General').map(row=>row
  .replace(/^fallback-dns-server = .+$/, 'fallback-dns-server = '+proxyFallbackDns)
  .replace(/^direct-dns-server = .+$/, 'direct-dns-server = system')
  .replace(/^dns-direct-system = false$/, 'dns-direct-system = true'))
- .concat('always-real-ip = '+wechatPatterns.concat(eduPatterns).join(','));
+ .concat('always-real-ip = '+wechatPatterns.concat(eduPatterns,rustdesk.realIpHosts).join(','));
 const manualLabels=new Map([['DIRECT','直连 direct'],['REJECT','拒绝 reject']]);
 const groupRows=section('Proxy Group').map(row=>row.replace(/\(\?i\)\^\(\?!\(\?:([^)]*)\)\$\)/,(_,names)=>{
  let reserved=names.split('|').concat(additionalGroups,...manualLabels.values());
@@ -217,8 +229,8 @@ const displayRank=new Map(displayPriority.map((name,index)=>[name,index]));
 const rank=row=>displayRank.get(row.split(' = ',1)[0])??displayRank.size;
 groups.sort((a,b)=>rank(a)-rank(b));
 const output=header.join('\n')+'\n\n[General]\n'+general.join('\n')+'\n\n[Proxy Group]\n'+groups.join('\n')+'\n\n[Rule]\n'+rules.join('\n')+'\n\n[Host]\n'+outputHosts.map(([k,v])=>k+' = '+v).join('\n')+'\n';
-// The Drive frontend rows, edu/ac hosts and 3 DIRECT DoH resolvers stay under 30% of the baseline config.
-assert.ok(Buffer.byteLength(output)<1810000,'Self-contained DNS budget exceeded');
+// The Drive frontend rows, edu/ac/RustDesk real-IP hosts and 5 proxy DoH resolvers stay under 50% of the baseline config.
+assert.ok(Buffer.byteLength(output)<2900000,'Self-contained DNS budget exceeded');
 const file='src/ios/v14.3-shadowrocket.conf';
 const contractPath=fs.existsSync(path.resolve(root,'../../CURRENT_RELEASE.json'))?path.resolve(root,'../../docs/需求.md'):local('docs/需求.md');
 const manifest={version:'14.3',date:'2026-10-13',revision:'shadowrocket-lean-r1',domesticProtocolRevision:'domestic-protocol-r1',
@@ -232,7 +244,7 @@ const manifest={version:'14.3',date:'2026-10-13',revision:'shadowrocket-lean-r1'
   standaloneDomesticDNSAffinity:'NOT_NATIVE_VERIFIED'},
  groups:groups.map(r=>r.split(' = ')[0]),sources,
  sourceContract:{file:'docs/需求.md',sha256:sha(contractPath)},
- inputs:['tools/build-shadowrocket-lean.cjs','tools/lib/tailscale-policy.cjs',tailscale.source.file,wechatFile,qqMediaFile,businessFile,'src/android/v14.3-android-flclash.js','data/rules/embedded-policy.json',prefix+'manifest.json',prefix+'metadata/shadowrocket-sources.json',prefix+'data/rule-sources.lock.json'].map(file=>({file,sha256:sha(local(file))})),
+ inputs:['tools/build-shadowrocket-lean.cjs','tools/lib/tailscale-policy.cjs',tailscale.source.file,wechatFile,qqMediaFile,rustdeskFile,businessFile,'src/android/v14.3-android-flclash.js','data/rules/embedded-policy.json',prefix+'manifest.json',prefix+'metadata/shadowrocket-sources.json',prefix+'data/rule-sources.lock.json'].map(file=>({file,sha256:sha(local(file))})),
  clientDeployment:false,nativeCompilation:'NOT_RUN',nativeDNSAffinity:'NOT_RUN',deviceAcceptance:'NOT_RUN'};
 const text=JSON.stringify(manifest,null,2)+'\n';
 if(process.argv.includes('--check')){assert.equal(fs.readFileSync(local(file),'utf8'),output);assert.equal(fs.readFileSync(local('metadata/shadowrocket-lean.json'),'utf8'),text);}

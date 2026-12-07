@@ -11,14 +11,14 @@ function v14WeChatSnifferSkips(input, sniffer) {
   return domains;
 }
 
-function v14AddWeChatRules(config, add) {
-  for (const domain of V14_WECHAT_DOMAINS) add("DOMAIN-SUFFIX," + domain, "DIRECT");
+function v14AddWeChatRules(config, add, domesticPolicy) {
+  for (const domain of V14_WECHAT_DOMAINS) add("DOMAIN-SUFFIX," + domain, domesticPolicy);
   // QQ images can use literal IPv4 addresses over UDP/443.
   for (const cidr of {{QQ_MEDIA_CIDRS}})
-    add("AND,((NETWORK,UDP),(DST-PORT,443),(IP-CIDR," + cidr + ",no-resolve))", "DIRECT");
+    add("AND,((NETWORK,UDP),(DST-PORT,443),(IP-CIDR," + cidr + ",no-resolve))", domesticPolicy);
   // The process exception covers IPv4 literals after company, LAN and STUN rules.
-  for (const name of V14_WECHAT_PROCESSES)
-    add("AND,((DOMAIN-REGEX,^$),(IP-CIDR,0.0.0.0/0,no-resolve),(PROCESS-NAME," + name + "))", "DIRECT");
-  if (V14_WECHAT_PROCESSES.length && config["find-process-mode"] !== "always")
+  for (const name of V14_WECHAT_PROCESSES.concat(V14_RUSTDESK_PROCESSES))
+    add("AND,((DOMAIN-REGEX,^$),(IP-CIDR,0.0.0.0/0,no-resolve),(PROCESS-NAME," + name + "))", domesticPolicy);
+  if ((V14_WECHAT_PROCESSES.length || V14_RUSTDESK_PROCESSES.length) && config["find-process-mode"] !== "always")
     config["find-process-mode"] = "strict";
 }
