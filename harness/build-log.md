@@ -1,5 +1,9 @@
 # 执行记录
 
+## 2026-12-07 · RustDesk 归入国内组、直连规则收口与海外五路纯 IP DoH
+
+已公开 Pre-release [v14.3.0-rc.42](https://github.com/ffdm12138/RouteWeaver/releases/tag/v14.3.0-rc.42) 与 [v14.3.0-ipv4-only-rc.33](https://github.com/ffdm12138/RouteWeaver/releases/tag/v14.3.0-ipv4-only-rc.33)，指向源码提交 `8f33141fdccf684ec4290a17a99f26cabb2b3f84`。源码 CI（`47776967191`，含 Windows/Ubuntu 校验、`javascript-engines` 与 `projectclash-javascriptcore`）与两条 Release CI（`47777828502`、`47777938817`，含双平台 `bound-release`）均通过；两轨共 20 份公开附件匿名 HTTPS 下载 SHA-256 与本地构建件逐一匹配。真机、SubFusion 与 AX3600 验收分开登记。 [主版发布回执](releases/v14.3.0-rc.42.json) · [纯 IPv4 发布回执](releases/v14.3.0-ipv4-only-rc.33.json)
+
 ## 2026-12-07 · QQ 图片目的网段直连
 
 提交 `f1301acc3277b047a59a80f0a17a2c005ec4e9b6` 发布主版 rc.41 和纯 IPv4 rc.32。两轨在公司及通用 STUN 规则之后，将两个已观测 IPv4 网段的 UDP/443 交给 DIRECT。76,126 项离线分流检查及 126 份受保护配置断言通过。隔离核心回放覆盖主版的三种规则缓存、纯 IPv4 冷缓存、手动线路和原生选择器。两条发布标签指向同一提交，20 个公开附件的匿名下载摘要匹配。实体首图验收待复测。 [主版回执](releases/v14.3.0-rc.41.json) · [纯 IPv4 回执](releases/v14.3.0-ipv4-only-rc.32.json)

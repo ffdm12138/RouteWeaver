@@ -8,7 +8,7 @@
 
 ## 2026-12-07 · RustDesk 归入国内组、直连规则收口与海外五路纯 IP DoH
 
-针对海外代理 DoH 在部分住宅节点失败与 RustDesk / 既有可切换直连规则收口需求：1）将海外代理组、`漏网之鱼` 与 `api.openai.com` 实址 DNS 改为五路纯 IP DoH（`94.140.14.140`、`185.222.222.222`、`101.101.101.101`、`8.8.8.8`、`9.9.9.9`）；2）将 `shiyi.click`、微信/QQ 媒体域名与 UDP/443 网段、微信/QQ 进程兜底规则收归「国内网站」（保持 `fake-ip-filter`、IPv4 抑制与默认 `DIRECT`，保留 Tailscale、`edu.cn`/`ac.cn`、LAN 为 `DIRECT`）；3）在通用 STUN 守卫之后加入 RustDesk 域名/直连 IP/桌面进程至「国内网站」，保持 `api.rustdesk.com` / `admin.rustdesk.com` / STUN 与共享 Cloudflare IP 在「漏网之鱼」，并将三个公网服务器域名写入 `fake-ip-filter` / `always-real-ip`。两轨全量构建、离线静态审计与 Windows 隔离核心回放已通过，待完成公开推送与双轨 Pre-release 验证。 [当前验收](docs/status/当前验收.md)
+针对海外代理 DoH 在部分住宅节点失败与 RustDesk / 既有可切换直连规则收口需求：1）将海外代理组、`漏网之鱼` 与 `api.openai.com` 实址 DNS 改为五路纯 IP DoH（`94.140.14.140`、`185.222.222.222`、`101.101.101.101`、`8.8.8.8`、`9.9.9.9`）；2）将 `shiyi.click`、微信/QQ 媒体域名与 UDP/443 网段、微信/QQ 进程兜底规则收归「国内网站」（保持 `fake-ip-filter`、IPv4 抑制与默认 `DIRECT`，保留 Tailscale、`edu.cn`/`ac.cn`、LAN 为 `DIRECT`）；3）在通用 STUN 守卫之后加入 RustDesk 域名/直连 IP/桌面进程至「国内网站」，保持 `api.rustdesk.com` / `admin.rustdesk.com` / STUN 与共享 Cloudflare IP 在「漏网之鱼」，并将三个公网服务器域名写入 `fake-ip-filter` / `always-real-ip`。已推送 `main` 并公开 `v14.3.0-rc.42` / `v14.3.0-ipv4-only-rc.33`（源码与双轨 Release CI 及 20 份匿名下载 SHA-256 全部通过；实体设备与后端/路由器更新分开验收）。 [当前验收](docs/status/当前验收.md) · [发布记录](harness/build-log.md)
 
 ## 2026-12-05 · QQ 媒体直连补齐与海外代理纯 IP DoH
 
