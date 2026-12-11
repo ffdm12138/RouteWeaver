@@ -40,7 +40,7 @@ function v14WeChatSnifferSkips(input, sniffer) {
 function v14AddWeChatRules(config, add, domesticPolicy) {
   for (const domain of V14_WECHAT_DOMAINS) add("DOMAIN-SUFFIX," + domain, domesticPolicy);
   // QQ images can use literal IPv4 addresses over UDP/443.
-  for (const cidr of ["111.51.129.0/24","120.233.38.0/24"])
+  for (const cidr of ["111.51.129.0/24","120.233.38.0/24","36.155.248.62/32","36.152.62.145/32"])
     add("AND,((NETWORK,UDP),(DST-PORT,443),(IP-CIDR," + cidr + ",no-resolve))", domesticPolicy);
   // The process exception covers IPv4 literals after company, LAN and STUN rules.
   for (const name of V14_WECHAT_PROCESSES.concat(V14_RUSTDESK_PROCESSES, V14_SUNLOGIN_PROCESSES))

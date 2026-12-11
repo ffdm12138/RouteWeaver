@@ -11,9 +11,9 @@
       "platform": "macosFlClash",
       "client": "FlClash",
       "file": "src/macos/v14.3-macos-flclash.js",
-      "sha256": "f76e0fa4fef77f990f60564bac5a5f8138d26b2db800cbfb885295d7670b1bce",
-      "bytes": 124756,
-      "generatedConfigBytes": 241614,
+      "sha256": "2cfa675974836233683ea3ffc27c3580b3dad0d9046ee58716451b618cee147a",
+      "bytes": 124794,
+      "generatedConfigBytes": 241954,
       "inlineRows": 1116,
       "remoteSources": 30
     },
@@ -21,9 +21,9 @@
       "platform": "macosClashMi",
       "client": "Clash Mi",
       "file": "src/macos/v14.3-macos-clashmi.js",
-      "sha256": "636eafcfe04ffa451fd88400dd2339b36781a39125040e61804d4bdb375ba1c2",
-      "bytes": 124132,
-      "generatedConfigBytes": 240644,
+      "sha256": "b30c0b51b63a67ea14c64bb91019d197bbbb7b829462b93a61bbcf8a7b799f28",
+      "bytes": 124170,
+      "generatedConfigBytes": 240984,
       "inlineRows": 1116,
       "remoteSources": 29
     }
@@ -128,7 +128,7 @@
     },
     {
       "file": "data/rules/qq-media-ipv4.json",
-      "sha256": "dadb11167b91b60eb7fe9237c16e4f520c900c558c7a74b3f77f11f666cae242"
+      "sha256": "b7f6c3571771d0d3c75943a005e66d0f5a3c520ca84256b256dddff907b70a2e"
     },
     {
       "file": "data/rules/rustdesk.json",

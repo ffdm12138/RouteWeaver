@@ -35,7 +35,7 @@ for (const [track, entry] of Object.entries(release.openwrt.entries)) {
     assert.ok(!Object.hasOwn(config, 'x-routeweaver-qq-media-direct'));
     const catchall = config.rules.findIndex(rule => rule.startsWith('AND,((NETWORK,UDP),(NOT,((IN-TYPE,INNER)))),'));
     assert.ok(catchall > 0);
-    for (const cidr of ['111.51.129.0/24', '120.233.38.0/24']) {
+    for (const cidr of ['111.51.129.0/24', '120.233.38.0/24', '36.155.248.62/32', '36.152.62.145/32']) {
       for (const target of ['国内网站', 'REJECT']) {
         const policyRule = 'AND,((NETWORK,UDP),(DST-PORT,443),(IP-CIDR,' + cidr + ',no-resolve)),' + target;
         const rule = config.rules.findIndex(row => row === policyRule);

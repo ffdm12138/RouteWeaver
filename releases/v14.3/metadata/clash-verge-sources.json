@@ -104,7 +104,7 @@
     },
     {
       "file": "data/rules/qq-media-ipv4.json",
-      "sha256": "dadb11167b91b60eb7fe9237c16e4f520c900c558c7a74b3f77f11f666cae242"
+      "sha256": "b7f6c3571771d0d3c75943a005e66d0f5a3c520ca84256b256dddff907b70a2e"
     },
     {
       "file": "data/rules/rustdesk.json",
@@ -255,9 +255,9 @@
     {
       "platform": "clashVerge",
       "file": "src/clash-verge/v14.3-clash-verge.js",
-      "sha256": "a7f13bceae0d115e1585e7456138caae69b27857701368f4d14654024c912327",
-      "bytes": 124900,
-      "generatedConfigBytes": 242455,
+      "sha256": "42191411836a7eefb1b6a65a22b055c09f18bd129c367cfdbeccee8e73d0bc36",
+      "bytes": 124938,
+      "generatedConfigBytes": 242795,
       "inlineRows": 1116,
       "remoteSources": 30
     }

@@ -13,27 +13,27 @@
     {
       "platform": "windows",
       "file": "src/windows/v14.3-windows-flclash.js",
-      "sha256": "b4ab047025a271617af54de1fb264914ad04d4977ac207cd02fbfde9d0ef52f3",
-      "bytes": 123031,
-      "generatedConfigBytes": 241877,
+      "sha256": "68db7dfdbde51af8f2dfb617275ce471c2418479ff1bfc42f9bcb62e3b621410",
+      "bytes": 123069,
+      "generatedConfigBytes": 242217,
       "inlineRows": 1116,
       "remoteSources": 30
     },
     {
       "platform": "android",
       "file": "src/android/v14.3-android-flclash.js",
-      "sha256": "b36ecfe614e662a49c8dab2c1580da28e79b72b5154f9a1c3ece46f408b23959",
-      "bytes": 122087,
-      "generatedConfigBytes": 240839,
+      "sha256": "79f1bb83c90e31a449aece9936f9e5a03fb3f9a4a01243e60cafed2aa94a8b67",
+      "bytes": 122125,
+      "generatedConfigBytes": 241179,
       "inlineRows": 1116,
       "remoteSources": 29
     },
     {
       "platform": "clashmi",
       "file": "src/ios/v14.3-clashmi-domestic-protocol-r1.js",
-      "sha256": "17b1229b2fd189b62e6da123f3360c327d32be7a14e000aa46c135a92c310b18",
-      "bytes": 124134,
-      "generatedConfigBytes": 240646,
+      "sha256": "e9fc0529a8b41add4f37480c7908136cafbd1b91b70f8d2012836c1e462479a9",
+      "bytes": 124172,
+      "generatedConfigBytes": 240986,
       "inlineRows": 1116,
       "remoteSources": 29
     }
@@ -152,7 +152,7 @@
     },
     {
       "file": "data/rules/qq-media-ipv4.json",
-      "sha256": "dadb11167b91b60eb7fe9237c16e4f520c900c558c7a74b3f77f11f666cae242"
+      "sha256": "b7f6c3571771d0d3c75943a005e66d0f5a3c520ca84256b256dddff907b70a2e"
     },
     {
       "file": "data/rules/rustdesk.json",

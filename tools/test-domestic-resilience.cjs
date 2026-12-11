@@ -269,6 +269,24 @@ for (const entry of entriesSlice) {
       assert.equal(f.route(model, {host: 'stun.example.com', ip: '120.233.38.114', protocol: 'UDP', port: 443}, options).group, '漏网之鱼');
       assert.equal(f.route(model, {host: 'accounts.google.com', ip: '120.233.38.114', protocol: 'UDP', port: 443}, options).group, '谷歌服务');
     });
+    check(label + ':qq-upload-hosts', () => {
+      const options = {selections: {'国内网站': 'Synthetic', '漏网之鱼': 'Synthetic'}};
+      for (const ip of ['36.155.248.62', '36.152.62.145']) {
+        const upload = {ip, protocol: 'UDP', port: 443};
+        const withoutUploadRule = {...model, rules: model.rules.filter(rule => !rule.includes('(IP-CIDR,' + ip + '/32,no-resolve))'))};
+        assert.equal(f.route(model, upload, options).group, '国内网站');
+        assert.equal(f.route(model, upload, options).policy, 'Synthetic');
+        assert.equal(f.route(model, upload).policy, 'DIRECT');
+        assert.equal(f.route(model, upload, {...options, udpSupported: false}).policy, 'REJECT');
+        assert.equal(f.route(model, {...upload, port: 80}, options).group, '漏网之鱼');
+        assert.equal(f.route(model, {...upload, protocol: 'TCP'}, options).group,
+          f.route(withoutUploadRule, {...upload, protocol: 'TCP'}, options).group);
+        assert.equal(f.route(model, {...upload, host: 'stun.example.com'}, options).group, '漏网之鱼');
+        assert.equal(f.route(model, {...upload, host: 'accounts.google.com'}, options).group, '谷歌服务');
+      }
+      for (const ip of ['36.155.248.61', '36.155.248.63', '36.152.62.144', '36.152.62.146'])
+        assert.equal(f.route(model, {ip, protocol: 'UDP', port: 443}, options).group, '漏网之鱼');
+    });
     check(label + ':rustdesk', () => {
       for (const host of ['rustdesk.com', 'rs-ny.rustdesk.com', 'rs-us.rustdesk.com', 'ovh-west2.rustdesk.com']) {
         assert.deepEqual(dnsPolicyFor(host).groups, ['国内网站']);

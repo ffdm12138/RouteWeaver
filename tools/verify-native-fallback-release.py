@@ -329,7 +329,8 @@ def verify_static():
         revision = release.get('currentRevision')
         if 'openwrt' in release:
             commands.extend((['node', 'tools/build-openwrt.cjs', '--check'], ['node', 'tools/test-openwrt.cjs']))
-        if revision in ('routing-reaudit-r1', 'qq-media-global-direct-r1', 'rustdesk-doh-domestic-r1', 'sunlogin-routing-r1'):
+        if revision in ('routing-reaudit-r1', 'qq-media-global-direct-r1', 'rustdesk-doh-domestic-r1',
+                        'sunlogin-routing-r1', 'qq-upload-routing-r1'):
             commands.append(['node', 'tools/test-routing-reaudit.cjs'])
         if 'microsoftDefault' in release:
             commands.append(['node', 'tools/test-microsoft-default.cjs'])
