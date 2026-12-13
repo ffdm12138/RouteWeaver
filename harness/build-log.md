@@ -1,5 +1,9 @@
 # 执行记录
 
+## 2026-12-13 · 区域服务与 GitHub 分流
+
+[主版 rc.45](releases/v14.3.0-rc.45.json) 与[纯 IPv4 rc.36](releases/v14.3.0-ipv4-only-rc.36.json) 来自同一提交 `3113b9cf01e10614e060c7c6c9dbdf17df327960`。两轨已发布。源码和发布 CI 均通过，两个标签均解析到该提交。匿名回读 20 份附件，长度和 SHA-256 全部匹配。[施工与验证](build/phase-2026-12-13-regional-routing.md)记录离线覆盖与实机边界。
+
 ## 2026-12-08 · 向日葵（Sunlogin / AweSun）分流优化与 SNI 防断连
 
 已公开 Pre-release [v14.3.0-rc.43](https://github.com/ffdm12138/RouteWeaver/releases/tag/v14.3.0-rc.43) 与 [v14.3.0-ipv4-only-rc.34](https://github.com/ffdm12138/RouteWeaver/releases/tag/v14.3.0-ipv4-only-rc.34)，指向源码提交 `e9f801a09230d06c12644bef9ce2fc6bc90b89d5`。源码 CI（`47890701183`）与两条 Release CI（`47890818100`、`47890865923`）均通过；两轨共 20 份公开附件匿名 HTTPS 下载 SHA-256 与本地构建件逐一匹配。实机与 SubFusion / AX3600 同步分开登记。 [主版发布回执](releases/v14.3.0-rc.43.json) · [纯 IPv4 发布回执](releases/v14.3.0-ipv4-only-rc.34.json)

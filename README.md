@@ -8,8 +8,10 @@
 
 | 版本 | 本地入口 | GitHub 预发布 |
 |---|---|---|
-| 支持 IPv6 的主版 | [各客户端导入文件](releases/v14.3/README.md) | [主版 v14.3.0-rc.35](https://github.com/ffdm12138/RouteWeaver/releases/tag/v14.3.0-rc.35) |
-| 纯 IPv4 版 | [各客户端导入文件](releases/v14.3-ipv4-only/README.md) | [纯 IPv4 v14.3.0-ipv4-only-rc.26](https://github.com/ffdm12138/RouteWeaver/releases/tag/v14.3.0-ipv4-only-rc.26) |
+| 支持 IPv6 的主版 | [各客户端导入文件](releases/v14.3/README.md) | [主版 v14.3.0-rc.45](https://github.com/ffdm12138/RouteWeaver/releases/tag/v14.3.0-rc.45) |
+| 纯 IPv4 版 | [各客户端导入文件](releases/v14.3-ipv4-only/README.md) | [纯 IPv4 v14.3.0-ipv4-only-rc.36](https://github.com/ffdm12138/RouteWeaver/releases/tag/v14.3.0-ipv4-only-rc.36) |
+
+苹果国内和国际业务统一使用「苹果服务」，默认直连。GitHub 和微软国际服务跟随「微软国际」，默认走「高网速视频用」。微软中国区服务、清单内的更新下载地址、B 站国内视频和已识别的 QQ 媒体上传跟随「国内网站」，默认直连。B 站海外业务保留「哔哩国际」。
 
 两条发布线的 JS 都支持三档原生故障转移。规则模式下直接在前两张卡各选主节点，再按需配置各自的三档备用。活动链探测间隔 3 秒，超时 3 秒。 [故障转移说明](docs/guides/故障转移.md)
 
@@ -36,7 +38,7 @@ OpenWrt 的两份入口由订阅服务执行。OpenClash 导入服务端已融�
 - [使用与维护文档](docs/README.md) · [需求](docs/需求.md) · [当前验收](docs/status/当前验收.md) · [变更记录](CHANGELOG.md)
 - [当前文件与发布记录](CURRENT_RELEASE.json) · [开源与发布流程](docs/maintenance/开源与发布.md)
 
-海外代理业务组与 `漏网之鱼` DNS 默认使用纯 IP 海外 DoH（`8.8.8.8` / `9.9.9.9`）；默认直连组（`国内网站`、`Steam`、`Epic Games`、`苹果国际`、`哔哩国际`）沿用阿里云和 DNSPod 标准 DoH/443；通用 `DIRECT` 媒体直连、`Tailscale` 与显式直连使用 `223.5.5.5` / `223.6.6.6` 与 `doh.pub` 三路 DoH；`edu.cn` 与 `ac.cn` 在通用 STUN 守卫后直连并采用 `system://` 优先回退直连 DoH。 [迁移与回滚](docs/guides/业务DoH迁移.md) · [隔离回执](releases/v14.3/validation/qq-media-proxy-doh-r1.json)
+海外代理业务组与 `漏网之鱼` DNS 默认使用纯 IP 海外 DoH（五个上游地址见使用说明）；默认直连组（`国内网站`、`Steam`、`Epic Games`、`苹果服务`、`哔哩国际`）沿用阿里云和 DNSPod 标准 DoH/443；通用 `DIRECT` 媒体直连、`Tailscale` 与显式直连使用 `223.5.5.5` / `223.6.6.6` 与 `doh.pub` 三路 DoH；`edu.cn` 与 `ac.cn` 在通用 STUN 守卫后直连并采用 `system://` 优先回退直连 DoH。 [迁移与回滚](docs/guides/业务DoH迁移.md) · [隔离回执](releases/v14.3/validation/qq-media-proxy-doh-r1.json)
 
 原装 Windows FlClash 0.9.4 和固定 ProjectClash 内核的隔离回放各通过 78 项检查，覆盖首次默认值、手选、订阅刷新、TCP/UDP/DoH/DoT 选路、不依赖 `system` 的直连 DoH、校园域失效回退及 STUN 保护，另有 280 项合成 QUIC 传输对照与 67,390 项离线分流检查通过。各端导入界面、真实网络与 TUN/VPN 待实机验收。 [FlClash 回执](releases/v14.3/validation/proxy-failover/direct-doh-edu-r1.json) · [ProjectClash 回执](releases/v14.3/validation/projectclash-direct-doh-edu-r1.json) · [传输回执](releases/v14.3/validation/domestic-resilience/wechat-media-transport-direct-doh-edu-r1.json)
 

@@ -1,3 +1,9 @@
+## v14.3.0-rc.45 / v14.3.0-ipv4-only-rc.36 · 区域服务与 GitHub 分流
+
+苹果国内和国际业务统一使用「苹果服务」，默认直连。GitHub 和微软国际服务跟随「微软国际」，默认走「高网速视频用」。微软中国区服务、清单内的更新下载地址、B 站国内视频和已识别的 QQ 媒体上传跟随「国内网站」，默认直连。B 站海外业务保留「哔哩国际」。
+
+GitHub Pages、容器仓库和已审核的 GitHub 附件主机随微软国际分流。保留其他云租户、通用 STUN、Tailscale 中继和未知 UDP 的原有边界。[双轨发布记录](docs/maintenance/开源与发布.md)
+
 ## v14.3.0-rc.43 / v14.3.0-ipv4-only-rc.34 · 向日葵（Sunlogin / AweSun）分流优化与 SNI 防断连
 
 - **向日葵 UDP/4118（国内 IP）直达「国内网站」**：在既有公司、私网、Tailscale、通用 STUN/TURN 守卫（`3478`、`5349`、`19302-19309` 与 `stun.*`/`turn.*`）以及国内域名规则之后、`AND,((NETWORK,UDP),(NOT,((IN-TYPE,INNER)))),漏网之鱼` 之前，新增 `AND,((NETWORK,UDP),(DST-PORT,4118),(RULE-SET,v12r-ip-cn,no-resolve))` 归入 `国内网站`（并配对 `,REJECT`），使无进程识别的路由器/网关端（OpenWrt）向日葵 `ConnectP2PSvr` UDP/4118 打洞与信令流量不再误落「漏网之鱼」，同时保留非国内 IP UDP/4118 与其余未知公网 UDP 的保护边界。
