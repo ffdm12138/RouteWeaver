@@ -1,5 +1,9 @@
 # 执行记录
 
+## 2026-12-13 · OpenWrt 国内 Tailscale 对端
+
+[主版 rc.46](releases/v14.3.0-rc.46.json) 和[纯 IPv4 rc.37](releases/v14.3.0-ipv4-only-rc.37.json) 来自同一[源提交](https://github.com/ffdm12138/RouteWeaver/commit/06c71f0ee773df1e2629d21fb0fbcaf8fee35780)。两个标签、20 个匿名附件和发布 CI 已核对。[回放和边界](build/phase-2026-12-13-tailscale-cn.md)记录了测试和限制。
+
 ## 2026-12-13 · 区域服务与 GitHub 分流
 
 [主版 rc.45](releases/v14.3.0-rc.45.json) 与[纯 IPv4 rc.36](releases/v14.3.0-ipv4-only-rc.36.json) 来自同一提交 `3113b9cf01e10614e060c7c6c9dbdf17df327960`。两轨已发布。源码和发布 CI 均通过，两个标签均解析到该提交。匿名回读 20 份附件，长度和 SHA-256 全部匹配。[施工与验证](build/phase-2026-12-13-regional-routing.md)记录离线覆盖与实机边界。
