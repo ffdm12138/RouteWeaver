@@ -11,11 +11,11 @@ const owned={
   'Google Drive':['drive.google.com','sync.drive.google.com','googledrive.com','drive.googleapis.com',
     'drive.usercontent.google.com','drive-data-export.usercontent.google.com','drive-data-export-eu.usercontent.google.com'],
   '高网速视频用':['archive.ubuntu.com','cn.archive.ubuntu.com','security.ubuntu.com','ports.ubuntu.com','old-releases.ubuntu.com'],
-  '微软生态':['copilot.microsoft.com','github.com','githubcopilot.com','officecdn.microsoft.com','download.microsoft.com','login.microsoftonline.com','linkedin.com',
+  '微软国际':['copilot.microsoft.com','github.com','githubcopilot.com','github.dev','foo.github.io','download.microsoft.com','login.microsoftonline.com','linkedin.com',
     'bingsettingssearch.trafficmanager.net','dtlgalleryint.cloudapp.net','poshtestgallery.cloudapp.net','psg-int-centralus.cloudapp.net','psg-int-eastus.cloudapp.net','vscode-sync-insiders.trafficmanager.net','vscode-sync.trafficmanager.net'],
   'Steam':['steamserver.net','steampowered.com','dl.steam.clngaa.com'],
   'Epic Games':['epicgames.com'], 'Discord':['discord.com','discordapp.net'],
-  'Telegram':['telegram.org','t.me'], '哔哩国际':['voice.bilibili.com','stun.chat.bilibili.com'],
+  'Telegram':['telegram.org','t.me'], '哔哩国际':['www.bilibili.tv','api.biliintl.com'],
 };
 for(const [group,hosts]of Object.entries(owned))for(const host of hosts){
   add('company-'+host+'-tcp',host,443,'TCP',group);
@@ -25,7 +25,7 @@ for(const [group,hosts]of Object.entries(owned))for(const host of hosts){
 for(const host of owned['高网速视频用'])add('ubuntu-apt-http-'+host,host,80,'TCP','高网速视频用');
 for(const host of ['ubuntu.com','ppa.launchpadcontent.net','archive.ubuntu.com.example.net','googlevideo.com.example.net','drive.google.com.example.net'])
   add('download-suffix-boundary-'+host,host,443,'TCP','漏网之鱼');
-const shared=['challenges.cloudflare.com','stun.cloudflare.com','tenant.auth0.com','anthropic.auth0.com','r1.host.livekit.cloud','r1.turn.livekit.cloud','other-tenant.livekit.cloud','api.workos.com','js.stripe.com','o33249.ingest.sentry.io','browser-intake-datadoghq.com','mail.sendgrid.net','a.b.ct.sendgrid.net','another.webpubsub.azure.com','chatgpt-async-webps-dev-eastus-1.webpubsub.azure.com','tenant.blob.core.windows.net','tenant.azurewebsites.net','tenant.appspot.com','tenant.firebaseio.com','foo.pages.dev','bucket.s3.amazonaws.com','foo.cloudfront.net','foo.github.io','client-api.arkoselabs.com','cdn.usefathom.com'];
+const shared=['challenges.cloudflare.com','stun.cloudflare.com','tenant.auth0.com','anthropic.auth0.com','r1.host.livekit.cloud','r1.turn.livekit.cloud','other-tenant.livekit.cloud','api.workos.com','js.stripe.com','o33249.ingest.sentry.io','browser-intake-datadoghq.com','mail.sendgrid.net','a.b.ct.sendgrid.net','another.webpubsub.azure.com','chatgpt-async-webps-dev-eastus-1.webpubsub.azure.com','tenant.blob.core.windows.net','tenant.azurewebsites.net','tenant.appspot.com','tenant.firebaseio.com','foo.pages.dev','bucket.s3.amazonaws.com','foo.cloudfront.net','client-api.arkoselabs.com','cdn.usefathom.com'];
 for(const host of shared){for(const protocol of ['TCP','UDP'])add('shared-'+host+'-'+protocol,host,49000,protocol,'公共基础服务');add('shared-no-udp-'+host,host,49000,'UDP','REJECT',{udpSupported:false},'公共基础服务');}
 // Independent business expectations: customer resource names do not identify
 // the cloud provider's own products. These cover every added reviewed suffix.
@@ -38,11 +38,11 @@ const cloudTenants=['tenant.cloudapp.net','tenant.cloudapp.azure.com','tenant.az
 for(const host of cloudTenants){
   for(const protocol of ['TCP','UDP']){
     add('cloud-shared-'+host+'-'+protocol,host,49000,protocol,'公共基础服务');
-    add('cloud-company-direct-conflict-'+host+'-'+protocol,host,49000,protocol,'公共基础服务',{selections:{'微软生态':'DIRECT','谷歌服务':'DIRECT'}},'公共基础服务');
+    add('cloud-company-direct-conflict-'+host+'-'+protocol,host,49000,protocol,'公共基础服务',{selections:{'微软国际':'DIRECT','谷歌服务':'DIRECT'}},'公共基础服务');
   }
   add('cloud-shared-no-udp-'+host,host,49000,'UDP','REJECT',{udpSupported:false},'公共基础服务');
 }
-const exactMicrosoft=owned['微软生态'].slice(7);
+const exactMicrosoft=owned['微软国际'].filter(h=>h.endsWith('.trafficmanager.net')||h.endsWith('.cloudapp.net'));
 for(const host of exactMicrosoft){for(const protocol of ['TCP','UDP'])add('exact-tenant-descendant-'+host+'-'+protocol,'child.'+host,49000,protocol,'公共基础服务');add('exact-tenant-descendant-no-udp-'+host,'child.'+host,49000,'UDP','REJECT',{udpSupported:false},'公共基础服务');}
 for(const host of ['foo.undefined','foo.null','tenant.cloudapp.net.evil.example.net','tenant.cloudfunctions.net.evil.example.net','storage.googleapis.com.evil.example.net']){
   for(const protocol of ['TCP','UDP'])add('classification-negative-'+host+'-'+protocol,host,49000,protocol,'漏网之鱼');add('classification-negative-no-udp-'+host,host,49000,'UDP','REJECT',{udpSupported:false},'漏网之鱼');
@@ -101,7 +101,7 @@ for(const ip of ['223.5.5.5','2400:3200::1','fdfe:dcba:9876::42'])for(const prot
 }
 module.exports={cases,owned,shared,cloudTenants,exactMicrosoft};
 
-for(const [host,group] of [['openai.com.cdn.cloudflare.net','OpenAI 服务'],['audit-child.openai.com.cdn.cloudflare.net','公共基础服务'],['microsoftazure.com','微软生态'],['byteoversea.com','TikTok'],['ibytedtos.com','TikTok'],['audit-child.recaptcha.net','谷歌服务']]) {
+for(const [host,group] of [['openai.com.cdn.cloudflare.net','OpenAI 服务'],['audit-child.openai.com.cdn.cloudflare.net','公共基础服务'],['microsoftazure.com','微软国际'],['byteoversea.com','TikTok'],['ibytedtos.com','TikTok'],['audit-child.recaptcha.net','谷歌服务']]) {
   for(const protocol of ['TCP','UDP']) cases.push({name:'thunder-company-'+host+'-'+protocol,flow:{host,port:443,protocol},policy:group,dnsGroup:group,options:{}});
   cases.push({name:'thunder-no-udp-'+host,flow:{host,port:443,protocol:'UDP'},policy:'REJECT',options:{udpSupported:false}});
 }
@@ -131,7 +131,7 @@ for(const host of ['chatgpt-async-webps-prod-eastus-2.webpubsub.azure.com','chat
 }
 for(const host of ['chatgpt-async-webps-prod-eastus-1.webpubsub.azure.com','chatgpt-async-webps-prod-eastus-17.webpubsub.azure.com','chatgpt-async-webps-prod-eastus-23.webpubsub.azure.com']) for(const protocol of ['TCP','UDP']) {
   add('r4-reviewed-async-explicit-direct-'+host+'-'+protocol,host,443,protocol,'DIRECT',{selections:{'OpenAI 服务':'DIRECT'}},'OpenAI 服务');
-  add('r4-reviewed-async-before-shared-direct-'+host+'-'+protocol,host,443,protocol,'OpenAI 服务',{selections:{'公共基础服务':'DIRECT','微软生态':'DIRECT','国内网站':'DIRECT'}},'OpenAI 服务');
+  add('r4-reviewed-async-before-shared-direct-'+host+'-'+protocol,host,443,protocol,'OpenAI 服务',{selections:{'公共基础服务':'DIRECT','微软国际':'DIRECT','国内网站':'DIRECT'}},'OpenAI 服务');
 }
 
 // R5 targeted native routing controls, including valid TCP STUN Binding payloads.

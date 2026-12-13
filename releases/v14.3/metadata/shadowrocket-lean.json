@@ -5,8 +5,8 @@
   "domesticProtocolRevision": "domestic-protocol-r1",
   "status": "GENERATED_NATIVE_ACCEPTANCE_PENDING",
   "file": "src/ios/v14.3-shadowrocket.conf",
-  "sha256": "165b078e74666a8fff294dea10a7a318b885a2c0660098795f6c1b5b6aea1d58",
-  "bytes": 2840015,
+  "sha256": "55b252f30c8f87a2da17cfd55ba6183cc920b96a3b0e2291db0591b0afeae118",
+  "bytes": 2780040,
   "tailscaleDerpSource": {
     "file": "data/rules/tailscale-derp-map.json",
     "url": "https://controlplane.tailscale.com/derpmap/default",
@@ -20,9 +20,16 @@
   },
   "rules": {
     "before": 116974,
-    "after": 5354,
+    "after": 5750,
     "removedDuplicateCNRows": 111398,
     "removedDominatedLiteralRows": [
+      "DOMAIN-SUFFIX,blob.core.chinacloudapi.cn,公共基础服务",
+      "DOMAIN-SUFFIX,queue.core.chinacloudapi.cn,公共基础服务",
+      "DOMAIN-SUFFIX,table.core.chinacloudapi.cn,公共基础服务",
+      "DOMAIN-SUFFIX,dfs.core.chinacloudapi.cn,公共基础服务",
+      "DOMAIN-SUFFIX,database.chinacloudapi.cn,公共基础服务",
+      "DOMAIN-SUFFIX,servicebus.chinacloudapi.cn,公共基础服务",
+      "DOMAIN-SUFFIX,vault.azure.cn,公共基础服务",
       "DOMAIN-SUFFIX,firebase.google.com,谷歌服务",
       "DOMAIN-SUFFIX,cloud.google.com,谷歌服务",
       "DOMAIN,ai.google.dev,谷歌服务",
@@ -218,279 +225,356 @@
       "DOMAIN-SUFFIX,graph.instagram.com,Meta 服务",
       "DOMAIN-SUFFIX,graph-fallback.instagram.com,Meta 服务",
       "DOMAIN,alibaba.cdn.steampipe.steamcontent.com,Steam",
-      "DOMAIN-SUFFIX,update.microsoft.com,微软生态",
-      "DOMAIN-SUFFIX,copilot.microsoft.com,微软生态",
-      "DOMAIN-SUFFIX,copilot.bing.com,微软生态",
-      "DOMAIN,copilot-proxy.githubusercontent.com,微软生态",
-      "DOMAIN,developer.microsoft.com,微软生态",
-      "DOMAIN,packages.microsoft.com,微软生态",
-      "DOMAIN,crl.microsoft.com,微软生态",
-      "DOMAIN,mscrl.microsoft.com,微软生态",
-      "DOMAIN,ocsp.microsoft.com,微软生态",
-      "DOMAIN,oneocsp.microsoft.com,微软生态",
-      "DOMAIN,www.microsoft.com,微软生态",
-      "DOMAIN,azure.microsoft.com,微软生态",
-      "DOMAIN,azuremarketplace.microsoft.com,微软生态",
-      "DOMAIN,location.microsoft.com,微软生态",
-      "DOMAIN-SUFFIX,dcg.microsoft.com,微软生态",
-      "DOMAIN-SUFFIX,dl.delivery.mp.microsoft.com,微软生态",
-      "DOMAIN-SUFFIX,download.windowsupdate.com,微软生态",
-      "DOMAIN,azuremigrate.download.prss.microsoft.com,微软生态",
-      "DOMAIN,azuremigratetest.download.prss.microsoft.com,微软生态",
-      "DOMAIN,azurestackhub.download.prss.microsoft.com,微软生态",
-      "DOMAIN,azurestackhubuat.download.prss.microsoft.com,微软生态",
-      "DOMAIN,b.c2r.ts.cdn.office.net,微软生态",
-      "DOMAIN,cbdstest.download.prss.microsoft.com,微软生态",
-      "DOMAIN,cn.windowssearch.com,微软生态",
-      "DOMAIN,collaborate.download.prss.microsoft.com,微软生态",
-      "DOMAIN,collaborateppe.download.prss.microsoft.com,微软生态",
-      "DOMAIN,ctldl.windowsupdate.com,微软生态",
-      "DOMAIN,dreamspark.download.prss.microsoft.com,微软生态",
-      "DOMAIN,dreamsparkuat.download.prss.microsoft.com,微软生态",
-      "DOMAIN,f.c2r.ts.cdn.office.net,微软生态",
-      "DOMAIN,itacademy.download.prss.microsoft.com,微软生态",
-      "DOMAIN,itacademyuat.download.prss.microsoft.com,微软生态",
-      "DOMAIN,lex.download.prss.microsoft.com,微软生态",
-      "DOMAIN,lexuat.download.prss.microsoft.com,微软生态",
-      "DOMAIN,mbs.download.prss.microsoft.com,微软生态",
-      "DOMAIN,mpnbenefits.download.prss.microsoft.com,微软生态",
-      "DOMAIN,mpnbenefitsrtl.download.prss.microsoft.com,微软生态",
-      "DOMAIN,mpnbenefitsrtluat.download.prss.microsoft.com,微软生态",
-      "DOMAIN,msdn.download.prss.microsoft.com,微软生态",
-      "DOMAIN,msdprod-ad.download.prss.microsoft.com,微软生态",
-      "DOMAIN,msproduct.download.prss.microsoft.com,微软生态",
-      "DOMAIN,myvs.download.prss.microsoft.com,微软生态",
-      "DOMAIN,oemsoc.download.prss.microsoft.com,微软生态",
-      "DOMAIN,oemsocuat.download.prss.microsoft.com,微软生态",
-      "DOMAIN,officecdn.microsoft.com,微软生态",
-      "DOMAIN,officemkt.download.prss.microsoft.com,微软生态",
-      "DOMAIN,officemktuat.download.prss.microsoft.com,微软生态",
-      "DOMAIN,osrelease.download.prss.microsoft.com,微软生态",
-      "DOMAIN,rsm.download.prss.microsoft.com,微软生态",
-      "DOMAIN,sdx.microsoft.com,微软生态",
-      "DOMAIN,shell.cdn.office.net,微软生态",
-      "DOMAIN,statics.teams.cdn.office.net,微软生态",
-      "DOMAIN,storecorefulfillment.download.prss.microsoft.com,微软生态",
-      "DOMAIN,storeedge.microsoft.com,微软生态",
-      "DOMAIN,surface.download.prss.microsoft.com,微软生态",
-      "DOMAIN,surface.downloads.prss.microsoft.com,微软生态",
-      "DOMAIN,vlportal.download.prss.microsoft.com,微软生态",
-      "DOMAIN,volic.download.prss.microsoft.com,微软生态",
-      "DOMAIN,vscode.download.prss.microsoft.com,微软生态",
-      "DOMAIN,vz.download.prss.microsoft.com,微软生态",
-      "DOMAIN,windbg.download.prss.microsoft.com,微软生态",
-      "DOMAIN-SUFFIX,collector.github.com,微软生态",
-      "DOMAIN,copilot-telemetry-service.githubusercontent.com,微软生态",
-      "DOMAIN,copilot-telemetry.githubusercontent.com,微软生态",
-      "DOMAIN,download.visualstudio.microsoft.com,微软生态",
-      "DOMAIN-SUFFIX,browser.events.data.msn.cn,微软生态",
-      "DOMAIN-SUFFIX,browser.events.data.msn.com,微软生态",
-      "DOMAIN-SUFFIX,cn.bing.com,微软生态",
-      "DOMAIN-SUFFIX,cn.bing.net,微软生态",
-      "DOMAIN-SUFFIX,cn.mm.bing.net,微软生态",
-      "DOMAIN-SUFFIX,ditu.live.com,微软生态",
-      "DOMAIN-SUFFIX,r.bing.com,微软生态",
-      "DOMAIN-SUFFIX,th.bing.com,微软生态",
-      "DOMAIN,bj1.api.bing.com,微软生态",
-      "DOMAIN-SUFFIX,l-0005.l-msedge.net,微软生态",
-      "DOMAIN,apple-tv-plus-press.apple.com,苹果国际",
-      "DOMAIN,hls-amt.itunes.apple.com,苹果国际",
-      "DOMAIN,hls.itunes.apple.com,苹果国际",
-      "DOMAIN,np-edge.itunes.apple.com,苹果国际",
-      "DOMAIN,play-edge.itunes.apple.com,苹果国际",
-      "DOMAIN,uts-api.itunes.apple.com,苹果国际",
-      "DOMAIN,amp-api-edge.apps.apple.com,苹果国际",
-      "DOMAIN,amp-api-search-edge.apps.apple.com,苹果国际",
-      "DOMAIN,amp-api.apps.apple.com,苹果国际",
-      "DOMAIN,api-edge.apps.apple.com,苹果国际",
-      "DOMAIN,communities.apple.com,苹果国际",
-      "DOMAIN,discussionschinese.apple.com,苹果国际",
-      "DOMAIN,fides-pol.apple.com,苹果国际",
-      "DOMAIN,gspe11-2-cn-ssl.ls.apple.com,苹果国际",
-      "DOMAIN,gspe12-cn-ssl.ls.apple.com,苹果国际",
-      "DOMAIN,gspe85-cn-ssl.ls.apple.com,苹果国际",
-      "DOMAIN,init.gc.apple.com,苹果国际",
-      "DOMAIN,km.support.apple.com,苹果国际",
-      "DOMAIN,maps.apple.com,苹果国际",
-      "DOMAIN,tj-pod1-smp-device.apple.com,苹果国际",
-      "DOMAIN,tj-pod2-smp-device.apple.com,苹果国际",
-      "DOMAIN,tj-pod3-smp-device.apple.com,苹果国际",
-      "DOMAIN,www.support.apple.com,苹果国际",
-      "DOMAIN,a1.mzstatic.com,苹果国际",
-      "DOMAIN,a2.mzstatic.com,苹果国际",
-      "DOMAIN,a3.mzstatic.com,苹果国际",
-      "DOMAIN,a4.mzstatic.com,苹果国际",
-      "DOMAIN,a5.mzstatic.com,苹果国际",
-      "DOMAIN,cl1.apple.com,苹果国际",
-      "DOMAIN,cl2.apple.com,苹果国际",
-      "DOMAIN,cl3.apple.com,苹果国际",
-      "DOMAIN,cl4.apple.com,苹果国际",
-      "DOMAIN,cl5.apple.com,苹果国际",
-      "DOMAIN,is1.mzstatic.com,苹果国际",
-      "DOMAIN,is1-ssl.mzstatic.com,苹果国际",
-      "DOMAIN,is2.mzstatic.com,苹果国际",
-      "DOMAIN,is2-ssl.mzstatic.com,苹果国际",
-      "DOMAIN,is3.mzstatic.com,苹果国际",
-      "DOMAIN,is3-ssl.mzstatic.com,苹果国际",
-      "DOMAIN,is4.mzstatic.com,苹果国际",
-      "DOMAIN,is4-ssl.mzstatic.com,苹果国际",
-      "DOMAIN,is5.mzstatic.com,苹果国际",
-      "DOMAIN,is5-ssl.mzstatic.com,苹果国际",
-      "DOMAIN,s.mzstatic.com,苹果国际",
-      "DOMAIN,s1.mzstatic.com,苹果国际",
-      "DOMAIN,s2.mzstatic.com,苹果国际",
-      "DOMAIN,s3.mzstatic.com,苹果国际",
-      "DOMAIN,s4.mzstatic.com,苹果国际",
-      "DOMAIN,s5.mzstatic.com,苹果国际",
-      "DOMAIN,adcdownload.apple.com,苹果国际",
-      "DOMAIN,amp-api-updates.apps.apple.com,苹果国际",
-      "DOMAIN,amp-api.media.apple.com,苹果国际",
-      "DOMAIN,app-site-association.cdn-apple.com,苹果国际",
-      "DOMAIN,appldnld.apple.com,苹果国际",
-      "DOMAIN,appldnld.g.aaplimg.com,苹果国际",
-      "DOMAIN,appleid.cdn-apple.com,苹果国际",
-      "DOMAIN,apps.mzstatic.com,苹果国际",
-      "DOMAIN,cds-cdn.v.aaplimg.com,苹果国际",
-      "DOMAIN,cds.apple.com,苹果国际",
-      "DOMAIN,cdsassets.apple.com,苹果国际",
-      "DOMAIN,cl2-cn.apple.com,苹果国际",
-      "DOMAIN,cl4-cn.apple.com,苹果国际",
-      "DOMAIN,clientflow.apple.com,苹果国际",
-      "DOMAIN,cn-smp-paymentservices.apple.com,苹果国际",
-      "DOMAIN,configuration.apple.com,苹果国际",
-      "DOMAIN,cstat.apple.com,苹果国际",
-      "DOMAIN,cstat.cdn-apple.com,苹果国际",
-      "DOMAIN,dejavu.apple.com,苹果国际",
-      "DOMAIN,devimages-cdn.apple.com,苹果国际",
-      "DOMAIN,devstreaming-cdn.apple.com,苹果国际",
-      "DOMAIN,download.developer.apple.com,苹果国际",
-      "DOMAIN,experiments.apple.com,苹果国际",
-      "DOMAIN,gs-loc-cn.apple.com,苹果国际",
-      "DOMAIN,gs-loc.apple.com,苹果国际",
-      "DOMAIN,gsp10-ssl-cn.ls.apple.com,苹果国际",
-      "DOMAIN,gsp11-cn.ls.apple.com,苹果国际",
-      "DOMAIN,gsp12-cn.ls.apple.com,苹果国际",
-      "DOMAIN,gsp13-cn.ls.apple.com,苹果国际",
-      "DOMAIN,gsp4-cn.ls.apple.com,苹果国际",
-      "DOMAIN,gsp5-cn.ls.apple.com,苹果国际",
-      "DOMAIN,gsp85-cn-ssl.ls.apple.com,苹果国际",
-      "DOMAIN,gspe19-2-cn-ssl.ls.apple.com,苹果国际",
-      "DOMAIN,gspe19-cn-ssl.ls.apple.com,苹果国际",
-      "DOMAIN,gspe19-cn.ls.apple.com,苹果国际",
-      "DOMAIN,gspe21-ssl.ls.apple.com,苹果国际",
-      "DOMAIN,gspe35-ssl.ls.apple.com,苹果国际",
-      "DOMAIN,gspe79-cn-ssl.ls.apple.com,苹果国际",
-      "DOMAIN,guzzoni-apple-com.v.aaplimg.com,苹果国际",
-      "DOMAIN,guzzoni.apple.com,苹果国际",
-      "DOMAIN,guzzoni.smoot.apple.com,苹果国际",
-      "DOMAIN,init-kt.apple.com,苹果国际",
-      "DOMAIN,init-p01md.apple.com,苹果国际",
-      "DOMAIN,init-p01st.push.apple.com,苹果国际",
-      "DOMAIN,init-s01st.push.apple.com,苹果国际",
-      "DOMAIN,init.ess.apple.com,苹果国际",
-      "DOMAIN,ipcdn.apple.com,苹果国际",
-      "DOMAIN,iphone-ld.apple.com,苹果国际",
-      "DOMAIN,mensura.cdn-apple.com,苹果国际",
-      "DOMAIN,mesu.apple.com,苹果国际",
-      "DOMAIN,ml.cdn-apple.com,苹果国际",
-      "DOMAIN,pancake.apple.com,苹果国际",
-      "DOMAIN,pba0.apple.com,苹果国际",
-      "DOMAIN,probe.siri.apple.com,苹果国际",
-      "DOMAIN,publicassets.cdn-apple.com,苹果国际",
-      "DOMAIN,seed-sequoia.siri.apple.com,苹果国际",
-      "DOMAIN,seed-swallow.siri.apple.com,苹果国际",
-      "DOMAIN,seed.siri.apple.com,苹果国际",
-      "DOMAIN,sequoia.apple.com,苹果国际",
-      "DOMAIN,sh-pod2-smp-device.apple.com,苹果国际",
-      "DOMAIN,shazam-insights.cdn-apple.com,苹果国际",
-      "DOMAIN,smp-device-content.apple.com,苹果国际",
-      "DOMAIN,static.gc.apple.com,苹果国际",
-      "DOMAIN,stocks-sparkline.apple.com,苹果国际",
-      "DOMAIN,store.apple.com,苹果国际",
-      "DOMAIN,store.storeimages.cdn-apple.com,苹果国际",
-      "DOMAIN,support.apple.com,苹果国际",
-      "DOMAIN,swallow-apple-com.v.aaplimg.com,苹果国际",
-      "DOMAIN,swallow.apple.com,苹果国际",
-      "DOMAIN,swcatalog.apple.com,苹果国际",
-      "DOMAIN,swcdn.g.aaplimg.com,苹果国际",
-      "DOMAIN,sylvan.apple.com,苹果国际",
-      "DOMAIN,weather-data.apple.com,苹果国际",
-      "DOMAIN,weather-map.apple.com,苹果国际",
-      "DOMAIN,weather-map2.apple.com,苹果国际",
-      "DOMAIN,weatherkit.apple.com,苹果国际",
-      "DOMAIN,www.apple.com,苹果国际",
-      "DOMAIN,xp.apple.com,苹果国际",
-      "DOMAIN-SUFFIX,advertising.apple.com,苹果国际",
-      "DOMAIN-SUFFIX,api-adservices.apple.com,苹果国际",
-      "DOMAIN-SUFFIX,iadsdk.apple.com,苹果国际",
-      "DOMAIN-SUFFIX,iad.apple.com,苹果国际",
-      "DOMAIN,cdn.apple-mapkit.com,苹果国际",
-      "DOMAIN,cdn1.apple-mapkit.com,苹果国际",
-      "DOMAIN,cdn2.apple-mapkit.com,苹果国际",
-      "DOMAIN,cdn3.apple-mapkit.com,苹果国际",
-      "DOMAIN,cdn4.apple-mapkit.com,苹果国际",
-      "DOMAIN,cdn-cn.apple-mapkit.com,苹果国际",
-      "DOMAIN,cdn-cn1.apple-mapkit.com,苹果国际",
-      "DOMAIN,cdn-cn2.apple-mapkit.com,苹果国际",
-      "DOMAIN,cdn-cn3.apple-mapkit.com,苹果国际",
-      "DOMAIN,cdn-cn4.apple-mapkit.com,苹果国际",
-      "DOMAIN,certs.apple.com,苹果国际",
-      "DOMAIN,crl.apple.com,苹果国际",
-      "DOMAIN,ocsp.apple.com,苹果国际",
-      "DOMAIN,ocsp2.apple.com,苹果国际",
-      "DOMAIN,valid.apple.com,苹果国际",
-      "DOMAIN,amp-api.podcasts.apple.com,苹果国际",
-      "DOMAIN,podcasts.apple.com,苹果国际",
-      "DOMAIN,amp-api-edge.music.apple.com,苹果国际",
-      "DOMAIN,amp-api.music.apple.com,苹果国际",
-      "DOMAIN,js-cdn.music.apple.com,苹果国际",
-      "DOMAIN,music.apple.com,苹果国际",
-      "DOMAIN,musicstatus.music.apple.com,苹果国际",
-      "DOMAIN,play.music.apple.com,苹果国际",
-      "DOMAIN,speedysub.music.apple.com,苹果国际",
-      "DOMAIN,amp-api-edge-lb-cn.itunes-apple.com.akadns.net,苹果国际",
-      "DOMAIN,amp-api-edge-lb.itunes-apple.com.akadns.net,苹果国际",
-      "DOMAIN,aod-ssl.itunes.apple.com,苹果国际",
-      "DOMAIN,aod.itunes.apple.com,苹果国际",
-      "DOMAIN,apptrailers.itunes.apple.com,苹果国际",
-      "DOMAIN,bag.itunes.apple.com,苹果国际",
-      "DOMAIN,bookkeeper.itunes.apple.com,苹果国际",
-      "DOMAIN,client-api.itunes.apple.com,苹果国际",
-      "DOMAIN,cma.itunes.apple.com,苹果国际",
-      "DOMAIN,downloaddispatch.itunes.apple.com,苹果国际",
-      "DOMAIN,entitlements-edge.itunes.apple.com,苹果国际",
-      "DOMAIN,fpinit.itunes.apple.com,苹果国际",
-      "DOMAIN,inappcheck-cn.itunes-apple.com.akadns.net,苹果国际",
-      "DOMAIN,inappcheck-lb.itunes-apple.com.akadns.net,苹果国际",
-      "DOMAIN,inappcheck.itunes.apple.com,苹果国际",
-      "DOMAIN,init.itunes.apple.com,苹果国际",
-      "DOMAIN,iosapps.itunes.apple.com,苹果国际",
-      "DOMAIN,misc-assets.itunes.apple.com,苹果国际",
-      "DOMAIN,mvod.itunes.apple.com,苹果国际",
-      "DOMAIN,myapp.itunes.apple.com,苹果国际",
-      "DOMAIN,osxapps.itunes.apple.com,苹果国际",
-      "DOMAIN,pd-nk.itunes.apple.com,苹果国际",
-      "DOMAIN,pd.itunes.apple.com,苹果国际",
-      "DOMAIN,play.itunes.apple.com,苹果国际",
-      "DOMAIN,podcasts.itunes.apple.com,苹果国际",
-      "DOMAIN,se-edge.itunes.apple.com,苹果国际",
-      "DOMAIN,se2.itunes.apple.com,苹果国际",
-      "DOMAIN,search.itunes.apple.com,苹果国际",
-      "DOMAIN,sf-api-token-service.itunes.apple.com,苹果国际",
-      "DOMAIN,sp.itunes.apple.com,苹果国际",
-      "DOMAIN,streamingaudio.itunes.apple.com,苹果国际",
-      "DOMAIN,su.itunes.apple.com,苹果国际",
-      "DOMAIN,sync.itunes.apple.com,苹果国际",
-      "DOMAIN,tf-feedback.itunes.apple.com,苹果国际",
-      "DOMAIN,universal-activity-service.itunes.apple.com,苹果国际",
-      "DOMAIN,upp.itunes.apple.com,苹果国际",
-      "DOMAIN,bag-cdn.itunes-apple.com.akadns.net,苹果国际",
-      "DOMAIN,iosapps.itunes.g.aaplimg.com,苹果国际",
-      "DOMAIN,is-ssl.mzstatic.com-cn-lb.itunes-apple.com.akadns.net,苹果国际",
-      "DOMAIN,itunes-apple.com.akadns.net,苹果国际",
-      "DOMAIN,itunes.apple.com,苹果国际",
-      "DOMAIN,itunesconnect.apple.com,苹果国际",
-      "DOMAIN,osxapps.itunes.g.aaplimg.com,苹果国际",
+      "DOMAIN-SUFFIX,update.microsoft.com,微软国际",
+      "DOMAIN-SUFFIX,copilot.microsoft.com,微软国际",
+      "DOMAIN-SUFFIX,copilot.bing.com,微软国际",
+      "DOMAIN-SUFFIX,githubcopilot.com,微软国际",
+      "DOMAIN-SUFFIX,github.com,微软国际",
+      "DOMAIN-SUFFIX,githubusercontent.com,微软国际",
+      "DOMAIN-SUFFIX,githubassets.com,微软国际",
+      "DOMAIN,copilot-proxy.githubusercontent.com,微软国际",
+      "DOMAIN,copilot-workspace.githubnext.com,微软国际",
+      "DOMAIN,developer.microsoft.com,微软国际",
+      "DOMAIN,packages.microsoft.com,微软国际",
+      "DOMAIN,crl.microsoft.com,微软国际",
+      "DOMAIN,mscrl.microsoft.com,微软国际",
+      "DOMAIN,ocsp.microsoft.com,微软国际",
+      "DOMAIN,oneocsp.microsoft.com,微软国际",
+      "DOMAIN,www.microsoft.com,微软国际",
+      "DOMAIN,azure.microsoft.com,微软国际",
+      "DOMAIN,azuremarketplace.microsoft.com,微软国际",
+      "DOMAIN,location.microsoft.com,微软国际",
+      "DOMAIN-SUFFIX,ghcr.io,微软国际",
+      "DOMAIN-SUFFIX,github.dev,微软国际",
+      "DOMAIN-SUFFIX,git.io,微软国际",
+      "DOMAIN-SUFFIX,github.ai,微软国际",
+      "DOMAIN-SUFFIX,github.blog,微软国际",
+      "DOMAIN-SUFFIX,githubapp.com,微软国际",
+      "DOMAIN-SUFFIX,githubnext.com,微软国际",
+      "DOMAIN-SUFFIX,githubstatus.com,微软国际",
+      "DOMAIN-SUFFIX,githubsupport.com,微软国际",
+      "DOMAIN-SUFFIX,githubuniverse.com,微软国际",
+      "DOMAIN-SUFFIX,github.community,微软国际",
+      "DOMAIN-SUFFIX,dcg.microsoft.com,微软国际",
+      "DOMAIN-SUFFIX,dl.delivery.mp.microsoft.com,微软国际",
+      "DOMAIN-SUFFIX,download.windowsupdate.com,微软国际",
+      "DOMAIN,azuremigrate.download.prss.microsoft.com,微软国际",
+      "DOMAIN,azuremigratetest.download.prss.microsoft.com,微软国际",
+      "DOMAIN,azurestackhub.download.prss.microsoft.com,微软国际",
+      "DOMAIN,azurestackhubuat.download.prss.microsoft.com,微软国际",
+      "DOMAIN,b.c2r.ts.cdn.office.net,微软国际",
+      "DOMAIN,cbdstest.download.prss.microsoft.com,微软国际",
+      "DOMAIN,cn.windowssearch.com,微软国际",
+      "DOMAIN,collaborate.download.prss.microsoft.com,微软国际",
+      "DOMAIN,collaborateppe.download.prss.microsoft.com,微软国际",
+      "DOMAIN,ctldl.windowsupdate.com,微软国际",
+      "DOMAIN,dreamspark.download.prss.microsoft.com,微软国际",
+      "DOMAIN,dreamsparkuat.download.prss.microsoft.com,微软国际",
+      "DOMAIN,f.c2r.ts.cdn.office.net,微软国际",
+      "DOMAIN,itacademy.download.prss.microsoft.com,微软国际",
+      "DOMAIN,itacademyuat.download.prss.microsoft.com,微软国际",
+      "DOMAIN,lex.download.prss.microsoft.com,微软国际",
+      "DOMAIN,lexuat.download.prss.microsoft.com,微软国际",
+      "DOMAIN,mbs.download.prss.microsoft.com,微软国际",
+      "DOMAIN,mpnbenefits.download.prss.microsoft.com,微软国际",
+      "DOMAIN,mpnbenefitsrtl.download.prss.microsoft.com,微软国际",
+      "DOMAIN,mpnbenefitsrtluat.download.prss.microsoft.com,微软国际",
+      "DOMAIN,msdn.download.prss.microsoft.com,微软国际",
+      "DOMAIN,msdprod-ad.download.prss.microsoft.com,微软国际",
+      "DOMAIN,msproduct.download.prss.microsoft.com,微软国际",
+      "DOMAIN,myvs.download.prss.microsoft.com,微软国际",
+      "DOMAIN,oemsoc.download.prss.microsoft.com,微软国际",
+      "DOMAIN,oemsocuat.download.prss.microsoft.com,微软国际",
+      "DOMAIN,officecdn.microsoft.com,微软国际",
+      "DOMAIN,officemkt.download.prss.microsoft.com,微软国际",
+      "DOMAIN,officemktuat.download.prss.microsoft.com,微软国际",
+      "DOMAIN,osrelease.download.prss.microsoft.com,微软国际",
+      "DOMAIN,rsm.download.prss.microsoft.com,微软国际",
+      "DOMAIN,sdx.microsoft.com,微软国际",
+      "DOMAIN,shell.cdn.office.net,微软国际",
+      "DOMAIN,statics.teams.cdn.office.net,微软国际",
+      "DOMAIN,storecorefulfillment.download.prss.microsoft.com,微软国际",
+      "DOMAIN,storeedge.microsoft.com,微软国际",
+      "DOMAIN,surface.download.prss.microsoft.com,微软国际",
+      "DOMAIN,surface.downloads.prss.microsoft.com,微软国际",
+      "DOMAIN,vlportal.download.prss.microsoft.com,微软国际",
+      "DOMAIN,volic.download.prss.microsoft.com,微软国际",
+      "DOMAIN,vscode.download.prss.microsoft.com,微软国际",
+      "DOMAIN,vz.download.prss.microsoft.com,微软国际",
+      "DOMAIN,windbg.download.prss.microsoft.com,微软国际",
+      "DOMAIN-SUFFIX,collector.github.com,微软国际",
+      "DOMAIN,copilot-telemetry-service.githubusercontent.com,微软国际",
+      "DOMAIN,copilot-telemetry.githubusercontent.com,微软国际",
+      "DOMAIN,download.visualstudio.microsoft.com,微软国际",
+      "DOMAIN-SUFFIX,browser.events.data.msn.com,微软国际",
+      "DOMAIN-SUFFIX,cn.bing.com,微软国际",
+      "DOMAIN-SUFFIX,cn.bing.net,微软国际",
+      "DOMAIN-SUFFIX,cn.mm.bing.net,微软国际",
+      "DOMAIN-SUFFIX,ditu.live.com,微软国际",
+      "DOMAIN-SUFFIX,r.bing.com,微软国际",
+      "DOMAIN-SUFFIX,th.bing.com,微软国际",
+      "DOMAIN,bj1.api.bing.com,微软国际",
+      "DOMAIN-SUFFIX,l-0005.l-msedge.net,微软国际",
+      "DOMAIN-SUFFIX,apple.com.cn,苹果服务",
+      "DOMAIN,apple-tv-plus-press.apple.com,苹果服务",
+      "DOMAIN,hls-amt.itunes.apple.com,苹果服务",
+      "DOMAIN,hls.itunes.apple.com,苹果服务",
+      "DOMAIN,np-edge.itunes.apple.com,苹果服务",
+      "DOMAIN,play-edge.itunes.apple.com,苹果服务",
+      "DOMAIN,uts-api.itunes.apple.com,苹果服务",
+      "DOMAIN-SUFFIX,apple.cn,苹果服务",
+      "DOMAIN-SUFFIX,apple-appstore.cn,苹果服务",
+      "DOMAIN-SUFFIX,appleappstore.cn,苹果服务",
+      "DOMAIN-SUFFIX,appstoreapple.cn,苹果服务",
+      "DOMAIN-SUFFIX,applepaycash.cn,苹果服务",
+      "DOMAIN-SUFFIX,applepaycash.com.cn,苹果服务",
+      "DOMAIN-SUFFIX,applepaysupplies.cn,苹果服务",
+      "DOMAIN-SUFFIX,applepaysupplies.com.cn,苹果服务",
+      "DOMAIN-SUFFIX,apple-store.cn,苹果服务",
+      "DOMAIN-SUFFIX,applestore.cn,苹果服务",
+      "DOMAIN-SUFFIX,applestore.com.cn,苹果服务",
+      "DOMAIN-SUFFIX,appletv4.cn,苹果服务",
+      "DOMAIN-SUFFIX,appletv4.com.cn,苹果服务",
+      "DOMAIN-SUFFIX,ipod.com.cn,苹果服务",
+      "DOMAIN-SUFFIX,iphone-8.com.cn,苹果服务",
+      "DOMAIN-SUFFIX,macbookair.cn,苹果服务",
+      "DOMAIN-SUFFIX,macbookair.com.cn,苹果服务",
+      "DOMAIN-SUFFIX,apple-dns.cn,苹果服务",
+      "DOMAIN-SUFFIX,apple-dns.com.cn,苹果服务",
+      "DOMAIN-SUFFIX,apple-ibooks.cn,苹果服务",
+      "DOMAIN-SUFFIX,apple-maps.cn,苹果服务",
+      "DOMAIN-SUFFIX,applecenter.cn,苹果服务",
+      "DOMAIN-SUFFIX,applecenter.com.cn,苹果服务",
+      "DOMAIN-SUFFIX,applecomputer.cn,苹果服务",
+      "DOMAIN-SUFFIX,applecomputer.com.cn,苹果服务",
+      "DOMAIN-SUFFIX,appledns.cn,苹果服务",
+      "DOMAIN-SUFFIX,appledns.com.cn,苹果服务",
+      "DOMAIN-SUFFIX,applesiri.cn,苹果服务",
+      "DOMAIN-SUFFIX,ecgapp.com.cn,苹果服务",
+      "DOMAIN-SUFFIX,faceshift.cn,苹果服务",
+      "DOMAIN-SUFFIX,homepod.cn,苹果服务",
+      "DOMAIN-SUFFIX,insidear.cn,苹果服务",
+      "DOMAIN-SUFFIX,livephotos.cn,苹果服务",
+      "DOMAIN-SUFFIX,livephotos.com.cn,苹果服务",
+      "DOMAIN-SUFFIX,xn--czrs0t4phtr3a.cn,苹果服务",
+      "DOMAIN-SUFFIX,xn--fiqs8sxootzz.cn,苹果服务",
+      "DOMAIN-SUFFIX,xn--ohq11k7pl25iyo8a.cn,苹果服务",
+      "DOMAIN,amp-api-edge.apps.apple.com,苹果服务",
+      "DOMAIN,amp-api-search-edge.apps.apple.com,苹果服务",
+      "DOMAIN,amp-api.apps.apple.com,苹果服务",
+      "DOMAIN,api-edge.apps.apple.com,苹果服务",
+      "DOMAIN,communities.apple.com,苹果服务",
+      "DOMAIN,discussionschinese.apple.com,苹果服务",
+      "DOMAIN,fides-pol.apple.com,苹果服务",
+      "DOMAIN,gspe11-2-cn-ssl.ls.apple.com,苹果服务",
+      "DOMAIN,gspe12-cn-ssl.ls.apple.com,苹果服务",
+      "DOMAIN,gspe85-cn-ssl.ls.apple.com,苹果服务",
+      "DOMAIN,init.gc.apple.com,苹果服务",
+      "DOMAIN,km.support.apple.com,苹果服务",
+      "DOMAIN,maps.apple.com,苹果服务",
+      "DOMAIN,tj-pod1-smp-device.apple.com,苹果服务",
+      "DOMAIN,tj-pod2-smp-device.apple.com,苹果服务",
+      "DOMAIN,tj-pod3-smp-device.apple.com,苹果服务",
+      "DOMAIN,www.support.apple.com,苹果服务",
+      "DOMAIN,a1.mzstatic.com,苹果服务",
+      "DOMAIN,a2.mzstatic.com,苹果服务",
+      "DOMAIN,a3.mzstatic.com,苹果服务",
+      "DOMAIN,a4.mzstatic.com,苹果服务",
+      "DOMAIN,a5.mzstatic.com,苹果服务",
+      "DOMAIN,cl1.apple.com,苹果服务",
+      "DOMAIN,cl2.apple.com,苹果服务",
+      "DOMAIN,cl3.apple.com,苹果服务",
+      "DOMAIN,cl4.apple.com,苹果服务",
+      "DOMAIN,cl5.apple.com,苹果服务",
+      "DOMAIN,is1.mzstatic.com,苹果服务",
+      "DOMAIN,is1-ssl.mzstatic.com,苹果服务",
+      "DOMAIN,is2.mzstatic.com,苹果服务",
+      "DOMAIN,is2-ssl.mzstatic.com,苹果服务",
+      "DOMAIN,is3.mzstatic.com,苹果服务",
+      "DOMAIN,is3-ssl.mzstatic.com,苹果服务",
+      "DOMAIN,is4.mzstatic.com,苹果服务",
+      "DOMAIN,is4-ssl.mzstatic.com,苹果服务",
+      "DOMAIN,is5.mzstatic.com,苹果服务",
+      "DOMAIN,is5-ssl.mzstatic.com,苹果服务",
+      "DOMAIN,s.mzstatic.com,苹果服务",
+      "DOMAIN,s1.mzstatic.com,苹果服务",
+      "DOMAIN,s2.mzstatic.com,苹果服务",
+      "DOMAIN,s3.mzstatic.com,苹果服务",
+      "DOMAIN,s4.mzstatic.com,苹果服务",
+      "DOMAIN,s5.mzstatic.com,苹果服务",
+      "DOMAIN,adcdownload.apple.com,苹果服务",
+      "DOMAIN,amp-api-updates.apps.apple.com,苹果服务",
+      "DOMAIN,amp-api.media.apple.com,苹果服务",
+      "DOMAIN,app-site-association.cdn-apple.com,苹果服务",
+      "DOMAIN,appldnld.apple.com,苹果服务",
+      "DOMAIN,appldnld.g.aaplimg.com,苹果服务",
+      "DOMAIN,appleid.cdn-apple.com,苹果服务",
+      "DOMAIN,apps.mzstatic.com,苹果服务",
+      "DOMAIN,cds-cdn.v.aaplimg.com,苹果服务",
+      "DOMAIN,cds.apple.com,苹果服务",
+      "DOMAIN,cdsassets.apple.com,苹果服务",
+      "DOMAIN,cl2-cn.apple.com,苹果服务",
+      "DOMAIN,cl4-cn.apple.com,苹果服务",
+      "DOMAIN,clientflow.apple.com,苹果服务",
+      "DOMAIN,cn-smp-paymentservices.apple.com,苹果服务",
+      "DOMAIN,configuration.apple.com,苹果服务",
+      "DOMAIN,cstat.apple.com,苹果服务",
+      "DOMAIN,cstat.cdn-apple.com,苹果服务",
+      "DOMAIN,dejavu.apple.com,苹果服务",
+      "DOMAIN,devimages-cdn.apple.com,苹果服务",
+      "DOMAIN,devstreaming-cdn.apple.com,苹果服务",
+      "DOMAIN,download.developer.apple.com,苹果服务",
+      "DOMAIN,experiments.apple.com,苹果服务",
+      "DOMAIN,gs-loc-cn.apple.com,苹果服务",
+      "DOMAIN,gs-loc.apple.com,苹果服务",
+      "DOMAIN,gsp10-ssl-cn.ls.apple.com,苹果服务",
+      "DOMAIN,gsp11-cn.ls.apple.com,苹果服务",
+      "DOMAIN,gsp12-cn.ls.apple.com,苹果服务",
+      "DOMAIN,gsp13-cn.ls.apple.com,苹果服务",
+      "DOMAIN,gsp4-cn.ls.apple.com,苹果服务",
+      "DOMAIN,gsp5-cn.ls.apple.com,苹果服务",
+      "DOMAIN,gsp85-cn-ssl.ls.apple.com,苹果服务",
+      "DOMAIN,gspe19-2-cn-ssl.ls.apple.com,苹果服务",
+      "DOMAIN,gspe19-cn-ssl.ls.apple.com,苹果服务",
+      "DOMAIN,gspe19-cn.ls.apple.com,苹果服务",
+      "DOMAIN,gspe21-ssl.ls.apple.com,苹果服务",
+      "DOMAIN,gspe35-ssl.ls.apple.com,苹果服务",
+      "DOMAIN,gspe79-cn-ssl.ls.apple.com,苹果服务",
+      "DOMAIN,guzzoni-apple-com.v.aaplimg.com,苹果服务",
+      "DOMAIN,guzzoni.apple.com,苹果服务",
+      "DOMAIN,guzzoni.smoot.apple.com,苹果服务",
+      "DOMAIN,init-kt.apple.com,苹果服务",
+      "DOMAIN,init-p01md.apple.com,苹果服务",
+      "DOMAIN,init-p01st.push.apple.com,苹果服务",
+      "DOMAIN,init-s01st.push.apple.com,苹果服务",
+      "DOMAIN,init.ess.apple.com,苹果服务",
+      "DOMAIN,ipcdn.apple.com,苹果服务",
+      "DOMAIN,iphone-ld.apple.com,苹果服务",
+      "DOMAIN,mensura.cdn-apple.com,苹果服务",
+      "DOMAIN,mesu.apple.com,苹果服务",
+      "DOMAIN,ml.cdn-apple.com,苹果服务",
+      "DOMAIN,pancake.apple.com,苹果服务",
+      "DOMAIN,pba0.apple.com,苹果服务",
+      "DOMAIN,probe.siri.apple.com,苹果服务",
+      "DOMAIN,publicassets.cdn-apple.com,苹果服务",
+      "DOMAIN,seed-sequoia.siri.apple.com,苹果服务",
+      "DOMAIN,seed-swallow.siri.apple.com,苹果服务",
+      "DOMAIN,seed.siri.apple.com,苹果服务",
+      "DOMAIN,sequoia.apple.com,苹果服务",
+      "DOMAIN,sh-pod2-smp-device.apple.com,苹果服务",
+      "DOMAIN,shazam-insights.cdn-apple.com,苹果服务",
+      "DOMAIN,smp-device-content.apple.com,苹果服务",
+      "DOMAIN,static.gc.apple.com,苹果服务",
+      "DOMAIN,stocks-sparkline.apple.com,苹果服务",
+      "DOMAIN,store.apple.com,苹果服务",
+      "DOMAIN,store.storeimages.cdn-apple.com,苹果服务",
+      "DOMAIN,support.apple.com,苹果服务",
+      "DOMAIN,swallow-apple-com.v.aaplimg.com,苹果服务",
+      "DOMAIN,swallow.apple.com,苹果服务",
+      "DOMAIN,swcatalog.apple.com,苹果服务",
+      "DOMAIN,swcdn.g.aaplimg.com,苹果服务",
+      "DOMAIN,sylvan.apple.com,苹果服务",
+      "DOMAIN,weather-data.apple.com,苹果服务",
+      "DOMAIN,weather-map.apple.com,苹果服务",
+      "DOMAIN,weather-map2.apple.com,苹果服务",
+      "DOMAIN,weatherkit.apple.com,苹果服务",
+      "DOMAIN,www.apple.com,苹果服务",
+      "DOMAIN,xp.apple.com,苹果服务",
+      "DOMAIN-SUFFIX,advertising.apple.com,苹果服务",
+      "DOMAIN-SUFFIX,api-adservices.apple.com,苹果服务",
+      "DOMAIN-SUFFIX,iadsdk.apple.com,苹果服务",
+      "DOMAIN-SUFFIX,iad.apple.com,苹果服务",
+      "DOMAIN,cdn.apple-mapkit.com,苹果服务",
+      "DOMAIN,cdn1.apple-mapkit.com,苹果服务",
+      "DOMAIN,cdn2.apple-mapkit.com,苹果服务",
+      "DOMAIN,cdn3.apple-mapkit.com,苹果服务",
+      "DOMAIN,cdn4.apple-mapkit.com,苹果服务",
+      "DOMAIN,cdn-cn.apple-mapkit.com,苹果服务",
+      "DOMAIN,cdn-cn1.apple-mapkit.com,苹果服务",
+      "DOMAIN,cdn-cn2.apple-mapkit.com,苹果服务",
+      "DOMAIN,cdn-cn3.apple-mapkit.com,苹果服务",
+      "DOMAIN,cdn-cn4.apple-mapkit.com,苹果服务",
+      "DOMAIN-SUFFIX,researchkit.cn,苹果服务",
+      "DOMAIN-SUFFIX,researchkit.com.cn,苹果服务",
+      "DOMAIN-SUFFIX,swiftui.cn,苹果服务",
+      "DOMAIN-SUFFIX,swiftui.com.cn,苹果服务",
+      "DOMAIN,certs.apple.com,苹果服务",
+      "DOMAIN,crl.apple.com,苹果服务",
+      "DOMAIN,ocsp.apple.com,苹果服务",
+      "DOMAIN,ocsp2.apple.com,苹果服务",
+      "DOMAIN,valid.apple.com,苹果服务",
+      "DOMAIN,amp-api.podcasts.apple.com,苹果服务",
+      "DOMAIN,podcasts.apple.com,苹果服务",
+      "DOMAIN-SUFFIX,beats1.cn,苹果服务",
+      "DOMAIN-SUFFIX,beats1.com.cn,苹果服务",
+      "DOMAIN-SUFFIX,beats2.com.cn,苹果服务",
+      "DOMAIN-SUFFIX,beats4.cn,苹果服务",
+      "DOMAIN-SUFFIX,beatsbydre.com,苹果服务",
+      "DOMAIN-SUFFIX,beatsbydre.com.cn,苹果服务",
+      "DOMAIN-SUFFIX,beatsep.cn,苹果服务",
+      "DOMAIN,amp-api-edge.music.apple.com,苹果服务",
+      "DOMAIN,amp-api.music.apple.com,苹果服务",
+      "DOMAIN,js-cdn.music.apple.com,苹果服务",
+      "DOMAIN,music.apple.com,苹果服务",
+      "DOMAIN,musicstatus.music.apple.com,苹果服务",
+      "DOMAIN,play.music.apple.com,苹果服务",
+      "DOMAIN,speedysub.music.apple.com,苹果服务",
+      "DOMAIN-SUFFIX,apple-icloud.cn,苹果服务",
+      "DOMAIN-SUFFIX,appleicloud.cn,苹果服务",
+      "DOMAIN-SUFFIX,icloud-apple.cn,苹果服务",
+      "DOMAIN-SUFFIX,icloud-content.com.cn,苹果服务",
+      "DOMAIN-SUFFIX,icloud.cn,苹果服务",
+      "DOMAIN-SUFFIX,icloud.com.cn,苹果服务",
+      "DOMAIN-SUFFIX,icloud.net.cn,苹果服务",
+      "DOMAIN-SUFFIX,icloudapple.cn,苹果服务",
+      "DOMAIN-SUFFIX,apple-itunes.cn,苹果服务",
+      "DOMAIN-SUFFIX,itunes-apple.cn,苹果服务",
+      "DOMAIN-SUFFIX,itunesapple.cn,苹果服务",
+      "DOMAIN-SUFFIX,itunesradio.cn,苹果服务",
+      "DOMAIN-SUFFIX,itunesradio.com.cn,苹果服务",
+      "DOMAIN,amp-api-edge-lb-cn.itunes-apple.com.akadns.net,苹果服务",
+      "DOMAIN,amp-api-edge-lb.itunes-apple.com.akadns.net,苹果服务",
+      "DOMAIN,aod-ssl.itunes.apple.com,苹果服务",
+      "DOMAIN,aod.itunes.apple.com,苹果服务",
+      "DOMAIN,apptrailers.itunes.apple.com,苹果服务",
+      "DOMAIN,bag.itunes.apple.com,苹果服务",
+      "DOMAIN,bookkeeper.itunes.apple.com,苹果服务",
+      "DOMAIN,client-api.itunes.apple.com,苹果服务",
+      "DOMAIN,cma.itunes.apple.com,苹果服务",
+      "DOMAIN,downloaddispatch.itunes.apple.com,苹果服务",
+      "DOMAIN,entitlements-edge.itunes.apple.com,苹果服务",
+      "DOMAIN,fpinit.itunes.apple.com,苹果服务",
+      "DOMAIN,inappcheck-cn.itunes-apple.com.akadns.net,苹果服务",
+      "DOMAIN,inappcheck-lb.itunes-apple.com.akadns.net,苹果服务",
+      "DOMAIN,inappcheck.itunes.apple.com,苹果服务",
+      "DOMAIN,init.itunes.apple.com,苹果服务",
+      "DOMAIN,iosapps.itunes.apple.com,苹果服务",
+      "DOMAIN,misc-assets.itunes.apple.com,苹果服务",
+      "DOMAIN,mvod.itunes.apple.com,苹果服务",
+      "DOMAIN,myapp.itunes.apple.com,苹果服务",
+      "DOMAIN,osxapps.itunes.apple.com,苹果服务",
+      "DOMAIN,pd-nk.itunes.apple.com,苹果服务",
+      "DOMAIN,pd.itunes.apple.com,苹果服务",
+      "DOMAIN,play.itunes.apple.com,苹果服务",
+      "DOMAIN,podcasts.itunes.apple.com,苹果服务",
+      "DOMAIN,se-edge.itunes.apple.com,苹果服务",
+      "DOMAIN,se2.itunes.apple.com,苹果服务",
+      "DOMAIN,search.itunes.apple.com,苹果服务",
+      "DOMAIN,sf-api-token-service.itunes.apple.com,苹果服务",
+      "DOMAIN,sp.itunes.apple.com,苹果服务",
+      "DOMAIN,streamingaudio.itunes.apple.com,苹果服务",
+      "DOMAIN,su.itunes.apple.com,苹果服务",
+      "DOMAIN,sync.itunes.apple.com,苹果服务",
+      "DOMAIN,tf-feedback.itunes.apple.com,苹果服务",
+      "DOMAIN,universal-activity-service.itunes.apple.com,苹果服务",
+      "DOMAIN,upp.itunes.apple.com,苹果服务",
+      "DOMAIN,bag-cdn.itunes-apple.com.akadns.net,苹果服务",
+      "DOMAIN,iosapps.itunes.g.aaplimg.com,苹果服务",
+      "DOMAIN,is-ssl.mzstatic.com-cn-lb.itunes-apple.com.akadns.net,苹果服务",
+      "DOMAIN,itunes-apple.com.akadns.net,苹果服务",
+      "DOMAIN,itunes.apple.com,苹果服务",
+      "DOMAIN,itunesconnect.apple.com,苹果服务",
+      "DOMAIN,osxapps.itunes.g.aaplimg.com,苹果服务",
       "DOMAIN-SUFFIX,ts.net,DIRECT",
       "DOMAIN-SUFFIX,feishu.cn,国内网站",
       "DOMAIN-SUFFIX,amemv.cn,国内网站",
@@ -688,8 +772,8 @@
   },
   "dns": {
     "beforeHostRows": 9130,
-    "afterHostRows": 10125,
-    "removedRedundantRows": 1046,
+    "afterHostRows": 9932,
+    "removedRedundantRows": 1247,
     "redundantRowCertificates": [
       {
         "key": "go.microsoft.com",
@@ -697,18 +781,6 @@
       },
       {
         "key": "download.microsoft.com",
-        "parent": "*.microsoft.com"
-      },
-      {
-        "key": "download.windowsupdate.com",
-        "parent": "*.windowsupdate.com"
-      },
-      {
-        "key": "software.download.prss.microsoft.com",
-        "parent": "*.microsoft.com"
-      },
-      {
-        "key": "dl.delivery.mp.microsoft.com",
         "parent": "*.microsoft.com"
       },
       {
@@ -2048,20 +2120,268 @@
         "parent": "*.microsoft.com"
       },
       {
+        "key": "sharepoint.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.sharepoint.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "dynamics.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.dynamics.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "lync.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.lync.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "microsoft-smb.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.microsoft-smb.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "microsoftonline-i.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.microsoftonline-i.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "microsoftonline-m-i.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.microsoftonline-m-i.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "microsoftonline-m.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.microsoftonline-m.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "microsoftonline-p-i.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.microsoftonline-p-i.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "microsoftonline-p-i.net.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.microsoftonline-p-i.net.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "microsoftonline-p.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.microsoftonline-p.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "microsoftonline-p.net.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.microsoftonline-p.net.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "microsoftonline.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.microsoftonline.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "microsoftstore.com.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.microsoftstore.com.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "microsofttranslator-int.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.microsofttranslator-int.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "msauth.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.msauth.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "msauthimages.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.msauthimages.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "msftauth.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.msftauth.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "msftauthimages.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.msftauthimages.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "mspil.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.mspil.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "msra.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.msra.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "o365files.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.o365files.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "office365-net.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.office365-net.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "office365.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.office365.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "officeplus.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.officeplus.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "officewebapps.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.officewebapps.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "onmschina.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.onmschina.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "outlook.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.outlook.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "pbiwebcontent.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.pbiwebcontent.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "powerapps.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.powerapps.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "powerappsportals.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.powerappsportals.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "powerautomate.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.powerautomate.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "powerbi.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.powerbi.cn",
+        "parent": "*.cn"
+      },
+      {
         "key": "dcg.microsoft.com",
         "parent": "*.microsoft.com"
       },
       {
         "key": "*.dcg.microsoft.com",
         "parent": "*.microsoft.com"
-      },
-      {
-        "key": "*.dl.delivery.mp.microsoft.com",
-        "parent": "*.microsoft.com"
-      },
-      {
-        "key": "*.download.windowsupdate.com",
-        "parent": "*.windowsupdate.com"
       },
       {
         "key": "azuremigrate.download.prss.microsoft.com",
@@ -2080,16 +2400,8 @@
         "parent": "*.microsoft.com"
       },
       {
-        "key": "b.c2r.ts.cdn.office.net",
-        "parent": "*.office.net"
-      },
-      {
         "key": "cbdstest.download.prss.microsoft.com",
         "parent": "*.microsoft.com"
-      },
-      {
-        "key": "cn.windowssearch.com",
-        "parent": "*.windowssearch.com"
       },
       {
         "key": "collaborate.download.prss.microsoft.com",
@@ -2100,20 +2412,12 @@
         "parent": "*.microsoft.com"
       },
       {
-        "key": "ctldl.windowsupdate.com",
-        "parent": "*.windowsupdate.com"
-      },
-      {
         "key": "dreamspark.download.prss.microsoft.com",
         "parent": "*.microsoft.com"
       },
       {
         "key": "dreamsparkuat.download.prss.microsoft.com",
         "parent": "*.microsoft.com"
-      },
-      {
-        "key": "f.c2r.ts.cdn.office.net",
-        "parent": "*.office.net"
       },
       {
         "key": "itacademy.download.prss.microsoft.com",
@@ -2172,10 +2476,6 @@
         "parent": "*.microsoft.com"
       },
       {
-        "key": "officecdn.microsoft.com",
-        "parent": "*.microsoft.com"
-      },
-      {
         "key": "officemkt.download.prss.microsoft.com",
         "parent": "*.microsoft.com"
       },
@@ -2228,10 +2528,6 @@
         "parent": "*.microsoft.com"
       },
       {
-        "key": "vscode.download.prss.microsoft.com",
-        "parent": "*.microsoft.com"
-      },
-      {
         "key": "vz.download.prss.microsoft.com",
         "parent": "*.microsoft.com"
       },
@@ -2256,8 +2552,44 @@
         "parent": "*.githubusercontent.com"
       },
       {
-        "key": "download.visualstudio.microsoft.com",
-        "parent": "*.microsoft.com"
+        "key": "microsoftreactor.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.microsoftreactor.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "microsoftreactor.com.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.microsoftreactor.com.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "reactorms.com.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.reactorms.com.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "microsoftnews.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.microsoftnews.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "msn.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.msn.cn",
+        "parent": "*.cn"
       },
       {
         "key": "browser.events.data.msn.cn",
@@ -2276,28 +2608,500 @@
         "parent": "*.msn.com"
       },
       {
-        "key": "cn.bing.com",
-        "parent": "*.bing.com"
+        "key": "xboxlive.cn",
+        "parent": "*.cn"
       },
       {
-        "key": "*.cn.bing.com",
-        "parent": "*.bing.com"
+        "key": "*.xboxlive.cn",
+        "parent": "*.cn"
       },
       {
-        "key": "cn.bing.net",
-        "parent": "*.bing.net"
+        "key": "aadrm.cn",
+        "parent": "*.cn"
       },
       {
-        "key": "*.cn.bing.net",
-        "parent": "*.bing.net"
+        "key": "*.aadrm.cn",
+        "parent": "*.cn"
       },
       {
-        "key": "cn.mm.bing.net",
-        "parent": "*.bing.net"
+        "key": "apihub-internal.cn",
+        "parent": "*.cn"
       },
       {
-        "key": "*.cn.mm.bing.net",
-        "parent": "*.bing.net"
+        "key": "*.apihub-internal.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "appserviceenvironment.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.appserviceenvironment.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "azcrmc-test.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.azcrmc-test.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "azcrmc.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.azcrmc.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "azk8s.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.azk8s.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "aznbcontent.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.aznbcontent.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "aztask.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.aztask.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "azure-apihub.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.azure-apihub.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "azure-automation.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.azure-automation.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "azure-connectedvehicles-stage.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.azure-connectedvehicles-stage.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "azure-connectedvehicles.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.azure-connectedvehicles.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "azure-devices-provisioning.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.azure-devices-provisioning.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "azure-devices.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.azure-devices.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "azure-mobile.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.azure-mobile.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "azure.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.azure.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "azurecr-test.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.azurecr-test.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "azurecr.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.azurecr.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "azurehdinsight.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.azurehdinsight.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "azureiotsuite.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.azureiotsuite.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "azuremresolver.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.azuremresolver.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "azureprivatedns.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.azureprivatedns.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "azurerms.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.azurerms.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "azuresandbox.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.azuresandbox.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "b2clogin.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.b2clogin.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "b3itech.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.b3itech.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "cegid-cloud.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.cegid-cloud.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "chinacloud-mobile.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.chinacloud-mobile.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "chinacloudapi.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.chinacloudapi.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "chinacloudsites.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.chinacloudsites.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "hdinsightservices.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.hdinsightservices.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "management-azure-devices-provisioning.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.management-azure-devices-provisioning.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "management-azure-devices.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.management-azure-devices.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "mgmt-azure-api.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.mgmt-azure-api.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "microsoftazurestatus.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.microsoftazurestatus.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "microsoftmetrics.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.microsoftmetrics.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "mncmsidlab1.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.mncmsidlab1.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "msappproxy.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.msappproxy.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "msftcloudes.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.msftcloudes.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "msidentity.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.msidentity.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "msidlabpbmc.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.msidlabpbmc.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "sovcloud-mx.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.sovcloud-mx.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "sovcloud-static.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.sovcloud-static.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "sovcloud-usercontent.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.sovcloud-usercontent.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "sovcloud.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.sovcloud.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "trafficmanager.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.trafficmanager.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "trustcenter.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.trustcenter.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "windowsazure.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.windowsazure.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "windowsazurestatus.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.windowsazurestatus.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "azure-dns.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.azure-dns.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "azure-dns-1.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.azure-dns-1.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "azure-dns-2.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.azure-dns-2.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "azure-dns-3.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.azure-dns-3.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "azure-dns-4.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.azure-dns-4.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "azure-dns-5.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.azure-dns-5.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "azure-dns-6.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.azure-dns-6.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "azure-dns-7.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.azure-dns-7.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "azure-dns-8.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.azure-dns-8.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "azure-dns-9.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.azure-dns-9.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "azure-dns-10.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.azure-dns-10.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "bing.com.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.bing.com.cn",
+        "parent": "*.cn"
       },
       {
         "key": "ditu.live.com",
@@ -2321,10 +3125,6 @@
       },
       {
         "key": "*.th.bing.com",
-        "parent": "*.bing.com"
-      },
-      {
-        "key": "bj1.api.bing.com",
         "parent": "*.bing.com"
       },
       {
@@ -3234,6 +4034,86 @@
       {
         "key": "osxapps.itunes.g.aaplimg.com",
         "parent": "*.aaplimg.com"
+      },
+      {
+        "key": "bigfun.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.bigfun.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "bigfunapp.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.bigfunapp.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "bili22.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.bili22.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "bili2233.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.bili2233.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "bili23.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.bili23.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "bili33.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.bili33.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "bilibili.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.bilibili.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "bilibilipay.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.bilibilipay.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "bilivideo.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.bilivideo.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "bilibiligame.cn",
+        "parent": "*.cn"
+      },
+      {
+        "key": "*.bilibiligame.cn",
+        "parent": "*.cn"
       },
       {
         "key": "stun.hitv.com",
@@ -4874,6 +5754,14 @@
       {
         "key": "*.cdnimg.3g.qq.com",
         "parent": "*.qq.com"
+      },
+      {
+        "key": "portal.azure.com",
+        "parent": "*.azure.com"
+      },
+      {
+        "key": "www.azure.com",
+        "parent": "*.azure.com"
       }
     ],
     "domesticLiteralKeys": [
@@ -5191,9 +6079,9 @@
     "高网速视频用",
     "公共基础服务",
     "谷歌服务",
-    "微软生态",
+    "微软国际",
     "Steam",
-    "苹果国际",
+    "苹果服务",
     "Google Drive",
     "哔哩国际",
     "国内网站",
@@ -5492,12 +6380,20 @@
   ],
   "sourceContract": {
     "file": "docs/需求.md",
-    "sha256": "397b88777342d171e6a658bbbea1d80fb646bb806482c3d2c3acc0a35ad37548"
+    "sha256": "37cd7ba20ada0de52d0a269b185d65f386440bb811ccd8baba59851605ac7abd"
   },
   "inputs": [
     {
+      "file": "data/rules/regional-services.json",
+      "sha256": "7d65834bc7e7382ac88fcc6885577f11252649bdcb3ffa87897686ed529aaf51"
+    },
+    {
+      "file": "tools/lib/regional.cjs",
+      "sha256": "78695a32afac19d818180812c8d106d091d6cea7d7a2b4d37319361cd5e35bd4"
+    },
+    {
       "file": "tools/build-shadowrocket-lean.cjs",
-      "sha256": "bc094e09d17f5d6396fd1bcdad6f3961d08a71a634cd0db1dd30d56ec1a3eec7"
+      "sha256": "3a69305b7e69dc1df5b275c731f8ebc90dd5624a12245f0c652213b8433c3112"
     },
     {
       "file": "tools/lib/tailscale-policy.cjs",
@@ -5521,15 +6417,15 @@
     },
     {
       "file": "data/rules/business-services.json",
-      "sha256": "bad0ceaaeeec8b8de044659e568e4cedb2ae799f8c9851fd3d6279ceb2f7c055"
+      "sha256": "3f0e7fd7a0bad1bf3810a9fbf2111ccc979308b5375b96e432ff477a5b40397c"
     },
     {
       "file": "src/android/v14.3-android-flclash.js",
-      "sha256": "79f1bb83c90e31a449aece9936f9e5a03fb3f9a4a01243e60cafed2aa94a8b67"
+      "sha256": "4d2081d17c156f9a1e2dbdef67c1e9684488b30ee9d9ddb9d47b07229584ccf6"
     },
     {
       "file": "data/rules/embedded-policy.json",
-      "sha256": "e5d894a65b3a81256f76ba76abb6b70f77485f0bd5fd4a82a392fd9b0f116062"
+      "sha256": "3af6e4461df4a460022875749a1531944490c50d37af8ce6b659441c18c1895a"
     },
     {
       "file": "validation/inputs/v14.2-baseline/manifest.json",

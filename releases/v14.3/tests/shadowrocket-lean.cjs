@@ -105,7 +105,7 @@ check('all-reviewed-domain-TCP-preserved-and-ordinary-UDP-follows-domestic',()=>
  assert.deepEqual(mismatches,[]);
 });
 check('business-Host-DNS-preserved-except-authorized-domestic-keys',()=>{
- const mismatches=[];for(const host of businessDNSHosts){const a=dns(before,host),b=dns(current,host);const group=contract.addedServiceGroup(host),dom=contract.mediaDomestic(host,oldRoute)||contract.authorizedDomesticHost(host);const expected=group?[group]:dom?['国内网站']:a.groups;if(JSON.stringify(expected)!==JSON.stringify(b.groups)&&(group||!contract.known(host,oldRoute)||dom)&&mismatches.length<12)mismatches.push({host,expected,after:b});report.metrics.businessDNS++;}assert.deepEqual(mismatches,[]);
+ const mismatches=[];for(const host of businessDNSHosts){const a=dns(before,host),b=dns(current,host);const group=contract.addedServiceGroup(host)||contract.regionalGroup(host),dom=contract.mediaDomestic(host,oldRoute)||contract.authorizedDomesticHost(host);const expected=group?[group]:dom?['国内网站']:a.groups.map(contract.canonicalGroup);if(JSON.stringify(expected)!==JSON.stringify(b.groups)&&(group||!contract.known(host,oldRoute)||dom)&&mismatches.length<12)mismatches.push({host,expected,after:b});report.metrics.businessDNS++;}assert.deepEqual(mismatches,[]);
 });
 const cold={...current,sources:new Map([...sources.keys()].map(k=>[k,[]]))};
 check('Drive-dedicated-data-and-shared-Google-routing',()=>{
@@ -153,7 +153,7 @@ check('unknown-IP-STUN-company-priority-and-no-UDP-DIRECT-fallback',()=>{
  }
  for(const host of ['stun.audit.cn','relay.stun.audit.cn','relay.turn.audit.cn'])assert.deepEqual(dns(current,host).groups,['漏网之鱼'],host);
  for(const host of ['stun.l.google.com','turn.livekit.cloud','account.apple.com','microsoft.com']){
-  assert.equal(route(host,'UDP').group,oldRoute(host,'UDP').group);assert.deepEqual(dns(current,host).groups,dns(before,host).groups,host);report.metrics.protectedFlows++;
+  assert.equal(route(host,'UDP').group,contract.canonicalGroup(oldRoute(host,'UDP').group));assert.deepEqual(dns(current,host).groups,dns(before,host).groups.map(contract.canonicalGroup),host);report.metrics.protectedFlows++;
  }
 });
 report.sourceFiles=['tests/shadowrocket-lean.cjs','tests/domestic-contract.cjs','tests/fixture.cjs','tests/domain-index.cjs','tools/build-shadowrocket-lean.cjs','metadata/shadowrocket-lean.json',manifest.file,...manifest.inputs.map(e=>e.file),...manifest.sources.flatMap(e=>[e.file,e.classifier.file])].filter((e,i,a)=>a.indexOf(e)===i).map(file=>({file,sha256:f.sha(f.local(file))}));

@@ -16,7 +16,7 @@ const V14 = Object.freeze({
   stunPorts: ["3478", "5349", "19302-19309"],
   // Whole STUN/TURN labels avoid matching unrelated names such as stunning.cn.
   stunHostPatterns: ["stun.*", "*.stun.*", "turn.*", "*.turn.*"],
-  domesticStunDns: ["stun.chat.bilibili.com", "stun.hitv.com"],
+  domesticStunDns: ["stun.hitv.com"],
   stunDns: ["stun.l.google.com", "stun.services.mozilla.com", "stun.cloudflare.com"],
   infoPattern: "剩余流量|距离下次|套餐到期|建议.*更新|超时.*重启|官网|公告|客服|订阅|流量[:：]|到期[:：]",
   manualDirect: [],
@@ -62,7 +62,7 @@ const V14_PRIVATE_IPS = [
 // China-hosted services are fixed DIRECT. TikTok remains a distinct overseas
 // selector; broad ByteDance and international Microsoft/Google domains are absent.
 // These are deliberately bounded additions from the user's Mojie profile.
-const V14_DOMESTIC_SETS = ["douyin", "apple@cn", "google@cn", "microsoft@cn", "steam@cn"];
+const V14_DOMESTIC_SETS = ["douyin", "google@cn", "microsoft@cn", "steam@cn"];
 const V14_DOMESTIC_SEEDS = {{DOMESTIC_SEEDS}};
 // Immutable approved application DNS destinations; core resolver dialing is independent.
 

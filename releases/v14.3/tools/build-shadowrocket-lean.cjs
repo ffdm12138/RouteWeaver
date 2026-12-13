@@ -13,6 +13,20 @@ const source=fs.readFileSync(local('src/android/v14.3-android-flclash.js'),'utf8
 const data=JSON.parse(vm.runInContext('JSON.stringify({settings:V14,domestic:V14_DOMESTIC_SEEDS,stunNames:V14.stunHostPatterns,selectorDefaults:V14_SELECTOR_DEFAULTS})',ctx));
 const businessFile='data/rules/business-services.json';
 const displayPriority=read(businessFile).groupDisplayPriority;
+const region=require('./lib/regional.cjs')(root);
+const renameText=s=>s.replaceAll('微软生态',region.msName).replaceAll('苹果国际',region.appleName);
+const shared=read('data/rules/company-core.json').groups['公共基础服务']
+ .filter(r=>r.startsWith('DOMAIN-SUFFIX,')).map(r=>r.split(',')[1])
+ .filter(d=>region.match(d));
+const priority=[
+ ...region.githubExact.concat(region.internationalHosts).map(h=>['DOMAIN',h,region.msName]),
+ ...region.international.concat(['github.com','githubassets.com','githubusercontent.com','githubcopilot.com']).map(h=>['DOMAIN-SUFFIX',h,region.msName]),
+ ...region.appleExact.map(h=>['DOMAIN',h,region.appleName]),
+ ...region.apple.map(h=>['DOMAIN-SUFFIX',h,region.appleName]),
+ ...shared.map(h=>['DOMAIN-SUFFIX',h,'公共基础服务']),
+ ...region.exact.map(h=>['DOMAIN',h,'国内网站']),
+ ...region.suffix.map(h=>['DOMAIN-SUFFIX',h,'国内网站']),
+];
 const policy=read('data/rules/embedded-policy.json');assert.equal(policy.domesticProtocolRevision,'domestic-protocol-r1');
 const additionalGroups=['YouTube','Google Drive'];
 const splitServices=policy.services.filter(service=>[...additionalGroups,'高网速视频用'].includes(service.name));
@@ -33,7 +47,7 @@ const tailscale=require('./lib/tailscale-policy.cjs').loadTailscalePolicy(root);
 const tailscaleIP=network=>(network.includes(':')?'IP-CIDR6,':'IP-CIDR,')+network+',DIRECT,no-resolve';
 const tailscaleRules=[tailscale.publicDomain,tailscale.tailnetDomain].map(domain=>'DOMAIN-SUFFIX,'+domain+',DIRECT')
  .concat(tailscale.publicNetworks.map(tailscaleIP));
-function section(name){return oldText.split('['+name+']')[1].split(/\r?\n\[/)[0].split(/\r?\n/).map(s=>s.trim()).filter(s=>s&&!s.startsWith('#'));}
+function section(name){return oldText.split('['+name+']')[1].split(/\r?\n\[/)[0].split(/\r?\n/).map(s=>renameText(s.trim())).filter(s=>s&&!s.startsWith('#'));}
 const split=require('../tests/fixture.cjs').split;
 const sources=oldManifest.ruleSets.map(p=>{
  const e=lock.sources.find(s=>s.url===p.url);assert.ok(e,p.url);for(const item of [{file:e.file,sha256:e.sha256},e.classifier])assert.equal(sha(local(prefix+item.file)),item.sha256);
@@ -48,6 +62,10 @@ for(const rule of all){
  if(group==='谷歌服务'&&['DOMAIN','DOMAIN-SUFFIX'].includes(a[0])&&
     isDedicatedGoogleDomain(a[1],a[0]==='DOMAIN')&&!googleExceptions.includes(a[1]))continue;
  if(group==='DIRECT'&&a[0]==='DOMAIN-SUFFIX'&&authorizedSuffixes.has(a[1])){domestic.push('DOMAIN-SUFFIX,'+a[1]+',国内网站');continue;}
+ if(group==='国内网站'&&a[0]==='RULE-SET'&&a[1].endsWith('/apple@cn.list')){
+  kept.push(match+','+region.appleName);
+  continue;
+ }
  if(group==='国内网站'&&cnRows.has(match)&&!critical.has(match)){removed++;continue;}
  if(group==='国内网站'){
   const e=a[0]==='RULE-SET'?sources.find(s=>s.url===a[1]):null;
@@ -86,7 +104,7 @@ const rustdeskRules=[
 const wechatRules=wechatDomains.map(domain=>'DOMAIN-SUFFIX,'+domain+',国内网站');
 const qqMediaRules=read(qqMediaFile).map(cidr=>'AND,((PROTOCOL,UDP),(DST-PORT,443),(IP-CIDR,'+cidr+',no-resolve)),国内网站');
 const eduRules=data.settings.eduDomains.map(domain=>'DOMAIN-SUFFIX,'+domain+',DIRECT');
-const uncompressedRules=['DOMAIN,lh3.googleusercontent.com,谷歌服务',...tailscaleRules,...kept.slice(0,guard),...udpStun,...rustdeskRules,...wechatRules,...qqMediaRules,...eduRules,...domestic,kept[guard],...geographic,...kept.slice(guard+1)];
+const uncompressedRules=['DOMAIN,lh3.googleusercontent.com,谷歌服务',...tailscaleRules,...priority.map(r=>r.join(',')),...kept.slice(0,guard),...udpStun,...rustdeskRules,...wechatRules,...qqMediaRules,...eduRules,...domestic,kept[guard],...geographic,...kept.slice(guard+1)];
 // Remove only rows already dominated by an earlier literal suffix with the
 // identical group. No provider, wildcard or cross-group precedence is inferred.
 const priorSuffixes=new Map(), redundantRules=[];
@@ -110,7 +128,7 @@ const valueFor=group=>{
 const rewriteHostValue=value=>{
  if(!value.startsWith('server:'))return value;
  const proxyMatch=value.match(/#proxy=([^,&]+)/);
- return valueFor(proxyMatch?decodeURIComponent(proxyMatch[1]):'DIRECT');
+ return valueFor(proxyMatch?region.rename(decodeURIComponent(proxyMatch[1])):'DIRECT');
 };
 const hosts=new Map(section('Host').map(row=>{const at=row.indexOf('=');return [row.slice(0,at).trim(),rewriteHostValue(row.slice(at+1).trim())];}));
 const stunDNS='server:'+data.settings.groupDnsUrls[0]+'#proxy='+encodeURIComponent('漏网之鱼');
@@ -166,6 +184,15 @@ const eduPatterns=data.settings.eduDomains.flatMap(domain=>[domain,'*.'+domain])
 for(const pattern of eduPatterns)hosts.set(pattern,'server:system');
 for(const domain of data.settings.eduDomains)for(const label of ['stun','turn'])
  for(const key of [label+'.'+domain,'*.'+label+'.'+domain,label+'.*.'+domain,'*.'+label+'.*.'+domain])put(key,stunDNS);
+// Replace old host-table descendants too. A more specific shared tenant keeps its own DNS.
+for(const [kind,host,group] of priority.slice().reverse()){
+ const servers=valueFor(group);
+ if(kind==='DOMAIN-SUFFIX'){
+  for(const key of hosts.keys())if(matchesSuffix(key.replace(/^\*\./,''),host))hosts.set(key,servers);
+  hosts.set('*.'+host,servers);
+ }
+ hosts.set(host,servers);
+}
 const nonFinite=[...hosts.keys()].filter(k=>k.includes('*')&&!/^\*\.[^*]+$/.test(k));
 const protectedTails=nonFinite.map(k=>k.split('.').filter(x=>!x.includes('*')).join('.')).filter(Boolean);
 const outputHosts=[];const eliminated=[];
@@ -244,7 +271,7 @@ const manifest={version:'14.3',date:'2026-10-13',revision:'shadowrocket-lean-r1'
   standaloneDomesticDNSAffinity:'NOT_NATIVE_VERIFIED'},
  groups:groups.map(r=>r.split(' = ')[0]),sources,
  sourceContract:{file:'docs/需求.md',sha256:sha(contractPath)},
- inputs:['tools/build-shadowrocket-lean.cjs','tools/lib/tailscale-policy.cjs',tailscale.source.file,wechatFile,qqMediaFile,rustdeskFile,businessFile,'src/android/v14.3-android-flclash.js','data/rules/embedded-policy.json',prefix+'manifest.json',prefix+'metadata/shadowrocket-sources.json',prefix+'data/rule-sources.lock.json'].map(file=>({file,sha256:sha(local(file))})),
+ inputs:['data/rules/regional-services.json','tools/lib/regional.cjs','tools/build-shadowrocket-lean.cjs','tools/lib/tailscale-policy.cjs',tailscale.source.file,wechatFile,qqMediaFile,rustdeskFile,businessFile,'src/android/v14.3-android-flclash.js','data/rules/embedded-policy.json',prefix+'manifest.json',prefix+'metadata/shadowrocket-sources.json',prefix+'data/rule-sources.lock.json'].map(file=>({file,sha256:sha(local(file))})),
  clientDeployment:false,nativeCompilation:'NOT_RUN',nativeDNSAffinity:'NOT_RUN',deviceAcceptance:'NOT_RUN'};
 const text=JSON.stringify(manifest,null,2)+'\n';
 if(process.argv.includes('--check')){assert.equal(fs.readFileSync(local(file),'utf8'),output);assert.equal(fs.readFileSync(local('metadata/shadowrocket-lean.json'),'utf8'),text);}

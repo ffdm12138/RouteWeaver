@@ -68,14 +68,30 @@ function compile(root){
  // Compact the generated service data to leave room for the native fallback
  // runtime within the standalone script budget.
  const tableFile='runtime/shared/v14ServiceTables.js.in';
- const serviceTables=render(read(tableFile), {CORE:JSON.stringify(core),SERVICES:JSON.stringify(packServiceHosts(services,core))});
- const values={SERVICE_TABLES:serviceTables,EMBEDDED:JSON.stringify(embedded),PINS:JSON.stringify(pins),
+ // Intern repeated rule kinds without altering order or the per-group row indices.
+ const packed = Object.fromEntries(Object.entries(core).map(([name,rows])=>[name,rows.map(row=>{
+   const i=row.indexOf(','), kind=['DOMAIN','DOMAIN-SUFFIX','DOMAIN-REGEX'].indexOf(row.slice(0,i));
+   assert.ok(kind>=0,row);
+   return kind+row.slice(i+1);
+ })]));
+ const serviceTables=render(read(tableFile), {GITHUB_SHARED:JSON.stringify(policy.region.github),CORE:JSON.stringify(packed),SERVICES:JSON.stringify(packServiceHosts(services,core))});
+ // Emit each immutable source prefix once, with its exact approved paths.
+ const byPrefix=new Map();
+ for (const url of Object.values(pins)){
+   const [,prefix,relative]=url.match(/^(https:\/\/raw\.githubusercontent\.com\/[^/]+\/[^/]+\/[a-f0-9]{40}\/)(.+)$/);
+   if(!byPrefix.has(prefix))byPrefix.set(prefix,[]);
+   byPrefix.get(prefix).push(relative);
+ }
+ const values={SERVICE_TABLES:serviceTables,
+  REGIONAL_DNS:JSON.stringify(policy.region.dnsLiterals),
+  EMBEDDED:JSON.stringify(embedded),// Recover the lookup key from the immutable URL, just as reviewed-policy does.
+  PINS:'Object.fromEntries('+JSON.stringify([...byPrefix])+'.flatMap(([p,paths])=>paths.map(t=>[p.slice(0,-41)+"meta/"+t,p+t])))',
   QQ_MEDIA_CIDRS:JSON.stringify(JSON.parse(read(qqMediaFile))),
   DOMESTIC_SEEDS:JSON.stringify(policy.domesticSeeds), SELECTOR_DEFAULTS:JSON.stringify(policy.selectorDefaults),
   GROUP_DISPLAY_PRIORITY:JSON.stringify(policy.groupDisplayPriority),
   DIRECT_RULE_INITIALIZER:vps?'  // Explicit user-authorized IPv4 exception, all protocols/ports, before all other rules.\n  const rules = ['+JSON.stringify(vps.rule)+', "DOMAIN,v14-runtime-check.invalid,REJECT"], emitted = new Set(['+JSON.stringify('IP-CIDR,'+vps.address+',no-resolve')+']);':'  const rules = ["DOMAIN,v14-runtime-check.invalid,REJECT"], emitted = new Set();',
   DIRECT_RULE_MARKER:vps?', vpsDirectRevision: '+JSON.stringify(vps.revision):''};
- const inputs=['tools/lib/compile-entries.cjs','tools/lib/render-runtime.cjs','tools/lib/reviewed-policy.cjs','data/rules/business-services.json','data/rules/domestic-direct.json','data/rules/domestic-resilience.json','tools/clashmi-adapter.js','tools/macos-flclash-adapter.js','tools/clash-verge-adapter.js','tools/ipv4-local-adapter.js','tools/auto-local-adapter.js','data/client-capabilities.json',...(vps?[directFile]:[])];
+ const inputs=['tools/lib/regional.cjs','data/rules/regional-services.json','tools/lib/compile-entries.cjs','tools/lib/render-runtime.cjs','tools/lib/reviewed-policy.cjs','data/rules/business-services.json','data/rules/domestic-direct.json','data/rules/domestic-resilience.json','tools/clashmi-adapter.js','tools/macos-flclash-adapter.js','tools/clash-verge-adapter.js','tools/ipv4-local-adapter.js','tools/auto-local-adapter.js','data/client-capabilities.json',...(vps?[directFile]:[])];
  const fallbackFile='runtime/shared/v14NativeFallback.js.in',fallback=read(fallbackFile);
  inputs.push(fallbackFile,tableFile);
  inputs.push(tailscaleRuntime,'tools/lib/tailscale-policy.cjs',tailscale.source.file);

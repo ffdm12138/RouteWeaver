@@ -84,7 +84,7 @@ for(const platform of platformNames){
     assert.deepEqual(current,before);
     const visible=model.config['proxy-groups'].filter(group=>!group.hidden).map(group=>group.name);
     const driveIndex=visible.indexOf('Google Drive');
-    assert.deepEqual(visible.slice(driveIndex-1,driveIndex+2),['苹果国际','Google Drive','哔哩国际']);
+    assert.deepEqual(visible.slice(driveIndex-1,driveIndex+2),['苹果服务','Google Drive','哔哩国际']);
     assert.equal(model.config['proxy-groups'].find(group=>group.name==='YouTube')['default-selected'],'高网速视频用');
     for (const lane of model.config['x-v14-generated'].dualFallback.lanes) {
       const card = model.config['proxy-groups'].find(g => g.name === lane.primary);

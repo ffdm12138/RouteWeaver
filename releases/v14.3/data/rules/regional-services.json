@@ -1,0 +1,92 @@
+{
+  "revision": "regional-routing-r1",
+  "microsoft": {
+    "keepShared": [
+      "azure-api.cn",
+      "chinacloudapp.cn"
+    ],
+    "cnSuffixes": [
+      "cn.bing.com",
+      "cn.bing.net",
+      "cn.mm.bing.net",
+      "o365cn.com",
+      "21vbluecloud.com",
+      "21vbluecloud.net",
+      "21vbc.com",
+      "download.windowsupdate.com",
+      "dl.delivery.mp.microsoft.com"
+    ],
+    "cnHosts": [
+      "cn.windowssearch.com",
+      "bj1.api.bing.com",
+      "officecdn.microsoft.com",
+      "download.visualstudio.microsoft.com",
+      "ctldl.windowsupdate.com",
+      "b.c2r.ts.cdn.office.net",
+      "f.c2r.ts.cdn.office.net",
+      "vscode.download.prss.microsoft.com",
+      "software.download.prss.microsoft.com"
+    ],
+    "internationalHosts": ["azure.com", "www.azure.com", "portal.azure.com"],
+    "international": [
+      "github.io",
+      "github.dev",
+      "githubpreview.dev",
+      "githubapp.com",
+      "githubstatus.com",
+      "github.blog",
+      "github.community",
+      "github.ai",
+      "githubnext.com",
+      "githubsupport.com",
+      "githubuniverse.com",
+      "ghcr.io",
+      "git.io"
+    ],
+    "githubSharedOverrides": [
+      "github.io",
+      "githubpreview.dev"
+    ]
+  },
+  "mainlandBilibili": [
+    "acg.tv",
+    "acgvideo.com",
+    "b23.tv",
+    "bigfun.cn",
+    "bigfunapp.cn",
+    "bili22.cn",
+    "bili2233.cn",
+    "bili23.cn",
+    "bili33.cn",
+    "biliapi.com",
+    "biliapi.net",
+    "bilibili.cc",
+    "bilibili.cn",
+    "bilibili.com",
+    "bilibili.net",
+    "bilibilipay.cn",
+    "bilibilipay.com",
+    "bilicdn1.com",
+    "bilicdn2.com",
+    "bilicdn3.com",
+    "bilicdn4.com",
+    "bilicdn5.com",
+    "biliimg.com",
+    "bilivideo.cn",
+    "bilivideo.com",
+    "bilivideo.net",
+    "hdslb.com",
+    "hdslb.org",
+    "bilibiligame.cn",
+    "bilibiligame.co",
+    "bilibiligame.net",
+    "biligame.co",
+    "biligame.com",
+    "biligame.net"
+  ],
+  "apple": [
+    "apple.cn",
+    "icloud.com.cn",
+    "apple-dns.cn"
+  ]
+}

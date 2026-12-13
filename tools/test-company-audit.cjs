@@ -11,7 +11,7 @@ const observations={
  'YouTube':['www.youtube.com','youtu.be','rr4---sn-oguelnsr.googlevideo.com','i.ytimg.com','www.youtube-nocookie.com','youtubei.googleapis.com'],
  '高网速视频用':['archive.ubuntu.com','cn.archive.ubuntu.com','security.ubuntu.com','ports.ubuntu.com','old-releases.ubuntu.com'],
  '公共基础服务':['ct.sendgrid.net','intercom.io','intercomcdn.com','cdn.workos.com','forwarder.workos.com','frontend-apps-multi-region.workos.com','setup.workos.com','images.workoscdn.com','workos.imgix.net','js.stripe.com','challenges.cloudflare.com','o207216.ingest.sentry.io','o33249.ingest.sentry.io','rum.browser-intake-datadoghq.com'],
- '苹果国际':['humb.apple.com']
+ '苹果服务':['humb.apple.com']
 };
 let checks=0;const failures=[],sources={};
 for(const entries of [release.entries,release.variants['ipv4-only'].entries])for(const [client,file]of Object.entries(entries)){

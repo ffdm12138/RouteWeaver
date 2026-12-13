@@ -220,7 +220,10 @@ function main(input) {
     for (const tag of service.sets) addDomainSet(tag, policy);
   }
   // Shared infrastructure must win over broad cloud-provider ownership lists.
+  // GitHub-owned suffixes on shared hosting stay with GitHub. Other tenants retain precedence.
+  for (const d of V14_GITHUB_SHARED) add("DOMAIN-SUFFIX," + d, groupName("微软国际"));
   emitService(V14_SHARED_INFRA);
+  add("RULE-SET," + embeddedDomainSet("regional"), groupName("国内网站"));
   for (const service of V14_SERVICES) emitService(service);
   for (const ip of V14_OPENAI_VOICE_IPV4) add("IP-CIDR," + ip, groupName("OpenAI 服务"), true);
   for (const ip of V14_TELEGRAM_CIDRS) add((ip.includes(":") ? "IP-CIDR6," : "IP-CIDR,") + ip, groupName("Telegram"), true);
@@ -278,9 +281,12 @@ function main(input) {
       if (dnsPolicy["+." + d] === undefined) dnsPolicy["+." + d] = servers;
   }
   // Exact API DoH override must precede Mihomo rule-set trie boundaries.
+  for (const d of V14_GITHUB_SHARED) dnsPolicy["+." + d] = v14DnsFor(groupName("微软国际"), "微软国际");
+  for (const d of {{REGIONAL_DNS}}) dnsPolicy[d] = v14DnsFor(groupName("国内网站"), "国内网站");
   dnsPolicy["api.openai.com"] = V14.apiRealDns.map(url => url + "#" + groupName("OpenAI 服务"));
   dnsPolicy["rule-set:" + cdnGuardName] = v14DnsFor(groupName("公共基础服务"), "公共基础服务");
-  for (const logical of ["OpenAI 服务", "Anthropic 服务", "公共基础服务", "谷歌服务", "微软生态"])
+  dnsPolicy["rule-set:" + embeddedDomainSet("regional")] = v14DnsFor(groupName("国内网站"), "国内网站");
+  for (const logical of ["OpenAI 服务", "Anthropic 服务", "公共基础服务", "谷歌服务", "微软国际"])
     dnsPolicy["rule-set:" + coreNames.get(logical)] = v14DnsFor(groupName(logical), logical);
   for (const service of V14_SERVICES)
     for (const tag of service.sets) {

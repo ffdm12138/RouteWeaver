@@ -15,6 +15,7 @@ require('../validate-azure-async.cjs')(root,fullCore,business);
 require('../validate-cdn-regex.cjs')(root,business);
 for(const s of lock.sources){assert.match(s.url,/^https:\/\/raw\.githubusercontent\.com\/[^/]+\/[^/]+\/[a-f0-9]{40}\//);assert.equal(sha(s.file),s.sha256);assert.equal(sha(s.classifier.file),s.classifier.sha256);}
 const baselineFixture=require(path.join(root,'validation/inputs/v14.2-baseline/tests/fixture.cjs')),baselineModel=baselineFixture.load('android');
+const region=require('./regional.cjs')(root);
 const enhancements={
   'Netflix':['nflxext.com','nflxso.net','nflximg.com','netflix.net'],
   'Spotify':['spotifycdn.com','spotifycdn.net','spotify.net'],
@@ -25,17 +26,28 @@ const enhancements={
   'Meta 服务':['wa.me'],
   'Steam':['steam-chat.com'],
   'Epic Games':['fortnite.com','unrealengine.com'],
-  '苹果国际':['apple-dns.cn'],
-  '哔哩国际':['b23.tv']
+  '苹果服务':['apple-dns.cn']
 };
 const services=JSON.parse(JSON.stringify(business.services)),decisions=[];
-services.find(s=>s.name==='微软生态').sets.push('linkedin');
+const company = name => services.find(s=>s.name===name);
+const microsoft = company(region.msName);
+microsoft.sets.push('linkedin');
+microsoft.seeds = [...new Set(microsoft.seeds.concat(region.international))];
+microsoft.exact = [...new Set(microsoft.exact.concat(region.githubExact,region.internationalHosts))].filter(h=>!region.match(h));
+const apple = company(region.appleName);
+apple.sets.push('apple@cn');
+apple.seeds = [...new Set(apple.seeds.concat(['apple.cn','icloud.com.cn','apple-dns.cn']))];
+// Keep the unseeded Apple China entries cold-start safe without repeating DNS arrays.
+const appleRows = region.apple.filter(d=>!apple.seeds.includes(d)).map(d=>'+.'+d)
+  .concat(region.appleExact.filter(h=>!apple.seeds.some(d=>h===d||h.endsWith('.'+d))));
+const bili = company('哔哩国际');
+bili.seeds = bili.seeds.filter(h=>!region.match(h));
 // Upstream OpenAI includes unverified third parties and a broad Azure tenant regex.
 // The complete approved OpenAI ownership table is already small and stays inline.
 services.find(s=>s.name==='OpenAI 服务').sets=[];
 for(const s of services)for(const host of enhancements[s.name]||[]){
   const actual=baselineFixture.route(baselineModel,{host,protocol:'TCP',port:443}).group;
-  if(actual===s.name){if(!s.seeds.includes(host))s.seeds.push(host);decisions.push({group:s.name,domain:host,decision:'KEEP_REVIEWED_PARENT'});}
+  if(region.rename(actual)===s.name){if(!s.seeds.includes(host))s.seeds.push(host);decisions.push({group:s.name,domain:host,decision:'KEEP_REVIEWED_PARENT'});}
   else decisions.push({group:s.name,domain:host,decision:'OMIT_NOT_IN_REVIEWED_GROUP',actual});
 }
 const domesticCandidates=['baidu.com','bdstatic.com','bdimg.com','qq.com','qpic.cn','gtimg.com','weixin.qq.com','taobao.com','tmall.com','alicdn.com','alipay.com','jd.com','360buyimg.com','weibo.com','weibo.cn','sina.com.cn','zhihu.com','zhimg.com','163.com','126.com','127.net','netease.com','douban.com','doubanio.com','amap.com','autonavi.com','meituan.com','dianping.com','ele.me','ctrip.com','qunar.com','csdn.net','gitee.com','mi.com','xiaomi.com','10010.com','10086.cn','10086.com','189.cn','iqiyi.com','youku.com','pinduoduo.com','pddpic.com','suning.com','360.cn','360.com','sogou.com','sohu.com','bcebos.com','xiaohongshu.com','xhscdn.com'];
@@ -66,7 +78,8 @@ for(const id of resilience.sourceIds){
 for(const host of resilience.suffixes)addReviewed(host,true,'reviewed-domestic-parent');
 for(const host of resilience.exactHosts)addReviewed(host,false,'reviewed-domestic-exact');
 const core={};
-for(const [group,rows]of Object.entries(fullCore.groups)){
+for(const [name,rows]of Object.entries(fullCore.groups)){
+  const group=region.rename(name);
   if(['OpenAI 服务','Anthropic 服务','公共基础服务'].includes(group)){core[group]=rows.slice();continue;}
   const service=services.find(s=>s.name===group),parents=new Set(service.seeds);
   // Exact third-party tenants preserve the reviewed exception boundaries.
@@ -84,6 +97,8 @@ const privateGatewayDns=reviewed.groups.private.payload.filter(row=>{
  return kind==='DOMAIN'||kind==='DOMAIN-SUFFIX'&&privateGatewaySuffixes.has(host);
 });
 const embedded={
+  'apple@cn':{behavior:'domain',payloadText:appleRows.join('\n')},
+  regional:{behavior:'domain',payloadText:region.payload.join('\n')},
   private:{behavior:'classical',payloadText:reviewed.groups.private.payload.join('\n')},
   'private-gateway-dns':{behavior:'classical',payloadText:privateGatewayDns.join('\n')},
   'category-doh':{behavior:'classical',payloadText:reviewed.groups['category-doh'].payload.join('\n')},
@@ -94,8 +109,8 @@ const selected={version:'14.3',date:'2026-10-12',revision:'balanced-r1',scope:'R
   domesticProtocolRevision:'domestic-protocol-r1',domesticProtocolAuthorization:'User selected reviewed domestic domain TCP/UDP/DNS following the domestic selector on 2026-10-13; unknown public IP UDP and generic STUN remain protected',
   core,services,embedded,decisions,limits:{maxScriptBytes:131072,maxGeneratedConfigBytes:262144},
   resilienceRevision:resilience.revision,authorizedDomesticSuffixes,
-  inputs:['data/rules/company-core.json','data/rules/business-services.json','data/rules/domestic-direct.json','data/rules/domestic-resilience.json','data/rules/company-supplement.json','data/rules/safety-classifiers.json','data/rule-sources.lock.json',baseline+'manifest.json'].map(file=>({file,sha256:sha(file)}))};
+  inputs:['data/rules/regional-services.json','tools/lib/regional.cjs','data/rules/company-core.json','data/rules/business-services.json','data/rules/domestic-direct.json','data/rules/domestic-resilience.json','data/rules/company-supplement.json','data/rules/safety-classifiers.json','data/rule-sources.lock.json',baseline+'manifest.json'].map(file=>({file,sha256:sha(file)}))};
 const selectedText=JSON.stringify(selected,null,2)+'\n';
-return {selected,selectedText,lock,before,baseline,core,services,embedded,pins,domesticSeeds,
+return {region,selected,selectedText,lock,before,baseline,core,services,embedded,pins,domesticSeeds,
   selectorDefaults:business.selectorDefaults,groupDisplayPriority:business.groupDisplayPriority};
 };

@@ -112,12 +112,12 @@ async function main(){
         for(const type of [1,28]){await api('POST','/cache/dns/flush');const start=observed.length,b=await requestDNS(dnsPort,host,type);assert.ok((b.readUInt16BE(2)&15)!==0||b.readUInt16BE(6)===0);assert.equal(observed.slice(start).filter(e=>e.host===host).length,0,'CDN DNS fell back DIRECT');results.push({name:'r5-cdn-failed-node-no-DIRECT',host,group,type:type===1?'A':'AAAA',expected:'FAIL_CLOSED',noUpstreamQuery:true});}
       }
       await api('PUT','/proxies/'+encodeURIComponent('高纯净度AI用'),{name:'AI-v4'});
-      const tests=[['openai','chatgpt.com','OpenAI 服务'],['anthropic','claude.ai','Anthropic 服务'],['gemini','gemini.google.com','谷歌服务'],['youtube','youtube.com','YouTube'],['google-cn','google.cn','谷歌服务'],['microsoft','officecdn.microsoft.com','微软生态'],['shared','auth0.com','公共基础服务'],['shared-google','appspot.com','公共基础服务'],['shared-azure','blob.core.windows.net','公共基础服务'],['steam','steamserver.net','Steam'],['stun-google','stun.l.google.com','谷歌服务'],['reviewed-cn-suffix','ordinary-business-test.cn','国内网站'],['domestic-baidu','baidu.com','国内网站'],['unknown-udp-cn','stun.example.cn','漏网之鱼']];
+      const tests=[['openai','chatgpt.com','OpenAI 服务'],['anthropic','claude.ai','Anthropic 服务'],['gemini','gemini.google.com','谷歌服务'],['youtube','youtube.com','YouTube'],['google-cn','google.cn','谷歌服务'],['microsoft','officecdn.microsoft.com','微软国际'],['shared','auth0.com','公共基础服务'],['shared-google','appspot.com','公共基础服务'],['shared-azure','blob.core.windows.net','公共基础服务'],['steam','steamserver.net','Steam'],['stun-google','stun.l.google.com','谷歌服务'],['reviewed-cn-suffix','ordinary-business-test.cn','国内网站'],['domestic-baidu','baidu.com','国内网站'],['unknown-udp-cn','stun.example.cn','漏网之鱼']];
       tests.push(...cloudTenants.map(domain=>['reviewed-cloud-'+domain,domain,'公共基础服务']),['placeholder-undefined','foo.undefined','漏网之鱼'],['placeholder-null','foo.null','漏网之鱼']);
       // Each group is switched independently; a unique hostname avoids DNS cache
       // reuse. Connection: close avoids claiming existing DoH sessions migrate.
       for(const [name,domain,group]of tests){
-        if(group==='公共基础服务')for(const company of ['微软生态','谷歌服务'])await api('PUT','/proxies/'+encodeURIComponent(company),{name:'DIRECT'});
+        if(group==='公共基础服务')for(const company of ['微软国际','谷歌服务'])await api('PUT','/proxies/'+encodeURIComponent(company),{name:'DIRECT'});
         for(const selection of ['高纯净度AI用','高网速视频用',...(group==='漏网之鱼'?[]:['DIRECT'])])for(const type of [1,28]){
         await api('PUT','/proxies/'+encodeURIComponent(group),{name:selection});const host='probe'+(++serial)+'.'+domain,start=observed.length,b=await requestDNS(dnsPort,host,type),events=observed.slice(start).filter(q=>q.host===host&&q.type===type);
         assert.equal(b.readUInt16BE(2)&15,0);assert.ok(b.readUInt16BE(6)>0,host+' returned no A/AAAA');const expected=selection==='DIRECT'?'DIRECT':selection==='高纯净度AI用'?'AI-v4':videoLabel;assert.ok(events.length,host+' had no observed DoH request');assert.ok(events.every(q=>q.via===expected),JSON.stringify({host,expected,events}));
@@ -127,7 +127,7 @@ async function main(){
       }}
       // Exact company tenants stay company-owned, while descendants remain
       // shared. Opposing selector choices prove both DNS precedence paths.
-      await api('PUT','/proxies/'+encodeURIComponent('微软生态'),{name:'DIRECT'});
+      await api('PUT','/proxies/'+encodeURIComponent('微软国际'),{name:'DIRECT'});
       await api('PUT','/proxies/'+encodeURIComponent('谷歌服务'),{name:'DIRECT'});
       await api('PUT','/proxies/'+encodeURIComponent('公共基础服务'),{name:'高纯净度AI用'});
       for(const host of exactMicrosoft.concat(exactMicrosoft.map(h=>'child.'+h),['storage.googleapis.com','storage.cloud.google.com']))for(const type of [1,28]){

@@ -45,8 +45,16 @@
       "sha256": "b77bd287697ae3c10cfc460cd7b2b313fb67d2c26c0716e16e07d3c8ae8a2d41"
     },
     {
+      "file": "tools/lib/regional.cjs",
+      "sha256": "78695a32afac19d818180812c8d106d091d6cea7d7a2b4d37319361cd5e35bd4"
+    },
+    {
+      "file": "data/rules/regional-services.json",
+      "sha256": "7d65834bc7e7382ac88fcc6885577f11252649bdcb3ffa87897686ed529aaf51"
+    },
+    {
       "file": "tools/lib/compile-entries.cjs",
-      "sha256": "dfbfe2876939a91353e641e5e1a3fe04238d104bc5a9a06f251a4ecc8a6e84a5"
+      "sha256": "604f41189db417bd7ac2f599292ff78481a2a4a66d3568827828b3d5af054d66"
     },
     {
       "file": "tools/lib/render-runtime.cjs",
@@ -54,11 +62,11 @@
     },
     {
       "file": "tools/lib/reviewed-policy.cjs",
-      "sha256": "d8cd4af8c2203df182ccf80be2700f0650c251c77c547e7bd3d314047d4e5820"
+      "sha256": "73260817b288b4fb1c33d0a5b532cf4671e51543756a97d0eedaded926bfa611"
     },
     {
       "file": "data/rules/business-services.json",
-      "sha256": "bad0ceaaeeec8b8de044659e568e4cedb2ae799f8c9851fd3d6279ceb2f7c055"
+      "sha256": "3f0e7fd7a0bad1bf3810a9fbf2111ccc979308b5375b96e432ff477a5b40397c"
     },
     {
       "file": "data/rules/domestic-direct.json",
@@ -98,7 +106,7 @@
     },
     {
       "file": "runtime/shared/v14ServiceTables.js.in",
-      "sha256": "047e2114f2a2efe4c2c7bc5d71a8c79739ae63947ded3785801e5af87c302e8e"
+      "sha256": "b43e9470b89a7a7fc2bf2edb5b39db2814ef6badc109295fc9463cc2808b682b"
     },
     {
       "file": "runtime/shared/v14Tailscale.js.in",
@@ -138,7 +146,7 @@
     },
     {
       "file": "runtime/platforms/desktop/preamble.js.in",
-      "sha256": "4f0925a9c259a76e45f6ac3bc15fed1114743f0370ce52f8bf32e096e3fe241e"
+      "sha256": "efa7a531385e0a4a6e4a36ee33693aebcd1d2dbc0d9f079dc0ead5d0b83c8a51"
     },
     {
       "file": "runtime/shared/v14Fail.js.in",
@@ -222,11 +230,11 @@
     },
     {
       "file": "runtime/shared/v14ValidateDomainTables.js.in",
-      "sha256": "166357e072eb762bc4077c63c7c8035973ddd085b455be79b0a695e1e2b1234c"
+      "sha256": "7c7315a77039c9f82f643c180faf8683bfde40cac64414d5ef6a6cf4e5152910"
     },
     {
       "file": "runtime/shared/main.js.in",
-      "sha256": "c33ca5b74cb145156a73ff7119ada779e976a3f8893f50fe820f8e35f2704afc"
+      "sha256": "5d5f32e470f9bc5b8faad91677c432b12480f063c465ece49c4ac65b32fd753d"
     },
     {
       "file": "runtime/platforms/android/layout.json",
@@ -234,7 +242,7 @@
     },
     {
       "file": "runtime/platforms/android/preamble.js.in",
-      "sha256": "365d3e2081cdf543db191d724afa14cf1554c508ca6b275e12d678544712ad71"
+      "sha256": "0538946a03d94aad185813fd0ea47f78332ae2fef17b67acd7dc15a6bd563bcc"
     },
     {
       "file": "runtime/platforms/android/v14RuleRegistry.js.in",
@@ -242,7 +250,7 @@
     },
     {
       "file": "runtime/platforms/android/main.js.in",
-      "sha256": "db545eb1f4848933005c38091570b0c1e2807e9017e728419be4dcfa97b663ac"
+      "sha256": "4bbb89acc58e36867383c3f907125c271bed8ace9ac2237368d9359db1a0e0a4"
     },
     {
       "file": "tools/validate-azure-async.cjs",
@@ -274,8 +282,8 @@
       "platform": "windows",
       "source": "src/windows/v14.3-windows-flclash.js",
       "file": "src/windows/v14.3-windows-flclash.js",
-      "sha256": "68db7dfdbde51af8f2dfb617275ce471c2418479ff1bfc42f9bcb62e3b621410",
-      "bytes": 123069,
+      "sha256": "d442398232c0001bd57ad3c9ac75ea4f0ac42568405fc0a22c3f11ecdc6f4245",
+      "bytes": 121318,
       "modes": [
         "auto",
         "dual-stack",
@@ -286,8 +294,8 @@
       "platform": "android",
       "source": "src/android/v14.3-android-flclash.js",
       "file": "src/android/v14.3-android-flclash.js",
-      "sha256": "79f1bb83c90e31a449aece9936f9e5a03fb3f9a4a01243e60cafed2aa94a8b67",
-      "bytes": 122125,
+      "sha256": "4d2081d17c156f9a1e2dbdef67c1e9684488b30ee9d9ddb9d47b07229584ccf6",
+      "bytes": 120374,
       "modes": [
         "auto",
         "dual-stack",
@@ -298,8 +306,8 @@
       "platform": "clashmi",
       "source": "src/ios/v14.3-clashmi-domestic-protocol-r1.js",
       "file": "src/ios/v14.3-clashmi-domestic-protocol-r1.js",
-      "sha256": "e9fc0529a8b41add4f37480c7908136cafbd1b91b70f8d2012836c1e462479a9",
-      "bytes": 124172,
+      "sha256": "748cf3e4b2ad75059b2578572f73ea0401c9bcb2e3365fd62dda8bceb2fcd1e6",
+      "bytes": 122421,
       "modes": [
         "auto",
         "dual-stack",
@@ -310,8 +318,8 @@
       "platform": "macosFlClash",
       "source": "src/macos/v14.3-macos-flclash.js",
       "file": "src/macos/v14.3-macos-flclash.js",
-      "sha256": "2cfa675974836233683ea3ffc27c3580b3dad0d9046ee58716451b618cee147a",
-      "bytes": 124794,
+      "sha256": "f46ae5870bae9ce5647f2a5f351798e7b8cccebeb70139c0f1c2d0a174d0342d",
+      "bytes": 123043,
       "modes": [
         "auto",
         "dual-stack",
@@ -322,8 +330,8 @@
       "platform": "macosClashMi",
       "source": "src/macos/v14.3-macos-clashmi.js",
       "file": "src/macos/v14.3-macos-clashmi.js",
-      "sha256": "b30c0b51b63a67ea14c64bb91019d197bbbb7b829462b93a61bbcf8a7b799f28",
-      "bytes": 124170,
+      "sha256": "e2e29d788eb47ac068cb1e5f39659f94a24f3eab49f2bc38ecf2ee0d6b6b55c8",
+      "bytes": 122419,
       "modes": [
         "auto",
         "dual-stack",
@@ -334,8 +342,8 @@
       "platform": "clashVerge",
       "source": "src/clash-verge/v14.3-clash-verge.js",
       "file": "src/clash-verge/v14.3-clash-verge.js",
-      "sha256": "42191411836a7eefb1b6a65a22b055c09f18bd129c367cfdbeccee8e73d0bc36",
-      "bytes": 124938,
+      "sha256": "8efb301e63b26c15417edd56fb170fcc25c4fa85331d0e5d4c159028f46c8c49",
+      "bytes": 123187,
       "modes": [
         "auto",
         "dual-stack",
@@ -346,8 +354,8 @@
       "platform": "shadowrocket",
       "source": "src/ios/v14.3-shadowrocket.conf",
       "file": "src/ios/v14.3-shadowrocket.conf",
-      "sha256": "165b078e74666a8fff294dea10a7a318b885a2c0660098795f6c1b5b6aea1d58",
-      "bytes": 2840015,
+      "sha256": "55b252f30c8f87a2da17cfd55ba6183cc920b96a3b0e2291db0591b0afeae118",
+      "bytes": 2780040,
       "modes": [
         "native-ipv4-prefer"
       ]

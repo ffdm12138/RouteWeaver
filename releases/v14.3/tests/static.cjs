@@ -56,7 +56,7 @@ function evaluateChunk(platforms,hostsSlice,criticalSlice){
   }
  }
  for(let i=0;i<criticalSlice.length;i++){
-  const host=criticalSlice[i],expBase=baselineRoute(host),expDns=domestic.expectedDNS(host,baselineRoute,baselineDNS);
+  const host=criticalSlice[i],expBase=domestic.expectedRoute(host,'TCP',true,baselineRoute),expDns=domestic.expectedDNS(host,baselineRoute,baselineDNS);
   const expTcpTrue=domestic.expectedRoute(host,'TCP',true,baselineRoute).policy;
   const expTcpFalse=domestic.expectedRoute(host,'TCP',false,baselineRoute).policy;
   const expUdpTrue=domestic.expectedRoute(host,'UDP',true,baselineRoute).policy;

@@ -18,7 +18,7 @@ for (const [track, entries] of Object.entries(tracks)) {
     projectClash: release.projectClash.entries[track]})) {
     const source = fs.readFileSync(path.resolve(__dirname, '..', entry), 'utf8');
     if (entry.endsWith('.conf')) {
-      const selector = source.split(/\r?\n/).find(line => line.startsWith('微软生态 = '));
+      const selector = source.split(/\r?\n/).find(line => line.startsWith('微软国际 = '));
       assert.ok(selector?.includes(`,policy-select-name=${expected},`), entry);
       checks += 1;
       continue;
@@ -30,7 +30,7 @@ for (const [track, entries] of Object.entries(tracks)) {
         proxies: [{name: 'Fixture', type: 'socks5', server: '127.0.0.1', port: 1080, udp: true}]};
       const config = vm.runInNewContext(source + '\nmain(input, "Microsoft fixture");',
         {input, console: {log() {}}}, {timeout: 5000});
-      const selector = config['proxy-groups'].find(group => group.name === '微软生态');
+      const selector = config['proxy-groups'].find(group => group.name === '微软国际');
       assert.equal(selector?.['default-selected'], expected, `${entry} / ${mode}`);
       assert.ok(selector.proxies.includes('高纯净度AI用'), entry);
       checks += 1;

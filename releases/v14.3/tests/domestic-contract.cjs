@@ -11,6 +11,30 @@ const rustdeskProxySet=new Set(rustdesk.proxyHosts||[]);
 const rustdeskRealIpSet=new Set(rustdesk.realIpHosts||[]);
 const rustdeskSuffixSet=new Set([rustdesk.suffix]);
 const hasDomainOrSuffix=(set,host)=>{if(!host)return false;if(set.has(host))return true;let pos=host.indexOf('.');while(pos!==-1){if(set.has(host.slice(pos+1)))return true;pos=host.indexOf('.',pos+1);}return false;};
+// Apply only the reviewed ownership deltas to the historical reference model.
+// This expectation does not read the generated providers or their ordering.
+const regional=require('../data/rules/regional-services.json');
+const readRows=name=>require('node:fs').readFileSync(require('node:path').join(__dirname,
+ '../data/rules/reviewed/v12r-domain-'+name+'.list'),'utf8').trim().split(/\r?\n/);
+const china = new Set([...regional.mainlandBilibili, ...regional.microsoft.cnSuffixes,
+ ...readRows('microsoft_at_cn').filter(r=>/^DOMAIN-SUFFIX,.*\.cn$/.test(r)).map(r=>r.split(',')[1])
+ .filter(d=>!regional.microsoft.keepShared.includes(d))]);
+const appleExact = new Set(), appleParents = new Set();
+for(const row of readRows('apple_at_cn')){
+ const [kind,h]=row.split(',');
+ (kind==='DOMAIN'?appleExact:appleParents).add(h);
+}
+const msIntl=new Set(regional.microsoft.international);
+const githubStorage=new Set(readRows('microsoft-mrs').filter(r=>r.startsWith('github-')&&r.endsWith('.s3.amazonaws.com')));
+const shared=new Set(require('../data/rules/company-core.json').groups['公共基础服务']
+ .filter(r=>r.startsWith('DOMAIN-SUFFIX,')).map(r=>r.split(',')[1]));
+const canonicalGroup=name=>name==='苹果国际'?'苹果服务':name==='微软生态'?'微软国际':name;
+function regionalGroup(host){
+ if(githubStorage.has(host)||hasDomainOrSuffix(msIntl,host)||regional.microsoft.internationalHosts.includes(host))return '微软国际';
+ if(appleExact.has(host)||hasDomainOrSuffix(appleParents,host))return '苹果服务';
+ if(regional.microsoft.cnHosts.includes(host)||hasDomainOrSuffix(china,host))
+  return hasDomainOrSuffix(shared,host)?'公共基础服务':'国内网站';
+}
 const mediaHost=host=>hasDomainOrSuffix(mediaSet,host);
 const eduHost=host=>hasDomainOrSuffix(eduSet,host);
 const authorizedDomesticHost=host=>hasDomainOrSuffix(authorizedDomesticSet,host);
@@ -48,16 +72,18 @@ function addedServiceGroup(host){
  if(rustdeskProxyHost(host))return '漏网之鱼';
 }
 function expectedRoute(host,protocol,supported,beforeRoute){
- const group=addedServiceGroup(host);
+ const group=addedServiceGroup(host)||regionalGroup(host);
+ if(group==='国内网站')return {group,policy:'DIRECT'};
  if(group)return {group,policy:protocol==='UDP'&&!supported?'REJECT':group};
  if(rustdeskHost(host)&&stunName(host))return {group:'漏网之鱼',policy:protocol==='UDP'&&!supported?'REJECT':'漏网之鱼'};
- const old=beforeRoute(host,protocol,supported);
+ const prior=beforeRoute(host,protocol,supported);
+ const old={...prior,group:canonicalGroup(prior.group),policy:canonicalGroup(prior.policy)};
  if(eduDirect(host,beforeRoute))return {group:'DIRECT',policy:'DIRECT'};
  if(mediaDomestic(host,beforeRoute)||(authorizedDomesticHost(host)&&!stunName(host))||rustdeskDomesticHost(host))return {group:'国内网站',policy:'DIRECT'};
  return protocol==='UDP'&&known(host,beforeRoute)?{group:'国内网站',policy:'DIRECT'}:old;
 }
 function expectedDNS(host,beforeRoute,beforeDNS){
- const group=addedServiceGroup(host);
+ const group=addedServiceGroup(host)||regionalGroup(host);
  if(group)return [group];
  const old=beforeDNS(host);
  if(eduDirect(host,beforeRoute))return ['system'];
@@ -65,6 +91,6 @@ function expectedDNS(host,beforeRoute,beforeDNS){
  if(mediaDomestic(host,beforeRoute)||(authorizedDomesticHost(host)&&!stunName(host))||rustdeskDomesticHost(host))return ['国内网站'];
  if(old.groups.length===1&&old.groups[0]==='漏网之鱼'&&beforeRoute(host).group==='DIRECT'&&
     (gatewayDnsExact.has(host)||hasDomainOrSuffix(gatewayDnsSuffixes,host)))return ['DIRECT'];
- return known(host,beforeRoute)&&old.groups.length===1&&old.groups[0]==='漏网之鱼'?['国内网站']:old.groups;
+ return known(host,beforeRoute)&&old.groups.length===1&&old.groups[0]==='漏网之鱼'?['国内网站']:old.groups.map(canonicalGroup);
 }
-module.exports={known,mediaHost,mediaDomestic,eduDomains,eduHost,eduDirect,stunName,stunPort,driveExactHosts,authorizedDomesticHost,rustdeskHost,rustdeskProxyHost,rustdeskDomesticHost,rustdeskRealIpHost,addedServiceGroup,expectedRoute,expectedDNS};
+module.exports={canonicalGroup,regionalGroup,known,mediaHost,mediaDomestic,eduDomains,eduHost,eduDirect,stunName,stunPort,driveExactHosts,authorizedDomesticHost,rustdeskHost,rustdeskProxyHost,rustdeskDomesticHost,rustdeskRealIpHost,addedServiceGroup,expectedRoute,expectedDNS};
