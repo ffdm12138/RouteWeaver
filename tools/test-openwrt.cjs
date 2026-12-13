@@ -35,6 +35,13 @@ for (const [track, entry] of Object.entries(release.openwrt.entries)) {
     assert.ok(!Object.hasOwn(config, 'x-routeweaver-qq-media-direct'));
     const catchall = config.rules.findIndex(rule => rule.startsWith('AND,((NETWORK,UDP),(NOT,((IN-TYPE,INNER)))),'));
     assert.ok(catchall > 0);
+    const peer = 'AND,((NETWORK,UDP),(SRC-PORT,41641),(DST-PORT,1024-65535),(NOT,((IN-TYPE,INNER))),(DOMAIN-REGEX,^$),(RULE-SET,v12r-ip-cn,no-resolve)),DIRECT';
+    assert.equal(config.rules[catchall - 1], peer, 'domestic Tailscale peers precede the unclassified UDP guard');
+    assert.deepEqual(config.rules.filter(rule => rule.includes('(SRC-PORT,41641)')), [peer]);
+    assert.ok(config.rules[catchall].endsWith(',漏网之鱼'));
+    assert.ok(config.rules[catchall + 1].endsWith(',REJECT'));
+    assert.ok(config.rules.findIndex(row => row.includes('(DST-PORT,3478)')) > 0);
+    assert.ok(config.rules.findLastIndex(row => row.includes('(DST-PORT,3478)')) < catchall - 1);
     for (const cidr of ['111.51.129.0/24', '120.233.38.0/24', '36.155.248.62/32', '36.152.62.145/32']) {
       for (const target of ['国内网站', 'REJECT']) {
         const policyRule = 'AND,((NETWORK,UDP),(DST-PORT,443),(IP-CIDR,' + cidr + ',no-resolve)),' + target;

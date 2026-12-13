@@ -20,9 +20,16 @@ function sameRows(current, saved) {
   return current.length === saved.length && current.every((row, index) => row === saved[index]);
 }
 
-function prepareModel(model, name, tail) {
+// The sealed matcher predates SRC-PORT. Resolve literal source ports to
+// boolean subrules, preserving rule indices and the original reported rule.
+function sourceConditions(rule, sourcePort) {
+  return rule.includes('(SRC-PORT,') ? rule.replace(/\(SRC-PORT,(\d+)\)/g,
+    (_, number) => Number(number) === sourcePort ? '(MATCH)' : '(NOT,((MATCH)))') : rule;
+}
+
+function prepareModel(model, name, tail, sourcePort) {
   const rules = model.rules.map(rule => usesProcess(rule)
-    ? 'NOT,((MATCH)),' + sealed.split(rule).at(-1) : rule);
+    ? 'NOT,((MATCH)),' + sealed.split(rule).at(-1) : sourceConditions(rule, sourcePort));
   if (!tail?.length) return { ...model, rules };
   const normalized = tail.map(cidrRule);
   const sourceMap = model.sources;
@@ -33,10 +40,10 @@ function prepareModel(model, name, tail) {
   return { ...model, rules, sources };
 }
 
-function currentModel(model, useCache) {
+function currentModel(model, useCache, sourcePort) {
   const name = model.config?.['x-v14-generated']?.tailscalePublicProvider;
   const tail = name ? model.sources.get(name) : undefined;
-  if (!useCache) return prepareModel(model, name, tail);
+  if (!useCache || sourcePort !== undefined) return prepareModel(model, name, tail, sourcePort);
   const cached = modelCache.get(model);
   if (cached && cached.name === name && cached.sources === model.sources
       && sameRows(model.rules, cached.rules) && sameRows(tail, cached.tail)) {
@@ -68,11 +75,17 @@ function dnsPolicyFor(model, host) {
   } } }, host);
 }
 
+function route(model, flow, options, fast) {
+  const run = fast ? sealed.route : sealed.routeSlow;
+  const result = run(currentModel(model, fast, flow.sourcePort), flow, options);
+  return {...result, rule: model.rules[result.index]};
+}
+
 module.exports = {
   ...sealed,
   dnsPolicyFor,
   cidrRule,
-  matches: (rule, flow, model) => !usesProcess(rule) && sealed.matches(cidrRule(rule), flow, model),
-  route: (model, flow, options) => sealed.route(currentModel(model, true), flow, options),
-  routeSlow: (model, flow, options) => sealed.routeSlow(currentModel(model, false), flow, options),
+  matches: (rule, flow, model) => !usesProcess(rule) && sealed.matches(sourceConditions(cidrRule(rule), flow.sourcePort), flow, model),
+  route: (model, flow, options) => route(model, flow, options, true),
+  routeSlow: (model, flow, options) => route(model, flow, options, false),
 };

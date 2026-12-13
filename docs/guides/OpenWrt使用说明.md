@@ -19,6 +19,12 @@
 - OpenClash 的域名嗅探开关会重建 `sniffer`。如需保留 RouteWeaver 的原始 IP 域名恢复及 QUIC UDP/80 嗅探，将下载 YAML 中的整个 `sniffer:` 段放入 OpenClash 的自定义嗅探配置，并启用该项。核对最终 YAML 中端口、跳过项与模式对应的 `override-destination`。
 - 连续核对原有规则、组名、用户主动选择的 DIRECT、三档备用组和 `empty-fallback: REJECT`。公开版的预设分流会直连部分业务。自动备用链使用代理节点、跳过和拒绝项。
 
+## Tailscale 连接国内对端
+
+两轨在通用 UDP 兜底前为 Tailscale 默认源端口增加一条 `DIRECT` 规则。包必须来自非 `INNER` 的 UDP 源端口 41641、没有域名，目标端口为 1024–65535，且目标 IP 命中已有的国内 IP 规则集。先前的业务、私网、STUN 与向日葵规则仍然优先。仅目的端口为 41641、国内 UDP/443 或没有可用地域数据都不会触发这条例外。
+
+网关无法识别各设备上的发送进程。同一源端口上的其他程序若满足全部条件也会直连。改过源端口的设备可能无法匹配。网关选择直连出口后，实际连接仍受两端 NAT 和防火墙影响，Tailscale 可继续使用原有中继。请在网关核实规则和出口，再在客户端用 `tailscale ping` 和 `tailscale status` 确认对端路径。
+
 ## QQ 图片 UDP、RustDesk 与向日葵远控
 
 两轨订阅都将发往 `111.51.129.0/24` 和 `120.233.38.0/24` 的 UDP/443、来自中国大陆 IP（`v12r-ip-cn`）的向日葵 `UDP/4118` 信令，以及 RustDesk 服务域（排除 `api.rustdesk.com`、`admin.rustdesk.com` 与 STUN，保留在「漏网之鱼」）和已确认服务器 IPv4（`209.250.254.15/32`、`15.204.87.212/32`）交给「国内网站」（默认 `DIRECT`，切为代理时配对 `,REJECT`）；同时在 `sniffer.skip-domain` 中保留 `+.oray.net`，防止直接按国内 IPv4 连接的向日葵 443 转发因证书 SNI `slp2p-*.oray.net` 在公网 DNS 返回 NXDOMAIN 而被覆盖目的地失败。匹配依据是域名/目的 IPv4、协议与端口（OpenWrt 不启用进程匹配），适用于网关接管的所有设备。已识别的公司业务和通用 STUN 规则优先于这些例外，对端无固定特征的随机端口 P2P 打洞仍以桌面端进程规则或路由器自然回落为准。

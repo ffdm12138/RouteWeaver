@@ -51,16 +51,16 @@
       "ipv4-only": "releases/v14.3-ipv4-only/src/openwrt/v14.3-openwrt-ipv4-only.js"
     },
     "releaseTags": {
-      "main": "v14.3.0-rc.45",
-      "ipv4-only": "v14.3.0-ipv4-only-rc.36"
+      "main": "v14.3.0-rc.46",
+      "ipv4-only": "v14.3.0-ipv4-only-rc.37"
     },
     "guide": "docs/guides/OpenWrt使用说明.md",
-    "verification": "releases/v14.3/validation/regional-routing-r1.json",
+    "verification": "releases/v14.3/validation/tailscale-cn-r1.json",
     "deviceAcceptance": "NOT_RUN",
     "nativeDirectSchema": 1,
     "nativeDirectPolicyProof": {
-      "file": "releases/v14.3/validation/regional-openwrt-r1.json",
-      "sha256": "1247a41577fe06a95349fff2ad0b88a7004d76917d17d9d9e5451353b7beae0e"
+      "file": "releases/v14.3/validation/tailscale-cn-openwrt-r1.json",
+      "sha256": "32fa923c8a3f67dba1e363b1569aa6fe482388893eb4ff498853e49f9171a178"
     }
   },
   "projectClash": {
@@ -102,7 +102,7 @@
   "macosReport": "docs/reports/v14.3/MacBook适配.md",
   "macos": "CURRENT_SOURCE_AND_ISOLATED_CHECKS_SEPARATE_DEVICE_NOT_RUN",
   "distribution": "public",
-  "releaseTag": "v14.3.0-rc.45",
+  "releaseTag": "v14.3.0-rc.46",
   "microsoftDefault": "高网速视频用",
   "personalRulesIncluded": false,
   "networkCompatibilityRevision": "ipv6-fallback-r2",
@@ -262,7 +262,7 @@
       "publicReleaseRemoteSHA256": "ALL_15_ANONYMOUS_DOWNLOADS_MATCH"
     }
   },
-  "currentRevision": "regional-routing-r1",
+  "currentRevision": "tailscale-cn-r1",
   "directDohEdu": {
     "revision": "direct-doh-edu-r1",
     "directResolvers": [
@@ -383,12 +383,12 @@
   "historicalEmbeddedDomainRows": 309,
   "embeddedCompanyRows": 482,
   "dualFallback": {
-    "revision": "regional-routing-r1",
-    "verification": "releases/v14.3/validation/regional-routing-r1.json",
+    "revision": "tailscale-cn-r1",
+    "verification": "releases/v14.3/validation/tailscale-cn-r1.json",
     "ipv4Replay": true,
     "releaseTags": {
-      "main": "v14.3.0-rc.45",
-      "ipv4-only": "v14.3.0-ipv4-only-rc.36"
+      "main": "v14.3.0-rc.46",
+      "ipv4-only": "v14.3.0-ipv4-only-rc.37"
     }
   }
 }

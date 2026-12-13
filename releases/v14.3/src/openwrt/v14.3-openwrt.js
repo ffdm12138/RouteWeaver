@@ -838,6 +838,7 @@ for (const tag of V14_DOMESTIC_SETS) addDomainSet(tag, domesticPolicy);
 addDomainSet("cn", domesticPolicy);
 add("DOMAIN-SUFFIX,cn", domesticPolicy);
 add("AND,((NETWORK,UDP),(DST-PORT," + V14_SUNLOGIN_UDP_PORT + "),(RULE-SET," + ruleSet("ip", "cn") + ",no-resolve))", domesticPolicy);
+add("AND,((NETWORK,UDP),(SRC-PORT,41641),(DST-PORT,1024-65535),(NOT,((IN-TYPE,INNER))),(DOMAIN-REGEX,^$),(RULE-SET," + ruleSet("ip", "cn") + ",no-resolve))", "DIRECT");
 add("AND,((NETWORK,UDP),(NOT,((IN-TYPE,INNER))))", groupName("漏网之鱼"));
 add("RULE-SET," + ruleSet("ip", "cn"), domesticPolicy, true);
 add("MATCH", groupName("漏网之鱼")); config.rules = rules; config.mode = "rule";

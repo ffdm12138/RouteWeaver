@@ -356,6 +356,27 @@ for (const entry of entriesSlice) {
         assert.equal(f.route(model, {ip, protocol: 'TCP', port: 443}).group, '漏网之鱼');
       }
     });
+    if (platform === 'openwrt') check(label + ':tailscale-cn', () => {
+      const peer = {protocol: 'UDP', sourcePort: 41641, ip: '58.221.28.19', port: 32550, inType: 'TProxy'};
+      const choice = {selections: {'国内网站': 'Synthetic', '漏网之鱼': 'Synthetic'}};
+      const via = (change, group) => {
+        const flow = {...peer, ...change};
+        const result = f.route(model, flow, choice);
+        assert.deepEqual(result, f.routeSlow(model, flow, choice));
+        assert.equal(result.group, group, JSON.stringify(change));
+        if (group === 'DIRECT') assert.ok(result.rule.includes('(SRC-PORT,41641)'));
+      };
+      const domestic = stage === 'empty' ? '漏网之鱼' : '国内网站';
+      for (const port of [1024, 32550, 41641, 65535])
+        via({port}, stage === 'empty' ? '漏网之鱼' : 'DIRECT');
+      for (const change of [{port: 443}, {port: 1023}, {port: 3478}, {port: 5349}, {port: 19305},
+        {sourcePort: 41642}, {sourcePort: 51900, port: 41641}, {ip: '203.0.113.17'},
+        {host: 'unclassified.example.org'}]) via(change, '漏网之鱼');
+      via({host: 'accounts.google.com'}, '谷歌服务');
+      via({port: sunlogin.udpRelayPort}, domestic);
+      via({protocol: 'TCP'}, domestic);
+      via({inType: 'INNER'}, domestic);
+    });
     check(label + ':sunlogin', () => {
       const options = {selections: {'国内网站': 'Synthetic', '漏网之鱼': 'Synthetic'}};
       const expectedGroup = platform === 'shadowrocket' || stage === 'empty' ? '漏网之鱼' : '国内网站';
