@@ -15,3 +15,9 @@
 [首次 Windows 检查](https://github.com/ffdm12138/RouteWeaver/actions/runs/50106739689/job/154492632311)在提供者回放前停止。临时目录使用 8.3 文件名，而临时规则文件已经解析为长路径。本机通过缩短临时目录名复现。回放程序改为对双方都取严格解析的绝对路径，仍拒绝同名上级文件和越界绝对路径。新增无进程单测覆盖这三个条件。保留 r1 作为当时记录，未发布该提交。
 
 在短路径下重跑完整双包验证。[r2 回执](../../releases/v14.3/validation/flclash-concord-r2.json)与 r1 除修订号和回放宿主代码哈希外完全相同。
+
+## 公开交付
+
+[源码 888ed435](https://github.com/ffdm12138/RouteWeaver/commit/888ed4355b217ea08b45ff8a41bd878a0b0d5e5f)在 Windows、Ubuntu 通过源码、脚本引擎和公开内容检查。Windows 的两包快速回放通过。ProjectClash 的 macOS 检查因托管机器不足被取消，单项重试通过。[源码检查](https://github.com/ffdm12138/RouteWeaver/actions/runs/50108935941)
+
+[主版 rc.47](../releases/v14.3.0-rc.47.json)和[纯 IPv4 rc.38](../releases/v14.3.0-ipv4-only-rc.38.json)为同一提交的预发布。两个远程标签均指向该提交。每轨 12 个文件和校验表均匿名回下载，逐文件核验长度、远端及本地摘要、发布清单。每轨 6 项 CI 成功。本人审核，未独立复核。

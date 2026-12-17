@@ -2,6 +2,8 @@
 
 ## 2026-12-18 · FlClash 双内核独立入口
 
+已从同一提交 `888ed4355b21` 预发布[主版 rc.47](releases/v14.3.0-rc.47.json)和[纯 IPv4 rc.38](releases/v14.3.0-ipv4-only-rc.38.json)。两个远程标签、26 份匿名下载、源码与附件 CI 均验证。macOS 托管队列因容量取消后重试通过。设备接管未验收。
+
 首次 Windows CI 由临时目录短名检查阻断。本机复现后改用两端规范绝对路径，增加上级目录拒绝测试。使用 8.3 临时目录重跑两版官方完整回放，[r2 结果](../releases/v14.3/validation/flclash-concord-r2.json)与 r1 一致，入口内容未变。
 
 复现 Concord 解析成功但提供者清空的情况。两轨各增加三份原生脚本，原 18 份入口对照 rc.46 及纯 IPv4 rc.37。Windows 隔离验证过两版官方脚本桥、选组、故障回退、解析与媒体，未安装或更改设备。[执行范围](build/phase-2026-12-18-flclash-concord.md) · [回放摘要](../releases/v14.3/validation/flclash-concord-r1.json)

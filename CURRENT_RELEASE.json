@@ -156,14 +156,14 @@
       "wholeDeviceIPv4Requires": "APP_OS_IPV6_BLOCK_AND_IPV4_SYSTEM_DNS",
       "shadowrocket": "NODE_IPV4_PINNING_REQUIRED_NATIVE_NOT_RUN",
       "priorReleasesPreserved": 6,
-      "publicReleaseTag": "v14.3.0-ipv4-only-rc.37",
-      "publicReleaseURL": "https://github.com/ffdm12138/RouteWeaver/releases/tag/v14.3.0-ipv4-only-rc.37",
+      "publicReleaseTag": "v14.3.0-ipv4-only-rc.38",
+      "publicReleaseURL": "https://github.com/ffdm12138/RouteWeaver/releases/tag/v14.3.0-ipv4-only-rc.38",
       "publicReleaseStatus": "PUBLISHED_PRE_RELEASE_DEVICE_NOT_RUN",
-      "publicReleaseAssets": 10,
-      "publicReleaseCommit": "06c71f0ee773df1e2629d21fb0fbcaf8fee35780",
-      "publicationManifest": "harness/releases/v14.3.0-ipv4-only-rc.37.json",
-      "publicReleaseCI": "https://github.com/ffdm12138/RouteWeaver/actions/runs/49096822981",
-      "publicReleaseRemoteSHA256": "ALL_10_ANONYMOUS_DOWNLOADS_MATCH"
+      "publicReleaseAssets": 13,
+      "publicReleaseCommit": "888ed4355b217ea08b45ff8a41bd878a0b0d5e5f",
+      "publicationManifest": "harness/releases/v14.3.0-ipv4-only-rc.38.json",
+      "publicReleaseCI": "https://github.com/ffdm12138/RouteWeaver/actions/runs/50111133122",
+      "publicReleaseRemoteSHA256": "ALL_13_ANONYMOUS_DOWNLOADS_MATCH"
     }
   },
   "nativeEvidenceSnapshot": "validation/inputs/api-doh-before/manifest.json",
@@ -361,10 +361,10 @@
     "crossPlatformAudit": "docs/reports/v14.3/两轨七端复审与微信媒体链路.md",
     "deviceAcceptance": "NOT_RUN"
   },
-  "publicReleaseTag": "v14.3.0-rc.46",
-  "publicReleaseURL": "https://github.com/ffdm12138/RouteWeaver/releases/tag/v14.3.0-rc.46",
+  "publicReleaseTag": "v14.3.0-rc.47",
+  "publicReleaseURL": "https://github.com/ffdm12138/RouteWeaver/releases/tag/v14.3.0-rc.47",
   "publicReleaseStatus": "PUBLISHED_PRE_RELEASE_DEVICE_NOT_RUN",
-  "publicReleaseAssets": 10,
+  "publicReleaseAssets": 13,
   "embeddedDomesticExactHosts": 11,
   "cloudRuleAudit": {
     "revision": "cloud-rule-audit-r1",
@@ -411,5 +411,9 @@
       "main": "v14.3.0-rc.47",
       "ipv4-only": "v14.3.0-ipv4-only-rc.38"
     }
-  }
+  },
+  "publicReleaseCommit": "888ed4355b217ea08b45ff8a41bd878a0b0d5e5f",
+  "publicationManifest": "harness/releases/v14.3.0-rc.47.json",
+  "publicReleaseCI": "https://github.com/ffdm12138/RouteWeaver/actions/runs/50111020443",
+  "publicReleaseRemoteSHA256": "ALL_13_ANONYMOUS_DOWNLOADS_MATCH"
 }
