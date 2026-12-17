@@ -8,8 +8,8 @@
 
 | 版本 | 本地入口 | GitHub 预发布 |
 |---|---|---|
-| 支持 IPv6 的主版 | [各客户端导入文件](releases/v14.3/README.md) | [主版 v14.3.0-rc.47](https://github.com/ffdm12138/RouteWeaver/releases/tag/v14.3.0-rc.47) |
-| 纯 IPv4 版 | [各客户端导入文件](releases/v14.3-ipv4-only/README.md) | [纯 IPv4 v14.3.0-ipv4-only-rc.38](https://github.com/ffdm12138/RouteWeaver/releases/tag/v14.3.0-ipv4-only-rc.38) |
+| 支持 IPv6 的主版 | [各客户端导入文件](releases/v14.3/README.md) | [主版 v14.3.0-rc.48](https://github.com/ffdm12138/RouteWeaver/releases/tag/v14.3.0-rc.48) |
+| 纯 IPv4 版 | [各客户端导入文件](releases/v14.3-ipv4-only/README.md) | [纯 IPv4 v14.3.0-ipv4-only-rc.39](https://github.com/ffdm12138/RouteWeaver/releases/tag/v14.3.0-ipv4-only-rc.39) |
 
 苹果国内和国际业务统一使用「苹果服务」，默认直连。GitHub 和微软国际服务跟随「微软国际」，默认走「高网速视频用」。微软中国区服务、清单内的更新下载地址、B 站国内视频和已识别的 QQ 媒体上传跟随「国内网站」，默认直连。B 站海外业务保留「哔哩国际」。
 

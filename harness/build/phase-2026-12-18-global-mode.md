@@ -17,3 +17,7 @@
 [FlClash Windows 完整回放](../../releases/v14.3/validation/flclash-global-r1.json)使用 0.9.5 的 Mihomo 和 0.9.6 的 Concord，各运行主版与纯 IPv4 版。运行时切换模式，另注入上次 GLOBAL 直连记录。全局的普通视频和国内测试目标均走 AI，改选视频后用于 AI 目标，重载继续走视频。切回规则，AI 和国内分别恢复到原来不同的出口。每个目标核对 TCP 和 UDP。两套内核各完成 3 种平台脚本的原生调用、提供者和两轨三类缓存各 15 项主备回放，共 180 项。脚本宿主、核心和输入文件摘要保存在回执中。
 
 以上均为合成节点及回环目标。没有接管任何已安装客户端、路由器或外部业务，也没有验证 Shadowrocket 的原生全局路由开关。
+
+## 公开交付
+
+发布提交 [`9e892e0b1eac`](https://github.com/ffdm12138/RouteWeaver/commit/9e892e0b1eac806cf153509c7d4b194bfcfff869)。主版 rc.48 和纯 IPv4 版 rc.39 的标签均指向该提交，26 份预发布附件已匿名下载并逐项核对摘要。[源码检查](https://github.com/ffdm12138/RouteWeaver/actions/runs/50134855929)、[主版附件检查](https://github.com/ffdm12138/RouteWeaver/actions/runs/50140896074)与[纯 IPv4 附件检查](https://github.com/ffdm12138/RouteWeaver/actions/runs/50140814470)通过。

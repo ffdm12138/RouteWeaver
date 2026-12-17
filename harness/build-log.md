@@ -4,6 +4,8 @@
 
 原来的末项为视频主备出口，缺少用户可选的全局策略。增加唯一指向「全局模式」的内核入口，保留已有客户配置。两轨共 24 份入口对照上版，移除本次增量后摘要一致。全部 126 个受保护输出、88 组配置和 195,106 项规则检查通过。隔离核心与未验范围见[本次工作记录](build/phase-2026-12-18-global-mode.md)。
 
+发布提交 [`9e892e0b1eac`](https://github.com/ffdm12138/RouteWeaver/commit/9e892e0b1eac806cf153509c7d4b194bfcfff869)。主版 rc.48 和纯 IPv4 版 rc.39 的标签均指向该提交，26 份预发布附件已匿名下载并逐项核对摘要。[源码检查](https://github.com/ffdm12138/RouteWeaver/actions/runs/50134855929)、[主版附件检查](https://github.com/ffdm12138/RouteWeaver/actions/runs/50140896074)与[纯 IPv4 附件检查](https://github.com/ffdm12138/RouteWeaver/actions/runs/50140814470)通过。
+
 ## 2026-12-18 · FlClash 双内核独立入口
 
 已从同一提交 `888ed4355b21` 预发布[主版 rc.47](releases/v14.3.0-rc.47.json)和[纯 IPv4 rc.38](releases/v14.3.0-ipv4-only-rc.38.json)。两个远程标签、26 份匿名下载、源码与附件 CI 均验证。macOS 托管队列因容量取消后重试通过。设备接管未验收。
