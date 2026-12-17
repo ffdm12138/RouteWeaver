@@ -49,7 +49,7 @@ ${acceptSerializedInput?'  if (typeof input === "string") { try { input = JSON.p
 }
 `;
 }
-function compile(root){
+function compile(root, {functions = {}, emit} = {}){
  const read=n=>fs.readFileSync(path.join(root,n),'utf8');
  const policy=require('./reviewed-policy.cjs')(root),{core,services,embedded,pins}=policy;
  const tailscale=loadTailscalePolicy(root);
@@ -100,7 +100,11 @@ function compile(root){
  for(const platform of ['desktop','android']){
   const file='runtime/platforms/'+platform+'/layout.json',layout=JSON.parse(read(file));inputs.push(file,layout.preamble);
   let code=render(read(layout.preamble),values);
-  for(const part of layout.functions){inputs.push(part.file);code+=render(part.before,values)+render(read(part.file),values);}
+  for(const part of layout.functions){
+   const {file:source,before}=functions[part.name] || part;
+   inputs.push(source);
+   code+=render(before,values)+render(read(source),values);
+  }
   shared[platform]=code+layout.trailing+'\n'+fallback;
  }
  let bridge=read('tools/clashmi-adapter.js').replaceAll('\r\n','\n');
@@ -143,6 +147,7 @@ function compile(root){
    'const V14_SUNLOGIN_UDP_PORT = '+JSON.stringify(sunlogin.udpRelayPort)+';\n'+
    'const V14_SUNLOGIN_SNIFFER_SKIPS = '+JSON.stringify(sunlogin.snifferSkipDomains)+';\n'+
    'const V14_SUNLOGIN_PROCESSES = '+JSON.stringify(sunlogin.processes[entry.platform] || [])+';\n'+render(read(wechatRuntime),values)+'\n'+base;
+  if(emit) return {...entry,code:emit(entry.platform,raw)};
   return {...entry,code:networkModes(raw,
     entry.platform === 'macosFlClash' ? omitExplicitTunRouteAddress(optional) : optional,
     ['clashmi','macosClashMi'].includes(entry.platform),read('tools/auto-local-adapter.js'))};

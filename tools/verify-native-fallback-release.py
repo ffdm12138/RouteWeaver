@@ -170,7 +170,8 @@ def verify_source(root):
     release = read(root / 'CURRENT_RELEASE.json')
     if release.get('dualFallback'):
         from dual_fallback_release import verify
-        return verify(root, release)
+        from flclash_release import verify as verify_flclash
+        return verify_flclash(root, release, verify(root, release))
     candidate = release['nativeFallback']
     revision = release.get('currentRevision')
     microsoft_default = release.get('microsoftDefault') == '高网速视频用'
@@ -326,6 +327,8 @@ def verify_static():
         release = read(snapshot / 'CURRENT_RELEASE.json')
         if release.get('dualFallback'):
             commands[commands.index(['node', 'tools/test-native-fallback.cjs'])] = ['node', 'tools/test-dual-fallback.cjs']
+            commands.extend((['node', 'tools/build-flclash-concord.cjs', '--check'],
+                             ['node', 'tools/test-flclash-concord.cjs']))
         revision = release.get('currentRevision')
         if 'openwrt' in release:
             commands.extend((['node', 'tools/build-openwrt.cjs', '--check'], ['node', 'tools/test-openwrt.cjs']))

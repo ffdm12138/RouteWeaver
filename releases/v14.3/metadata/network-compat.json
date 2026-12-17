@@ -54,7 +54,7 @@
     },
     {
       "file": "tools/lib/compile-entries.cjs",
-      "sha256": "604f41189db417bd7ac2f599292ff78481a2a4a66d3568827828b3d5af054d66"
+      "sha256": "9abf53c547213d6d78579dba214a35eea6a9a5ea0b654bcb2f79fabd3a912329"
     },
     {
       "file": "tools/lib/render-runtime.cjs",

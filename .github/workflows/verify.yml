@@ -40,6 +40,20 @@ jobs:
         run: python -m unittest discover -s tools/tests -p "test_*.py"
       - name: Verify candidate bindings and replay static contracts from the index
         run: python -B tools/verify-native-fallback-release.py --static
+      - name: Replay both pinned FlClash application cores on loopback
+        if: runner.os == 'Windows' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+        timeout-minutes: 15
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          foreach ($version in '0.9.5', '0.9.6') {
+            $asset = "FlClash-$version-windows-amd64-portable.zip"
+            $url = "https://github.com/concord-net/FlClash/releases/download/v$version/$asset"
+            curl.exe --fail --silent --show-error --location --proto '=https' --retry 2 --max-time 150 --output "$env:RUNNER_TEMP/$version.zip" $url
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          }
+          # The runner checks the archive and every extracted member before execution.
+          python -X utf8 -B tools/replay-flclash-concord.py --mihomo "$env:RUNNER_TEMP/0.9.5.zip" --concord "$env:RUNNER_TEMP/0.9.6.zip" --quick
       - name: Ensure tracked inputs were not rewritten
         run: git diff --exit-code
 

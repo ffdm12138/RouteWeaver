@@ -1,3 +1,7 @@
+## v14.3.0-rc.47 / v14.3.0-ipv4-only-rc.38 · FlClash 双内核
+
+为 Windows、Android 和 macOS 各增加一份原生 Concord 脚本，两轨共六份。FlClash 0.9.5 继续用原文件，0.9.6 起从原始订阅使用带 `-concord` 的文件。已有 18 份入口逐字节保持，含 OpenWrt。两版官方 Windows 核心和脚本宿主已隔离回放。移动端与 macOS 仍需实机验收。[选文件与回退](docs/guides/FlClash双内核.md)
+
 ## v14.3.0-rc.46 / v14.3.0-ipv4-only-rc.37 · OpenWrt 国内 Tailscale 对端
 
 OpenWrt 两轨在已有业务和 STUN 规则之后，为源端口 41641、无域名、发往国内高端口的非内部 UDP 增加直连例外。其他客户端资产与上版相同。[规则范围和限制](docs/guides/OpenWrt使用说明.md#tailscale-连接国内对端)

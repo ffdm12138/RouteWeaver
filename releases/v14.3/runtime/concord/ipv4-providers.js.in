@@ -1,0 +1,10 @@
+  const config = v14IPv4LocalMain(prepared, profileName);
+  config.ipv6 = false;
+  config.dns.ipv6 = false;
+  delete config.dns["fake-ip-range6"];
+  config.dns["use-system-hosts"] = false;
+  for (const node of config.proxies || []) node["ip-version"] = "ipv4";
+  for (const provider of Object.values(config["proxy-providers"] || {})) {
+    for (const node of provider.payload || []) node["ip-version"] = "ipv4";
+    provider.override["ip-version"] = "ipv4";
+  }

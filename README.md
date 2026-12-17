@@ -2,7 +2,7 @@
 
 业务组可跟随「高纯净度AI用」或「高网速视频用」，也可固定节点、直连或拒绝。两个公共组各自拥有一个主节点和三档备用。 [使用说明](docs/guides/使用说明.md)
 
-跨平台分流覆写，按客户端选择对应入口。每个网络版本提供八份 JS 和一份 Shadowrocket 原生配置。本目录是独立公开版源码。
+跨平台分流覆写，每个网络版本提供十一份 JS 和一份 Shadowrocket 原生配置。**FlClash 0.9.5 及以前用原文件，0.9.6 起选文件名带 `-concord` 的脚本。** [按版本和系统选文件](docs/guides/FlClash双内核.md)
 
 ## 版本与下载
 
@@ -19,11 +19,11 @@
 
 | 客户端 | 直接导入 | 使用说明 |
 |---|---|---|
-| Windows FlClash / Mihomo | [v14.3-windows-flclash.js](releases/v14.3/src/windows/v14.3-windows-flclash.js) | [说明](docs/guides/使用说明.md) |
-| Android FlClash（Mihomo 核心） | [v14.3-android-flclash.js](releases/v14.3/src/android/v14.3-android-flclash.js) | [说明](docs/guides/使用说明.md) |
+| Windows FlClash | [≤ 0.9.5 · Mihomo](releases/v14.3/src/windows/v14.3-windows-flclash.js) · [≥ 0.9.6 · Concord](releases/v14.3/src/windows/v14.3-windows-flclash-concord.js) | [说明](docs/guides/FlClash双内核.md) |
+| Android FlClash | [≤ 0.9.5 · Mihomo](releases/v14.3/src/android/v14.3-android-flclash.js) · [≥ 0.9.6 · Concord](releases/v14.3/src/android/v14.3-android-flclash-concord.js) | [说明](docs/guides/FlClash双内核.md) |
 | iOS Clash Mi | [v14.3-clashmi-domestic-protocol-r1.js](releases/v14.3/src/ios/v14.3-clashmi-domestic-protocol-r1.js) | [说明](docs/guides/ClashMi使用说明.md) |
 | iOS Shadowrocket | [v14.3-shadowrocket.conf](releases/v14.3/src/ios/v14.3-shadowrocket.conf) | [说明](docs/guides/使用说明.md) |
-| macOS FlClash | [v14.3-macos-flclash.js](releases/v14.3/src/macos/v14.3-macos-flclash.js) | [说明](docs/guides/MacBook使用说明.md) |
+| macOS FlClash | [≤ 0.9.5 · Mihomo](releases/v14.3/src/macos/v14.3-macos-flclash.js) · [≥ 0.9.6 · Concord](releases/v14.3/src/macos/v14.3-macos-flclash-concord.js) | [说明](docs/guides/FlClash双内核.md) |
 | macOS Clash Mi | [v14.3-macos-clashmi.js](releases/v14.3/src/macos/v14.3-macos-clashmi.js) | [说明](docs/guides/MacBook使用说明.md) |
 | Windows Clash Verge Rev | [v14.3-clash-verge.js](releases/v14.3/src/clash-verge/v14.3-clash-verge.js) | [说明](docs/guides/ClashVerge使用说明.md) |
 | ProjectClash（iPhone、iPad、Mac、Apple TV） | [v14.3-projectclash.js](releases/v14.3/src/projectclash/v14.3-projectclash.js) | [说明](docs/guides/ProjectClash使用说明.md) |
@@ -31,7 +31,7 @@
 
 OpenWrt 的两份入口由订阅服务执行。OpenClash 导入服务端已融合的 YAML，主版支持本机 IPv4 优先和双栈。 [隔离回执](releases/v14.3/validation/openwrt-r1.json)
 
-主版默认请求 auto，实际自动判断需要匹配的原生核心。用原装核心且本地无 IPv6 出口时，可手动选同一份 JS 的 `ipv4-local` 模式。需要限制核心的本地连接和节点拨号都使用 IPv4 时，导入纯 IPv4 版。两种模式的设备接管设置分别核对。 [网络模式与设备设置](docs/guides/IPv4兼容模式.md)
+FlClash 主版的 Mihomo 脚本默认请求 `auto`，实际自动判断需要匹配的原生核心。Concord 脚本默认双栈。本地无 IPv6 出口时可手动选同一份主版 JS 的 `ipv4-local` 模式。需要限制核心的本地连接和节点拨号都使用 IPv4 时，导入纯 IPv4 版。两种模式的设备接管设置分别核对。 [网络模式与设备设置](docs/guides/IPv4兼容模式.md)
 
 ## 文档与验证
 

@@ -1,5 +1,9 @@
 # 执行记录
 
+## 2026-12-18 · FlClash 双内核独立入口
+
+复现 Concord 解析成功但提供者清空的情况。两轨各增加三份原生脚本，原 18 份入口对照 rc.46 及纯 IPv4 rc.37。Windows 隔离验证过两版官方脚本桥、选组、故障回退、解析与媒体，未安装或更改设备。[执行范围](build/phase-2026-12-18-flclash-concord.md) · [回放摘要](../releases/v14.3/validation/flclash-concord-r1.json)
+
 ## 2026-12-13 · OpenWrt 国内 Tailscale 对端
 
 [主版 rc.46](releases/v14.3.0-rc.46.json) 和[纯 IPv4 rc.37](releases/v14.3.0-ipv4-only-rc.37.json) 来自同一[源提交](https://github.com/ffdm12138/RouteWeaver/commit/06c71f0ee773df1e2629d21fb0fbcaf8fee35780)。两个标签、20 个匿名附件和发布 CI 已核对。[回放和边界](build/phase-2026-12-13-tailscale-cn.md)记录了测试和限制。

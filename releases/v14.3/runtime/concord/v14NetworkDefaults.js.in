@@ -1,0 +1,23 @@
+function v14NetworkDefaults(config) {
+  function defaults(node) {
+    if (v14Transport(node) && node["ip-version"] == null && typeof node.server === "string" &&
+        node.server && !node.server.includes(":") && !/^[0-9.]+$/.test(node.server)) node["ip-version"] = "ipv4-prefer";
+  }
+  for (const node of config.proxies || []) defaults(node);
+  // Preserve per-node choices on updates. A provider-wide override would
+  // also change explicit node families in a subsequently downloaded list.
+  for (const p of Object.values(config["proxy-providers"] || {}))
+    if (p.override["ip-version"] == null) for (const node of p.payload || []) defaults(node);
+  if (config["proxy-groups"].some(g => g.type === "relay"))
+    v14Fail("Concord 不支持 relay 组，请使用 dialer-proxy。");
+  delete config["routeweaver-local-family"];
+  if (v14Object(config.tun)) {
+    delete config.tun.stack;
+    delete config.tun["inet6-address"];
+  }
+  const marker = config["x-v14-generated"];
+  marker.engine = "concord";
+  marker.networkMode = "dual-stack";
+  marker.nodeAddressFamilyDefault = "ipv4-prefer-domain-nodes-and-inline-payload; dynamic-providers-native";
+  return config;
+}

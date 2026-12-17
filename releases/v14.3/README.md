@@ -1,4 +1,4 @@
-> **支持 IPv6 的主版**。八份 JS 入口均支持 AI 与视频独立的三档故障转移。 [使用说明](../../docs/guides/故障转移.md)
+> **支持 IPv6 的主版**。十一份 JS 入口均支持 AI 与视频独立的三档故障转移。FlClash 请先[按版本选择内核](../../docs/guides/FlClash双内核.md)。 [故障转移](../../docs/guides/故障转移.md)
 
 业务 DNS 沿用原业务组，使用阿里云和 DNSPod 的标准 DoH/443。通用 DIRECT 拨号、Tailscale 官方控制域、显式直连与媒体域名使用阿里 `223.5.5.5` / `223.6.6.6` 与 DNSPod `doh.pub` 三路 DoH 并开启 `direct-nameserver-follow-policy: true`；`edu.cn` 与 `ac.cn` 在通用 STUN 守卫后进入 DIRECT 与真实 IP，DNS 优先尝试 `system://` 并在失败时自动回退至三路 DoH；桌面双栈/自动模式写入 `tun.route-exclude-address` 放行 CERNET/CERNET2/CSTNET IPv6 前缀。应用主动查询真实记录时，原有业务 DNS 策略仍然适用。 [DNS 迁移与回滚](../../docs/guides/业务DoH迁移.md) · [Mac 故障说明](../../docs/guides/macOS-FlClash故障小本子.md)
 
@@ -12,9 +12,9 @@
 > 审计资料 [全架构审计与修复](../../docs/reports/v14.3/全架构审计与修复.md) · [手动部署与验证](../../docs/guides/本轮修复手动部署.md)。该候选使用 `tools/verify-current-audit.py` 和 `tools/package-architecture-audit.py`，不重签旧正式发布链。
 <!-- ARCHITECTURE_AUDIT_CURRENT:END -->
 
-# V14.3 单入口交付
+# V14.3 主版交付
 
-## rc.6：自动模式与原生能力边界
+## 历史记录 · rc.6 自动模式与原生能力边界
 
 当前源码修订 `auto-local-family-r1`，六份 JS 默认请求 `auto`，每客户端仍一份入口，保留 `dual-stack`／`ipv4-local`。自动出口判断需要匹配原生核心，普通核心接受覆写不等于已接入；Shadowrocket 只保留原生 IPv4 偏好与 IPv6 开启。Windows 指定 FlClash 核心/Helper 已完成新编译和隔离验证，但本轮未安装，维护者此前手动兼容客户端不变。移动端受保护 socket 和其它平台宿主仍需独立接入，真实 TUN/媒体/公网 IPv6 未验收。当前说明与证据入口：`docs/guides/自动网络模式.md`、`docs/reports/v14.3/自动本地地址族与跨端能力.md`。
 
@@ -25,11 +25,11 @@
 
 | 客户端 | 入口 |
 |---|---|
-| Windows FlClash / Mihomo | [v14.3-windows-flclash.js](src/windows/v14.3-windows-flclash.js) |
-| Android FlClash（Mihomo 核心） | [v14.3-android-flclash.js](src/android/v14.3-android-flclash.js) |
+| Windows FlClash | [≤ 0.9.5 · Mihomo](src/windows/v14.3-windows-flclash.js) · [≥ 0.9.6 · Concord](src/windows/v14.3-windows-flclash-concord.js) |
+| Android FlClash | [≤ 0.9.5 · Mihomo](src/android/v14.3-android-flclash.js) · [≥ 0.9.6 · Concord](src/android/v14.3-android-flclash-concord.js) |
 | iOS Clash Mi | [v14.3-clashmi-domestic-protocol-r1.js](src/ios/v14.3-clashmi-domestic-protocol-r1.js) |
 | iOS Shadowrocket | [v14.3-shadowrocket.conf](src/ios/v14.3-shadowrocket.conf) |
-| macOS FlClash | [v14.3-macos-flclash.js](src/macos/v14.3-macos-flclash.js) |
+| macOS FlClash | [≤ 0.9.5 · Mihomo](src/macos/v14.3-macos-flclash.js) · [≥ 0.9.6 · Concord](src/macos/v14.3-macos-flclash-concord.js) |
 | macOS Clash Mi | [v14.3-macos-clashmi.js](src/macos/v14.3-macos-clashmi.js) |
 | Windows Clash Verge Rev | [v14.3-clash-verge.js](src/clash-verge/v14.3-clash-verge.js) |
 | ProjectClash（iPhone、iPad、Mac、Apple TV） | [v14.3-projectclash.js](src/projectclash/v14.3-projectclash.js) · [导入说明](../../docs/guides/ProjectClash使用说明.md) |

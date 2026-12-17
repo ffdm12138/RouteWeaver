@@ -1,0 +1,15 @@
+// FlClash owns physical interfaces, the TUN stack and IPv6 reachability.
+function main(input, profileName) {
+  if (!v14Object(input)) v14Fail("覆写输入必须是配置对象。");
+  const opts = v14Object(input["x-routeweaver"]) ? input["x-routeweaver"] : {};
+  const prior = input["x-v14-generated"];
+  const mode = opts["network-mode"] || (prior && prior.engine === "concord" && prior.networkMode === "ipv4-local"
+    ? "ipv4-local" : "dual-stack");
+  if (mode === "ipv4-local") return v14IPv4LocalMain(input, profileName);
+  if (mode !== "auto" && mode !== "dual-stack") v14Fail("network-mode 仅支持 auto、dual-stack 或 ipv4-local。");
+  const prepared = v14PrepareNetworkInput(input);
+  if (v14Object(prepared.dns)) prepared.dns.ipv6 = true;
+  const config = v14NetworkModeBase(prepared, profileName);
+  // "auto" requests hostname recovery, with no synthetic interface capability.
+  return mode === "auto" ? v14RecoverNetworkDestination(config) : config;
+}

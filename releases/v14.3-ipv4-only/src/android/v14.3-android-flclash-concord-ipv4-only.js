@@ -1,0 +1,1278 @@
+// RouteWeaver · FlClash 0.9.6+ · Concord · ipv4-only
+const V14_TAILSCALE = {"publicDomain":"tailscale.com","tailnetDomain":"ts.net","tailnetNetworks":["100.64.0.0/10","fd7a:115c:a1e0::/48"],"publicNetworks":"192.200.0.0/24 199.165.136.0/24 2606:b740:49::/48 2606:b740:1::/48 199.38.181.104/32 2607:f740:f::bc/128 209.177.145.120/32 2607:f740:f::3eb/128 199.38.181.93/32 2607:f740:f::afd/128 199.38.181.103/32 2607:f740:f::e19/128 209.177.145.118/32 2607:f740:f::ed2/128 199.38.181.71/32 2607:f740:f::5c9/128 192.73.252.65/32 2607:f740:0:3f::287/128 192.73.252.134/32 2607:f740:0:3f::44c/128 208.111.34.178/32 2607:f740:0:3f::f4/128 172.237.72.43/32 2600:3c15::2000:6cff:fee4:d799/128 172.237.72.8/32 2600:3c15::2000:53ff:fe48:a668/128 172.237.72.79/32 2600:3c15::2000:adff:fe08:6fab/128 172.237.66.30/32 2600:3c15::2000:3dff:fe44:50aa/128 185.40.234.219/32 2a00:dd80:20::a25/128 185.40.234.113/32 2a00:dd80:20::8f/128 185.40.234.77/32 2a00:dd80:20::bcf/128 185.40.234.53/32 2a00:dd80:20::8a6/128 185.40.234.176/32 2a00:dd80:20::e67/128 185.178.202.33/32 2a00:dd80:20::ae2/128 185.178.202.101/32 2a00:dd80:20::af9/128 172.105.179.230/32 2400:8907::2000:ceff:fe8d:4f4e/128 172.105.166.103/32 2400:8907::2000:ccff:fe1f:80da/128 172.105.169.57/32 2400:8907::2000:2fff:fea7:57f4/128 172.236.162.33/32 2600:3c16::2000:4aff:febf:b61/128 172.236.162.40/32 2600:3c16::2000:74ff:fe05:5fa3/128 172.236.162.42/32 2600:3c16::2000:80ff:fef0:6f28/128 172.238.6.180/32 2600:3c18::2000:60ff:fe0f:6e83/128 172.238.6.34/32 2600:3c18::2000:acff:fe8e:3ed5/128 172.238.6.179/32 2600:3c18::2000:3fff:fe80:3ebd/128 172.237.28.183/32 2600:3c18::2000:b1ff:fea9:4560/128 176.58.92.144/32 2a00:dd80:3a::b33/128 176.58.88.183/32 2a00:dd80:3a::dfa/128 176.58.92.254/32 2a00:dd80:3a::ed/128 209.177.156.94/32 2607:f740:100::c05/128 192.73.248.83/32 2607:f740:100::359/128 209.177.156.197/32 2607:f740:100::cad/128 192.73.240.161/32 2607:f740:14::61c/128 192.73.240.121/32 2607:f740:14::40c/128 192.73.240.132/32 2607:f740:14::500/128 172.237.61.194/32 2600:3c0d::2000:d2ff:fe43:1790/128 172.237.61.197/32 2600:3c0d::2000:3bff:fe44:6166/128 172.237.61.190/32 2600:3c0d::2000:62ff:febe:2e67/128 209.177.158.246/32 2607:f740:e::811/128 209.177.158.15/32 2607:f740:e::b17/128 199.38.182.118/32 2607:f740:e::4c8/128 192.73.242.187/32 2607:f740:16::640/128 192.73.242.28/32 2607:f740:16::5c/128 192.73.242.204/32 2607:f740:16::c23/128 176.58.93.248/32 2a00:dd80:3c::807/128 176.58.93.147/32 2a00:dd80:3c::b09/128 176.58.93.154/32 2a00:dd80:3c::3d5/128 176.58.93.27/32 2a00:dd80:3c::343/128 102.67.165.90/32 2c0f:edb0:0:10::963/128 102.67.165.185/32 2c0f:edb0:0:10::b59/128 102.67.165.36/32 2c0f:edb0:0:10::599/128 192.73.243.135/32 2607:f740:17::476/128 192.73.243.229/32 2607:f740:17::4e4/128 192.73.243.141/32 2607:f740:17::475/128 192.73.244.245/32 2607:f740:c::646/128 208.111.40.12/32 2607:f740:c::10/128 208.111.40.216/32 2607:f740:c::e1b/128 176.58.90.147/32 2a00:dd80:3e::363/128 176.58.90.207/32 2a00:dd80:3e::c19/128 176.58.90.104/32 2a00:dd80:3e::f2e/128 45.159.97.144/32 2a00:dd80:14:10::335/128 45.159.97.61/32 2a00:dd80:14:10::20/128 45.159.97.233/32 2a00:dd80:14:10::34a/128 103.6.84.152/32 2403:2500:8000:1::ef6/128 205.147.105.30/32 2403:2500:8000:1::5fb/128 205.147.105.78/32 2403:2500:8000:1::e9a/128 162.248.221.199/32 2607:f740:50::1d1/128 162.248.221.215/32 2607:f740:50::f10/128 162.248.221.248/32 2607:f740:50::ca4/128 45.159.98.196/32 2a00:dd80:40:100::316/128 45.159.98.253/32 2a00:dd80:40:100::3f/128 45.159.98.145/32 2a00:dd80:40:100::211/128 185.34.3.232/32 2a00:dd80:3f:100::76f/128 185.34.3.207/32 2a00:dd80:3f:100::a50/128 185.34.3.75/32 2a00:dd80:3f:100::97e/128 102.67.167.245/32 2c0f:edb0:2000:1::2e9/128 102.67.167.37/32 2c0f:edb0:2000:1::2c7/128 102.67.167.188/32 2c0f:edb0:2000:1::188/128 167.235.72.200/32 2a01:4f8:1c1c:47b6::1/128 49.12.193.137/32 2a01:4f8:1c1c:5c70::1/128 49.13.204.141/32 2a01:4f8:1c0c:7d06::1/128 5.161.218.233/32 2a01:4ff:f0:3db9::1/128 178.156.152.91/32 2a01:4ff:f0:3913::1/128 178.156.152.106/32 2a01:4ff:f0:3c8e::1/128 178.156.134.232/32 2a01:4ff:f0:28d4::1/128 65.109.143.62/32 2a01:4f9:c012:d55c::1/128 95.217.2.165/32 2a01:4f9:c012:cd74::1/128 157.180.28.32/32 2a01:4f9:c012:2e5b::1/128 46.62.141.44/32 2a01:4f9:c014:f18e::1/128","processRules":["PROCESS-NAME,com.tailscale.ipn"]};
+function v14AddTailscaleRules(config, add) {
+  add("DOMAIN-SUFFIX," + V14_TAILSCALE.publicDomain, "DIRECT");
+  add("DOMAIN-SUFFIX," + V14_TAILSCALE.tailnetDomain, "DIRECT");
+  for (const match of V14_TAILSCALE.processRules) add(match, "DIRECT");
+  if (V14_TAILSCALE.processRules.length && config["find-process-mode"] !== "always")
+    config["find-process-mode"] = "strict";
+
+  const sets = config["rule-providers"], base = "v14-tailscale-public-ips";
+  let name = base, index = 1;
+  while (Object.prototype.hasOwnProperty.call(sets, name)) name = base + "-" + (++index);
+  sets[name] = {type: "inline", behavior: "ipcidr", payload: V14_TAILSCALE.publicNetworks.split(" ")};
+  add("RULE-SET," + name, "DIRECT", true);
+  return name;
+}
+
+const V14_WECHAT_DOMAINS = ["weixin.qq.com","wx.qq.com","wxs.qq.com","tc.qq.com","wechat.com","weixin.com","servicewechat.com","weixinbridge.com","weixinsxy.com","wxamedia.com","gtimg.com","gtimg.cn","qq.com.cn","qpic.cn","qlogo.cn","photo.qq.com","daihuo.qq.com","dldir1.qq.com","dldir1v6.qq.com","down.qq.com","downv6.qq.com","cdnimg.3g.qq.com"];
+const V14_WECHAT_PROCESSES = ["com.tencent.mm","com.tencent.mobileqq","com.tencent.tim"];
+const V14_RUSTDESK = {"suffix":"rustdesk.com","proxyHosts":["api.rustdesk.com","admin.rustdesk.com"],"realIpHosts":["rs-ny.rustdesk.com","rs-us.rustdesk.com","ovh-west2.rustdesk.com"],"serverIpv4s":["209.250.254.15/32","15.204.87.212/32"]};
+const V14_RUSTDESK_PROCESSES = [];
+const V14_SUNLOGIN_UDP_PORT = 4118;
+const V14_SUNLOGIN_SNIFFER_SKIPS = ["+.oray.net"];
+const V14_SUNLOGIN_PROCESSES = ["com.oray.sunlogin","com.oray.sunlogin.service","com.aweray.remote"];
+const V14_WECHAT_PATTERNS = V14_WECHAT_DOMAINS.map(domain => "+." + domain);
+
+function v14WeChatSnifferSkips(input, sniffer) {
+  const domains = v14Unique(v14Strings(sniffer["skip-domain"], "sniffer.skip-domain"));
+  const previous = input["x-v14-generated"], filter = input.dns?.["fake-ip-filter"];
+  // Older generated profiles folded the media exclusions into user settings.
+  // Readable HTTP Host or TLS/QUIC SNI should reach the existing domain rules.
+  const cleaned = previous?.version === V14.version && !previous.wechatSniffRevision &&
+      Array.isArray(filter) && V14_WECHAT_PATTERNS.every(domain => filter.includes(domain))
+    ? domains.filter(domain => !V14_WECHAT_PATTERNS.includes(domain))
+    : domains;
+  return v14Unique(cleaned.concat(V14_SUNLOGIN_SNIFFER_SKIPS));
+}
+
+function v14AddWeChatRules(config, add, domesticPolicy) {
+  for (const domain of V14_WECHAT_DOMAINS) add("DOMAIN-SUFFIX," + domain, domesticPolicy);
+  // QQ images can use literal IPv4 addresses over UDP/443.
+  for (const cidr of ["111.51.129.0/24","120.233.38.0/24","36.155.248.62/32","36.152.62.145/32"])
+    add("AND,((NETWORK,UDP),(DST-PORT,443),(IP-CIDR," + cidr + ",no-resolve))", domesticPolicy);
+  // The process exception covers IPv4 literals after company, LAN and STUN rules.
+  for (const name of V14_WECHAT_PROCESSES.concat(V14_RUSTDESK_PROCESSES, V14_SUNLOGIN_PROCESSES))
+    add("AND,((DOMAIN-REGEX,^$),(IP-CIDR,0.0.0.0/0,no-resolve),(PROCESS-NAME," + name + "))", domesticPolicy);
+  if ((V14_WECHAT_PROCESSES.length || V14_RUSTDESK_PROCESSES.length || V14_SUNLOGIN_PROCESSES.length) && config["find-process-mode"] !== "always")
+    config["find-process-mode"] = "strict";
+}
+
+const V14 = Object.freeze({
+version: "14.3",
+ruleInterval: 86400, // seconds; native core timer, not a JS timer
+ruleSizeLimit: 16777216, // 16 MiB per managed source; native download limit
+testUrl: "https://www.gstatic.com/generate_204",
+testInterval: 600,
+providerInterval: 3600,
+stunPorts: ["3478", "5349", "19302-19309"],
+stunHostPatterns: ["stun.*", "*.stun.*", "turn.*", "*.turn.*"],
+domesticStunDns: ["stun.hitv.com"],
+stunDns: ["stun.l.google.com", "stun.services.mozilla.com", "stun.cloudflare.com"],
+infoPattern: "剩余流量|距离下次|套餐到期|建议.*更新|超时.*重启|官网|公告|客服|订阅|流量[:：]|到期[:：]",
+manualDirect: [],
+manualProxy: ["net.coffee", "browserleaks.com", "browserleaks.org", "dnsleaktest.com", "dnscheck.tools", "ipleak.net"],
+privateNames: ["localhost", "lan", "local", "localdomain", "home.arpa"],
+eduDomains: ["edu.cn", "ac.cn"],
+directDns: [
+"https://223.5.5.5/dns-query#DIRECT",
+"https://223.6.6.6/dns-query#DIRECT",
+"https://doh.pub/dns-query#DIRECT",
+],
+nodeDns: [
+"https://223.5.5.5/dns-query#DIRECT",
+"https://223.6.6.6/dns-query#DIRECT",
+],
+bootstrapDns: ["https://223.5.5.5/dns-query", "https://223.6.6.6/dns-query"],
+groupDnsUrls: [
+"https://94.140.14.140/dns-query",
+"https://185.222.222.222/dns-query",
+"https://101.101.101.101/dns-query",
+"https://8.8.8.8/dns-query",
+"https://9.9.9.9/dns-query",
+],
+directGroupDnsUrls: ["https://dns.alidns.com/dns-query", "https://doh.pub/dns-query"],
+apiRealDns: [
+"https://94.140.14.140/dns-query",
+"https://185.222.222.222/dns-query",
+"https://101.101.101.101/dns-query",
+"https://8.8.8.8/dns-query",
+"https://9.9.9.9/dns-query",
+],
+});
+const V14_BUILTINS = new Set(["DIRECT", "REJECT", "REJECT-DROP", "REJECT-NO-DROP", "PASS", "PASS-RULE", "COMPATIBLE", "GLOBAL"]);
+const V14_NOT_NODES = new Set(["direct", "reject", "reject-drop", "reject-no-drop", "pass", "pass-rule", "compatible", "dns", "rematch"]);
+const V14_PRIVATE_IPS = [
+"127.0.0.0/8", "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "169.254.0.0/16", "100.64.0.0/10",
+"::1/128", "fc00::/7", "fe80::/10",
+];
+const V14_DOMESTIC_SETS = ["douyin", "google@cn", "microsoft@cn", "steam@cn"];
+const V14_DOMESTIC_SEEDS = ["douyin.com","douyincdn.com","jianying.com","jimeng.com","toutiao.com","ixigua.com","feishu.cn","volcengine.com","bilibili.com","bilivideo.com","hdslb.com","dl.steam.clngaa.com","st.dl.bscstorage.net","st.dl.eccdnx.com","st.dl.pinyuncloud.com","prts.plus","cnbeta.com","cnbetacdn.com","easou.com","mob.com","baidustatic.com","didi-labs.com","19212021.xyz","shiyi.click"];
+const V14_GOOGLE_PLAY_DELIVERY_SEEDS = [
+"googleapis.cn", "xn--ngstr-lra8j.com", "gvt1.com", "gvt2.com", "gvt3.com",
+];
+const V14_OPENAI_VOICE_HOSTS = ["chatgpt.livekit.cloud", "host.livekit.cloud", "turn.livekit.cloud"];
+const V14_UNIDENTIFIED_VOICE_SUFFIXES = ["chatgpt.livekit.cloud", "host.livekit.cloud", "turn.livekit.cloud"];
+const V14_OPENAI_VOICE_IPV4 = [
+"102.37.57.54/32", "13.71.25.29/32", "135.220.40.201/32", "172.203.39.49/32",
+"172.207.173.200/32", "172.214.226.198/32", "191.233.251.27/32", "20.162.96.163/32",
+"20.168.48.117/32", "20.184.36.134/32", "20.203.144.245/32", "20.74.221.21/32",
+"4.151.200.38/32", "4.155.146.196/32", "4.197.172.116/32", "4.217.235.100/32",
+"4.245.198.13/32", "40.118.236.137/32", "51.4.112.173/32", "52.143.181.161/32",
+"68.155.152.41/32", "72.146.20.246/32", "74.248.148.7/32",
+];
+const V14_COMPANY_CORE = {"OpenAI 服务":["1oaiusercontent.com","1chatgpt.com","1chatgpt.site","1oaistatic.com","1oaistatsig.com","1chat.com","1openai.com","1sora.com","0chatgpt-async-webps-prod-eastus-1.webpubsub.azure.com","0chatgpt-async-webps-prod-eastus-17.webpubsub.azure.com","0chatgpt-async-webps-prod-eastus-23.webpubsub.azure.com","1openaifoundation.org"],"Anthropic 服务":["0servd-anthropic-website.b-cdn.net","1anthropic.com","1clau.de","1claude.ai","1claude.com","1claude.dev","1claudemcpclient.com","1claudemcpcontent.com","1claudeusercontent.com"],"谷歌服务":["0ai.google.dev","0alkalicore-pa.clients6.google.com","0alkalimakersuite-pa.clients6.google.com","0webchannel-alkalimakersuite-pa.clients6.google.com","0geminiweb-pa.clients.google.com","0geminiweb-pa.clients6.google.com","0cloudaicompanion.googleapis.com","0cloudcode-pa.googleapis.com","0daily-cloudcode-pa.googleapis.com","0notebooklm-pa.googleapis.com","0notebooklm.googleapis.com","0antigravity-pa.googleapis.com","0antigravity.googleapis.com","1deepmind.google","1generativeai.google","1jules.google","1notebooklm.google","1gemini.google.com","1notebooklm.google.com","1aistudio.google.com","1generativelanguage.googleapis.com","0yt3.googleusercontent.com","1ggpht.com","0google-ohttp-relay-safebrowsing.fastly-edge.com","0firebase.googleapis.com","0firebaseappcheck.googleapis.com","0firebaseappdistribution.googleapis.com","0firebaseapptesters.googleapis.com","0firebasedynamiclinks-ipv4.googleapis.com","0firebasedynamiclinks-ipv6.googleapis.com","0firebasedynamiclinks.googleapis.com","0firebaseinappmessaging.googleapis.com","0firebaseinstallations.googleapis.com","0firebaselogging-pa.googleapis.com","0firebaselogging.googleapis.com","0firebaseperusertopics-pa.googleapis.com","0firebaseremoteconfig.googleapis.com","0scholar.google.ae","0scholar.google.at","0scholar.google.be","0scholar.google.bg","0scholar.google.ca","0scholar.google.cat","0scholar.google.ch","0scholar.google.cl","0scholar.google.cn","0scholar.google.co.cr","0scholar.google.co.id","0scholar.google.co.il","0scholar.google.co.in","0scholar.google.co.jp","0scholar.google.co.kr","0scholar.google.co.nz","0scholar.google.co.th","0scholar.google.co.uk","0scholar.google.co.ve","0scholar.google.co.za","0scholar.google.com","0scholar.google.com.ar","0scholar.google.com.au","0scholar.google.com.bo","0scholar.google.com.br","0scholar.google.com.co","0scholar.google.com.cu","0scholar.google.com.do","0scholar.google.com.ec","0scholar.google.com.eg","0scholar.google.com.gt","0scholar.google.com.hk","0scholar.google.com.ly","0scholar.google.com.mx","0scholar.google.com.my","0scholar.google.com.ni","0scholar.google.com.pa","0scholar.google.com.pe","0scholar.google.com.ph","0scholar.google.com.pk","0scholar.google.com.pr","0scholar.google.com.py","0scholar.google.com.sg","0scholar.google.com.sv","0scholar.google.com.tr","0scholar.google.com.tw","0scholar.google.com.ua","0scholar.google.com.uy","0scholar.google.com.vn","0scholar.google.cz","0scholar.google.de","0scholar.google.dk","0scholar.google.es","0scholar.google.fi","0scholar.google.fr","0scholar.google.gr","0scholar.google.hn","0scholar.google.hr","0scholar.google.hu","0scholar.google.is","0scholar.google.it","0scholar.google.li","0scholar.google.lt","0scholar.google.lu","0scholar.google.lv","0scholar.google.nl","0scholar.google.no","0scholar.google.pl","0scholar.google.pt","0scholar.google.ro","0scholar.google.ru","0scholar.google.se","0scholar.google.si","0scholar.google.sk","0scholar.googleusercontent.com","0scholar.l.google.com","0publicca.googleapis.com","0preprod-publicca.googleapis.com","0clients1.google.com","0pki.google.com","0android.googlesource.com","0alt7-mtalk.google.com","0alt8-mtalk.google.com","0mtalk-dev.google.com","0mtalk-staging.google.com","0mtalk4.google.com","1google.com","1blogger.com","1blogspot.com","1android.com","1fitbit.com","1gmail.com","1googleapis.cn","1googleapis.com","1googleusercontent.com","1googlezip.net","1gstatic.com","1gvt1.com","1gvt2.com","1gvt3.com","1nest.com","1waze.com","1withgoogle.com","1googleplay.com","1xn--ngstr-lra8j.com","1google.com.tw","1google.com.sg","1google.com.hk","1google.co.uk","1google.co.jp","1doubleclick.net","1google-analytics.com","1googleadservices.com","1googlesyndication.com","1googletagmanager.com","0analytics.google.com","0recaptcha-cn.net","0recaptcha.net","0www.recaptcha-cn.net","0www.recaptcha.net","02mdn-cn.net","02mdn.net","0admob-cn.com","0adservice.google.com","0app-analytics-services.com","0app-measurement-cn.com","0app-measurement.com","0apps5.oingo.com","0avail.googleflights.net","0beacons.gcp.gvt2.com","0beacons.gvt2.com","0beacons2.gvt2.com","0beacons3.gvt2.com","0c.admob.com","0c.android.clients.google.com","0cache-management-prod.google.com","0cache.pack.google.com","0checkin.gstatic.com","0clickserve.cc-dt.com","0clickserve.dartsearch.net","0clickserver.googleads.com","0clientservices.googleapis.com","0cn.widevine.com","0connectivitycheck.gstatic.com","0csi.gstatic.com","0dartsearch-cn.net","0dg-meta.video.google.com","0dl.google.com","0dl.l.google.com","0doubleclick-cn.net","0doubleclick.net","0download.mlcc.google.com","0download.tensorflow.google.com","0fontfiles.googleapis.com","0fonts.googleapis.com","0fonts.gstatic.com","0g0.gstatic.com","0g1.gstatic.com","0g2.gstatic.com","0g3.gstatic.com","0gonglchuangl.net","0gongyichuangyi.net","0google-analytics-cn.com","0google-analytics.com","0googleadservices-cn.com","0googleadservices.com","0googleanalytics.com","0googleapis-cn.com","0googleapps-cn.com","0googleflights-cn.net","0googleoptimize-cn.com","0googleoptimize.com","0googlesyndication-cn.com","0googlesyndication.com","0googletagmanager-cn.com","0googletagmanager.com","0googletagservices-cn.com","0googletagservices.com","0googletraveladservices-cn.com","0googletraveladservices.com","0googlevads-cn.com","0gstatic-cn.com","0gstaticadssl.l.google.com","0gtm.oasisfeng.com","0imasdk.googleapis.com","0pagead-googlehosted.l.google.com","0performanceparameters.googleapis.com","0prod-controlbe.floonet.goog","0prod-databe.floonet.goog","0prod.databe.floonet.goog","0qiao-cn.com","0qpx.googleflights.net","0redirector.bdn.dev","0redirector.c.chat.google.com","0redirector.c.mail.google.com","0redirector.c.pack.google.com","0redirector.c.youtubeeducation.com","0redirector.gcpcdn.gvt1.com","0redirector.gvt1.com","0redirector.offline-maps.gvt1.com","0redirector.snap.gvt1.com","0redirector.xn--ngstr-lra8j.com","0safebrowsing-cache.google.com","0safebrowsing.googleapis.com","0service.urchin.com","0ssl-google-analytics.l.google.com","0ssl.gstatic.com","0staging-controlbe.floonet.goog","0staging-databe.floonet.goog","0staging.databe.floonet.goog","0tac.googleapis.com","0tools.google.com","0update.googleapis.com","0wear.googleapis.com","0www-google-analytics.l.google.com","0www-googletagmanager.l.google.com","0www.destinationurl.com","0www.gstatic.com","0www.pxcc.com","0crashlyticsreports-pa.googleapis.com","0firebase-settings.crashlytics.com","0update.crashlytics.com","2^r+[0-9]+(---|\\.)sn-(2x3|ni5|j5o)\\w{5}\\.xn--ngstr-lra8j\\.com$","2^r+[0-9]+(---|\\.)sn-(2x3|ni5|j5o)\\w{5}\\.googlevideo\\.com$","0redirector.c.play.google.com","0pki-goog.l.google.com","0c.pki.goog","0i.pki.goog","0o.pki.goog","0crl.pki.goog","0crls.pki.goog","0ocsp.pki.goog","0alt1-mtalk.google.com","0alt2-mtalk.google.com","0alt3-mtalk.google.com","0alt4-mtalk.google.com","0alt5-mtalk.google.com","0alt6-mtalk.google.com","0mtalk.google.com"],"微软国际":["0img-prod-cms-rt-microsoft-com.akamaized.net","0img-s-msn-com.akamaized.net","0mwf-service.akamaized.net","0officecdn-microsoft-com.akamaized.net","0statics-marketingsites-eas-ms-com.akamaized.net","0statics-marketingsites-eus-ms-com.akamaized.net","0statics-marketingsites-wcus-ms-com.akamaized.net","0copilot-proxy.githubusercontent.com","0copilot-workspace.githubnext.com","0az764295.vo.msecnd.net","0bingsettingssearch.trafficmanager.net","0default.exp-tas.com","0developer.microsoft.com","0dtlgalleryint.cloudapp.net","0packages.microsoft.com","0poshtestgallery.cloudapp.net","0psg-int-centralus.cloudapp.net","0psg-int-eastus.cloudapp.net","0rink.hockeyapp.net","0vscode-sync-insiders.trafficmanager.net","0vscode-sync.trafficmanager.net","0vscode.search.windows.net","0vsmarketplacebadge.apphb.com","0crl.microsoft.com","0mscrl.microsoft.com","0ocsp.microsoft.com","0oneocsp.microsoft.com","0www.microsoft.com","0azure.microsoft.com","0azuremarketplace.microsoft.com","0location.microsoft.com","1ghcr.io","1microsoft.com","1github.com","1aka.ms","1live.com","1microsoftonline.com","1microsoftstore.com","1msftconnecttest.com","1msftncsi.com","1office.com","1office.net","1office365.com","1github.dev","1sharepoint.com","1skype.com","1windows.com","1windowsupdate.com","1git.io","1github.ai","1github.blog","1githubapp.com","1githubassets.com","1githubnext.com","1githubstatus.com","1githubsupport.com","1githubuniverse.com","1githubusercontent.com","1githubcopilot.com","1msn.com","1onedrive.com","1github.community","1xbox.com","1xboxlive.com","1bing.com","0azuremigrate.download.prss.microsoft.com","0azuremigratetest.download.prss.microsoft.com","0azurestackhub.download.prss.microsoft.com","0azurestackhubuat.download.prss.microsoft.com","0b.c2r.ts.cdn.office.net","0cbdstest.download.prss.microsoft.com","0cn.windowssearch.com","0collaborate.download.prss.microsoft.com","0collaborateppe.download.prss.microsoft.com","0ctldl.windowsupdate.com","0download.microsoft.com","0dreamspark.download.prss.microsoft.com","0dreamsparkuat.download.prss.microsoft.com","0f.c2r.ts.cdn.office.net","0itacademy.download.prss.microsoft.com","0itacademyuat.download.prss.microsoft.com","0lex.download.prss.microsoft.com","0lexuat.download.prss.microsoft.com","0mbs.download.prss.microsoft.com","0mpnbenefits.download.prss.microsoft.com","0mpnbenefitsrtl.download.prss.microsoft.com","0mpnbenefitsrtluat.download.prss.microsoft.com","0msdn.download.prss.microsoft.com","0msdprod-ad.download.prss.microsoft.com","0msproduct.download.prss.microsoft.com","0myvs.download.prss.microsoft.com","0oemsoc.download.prss.microsoft.com","0oemsocuat.download.prss.microsoft.com","0officecdn.microsoft.com","0officemkt.download.prss.microsoft.com","0officemktuat.download.prss.microsoft.com","0osrelease.download.prss.microsoft.com","0rsm.download.prss.microsoft.com","0sdx.microsoft.com","0shell.cdn.office.net","0software.download.prss.microsoft.com","0statics.teams.cdn.office.net","0storecorefulfillment.download.prss.microsoft.com","0storeedge.microsoft.com","0storeedgefd.dsx.mp.microsoft.com","0surface.download.prss.microsoft.com","0surface.downloads.prss.microsoft.com","0vlportal.download.prss.microsoft.com","0volic.download.prss.microsoft.com","0vscode.download.prss.microsoft.com","0vz.download.prss.microsoft.com","0windbg.download.prss.microsoft.com","0copilot-telemetry-service.githubusercontent.com","0copilot-telemetry.githubusercontent.com","0download.visualstudio.microsoft.com","0bj1.api.bing.com","0e122475.dscg.akamaiedge.net","0licdn.cn.cdn20.com","0linkedin.sc.omtrdc.net","1licdn.com","1linkedin.com"],"公共基础服务":["1workos.com","1workoscdn.com","1stripe.com","1stripe.network","1browser-intake-datadoghq.com","1sentry.io","1intercom.io","1intercomcdn.com","1ct.sendgrid.net","1auth0.com","1livekit.cloud","1cdn.cloudflare.net","1cloudflare.com","1webpubsub.azure.com","1blob.core.windows.net","1azurewebsites.net","1azurestaticapps.net","1azureedge.net","1azurefd.net","1appspot.com","1firebaseio.com","1firebaseapp.com","1run.app","1pages.dev","1workers.dev","1r2.dev","1cloudfront.net","1amazonaws.com","1cloudinary.com","1imgix.net","1arkoselabs.com","1usefathom.com","1sendgrid.net","1qualtrics.com","1github.io","1githubpreview.dev","0challenges.cloudflare.com","0workos.imgix.net","1cloudapp.net","1cloudapp.azure.com","1azure-api.net","1azurecontainer.io","1trafficmanager.net","1azurecr.io","1cosmos.azure.com","1documents.azure.com","1vault.azure.net","1azmk8s.io","1servicebus.windows.net","1database.windows.net","1file.core.windows.net","1queue.core.windows.net","1table.core.windows.net","1web.core.windows.net","1dfs.core.windows.net","1chinacloudapp.cn","1blob.core.chinacloudapi.cn","1queue.core.chinacloudapi.cn","1table.core.chinacloudapi.cn","1dfs.core.chinacloudapi.cn","1database.chinacloudapi.cn","1servicebus.chinacloudapi.cn","1vault.azure.cn","1azure-api.cn","1cloudfunctions.net","1storage.googleapis.com","1content-storage.googleapis.com","1storage.cloud.google.com","1storage.mtls.googleapis.com","1storage.mtls.cloud.google.com"]};
+for (const rows of Object.values(V14_COMPANY_CORE))
+for (let i=0;i<rows.length;i++)
+rows[i]=["DOMAIN,","DOMAIN-SUFFIX,","DOMAIN-REGEX,"][rows[i][0]]+rows[i].slice(1);
+const V14_GITHUB_SHARED = ["github.io","githubpreview.dev"];
+const V14_SERVICES = [{"name":"OpenAI 服务","sets":[],"seeds":[6,1,5,7,3,4,0,2],"exact":["chatgpt.livekit.cloud","host.livekit.cloud","turn.livekit.cloud","openaiapi-site.azureedge.net","openaiassets.blob.core.windows.net","openaicom-api-bdcpf8c6d2e9atf6.z01.azurefd.net","openaicom.imgix.net","openaicomproductionae4b.blob.core.windows.net","production-openaicom-storage.azureedge.net","cdn.openaimerge.com","openai.qualtrics.com","openai.com.cdn.cloudflare.net",8,9,10]},{"name":"Anthropic 服务","sets":["anthropic"],"seeds":[1,3,4,8,2,6,7]},{"name":"YouTube","sets":[],"seeds":["youtube.com","youtu.be","googlevideo.com","ytimg.com","youtube-nocookie.com"],"exact":["youtubei.googleapis.com"]},{"name":"高网速视频用","sets":[],"seeds":["archive.ubuntu.com","security.ubuntu.com","ports.ubuntu.com","old-releases.ubuntu.com"]},{"name":"Google Drive","sets":[],"seeds":["drive.google.com","googledrive.com"],"exact":["drive.usercontent.google.com","drive-data-export.usercontent.google.com","drive-data-export-eu.usercontent.google.com","drive.googleapis.com","drive-thirdparty.googleusercontent.com","driveactivity.googleapis.com","drivefrontend-pa.clients6.google.com","drivefrontend-pa.googleapis.com","drivelabels.googleapis.com","drivesharefrontend-pa.clients6.google.com","drivesharefrontend-pa.googleapis.com"]},{"name":"谷歌服务","sets":["google-gemini","youtube","google"],"seeds":[17,19,20,18,16,13,14,"ai.google.dev",15,123,130,129,133,131,128,144,146,145,142,143,22,134,135,136,141,126,140,148,132,"pki.goog","recaptcha.net",147,150,149,151,"firebase.google.com","googlecloud.com","cloud.google.com",138,127,137,124,125,139],"exact":["accounts.youtube.com"]},{"name":"OpenRouter","sets":[],"seeds":["openrouter.ai"]},{"name":"Perplexity","sets":[],"seeds":["perplexity.ai","perplexity.com","pplx.ai"],"exact":["ppl-ai-file-upload.s3.amazonaws.com","pplx-res.cloudinary.com"]},{"name":"Hugging Face","sets":[],"seeds":["huggingface.co","hf.co","hf.space"]},{"name":"xAI","sets":[],"seeds":["x.ai","grok.com","grok.me"]},{"name":"Netflix","sets":["netflix"],"ips":["netflix"],"seeds":["netflix.com","nflxvideo.net","nflximg.net","nflxext.com","nflxso.net","nflximg.com","netflix.net"]},{"name":"Disney+","sets":["disney"],"seeds":["disneyplus.com","dssott.com","bamgrid.com"],"exact":["hses.akamaized.net","hses1.akamaized.net","hses2.akamaized.net","hses3.akamaized.net","hses4.akamaized.net","hses5.akamaized.net","hses6.akamaized.net","hses7.akamaized.net"]},{"name":"Spotify","sets":["spotify"],"seeds":["spotify.com","scdn.co","spotifycdn.com","spotifycdn.net"]},{"name":"Telegram","sets":["telegram"],"ips":["telegram"],"seeds":["telegram.org","t.me","telegra.ph","cdn-telegram.org","telegram.me","tdesktop.com","telegram-cdn.org"]},{"name":"Discord","sets":["discord"],"seeds":["discord.com","discord.gg","discordapp.com","discordapp.net","discord.media","discordapp.io","discordcdn.com"]},{"name":"TikTok","sets":["tiktok"],"seeds":["tiktok.com","tiktokcdn.com","tiktokv.com","tiktokcdn-us.com","byteoversea.com","ibytedtos.com","musical.ly","muscdn.com","capcut.com","larksuite.com","trae.ai","tiktokd.net"]},{"name":"Twitter","sets":["twitter"],"ips":["twitter"],"seeds":["x.com","twitter.com","twimg.com","t.co","tweetdeck.com"]},{"name":"Meta 服务","sets":["meta"],"seeds":["facebook.com","fb.com","fb.me","fbcdn.net","fbsbx.com","messenger.com","instagram.com","cdninstagram.com","whatsapp.com","whatsapp.net","threads.net","threads.com","meta.com","meta.ai","oculus.com","wa.me"]},{"name":"Steam","sets":["steam"],"seeds":["steamcontent.com","dl.steam.clngaa.com","st.dl.bscstorage.net","st.dl.eccdnx.com","st.dl.pinyuncloud.com","steampowered.com","steamcommunity.com","steamstatic.com","steamserver.net","steamusercontent.com","s.team","steam-chat.com"],"exact":["steamcdn-a.akamaihd.net","steampipe.akamaized.net","steampipe-partner.akamaized.net"]},{"name":"Epic Games","sets":["epicgames"],"seeds":["epicgames.com","epicgames.dev","epicgamescdn.com","fortnite.com","unrealengine.com"],"exact":["epicgames-download0.akamaized.net","epicgames-download1.akamaized.net","epicgames-download2.akamaized.net","epicgames-download3.akamaized.net","epicgames-download4.akamaized.net","epicgames-download5.akamaized.net","epicgames-download6.akamaized.net","epicgames-download7.akamaized.net","epicgames-download8.akamaized.net","epicgames-download9.akamaized.net","cdn0-epicgames-0.file.myqcloud.com","cdn0-epicgames-1.file.myqcloud.com","cdn0-epicgames-17.file.myqcloud.com","cdn0-epicgames-23.file.myqcloud.com","cdn0-epicgames-999.file.myqcloud.com","cdn1-epicgames-0.file.myqcloud.com","cdn1-epicgames-1.file.myqcloud.com","cdn1-epicgames-17.file.myqcloud.com","cdn1-epicgames-23.file.myqcloud.com","cdn1-epicgames-999.file.myqcloud.com","cdn2-epicgames-0.file.myqcloud.com","cdn2-epicgames-1.file.myqcloud.com","cdn2-epicgames-17.file.myqcloud.com","cdn2-epicgames-23.file.myqcloud.com","cdn2-epicgames-999.file.myqcloud.com","cdn3-epicgames-0.file.myqcloud.com","cdn3-epicgames-1.file.myqcloud.com","cdn3-epicgames-17.file.myqcloud.com","cdn3-epicgames-23.file.myqcloud.com","cdn3-epicgames-999.file.myqcloud.com","cdn4-epicgames-0.file.myqcloud.com","cdn4-epicgames-1.file.myqcloud.com","cdn4-epicgames-17.file.myqcloud.com","cdn4-epicgames-23.file.myqcloud.com","cdn4-epicgames-999.file.myqcloud.com","cdn5-epicgames-0.file.myqcloud.com","cdn5-epicgames-1.file.myqcloud.com","cdn5-epicgames-17.file.myqcloud.com","cdn5-epicgames-23.file.myqcloud.com","cdn5-epicgames-999.file.myqcloud.com","cdn6-epicgames-0.file.myqcloud.com","cdn6-epicgames-1.file.myqcloud.com","cdn6-epicgames-17.file.myqcloud.com","cdn6-epicgames-23.file.myqcloud.com","cdn6-epicgames-999.file.myqcloud.com","cdn7-epicgames-0.file.myqcloud.com","cdn7-epicgames-1.file.myqcloud.com","cdn7-epicgames-17.file.myqcloud.com","cdn7-epicgames-23.file.myqcloud.com","cdn7-epicgames-999.file.myqcloud.com","cdn8-epicgames-0.file.myqcloud.com","cdn8-epicgames-1.file.myqcloud.com","cdn8-epicgames-17.file.myqcloud.com","cdn8-epicgames-23.file.myqcloud.com","cdn8-epicgames-999.file.myqcloud.com","cdn9-epicgames-0.file.myqcloud.com","cdn9-epicgames-1.file.myqcloud.com","cdn9-epicgames-17.file.myqcloud.com","cdn9-epicgames-23.file.myqcloud.com","cdn9-epicgames-999.file.myqcloud.com","epicgames-download0-0.file.myqcloud.com","epicgames-download0-1.file.myqcloud.com","epicgames-download0-17.file.myqcloud.com","epicgames-download0-23.file.myqcloud.com","epicgames-download0-999.file.myqcloud.com","epicgames-download1-0.file.myqcloud.com","epicgames-download1-1.file.myqcloud.com","epicgames-download1-17.file.myqcloud.com","epicgames-download1-23.file.myqcloud.com","epicgames-download1-999.file.myqcloud.com","epicgames-download2-0.file.myqcloud.com","epicgames-download2-1.file.myqcloud.com","epicgames-download2-17.file.myqcloud.com","epicgames-download2-23.file.myqcloud.com","epicgames-download2-999.file.myqcloud.com","epicgames-download3-0.file.myqcloud.com","epicgames-download3-1.file.myqcloud.com","epicgames-download3-17.file.myqcloud.com","epicgames-download3-23.file.myqcloud.com","epicgames-download3-999.file.myqcloud.com","epicgames-download4-0.file.myqcloud.com","epicgames-download4-1.file.myqcloud.com","epicgames-download4-17.file.myqcloud.com","epicgames-download4-23.file.myqcloud.com","epicgames-download4-999.file.myqcloud.com","epicgames-download5-0.file.myqcloud.com","epicgames-download5-1.file.myqcloud.com","epicgames-download5-17.file.myqcloud.com","epicgames-download5-23.file.myqcloud.com","epicgames-download5-999.file.myqcloud.com","epicgames-download6-0.file.myqcloud.com","epicgames-download6-1.file.myqcloud.com","epicgames-download6-17.file.myqcloud.com","epicgames-download6-23.file.myqcloud.com","epicgames-download6-999.file.myqcloud.com","epicgames-download7-0.file.myqcloud.com","epicgames-download7-1.file.myqcloud.com","epicgames-download7-17.file.myqcloud.com","epicgames-download7-23.file.myqcloud.com","epicgames-download7-999.file.myqcloud.com","epicgames-download8-0.file.myqcloud.com","epicgames-download8-1.file.myqcloud.com","epicgames-download8-17.file.myqcloud.com","epicgames-download8-23.file.myqcloud.com","epicgames-download8-999.file.myqcloud.com","epicgames-download9-0.file.myqcloud.com","epicgames-download9-1.file.myqcloud.com","epicgames-download9-17.file.myqcloud.com","epicgames-download9-23.file.myqcloud.com","epicgames-download9-999.file.myqcloud.com"]},{"name":"微软国际","sets":["microsoft","linkedin","linkedin"],"seeds":[32,36,37,46,47,"update.microsoft.com",40,41,42,35,34,60,44,38,39,64,"copilot.microsoft.com","copilot.bing.com",58,33,57,52,"microsoftazure.com",59,45,120,119,62,63,"github.io",43,"githubpreview.dev",51,54,50,61,49,53,55,56,31,48],"exact":["go.microsoft.com",75,"fe3.delivery.mp.microsoft.com",104,10,13,15,16,17,19,20,"github-cloud.s3.amazonaws.com","github-production-release-asset-2e65be.s3.amazonaws.com","github-production-repository-file-5c1aeb.s3.amazonaws.com","github-production-repository-image-32fea6.s3.amazonaws.com","github-production-upload-manifest-file-7fdce7.s3.amazonaws.com","github-production-user-asset-6210df.s3.amazonaws.com","azure.com","www.azure.com","portal.azure.com"]},{"name":"苹果服务","sets":["apple","apple@cn"],"seeds":["apple.com","apple.com.cn","aaplimg.com","icloud.com","icloud-content.com","apple-cloudkit.com","mzstatic.com","cdn-apple.com","apple-dns.net","itunes.com","appstore.com","apple.cn","icloud.com.cn","apple-dns.cn"],"exact":["swcdn.apple.com","swdist.apple.com","swdownload.apple.com","swscan.apple.com","oscdn.apple.com","osrecovery.apple.com","updates.cdn-apple.com","updates-http.cdn-apple.com","gdmf-ados.apple.com","gsra.apple.com","wkms-public.apple.com","fcs-keys-pub-prod.cdn-apple.com"]},{"name":"哔哩国际","sets":["bilibili"],"seeds":["bilibili.tv","biliintl.com"]}];
+function v14RuleHost(row) {
+return row.slice(row.indexOf(",") + 1);
+}
+for (const service of V14_SERVICES) {
+const rows = V14_COMPANY_CORE[service.name];
+if (!rows) continue;
+for (const hosts of [service.seeds, service.exact || []])
+for (let i = 0; i < hosts.length; i++)
+if (typeof hosts[i] === "number") hosts[i] = v14RuleHost(rows[hosts[i]]);
+}
+const V14_SHARED_INFRA = {
+name: "公共基础服务",
+sets: [],
+seeds: V14_COMPANY_CORE["公共基础服务"].filter(row => row.startsWith("DOMAIN-SUFFIX,")).map(v14RuleHost),
+exact: V14_COMPANY_CORE["公共基础服务"].filter(row => row.startsWith("DOMAIN,")).map(v14RuleHost)
+};
+const V14_SELECTOR_DEFAULTS = {"公共基础服务":"高纯净度AI用","漏网之鱼":"高纯净度AI用","国内网站":"DIRECT","OpenAI 服务":"高纯净度AI用","Anthropic 服务":"高纯净度AI用","谷歌服务":"高纯净度AI用","YouTube":"高网速视频用","Google Drive":"高网速视频用","微软国际":"高网速视频用","Steam":"DIRECT","Epic Games":"DIRECT","Telegram":"高网速视频用","TikTok":"高网速视频用","Twitter":"高网速视频用","Discord":"高网速视频用","OpenRouter":"高纯净度AI用","Perplexity":"高纯净度AI用","Hugging Face":"高纯净度AI用","xAI":"高纯净度AI用","Netflix":"高网速视频用","Disney+":"高网速视频用","Spotify":"高网速视频用","Meta 服务":"高纯净度AI用","苹果服务":"DIRECT","哔哩国际":"DIRECT"};
+const V14_CDN_SHARED_GUARDS = [
+"DOMAIN-REGEX,^cdn.*-epicgames-.*\\.file\\.myqcloud\\.com$",
+"DOMAIN-REGEX,^epicgames-download.*-.*\\.file\\.myqcloud\\.com$"
+];
+const V14_REVIEWED_DOMAINS = {"apple@cn":{"behavior":"domain","payloadText":"+.apple-appstore.cn\n+.appleappstore.cn\n+.appstoreapple.cn\n+.applepaycash.cn\n+.applepaycash.com.cn\n+.applepaysupplies.cn\n+.applepaysupplies.com.cn\n+.apple-store.cn\n+.applestore.cn\n+.applestore.com.cn\n+.appletv4.cn\n+.appletv4.com.cn\n+.ipod.com.cn\n+.iphone-8.com.cn\n+.macbookair.cn\n+.macbookair.com.cn\n+.apple-dns.com.cn\n+.apple-ibooks.cn\n+.apple-maps.cn\n+.applecenter.cn\n+.applecenter.com.cn\n+.applecomputer.cn\n+.applecomputer.com.cn\n+.appledns.cn\n+.appledns.com.cn\n+.applesiri.cn\n+.ecgapp.com.cn\n+.faceshift.cn\n+.homepod.cn\n+.insidear.cn\n+.livephotos.cn\n+.livephotos.com.cn\n+.xn--czrs0t4phtr3a.cn\n+.xn--fiqs8sxootzz.cn\n+.xn--ohq11k7pl25iyo8a.cn\n+.researchkit.cn\n+.researchkit.com.cn\n+.swiftui.cn\n+.swiftui.com.cn\n+.beats1.cn\n+.beats1.com.cn\n+.beats2.com.cn\n+.beats4.cn\n+.beatsbydre.com\n+.beatsbydre.com.cn\n+.beatsep.cn\n+.apple-icloud.cn\n+.appleicloud.cn\n+.icloud-apple.cn\n+.icloud-content.com.cn\n+.icloud.cn\n+.icloud.net.cn\n+.icloudapple.cn\n+.apple-itunes.cn\n+.itunes-apple.cn\n+.itunesapple.cn\n+.itunesradio.cn\n+.itunesradio.com.cn\ninit.gc-lb.apple.com.akadns.net\ncl1-cdn.origin-apple.com.akadns.net\ncl2-cdn.origin-apple.com.akadns.net\ncl3-cdn.origin-apple.com.akadns.net\ncl4-cdn.origin-apple.com.akadns.net\ncl5-cdn.origin-apple.com.akadns.net\nadcdownload.apple.com.akadns.net\ncds.apple.com.akadns.net\ncl2.apple.com.edgekey.net.globalredir.akadns.net\nclientflow.apple.com.akadns.net\nconfiguration.apple.com.akadns.net\ndd-cdn.origin-apple.com.akadns.net\ngsp4-cn.ls.apple.com.edgekey.net.globalredir.akadns.net\ngspe19-2-cn-ssl.ls-apple.com.akadns.net\ngspe19-cn.ls-apple.com.akadns.net\nimages.apple.com.edgekey.net.globalredir.akadns.net\ninit-p01md-lb.push-apple.com.akadns.net\ninit-p01st-lb.push-apple.com.akadns.net\ninit-s01st-lb.push-apple.com.akadns.net\niphone-ld.origin-apple.com.akadns.net\nmesu-cdn.apple.com.akadns.net\nmesu-china.apple.com.akadns.net\noscdn.origin-apple.com.akadns.net\nprod-support.apple-support.akadns.net\nstocks-sparkline-lb.apple.com.akadns.net\nstore.apple.com.edgekey.net\nstore.apple.com.edgekey.net.globalredir.akadns.net\nstore.storeimages.apple.com.akadns.net\nsupport-china.apple-support.akadns.net\nswcatalog-cdn.apple.com.akadns.net\nswdist.apple.com.akadns.net\nswscan-cdn.apple.com.akadns.net\nupdates-http.cdn-apple.com.akadns.net\nweather-data.apple.com.akadns.net\nwww.apple.com.edgekey.net.globalredir.akadns.net\ncdn.apple-mapkit.com\ncdn1.apple-mapkit.com\ncdn2.apple-mapkit.com\ncdn3.apple-mapkit.com\ncdn4.apple-mapkit.com\ncdn-cn.apple-mapkit.com\ncdn-cn1.apple-mapkit.com\ncdn-cn2.apple-mapkit.com\ncdn-cn3.apple-mapkit.com\ncdn-cn4.apple-mapkit.com\ncerts-lb.apple.com.akadns.net\ncrl-lb.apple.com.akadns.net\nvalid.origin-apple.com.akadns.net\namp-api-edge-lb-cn.itunes-apple.com.akadns.net\namp-api-edge-lb.itunes-apple.com.akadns.net\ninappcheck-cn.itunes-apple.com.akadns.net\ninappcheck-lb.itunes-apple.com.akadns.net\nbag-cdn.itunes-apple.com.akadns.net\nis-ssl.mzstatic.com-cn-lb.itunes-apple.com.akadns.net\nitunes-apple.com.akadns.net"},"regional":{"behavior":"domain","payloadText":"+.dynamics.cn\n+.lync.cn\n+.microsoft-smb.cn\n+.microsoftonline-i.cn\n+.microsoftonline-m-i.cn\n+.microsoftonline-m.cn\n+.microsoftonline-p-i.cn\n+.microsoftonline-p-i.net.cn\n+.microsoftonline-p.cn\n+.microsoftonline-p.net.cn\n+.microsoftonline.cn\n+.microsoftstore.com.cn\n+.microsofttranslator-int.cn\n+.msauth.cn\n+.msauthimages.cn\n+.msftauth.cn\n+.msftauthimages.cn\n+.mspil.cn\n+.msra.cn\n+.o365files.cn\n+.office365-net.cn\n+.office365.cn\n+.officeplus.cn\n+.officewebapps.cn\n+.onmschina.cn\n+.outlook.cn\n+.pbiwebcontent.cn\n+.powerapps.cn\n+.powerappsportals.cn\n+.powerautomate.cn\n+.powerbi.cn\n+.sharepoint.cn\n+.microsoftnews.cn\n+.msn.cn\n+.xboxlive.cn\n+.aadrm.cn\n+.apihub-internal.cn\n+.appserviceenvironment.cn\n+.azcrmc-test.cn\n+.azcrmc.cn\n+.azk8s.cn\n+.aznbcontent.cn\n+.aztask.cn\n+.azure-apihub.cn\n+.azure-automation.cn\n+.azure-connectedvehicles-stage.cn\n+.azure-connectedvehicles.cn\n+.azure-devices-provisioning.cn\n+.azure-devices.cn\n+.azure-mobile.cn\n+.azure.cn\n+.azurecr-test.cn\n+.azurecr.cn\n+.azurehdinsight.cn\n+.azureiotsuite.cn\n+.azuremresolver.cn\n+.azureprivatedns.cn\n+.azurerms.cn\n+.azuresandbox.cn\n+.b2clogin.cn\n+.b3itech.cn\n+.cegid-cloud.cn\n+.chinacloud-mobile.cn\n+.chinacloudapi.cn\n+.chinacloudsites.cn\n+.hdinsightservices.cn\n+.management-azure-devices-provisioning.cn\n+.management-azure-devices.cn\n+.mgmt-azure-api.cn\n+.microsoftazurestatus.cn\n+.microsoftmetrics.cn\n+.mncmsidlab1.cn\n+.msappproxy.cn\n+.msftcloudes.cn\n+.msidentity.cn\n+.msidlabpbmc.cn\n+.sovcloud-mx.cn\n+.sovcloud-static.cn\n+.sovcloud-usercontent.cn\n+.sovcloud.cn\n+.trafficmanager.cn\n+.trustcenter.cn\n+.windowsazure.cn\n+.windowsazurestatus.cn\n+.azure-dns.cn\n+.azure-dns-1.cn\n+.azure-dns-2.cn\n+.azure-dns-3.cn\n+.azure-dns-4.cn\n+.azure-dns-5.cn\n+.azure-dns-6.cn\n+.azure-dns-7.cn\n+.azure-dns-8.cn\n+.azure-dns-9.cn\n+.azure-dns-10.cn\n+.bing.com.cn\n+.microsoftreactor.cn\n+.microsoftreactor.com.cn\n+.reactorms.com.cn\n+.cn.bing.com\n+.cn.bing.net\n+.cn.mm.bing.net\n+.o365cn.com\n+.21vbluecloud.com\n+.21vbluecloud.net\n+.21vbc.com\n+.download.windowsupdate.com\n+.dl.delivery.mp.microsoft.com\n+.acg.tv\n+.acgvideo.com\n+.b23.tv\n+.bigfun.cn\n+.bigfunapp.cn\n+.bili22.cn\n+.bili2233.cn\n+.bili23.cn\n+.bili33.cn\n+.biliapi.com\n+.biliapi.net\n+.bilibili.cc\n+.bilibili.cn\n+.bilibili.com\n+.bilibili.net\n+.bilibilipay.cn\n+.bilibilipay.com\n+.bilicdn1.com\n+.bilicdn2.com\n+.bilicdn3.com\n+.bilicdn4.com\n+.bilicdn5.com\n+.biliimg.com\n+.bilivideo.cn\n+.bilivideo.com\n+.bilivideo.net\n+.hdslb.com\n+.hdslb.org\n+.bilibiligame.cn\n+.bilibiligame.co\n+.bilibiligame.net\n+.biligame.co\n+.biligame.com\n+.biligame.net\ncn.windowssearch.com\nbj1.api.bing.com\nofficecdn.microsoft.com\ndownload.visualstudio.microsoft.com\nctldl.windowsupdate.com\nb.c2r.ts.cdn.office.net\nf.c2r.ts.cdn.office.net\nvscode.download.prss.microsoft.com\nsoftware.download.prss.microsoft.com"},"private":{"behavior":"classical","payloadText":"DOMAIN,instant.arubanetworks.com\nDOMAIN,setmeup.arubanetworks.com\nDOMAIN,asusrouter.com\nDOMAIN,router.asus.com\nDOMAIN,www.asusrouter.com\nDOMAIN,oasisauth.h3c.com\nDOMAIN,routerlogin.com\nDOMAIN,www.routerlogin.com\nDOMAIN,tplogin.cn\nDOMAIN,miwifi.com\nDOMAIN,www.miwifi.com\nDOMAIN,local.adguard.org\nDOMAIN-SUFFIX,internal\nDOMAIN-SUFFIX,localdomain\nDOMAIN-SUFFIX,example\nDOMAIN-SUFFIX,invalid\nDOMAIN-SUFFIX,localhost\nDOMAIN-SUFFIX,test\nDOMAIN-SUFFIX,local\nDOMAIN-SUFFIX,lan\nDOMAIN-SUFFIX,router.ctc\nDOMAIN-SUFFIX,my.router\nDOMAIN-SUFFIX,home.arpa\nDOMAIN-SUFFIX,zte.home\nDOMAIN-SUFFIX,tplinkwifi.net\nDOMAIN-SUFFIX,tendawifi.com\nDOMAIN-SUFFIX,plex.direct\nDOMAIN-SUFFIX,hiwifi.com\nDOMAIN-SUFFIX,phicomm.me\nDOMAIN-SUFFIX,peiluyou.com\nDOMAIN-SUFFIX,ts.net\nDOMAIN-SUFFIX,leike.cc\nDOMAIN-SUFFIX,127.in-addr.arpa\nDOMAIN-SUFFIX,10.in-addr.arpa\nDOMAIN-SUFFIX,82.100.in-addr.arpa\nDOMAIN-SUFFIX,93.100.in-addr.arpa\nDOMAIN-SUFFIX,29.172.in-addr.arpa\nDOMAIN-SUFFIX,30.172.in-addr.arpa\nDOMAIN-SUFFIX,31.172.in-addr.arpa\nDOMAIN-SUFFIX,16.172.in-addr.arpa\nDOMAIN-SUFFIX,17.172.in-addr.arpa\nDOMAIN-SUFFIX,27.172.in-addr.arpa\nDOMAIN-SUFFIX,168.192.in-addr.arpa\nDOMAIN-SUFFIX,254.169.in-addr.arpa\nDOMAIN-SUFFIX,18.172.in-addr.arpa\nDOMAIN-SUFFIX,localhost.ptlogin2.qq.com\nDOMAIN-SUFFIX,localhost.sec.qq.com\nDOMAIN-SUFFIX,19.172.in-addr.arpa\nDOMAIN-SUFFIX,20.172.in-addr.arpa\nDOMAIN-SUFFIX,21.172.in-addr.arpa\nDOMAIN-SUFFIX,22.172.in-addr.arpa\nDOMAIN-SUFFIX,d.f.ip6.arpa\nDOMAIN-SUFFIX,64.100.in-addr.arpa\nDOMAIN-SUFFIX,65.100.in-addr.arpa\nDOMAIN-SUFFIX,66.100.in-addr.arpa\nDOMAIN-SUFFIX,67.100.in-addr.arpa\nDOMAIN-SUFFIX,68.100.in-addr.arpa\nDOMAIN-SUFFIX,69.100.in-addr.arpa\nDOMAIN-SUFFIX,70.100.in-addr.arpa\nDOMAIN-SUFFIX,71.100.in-addr.arpa\nDOMAIN-SUFFIX,72.100.in-addr.arpa\nDOMAIN-SUFFIX,73.100.in-addr.arpa\nDOMAIN-SUFFIX,74.100.in-addr.arpa\nDOMAIN-SUFFIX,75.100.in-addr.arpa\nDOMAIN-SUFFIX,76.100.in-addr.arpa\nDOMAIN-SUFFIX,77.100.in-addr.arpa\nDOMAIN-SUFFIX,78.100.in-addr.arpa\nDOMAIN-SUFFIX,79.100.in-addr.arpa\nDOMAIN-SUFFIX,80.100.in-addr.arpa\nDOMAIN-SUFFIX,81.100.in-addr.arpa\nDOMAIN-SUFFIX,26.172.in-addr.arpa\nDOMAIN-SUFFIX,83.100.in-addr.arpa\nDOMAIN-SUFFIX,84.100.in-addr.arpa\nDOMAIN-SUFFIX,85.100.in-addr.arpa\nDOMAIN-SUFFIX,86.100.in-addr.arpa\nDOMAIN-SUFFIX,87.100.in-addr.arpa\nDOMAIN-SUFFIX,88.100.in-addr.arpa\nDOMAIN-SUFFIX,89.100.in-addr.arpa\nDOMAIN-SUFFIX,90.100.in-addr.arpa\nDOMAIN-SUFFIX,91.100.in-addr.arpa\nDOMAIN-SUFFIX,92.100.in-addr.arpa\nDOMAIN-SUFFIX,28.172.in-addr.arpa\nDOMAIN-SUFFIX,94.100.in-addr.arpa\nDOMAIN-SUFFIX,95.100.in-addr.arpa\nDOMAIN-SUFFIX,96.100.in-addr.arpa\nDOMAIN-SUFFIX,97.100.in-addr.arpa\nDOMAIN-SUFFIX,98.100.in-addr.arpa\nDOMAIN-SUFFIX,99.100.in-addr.arpa\nDOMAIN-SUFFIX,100.100.in-addr.arpa\nDOMAIN-SUFFIX,101.100.in-addr.arpa\nDOMAIN-SUFFIX,102.100.in-addr.arpa\nDOMAIN-SUFFIX,103.100.in-addr.arpa\nDOMAIN-SUFFIX,104.100.in-addr.arpa\nDOMAIN-SUFFIX,105.100.in-addr.arpa\nDOMAIN-SUFFIX,106.100.in-addr.arpa\nDOMAIN-SUFFIX,107.100.in-addr.arpa\nDOMAIN-SUFFIX,108.100.in-addr.arpa\nDOMAIN-SUFFIX,109.100.in-addr.arpa\nDOMAIN-SUFFIX,110.100.in-addr.arpa\nDOMAIN-SUFFIX,111.100.in-addr.arpa\nDOMAIN-SUFFIX,112.100.in-addr.arpa\nDOMAIN-SUFFIX,113.100.in-addr.arpa\nDOMAIN-SUFFIX,114.100.in-addr.arpa\nDOMAIN-SUFFIX,115.100.in-addr.arpa\nDOMAIN-SUFFIX,116.100.in-addr.arpa\nDOMAIN-SUFFIX,117.100.in-addr.arpa\nDOMAIN-SUFFIX,118.100.in-addr.arpa\nDOMAIN-SUFFIX,119.100.in-addr.arpa\nDOMAIN-SUFFIX,120.100.in-addr.arpa\nDOMAIN-SUFFIX,121.100.in-addr.arpa\nDOMAIN-SUFFIX,122.100.in-addr.arpa\nDOMAIN-SUFFIX,123.100.in-addr.arpa\nDOMAIN-SUFFIX,124.100.in-addr.arpa\nDOMAIN-SUFFIX,125.100.in-addr.arpa\nDOMAIN-SUFFIX,126.100.in-addr.arpa\nDOMAIN-SUFFIX,127.100.in-addr.arpa\nDOMAIN-SUFFIX,25.172.in-addr.arpa\nDOMAIN-SUFFIX,24.172.in-addr.arpa\nDOMAIN-SUFFIX,23.172.in-addr.arpa\nDOMAIN-SUFFIX,b.e.f.ip6.arpa\nDOMAIN-SUFFIX,a.e.f.ip6.arpa\nDOMAIN-SUFFIX,9.e.f.ip6.arpa\nDOMAIN-SUFFIX,8.e.f.ip6.arpa\nDOMAIN-SUFFIX,113.0.203.in-addr.arpa\nDOMAIN-SUFFIX,100.51.198.in-addr.arpa\nDOMAIN-SUFFIX,2.0.192.in-addr.arpa\nDOMAIN-SUFFIX,kis.v2.scr.kaspersky-labs.com\nDOMAIN-SUFFIX,255.255.255.255.in-addr.arpa\nDOMAIN-SUFFIX,8.b.d.0.1.0.0.2.ip6.arpa\nDOMAIN-SUFFIX,1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.ip6.arpa\nDOMAIN-REGEX,^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$"},"private-gateway-dns":{"behavior":"classical","payloadText":"DOMAIN,instant.arubanetworks.com\nDOMAIN,setmeup.arubanetworks.com\nDOMAIN,asusrouter.com\nDOMAIN,router.asus.com\nDOMAIN,www.asusrouter.com\nDOMAIN,oasisauth.h3c.com\nDOMAIN,routerlogin.com\nDOMAIN,www.routerlogin.com\nDOMAIN,tplogin.cn\nDOMAIN,miwifi.com\nDOMAIN,www.miwifi.com\nDOMAIN,local.adguard.org\nDOMAIN-SUFFIX,tplinkwifi.net\nDOMAIN-SUFFIX,tendawifi.com\nDOMAIN-SUFFIX,hiwifi.com\nDOMAIN-SUFFIX,phicomm.me\nDOMAIN-SUFFIX,peiluyou.com\nDOMAIN-SUFFIX,leike.cc"},"category-doh":{"behavior":"classical","payloadText":"DOMAIN,dns.adguard.com\nDOMAIN,dns.adguard-dns.com\nDOMAIN,family.adguard-dns.com\nDOMAIN,unfiltered.adguard-dns.com\nDOMAIN,dns.alidns.com\nDOMAIN,doh.dns.apple.com\nDOMAIN,dns.caliph.dev\nDOMAIN,dns.bebasid.com\nDOMAIN,antivirus.bebasid.com\nDOMAIN,internetsehat.bebasid.com\nDOMAIN,dns.cfiec.net\nDOMAIN,doh.cleanbrowsing.org\nDOMAIN,one.one.one.one\nDOMAIN,dns.cloudflare.com\nDOMAIN,freedns.controld.com\nDOMAIN,dns.decloudus.com\nDOMAIN,futuredns.eu.org\nDOMAIN,dns.de.futuredns.eu.org\nDOMAIN,dns.us.futuredns.eu.org\nDOMAIN,doh.dns.sb\nDOMAIN,doh.sb\nDOMAIN,dns.sb\nDOMAIN,de-dus.doh.sb\nDOMAIN,de-fra.doh.sb\nDOMAIN,nl-ams.doh.sb\nDOMAIN,uk-lon.doh.sb\nDOMAIN,ee-tll.doh.sb\nDOMAIN,jp-kix.doh.sb\nDOMAIN,jp-nrt.doh.sb\nDOMAIN,hk-hkg.doh.sb\nDOMAIN,au-syd.doh.sb\nDOMAIN,us-chi.doh.sb\nDOMAIN,us-nyc.doh.sb\nDOMAIN,us-sjc.doh.sb\nDOMAIN,in-blr.doh.sb\nDOMAIN,sg-sin.doh.sb\nDOMAIN,kr-sel.doh.sb\nDOMAIN,ru-mow.doh.sb\nDOMAIN,ca-yyz.doh.sb\nDOMAIN,de-ber.doh.sb\nDOMAIN,doh.pub\nDOMAIN,dns.pub\nDOMAIN,sm2.doh.pub\nDOMAIN,zero.dns0.eu\nDOMAIN,dns.google\nDOMAIN,ordns.he.net\nDOMAIN,dns.mullvad.net\nDOMAIN,adblock.dns.mullvad.net\nDOMAIN,base.dns.mullvad.net\nDOMAIN,extended.dns.mullvad.net\nDOMAIN,family.dns.mullvad.net\nDOMAIN,all.dns.mullvad.net\nDOMAIN,ada.openbld.net\nDOMAIN,ric.openbld.net\nDOMAIN,dns.quad9.net\nDOMAIN,dns10.quad9.net\nDOMAIN,dns11.quad9.net\nDOMAIN,doh.qis.io\nDOMAIN,dns.rabbitdns.org\nDOMAIN,security.rabbitdns.org\nDOMAIN,family.rabbitdns.org\nDOMAIN,basic.rethinkdns.com\nDOMAIN,doh.360.cn\nDOMAIN,dns.surfsharkdns.com\nDOMAIN,v.recipes\nDOMAIN,wikimedia-dns.org\nDOMAIN,doh.applied-privacy.net\nDOMAIN,private.canadianshield.cira.ca\nDOMAIN,protected.canadianshield.cira.ca\nDOMAIN,family.canadianshield.cira.ca\nDOMAIN,dns.comss.one\nDOMAIN,router.comss.one\nDOMAIN,odvr.nic.cz\nDOMAIN,dns.digitale-gesellschaft.ch\nDOMAIN,dns-doh.dnsforfamily.com\nDOMAIN,protective.joindns4.eu\nDOMAIN,child.joindns4.eu\nDOMAIN,noads.joindns4.eu\nDOMAIN,child-noads.joindns4.eu\nDOMAIN,unfiltered.joindns4.eu\nDOMAIN,kaitain.restena.lu\nDOMAIN,public.dns.iij.jp\nDOMAIN,dns.jupitrdns.com\nDOMAIN,doh.libredns.gr\nDOMAIN,doh-pure.onedns.net\nDOMAIN,doh.onedns.net\nDOMAIN,dns.switch.ch\nDOMAIN,dns.twnic.tw\nDOMAIN,resolver.dnsprivacy.org.uk\nDOMAIN,dns.seia.io\nDOMAIN,secondary.dns.seia.io\nDOMAIN,common.dot.dns.yandex.net\nDOMAIN,safe.dot.dns.yandex.net\nDOMAIN,family.dot.dns.yandex.net\nDOMAIN,dns.shaw.ca\nDOMAIN,doh.xfinity.com\nDOMAIN,doh.nl.ahadns.net\nDOMAIN,doh.la.ahadns.net\nDOMAIN,dns.arapurayil.com\nDOMAIN,dandelionsprout.asuscomm.com\nDOMAIN,dnsforge.de\nDOMAIN,dns.dnswarden.com\nDOMAIN,doh.ffmuc.net\nDOMAIN,ibksturm.synology.me\nDOMAIN,resolver-eu.lelux.fi\nDOMAIN,dns.marbledfennec.net\nDOMAIN,dns.oszx.co\nDOMAIN,dns.pumplex.com\nDOMAIN,doh.tiarap.org\nDOMAIN,doh.tiar.app\nDOMAIN,jp.tiarap.org\nDOMAIN,jp.tiar.app\nDOMAIN,rx.techomespace.com\nDOMAIN,public.ns.nwps.fi\nDOMAIN,kids.ns.nwps.fi\nDOMAIN,dns.astracat.ru\nDOMAIN,frd4wvnobp.cloudflare-gateway.com\nDOMAIN,dnsguard.pub\nDOMAIN,doh.18bit.cn\nDOMAIN,5u35p8m9i7.cloudflare-gateway.com\nDOMAIN,dns.malw.link\nDOMAIN,dns.mafioznik.xyz\nDOMAIN,dns.geohide.ru\nDOMAIN,xbox-dns.ru\nDOMAIN-SUFFIX,opendns.com\nDOMAIN-SUFFIX,cloudflare-dns.com\nDOMAIN-SUFFIX,nextdns.io"},"cn":{"behavior":"domain","payloadText":"+.baidu.com\n+.bdstatic.com\n+.bdimg.com\n+.qq.com\n+.qpic.cn\n+.gtimg.com\n+.weixin.qq.com\n+.taobao.com\n+.tmall.com\n+.alicdn.com\n+.alipay.com\n+.jd.com\n+.360buyimg.com\n+.weibo.com\n+.weibo.cn\n+.sina.com.cn\n+.zhihu.com\n+.zhimg.com\n+.163.com\n+.126.com\n+.127.net\n+.netease.com\n+.douban.com\n+.doubanio.com\n+.amap.com\n+.autonavi.com\n+.meituan.com\n+.dianping.com\n+.ele.me\n+.ctrip.com\n+.qunar.com\n+.csdn.net\n+.gitee.com\n+.mi.com\n+.xiaomi.com\n+.10010.com\n+.10086.cn\n+.10086.com\n+.189.cn\n+.iqiyi.com\n+.youku.com\n+.pinduoduo.com\n+.pddpic.com\n+.suning.com\n+.360.cn\n+.360.com\n+.sogou.com\n+.sohu.com\n+.bcebos.com\n+.xiaohongshu.com\n+.xhscdn.com\n+.activity-wbsj.com\n+.aihst8.com\n+.amemv.cn\n+.amemv.com\n+.amemv.net\n+.awemeughun.com\n+.awemeuglang.com\n+.awemeugsoul.com\n+.awemeugwave.com\n+.betastar.cn\n+.boxdouyin.com\n+.cookicut.com\n+.douyin.com\n+.douyinact.com\n+.douyinact.net\n+.douyincdn.com\n+.douyinfe.com\n+.douyinliving.com\n+.douyinmusicpromotion.com\n+.douyinpic.com\n+.douyinstatic.com\n+.douyinvod.com\n+.duoshan.com\n+.huoshan.com\n+.huoshancdn.com\n+.huoshangroup.com\n+.huoshanimg.com\n+.huoshanlive.com\n+.huoshanparty.com\n+.huoshanstatic.com\n+.huoshante8.com\n+.huoshanvideo.cn\n+.huoshanvideo.net\n+.huoshanvod.com\n+.huoshanxiaoshipin.cn\n+.huoshanxiaoshipin.net\n+.huoshanzhibo.cn\n+.huoshanzhibo.com\n+.huoshanzhibo.net\n+.hypercachenode.com\n+.idouyinliving.com\n+.idouyinpic.com\n+.idouyinstatic.com\n+.idouyinvod.com\n+.iesdouyin.com\n+.iesdouyin.net\n+.ieshuodong.cn\n+.ieshuodong.net\n+.ihst8.com\n+.ihuoshanimg.com\n+.ihuoshanlive.com\n+.ihuoshanstatic.com\n+.ihuoshanvod.com\n+.kolbuyer.cn\n+.nextvid.net\n+.ppkankan01.com\n+.qishui.cn\n+.qishui.com\n+.qishuimusic.cn\n+.supercachenet.com\n+.supercachenode.com\n+.ultracachenode.com\n+.woaihuoshan.com\n+.wohst8.com\n+.douyinec.com\n+.douyinpay.com\n+.ulpay.com\n+.lifexue.com\n+.open-douyin.com\n+.qishui.com.cn\n+.qishuimusic.com.cn\n+.wechat.com\n+.weixin.com\n+.servicewechat.com\n+.weixinbridge.com\n+.weixinsxy.com\n+.wechatpay.com\n+.elemecdn.com\n+.goofish.com\napd-pcdnwxlogin.teg.tencent-cloud.net\napd-pcdnwxstat.teg.tencent-cloud.net\ndig.bdurl.net\necom-normal-m.ecombdapi.com\necom5-normal-lf.ecombdapi.com\nma3-normal-lf.zijieapi.com\nlf9-effect-302-ncdn.byteeffecttos.com\nn98-lf-effect-302-sub.byteeffecttos.com\nlive-player-log-service.bytedance.com\nlf-dy-sourcecdn-tos.bytegecko.com\nlf-webcast-gr-sourcecdn.bytegecko.com\nconnect.rom.miui.com"}};
+const V14_GROUP_ORDER = v14Unique(["高纯净度AI用","高网速视频用","公共基础服务","谷歌服务","微软国际","Steam","苹果服务","Google Drive","哔哩国际","国内网站"].concat([
+"自动选择", "漏网之鱼", "OpenAI 服务", "Anthropic 服务", "YouTube",
+"Epic Games", "Telegram", "TikTok", "Twitter", "Discord",
+], V14_SERVICES.map(service => service.name)));
+const V14_TELEGRAM_CIDRS = ["91.108.56.0/22", "91.108.4.0/22", "91.108.8.0/22", "91.108.16.0/22", "91.108.12.0/22", "149.154.160.0/20", "91.105.192.0/23", "91.108.20.0/22", "185.76.151.0/24", "2001:b28:f23d::/48", "2001:b28:f23f::/48", "2001:67c:4e8::/48", "2001:b28:f23c::/48", "2a0a:f280::/32"];
+function v14Fail(message) { throw new Error("V14: " + message); }
+function v14Object(x) { return x !== null && typeof x === "object" && !Array.isArray(x); }
+function v14Copy(x) { return JSON.parse(JSON.stringify(x)); }
+function v14Unique(xs) { return Array.from(new Set(xs)); }
+function v14Hash(s) {
+let h = 2166136261;
+for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+return (h >>> 0).toString(16);
+}
+function v14Ipv6Literal(s) {
+if (typeof s !== "string") return false;
+return /^[0-9a-fA-F:.%]+$/.test(s.replace(/^\[/, "").replace(/\]$/, "")) && s.includes(":");
+}
+function v14Transport(p) { return !V14_NOT_NODES.has(String(p.type || "").toLowerCase()); }
+function v14DnsFor(group, logical) {
+const urls = V14_SELECTOR_DEFAULTS[logical || group] === "DIRECT" ? V14.directGroupDnsUrls : V14.groupDnsUrls;
+return urls.map(url => url + "#" + group);
+}
+function v14Strings(xs, owner) {
+if (xs == null) return [];
+if (!Array.isArray(xs) || xs.some(x => typeof x !== "string")) v14Fail(owner + " 必须是字符串数组。");
+return xs;
+}
+function v14Target(rule) {
+if (typeof rule !== "string" || !rule.trim()) v14Fail("存在空的或非字符串规则。");
+const fields = rule.split(",");
+return fields[fields.length - (fields[fields.length - 1] === "no-resolve" ? 2 : 1)].trim();
+}
+function v14InboundGuard(config) {
+if (config.listeners != null && !Array.isArray(config.listeners)) v14Fail("listeners 必须是数组。");
+for (const l of (config.listeners || [])) {
+if (!v14Object(l)) v14Fail("存在无效 listener。");
+if (l.proxy || l.rule || String(l.type || "").toLowerCase() === "tun")
+v14Fail("自定义入站会绕过主规则：listener " + (l.name || "未命名") + "；移除 proxy/rule，独立 TUN 入站需单独审核，不能继承旁路。");
+}
+if (config.tunnels != null && !Array.isArray(config.tunnels)) v14Fail("tunnels 必须是数组。");
+for (const [i, tunnel] of (config.tunnels || []).entries()) {
+if ((v14Object(tunnel) && tunnel.proxy) ||
+(typeof tunnel === "string" && tunnel.split(",").length === 4 && tunnel.split(",")[3].trim()))
+v14Fail("自定义入站会绕过主规则：tunnels[" + i + "] 的固定出口需移除或单独审核。");
+}
+}
+function v14KeepLegacy(config, retain, android) {
+const subs = config["sub-rules"] == null ? {} : config["sub-rules"];
+const oldSets = config["rule-providers"] == null ? {} : config["rule-providers"];
+if (!v14Object(subs) || !v14Object(oldSets)) v14Fail("sub-rules/rule-providers 必须是对象。");
+const keptSets = {}, subState = new Map(), setState = new Map();
+function geoCheck(text, owner) {
+if (android && /(?:^|[,(])\s*(?:GEOSITE|GEOIP),/i.test(text))
+v14Fail(owner + " 含 GeoSite/GeoIP；Android 无 Geo 数据合同不允许静默继承它。");
+}
+function setRef(name, owner) {
+if (setState.get(name) === 1) v14Fail("rule-provider 引用成环：" + owner + " -> " + name);
+if (setState.get(name) === 2) return;
+const set = oldSets[name];
+if (!v14Object(set)) v14Fail(owner + " 引用不存在的 rule-provider：" + name);
+if (!["inline", "http", "file"].includes(set.type)) v14Fail("未知 rule-provider 类型：" + name);
+if (!["domain", "ipcidr", "classical"].includes(set.behavior)) v14Fail("未知 rule-provider behavior：" + name);
+if (android && set.behavior === "classical" && set.type !== "inline")
+v14Fail("Android 无法静态排除外部 classical rule-provider 中的 Geo 依赖：" + name);
+setState.set(name, 1); keptSets[name] = v14Copy(set);
+if (!v14ManagedSource(name, set)) retain(set.proxy, "rule-provider " + name);
+if (set.type === "inline") {
+for (const item of v14Strings(set.payload, "rule-provider " + name + ".payload")) {
+if (set.behavior !== "classical") continue;
+geoCheck(item, "rule-provider " + name);
+for (const m of item.matchAll(/(?:^|[,(])\s*RULE-SET,([^,)]+)/g)) setRef(m[1].trim(), name);
+}
+}
+setState.set(name, 2);
+}
+function subRef(name, owner) {
+if (subState.get(name) === 1) v14Fail("sub-rule 引用成环：" + owner + " -> " + name);
+if (subState.get(name) === 2) return;
+if (!Object.prototype.hasOwnProperty.call(subs, name)) v14Fail(owner + " 引用不存在的 sub-rule：" + name);
+subState.set(name, 1);
+for (const rule of v14Strings(subs[name], "sub-rule " + name)) {
+geoCheck(rule, "sub-rule " + name);
+for (const m of rule.matchAll(/(?:^|[,(])\s*RULE-SET,([^,)]+)/g)) setRef(m[1].trim(), name);
+if (rule.startsWith("SUB-RULE,")) subRef(v14Target(rule), name);
+else retain(v14Target(rule), "sub-rule " + name);
+}
+subState.set(name, 2);
+}
+for (const name of Object.keys(subs)) subRef(name, "sub-rules");
+if (config.listeners != null && !Array.isArray(config.listeners)) v14Fail("listeners 必须是数组。");
+for (const l of (config.listeners || [])) {
+if (!v14Object(l)) v14Fail("存在无效 listener。");
+retain(l.proxy, "listener " + l.name + ".proxy");
+if (l.rule) subRef(l.rule, "listener " + l.name + ".rule");
+}
+if (config.tunnels != null && !Array.isArray(config.tunnels)) v14Fail("tunnels 必须是数组。");
+for (const [i, t] of (config.tunnels || []).entries()) {
+if (v14Object(t)) retain(t.proxy, "tunnels[" + i + "].proxy");
+else if (typeof t === "string") {
+const fields = t.split(",");
+if (fields.length !== 3 && fields.length !== 4) v14Fail("tunnels[" + i + "] 格式不支持。");
+if (fields.length === 4) retain(fields[3].trim(), "tunnels[" + i + "]");
+} else v14Fail("tunnels[" + i + "] 必须是字符串或对象。");
+}
+for (const p of (config.proxies || [])) if (p.type === "rematch") subRef(p["target-sub-rule"], p.name);
+for (const [name, owner] of v14AuxRefs(config)) setRef(name, owner);
+return keptSets;
+}
+function v14NetworkDefaults(config) {
+function defaults(node) {
+if (v14Transport(node) && node["ip-version"] == null && typeof node.server === "string" &&
+node.server && !node.server.includes(":") && !/^[0-9.]+$/.test(node.server)) node["ip-version"] = "ipv4-prefer";
+}
+for (const node of config.proxies || []) defaults(node);
+for (const p of Object.values(config["proxy-providers"] || {}))
+if (p.override["ip-version"] == null) for (const node of p.payload || []) defaults(node);
+if (config["proxy-groups"].some(g => g.type === "relay"))
+v14Fail("Concord 不支持 relay 组，请使用 dialer-proxy。");
+delete config["routeweaver-local-family"];
+if (v14Object(config.tun)) {
+delete config.tun.stack;
+delete config.tun["inet6-address"];
+}
+const marker = config["x-v14-generated"];
+marker.engine = "concord";
+marker.networkMode = "dual-stack";
+marker.nodeAddressFamilyDefault = "ipv4-prefer-domain-nodes-and-inline-payload; dynamic-providers-native";
+return config;
+}
+function v14ProviderGuard(provider, name, retain, warnings, upgradingFromV13) {
+const o = provider.override;
+if (o["override-expr"] != null && (!Array.isArray(o["override-expr"]) || o["override-expr"].length))
+v14Fail("provider " + name + " 含 Concord 不支持的 override-expr，请改用原始订阅或原生 override 字段。");
+delete o["override-expr"];
+const names = new Set();
+for (const p of (provider.payload || [])) {
+if (!v14Object(p) || typeof p.name !== "string" || !p.name || !p.type)
+v14Fail("provider " + name + " 含无效 payload 节点。");
+if (names.has(p.name)) v14Fail("provider " + name + " 的 payload 节点重名：" + p.name);
+names.add(p.name);
+retain(o["dialer-proxy"] || p["dialer-proxy"], "provider " + name + " payload " + p.name);
+if (upgradingFromV13 && v14Transport(p) && p["ip-version"] === "ipv4") delete p["ip-version"];
+}
+}
+function v14GraphCheck(config, warnings) {
+const groups = new Map(config["proxy-groups"].map(g => [g.name, g]));
+const nodes = new Map(config.proxies.map(p => [p.name, p]));
+const providers = config["proxy-providers"] || {};
+const edges = new Map(), state = new Map();
+const providerId = n => "\u0000provider:" + n;
+function match(pattern, text, owner) {
+if (!pattern) return true;
+if (typeof pattern !== "string") v14Fail(owner + " 正则必须是字符串。");
+let src = pattern, flags = "";
+const prefix = /^\(\?([ims]+)\)/.exec(src);
+if (prefix) { flags = prefix[1]; src = src.slice(prefix[0].length); }
+if (src.includes("(?") || /\\[pPkK]|\\[1-9]|\[[^\]]*&&/.test(src)) {
+warnings.push(owner + " 使用非便携正则；原生过滤保持，额外静态动态成员检查未覆盖。");
+return null;
+}
+try { return new RegExp(src, flags).test(text); }
+catch (_) { warnings.push(owner + " 的正则交由 Concord 检查；脚本没有改写其语义。"); return null; }
+}
+const enumTypes = { ss: "Shadowsocks", ssr: "ShadowsocksR", socks5: "Socks5", http: "Http", vmess: "Vmess", vless: "Vless", tuic: "Tuic", hysteria: "Hysteria", hysteria2: "Hysteria2", "reject-no-drop": "RejectNoDrop", "reject-drop": "RejectDrop", "pass-rule": "PassRule" };
+function excluded(g, p) {
+if (g["exclude-filter"]) {
+const x = match(g["exclude-filter"], p.name, g.name + ".exclude-filter");
+if (x === true) return true;
+if (x === null) return null;
+}
+const typ = (enumTypes[p.type] || p.type || "").toLowerCase();
+return String(g["exclude-type"] || "").toLowerCase().split("|").includes(typ);
+}
+for (const [name, p] of nodes) edges.set(name, p["dialer-proxy"] ? [p["dialer-proxy"]] : []);
+for (const [name, g] of groups) {
+const refs = [];
+for (const r of v14Strings(g.proxies, g.name + ".proxies")) {
+if (excluded(g, nodes.get(r) || { name: r, type: "" }) === false) refs.push(r);
+}
+if (g["include-all"] || g["include-all-proxies"]) {
+for (const p of nodes.values())
+if (match(g.filter, p.name, name + ".filter") === true && excluded(g, p) === false) refs.push(p.name);
+}
+const sources = g["include-all"] || g["include-all-providers"] ? Object.keys(providers) : v14Strings(g.use, name + ".use");
+for (const source of sources) {
+if (!providers[source]) v14Fail(name + " 引用未知 provider：" + source);
+refs.push(providerId(source));
+const pd = providers[source], o = pd.override || {};
+const customExprs = (o["override-expr"] || []).slice();
+const transformsNames = o["additional-prefix"] || o["additional-suffix"] || o["proxy-name"];
+if (pd.type !== "inline" || customExprs.length || transformsNames) {
+if (o["dialer-proxy"] || (pd.payload || []).some(p => p["dialer-proxy"]))
+warnings.push("provider " + source + " 的动态/改名后链式成员需内核检查；未把未经证实的循环候选当作确定错误。");
+continue;
+}
+for (const [index, raw] of (pd.payload || []).entries()) {
+if (match(pd.filter, raw.name, source + ".filter") !== true) continue;
+if (pd["exclude-filter"] && match(pd["exclude-filter"], raw.name, source + ".exclude-filter") !== false) continue;
+if (String(pd["exclude-type"] || "").toLowerCase().split("|").includes(String(raw.type).toLowerCase())) continue;
+const effective = Object.assign({}, raw);
+if (match(g.filter, effective.name, name + ".filter") !== true || excluded(g, effective) !== false) continue;
+const id = providerId(source) + ":node:" + index;
+const dialer = o["dialer-proxy"] || raw["dialer-proxy"];
+edges.set(id, dialer ? [dialer] : []);
+refs.push(id);
+}
+}
+if (g["empty-fallback"]) {
+if (groups.has(g["empty-fallback"])) v14Fail(name + ".empty-fallback 只能引用代理节点或内置策略，不能引用组。");
+refs.push(g["empty-fallback"]);
+}
+edges.set(name, v14Unique(refs));
+}
+for (const name of Object.keys(providers)) edges.set(providerId(name), []);
+function walk(n, path) {
+if (V14_BUILTINS.has(n)) return;
+if (!edges.has(n)) v14Fail("依赖图含未知引用：" + path.concat(n).join(" -> "));
+if (state.get(n) === 1) v14Fail("节点/组/provider 链路成环：" + path.concat(n).join(" -> "));
+if (state.get(n) === 2) return;
+state.set(n, 1);
+for (const child of edges.get(n)) walk(child, path.concat(n));
+state.set(n, 2);
+}
+for (const n of edges.keys()) walk(n, []);
+function reaches(ref, target, seen) {
+if (ref === target) return true;
+if (seen.has(ref)) return false;
+seen.add(ref);
+return (edges.get(ref) || []).some(r => reaches(r, target, seen));
+}
+for (const [name, p] of Object.entries(providers))
+if (p.type === "http" && reaches(p.proxy, providerId(name), new Set()))
+v14Fail("provider 冷启动依赖自身：" + name + " -> " + p.proxy);
+function dialable(ref, owner, seen) {
+if (!ref || V14_BUILTINS.has(ref) || seen.has(ref)) return;
+seen.add(ref);
+const p = nodes.get(ref);
+if (p && p.type === "rematch") v14Fail(owner + " 不可直接拨号 rematch：" + ref);
+for (const child of (edges.get(ref) || [])) dialable(child, owner, seen);
+}
+for (const p of nodes.values()) dialable(p["dialer-proxy"], p.name + ".dialer-proxy", new Set());
+for (const [name, p] of Object.entries(providers)) dialable(p.proxy, "provider " + name + ".proxy", new Set());
+for (const [name, p] of Object.entries(config["rule-providers"] || {})) dialable(p.proxy, "rule-provider " + name + ".proxy", new Set());
+}
+const V14_RULE_ROOT = "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/";
+const V14_DIRECT_RULE_PINS = Object.fromEntries([["https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/b4d414227a182c5bc954283e4a83ee176dad671b/",["geo/geosite/classical/private.yaml","geo/geosite/classical/apple@cn.yaml","geo/geosite/cn.mrs","geo/geosite/classical/netflix.yaml","geo/geosite/classical/spotify.yaml","geo/geosite/classical/tiktok.yaml","geo/geosite/classical/meta.yaml","geo/geosite/classical/steam.yaml","geo/geosite/classical/apple.yaml","geo/geoip/twitter.mrs","geo/geoip/cn.mrs","geo/geosite/classical/anthropic.yaml","geo/geosite/classical/google-gemini.yaml","geo/geosite/google.mrs","geo/geosite/microsoft.mrs"]],["https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/54d457cd387fbc64e10b66266406389a669c8156/",["geo/geosite/classical/category-doh.yaml","geo/geosite/classical/douyin.yaml","geo/geosite/classical/google@cn.yaml","geo/geosite/classical/microsoft@cn.yaml","geo/geosite/classical/steam@cn.yaml","geo/geosite/classical/disney.yaml","geo/geosite/classical/telegram.yaml","geo/geosite/classical/discord.yaml","geo/geosite/classical/twitter.yaml","geo/geosite/classical/epicgames.yaml","geo/geosite/classical/bilibili.yaml","geo/geoip/netflix.mrs","geo/geoip/telegram.mrs","geo/geosite/classical/youtube.yaml","geo/geosite/classical/linkedin.yaml"]]].flatMap(([p,paths])=>paths.map(t=>[p.slice(0,-41)+"meta/"+t,p+t])));
+const V14_DOMAIN_TAGS = new Set(["private", "category-doh", "cn"].concat(
+V14_DOMESTIC_SETS, ...V14_SERVICES.map(s => s.sets)));
+const V14_IP_TAGS = new Set(["cn"].concat(...V14_SERVICES.map(s => s.ips || [])));
+function v14Source(kind, rawTag, lookupOnly = false) {
+const tag = String(rawTag).trim().toLowerCase();
+if (!(kind === "domain" ? V14_DOMAIN_TAGS : V14_IP_TAGS).has(tag))
+v14Fail("无 Geo 迁移未收录分类 " + kind + ":" + tag + "；请为自定义分类提供显式 domain/ipcidr rule-provider，不会猜测下载地址或静默丢弃规则。");
+const mrs = kind === "ip" || ["cn", "google", "microsoft"].includes(tag);
+const relative = (kind === "ip" ? "geoip/" : "geosite/" + (mrs ? "" : "classical/")) + tag + (mrs ? ".mrs" : ".yaml");
+const url = V14_RULE_ROOT + relative;
+const pinned = V14_DIRECT_RULE_PINS[url];
+if (!pinned && lookupOnly) return null; // Recognition must not create an unreviewed source.
+const prefix = "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/";
+const suffix = "/geo/" + relative;
+const commit = typeof pinned === "string" ? pinned.slice(prefix.length, -suffix.length) : "";
+if (!/^[a-f0-9]{40}$/.test(commit) || pinned !== prefix + commit + suffix)
+v14Fail("规则来源未固定到已审核提交：" + kind + ":" + tag + "；拒绝退回浮动分支，请先审核来源并补齐固定映射。");
+return {kind, tag, url: pinned,
+behavior: kind === "ip" ? "ipcidr" : mrs ? "domain" : "classical", format: mrs ? "mrs" : "yaml"};
+}
+function v14ManagedSource(name, provider) {
+if (!/^v12r-(?:domain|ip)-/.test(name) || !v14Object(provider) || provider.type !== "http") return null;
+for (const kind of ["domain", "ip"]) for (const tag of (kind === "domain" ? V14_DOMAIN_TAGS : V14_IP_TAGS)) {
+const s = v14Source(kind, tag, true);
+if (s && (provider.url === s.url || V14_DIRECT_RULE_PINS[provider.url] === s.url) && provider.behavior === s.behavior && provider.format === s.format) return s;
+}
+return null;
+}
+function v14AuxRefs(config) {
+const out = [];
+for (const key of ["force-domain", "skip-domain", "skip-src-address", "skip-dst-address"]) {
+for (const value of v14Strings((config.sniffer || {})[key], "sniffer." + key)) {
+if (/^rule-set:/i.test(value)) for (const name of value.slice(9).split(",")) out.push([name.trim(), "sniffer." + key]);
+}
+}
+for (const key of ["route-address-set", "route-exclude-address-set"]) {
+for (const name of v14Strings((config.tun || {})[key], "tun." + key)) out.push([name, "tun." + key]);
+}
+return out;
+}
+function v14WalkRule(text, atom, owner) {
+if (typeof text !== "string" || !text.trim()) v14Fail(owner + " 含无效规则。");
+const lead = /^\s*([A-Za-z0-9-]+)\s*(?:,|$)/.exec(text);
+if (!lead) v14Fail(owner + " 无法识别规则类型：" + text);
+const type = lead[1].toUpperCase();
+if (!["AND", "OR", "NOT", "SUB-RULE"].includes(type)) return atom(type, text, owner);
+const start = text.indexOf("(", lead[0].length);
+if (start < 0 || text.slice(lead[0].length, start).trim()) v14Fail(owner + " 逻辑规则缺少条件括号：" + text);
+function close(s, pos) {
+let depth = 0, escaped = false, bracket = false;
+for (let i = pos; i < s.length; i++) {
+const c = s[i];
+if (escaped) { escaped = false; continue; }
+if (c === "\\") { escaped = true; continue; }
+if (c === "[" && !bracket) { bracket = true; continue; }
+if (c === "]" && bracket) { bracket = false; continue; }
+if (bracket) continue;
+if (c === "(") depth++;
+if (c === ")" && --depth === 0) return i;
+}
+v14Fail(owner + " 逻辑规则括号不平衡；不会近似改写：" + s);
+}
+const end = close(text, start);
+const inside = text.slice(start + 1, end);
+let replaced;
+if (type === "SUB-RULE") replaced = v14WalkRule(inside, atom, owner);
+else {
+const parts = []; let pos = 0;
+while (pos < inside.length) {
+while (/\s/.test(inside[pos] || "") && pos < inside.length) pos++;
+if (inside[pos] !== "(") v14Fail(owner + " 逻辑条件格式不支持：" + text);
+const e = close(inside, pos);
+parts.push("(" + v14WalkRule(inside.slice(pos + 1, e), atom, owner) + ")");
+pos = e + 1;
+while (pos < inside.length && /\s/.test(inside[pos])) pos++;
+if (pos < inside.length) {
+if (inside[pos] !== ",") v14Fail(owner + " 条件分隔符无效：" + text);
+pos++;
+}
+}
+if (!parts.length) v14Fail(owner + " 逻辑条件为空。");
+replaced = parts.join(",");
+}
+return text.slice(0, start + 1) + replaced + text.slice(end);
+}
+function v14RuleRegistry(config, downloadProxy) {
+const sets = config["rule-providers"];
+const byKey = new Map(), generated = new Map();
+for (const [name, p] of Object.entries(sets)) {
+const s = v14ManagedSource(name, p);
+if (s && !byKey.has(s.kind + ":" + s.tag)) byKey.set(s.kind + ":" + s.tag, name);
+}
+function ref(kind, tag) {
+const s = v14Source(kind, tag), key = s.kind + ":" + s.tag;
+let name = byKey.get(key);
+if (!name) {
+const base = "v12r-" + s.kind + "-" + s.tag.replace(/@/g, "_at_");
+name = base; let i = 1;
+while (Object.prototype.hasOwnProperty.call(sets, name)) name = base + "-" + (++i);
+byKey.set(key, name);
+}
+if (!generated.has(name)) {
+const path = "./ruleset/v12-managed/" + s.kind + "-" + s.tag.replace(/@/g, "_at_") + "-" + v14Hash(s.url) + "." + s.format;
+sets[name] = { type: "http", behavior: s.behavior, format: s.format, url: s.url,
+path, interval: V14.ruleInterval, proxy: downloadProxy, "size-limit": V14.ruleSizeLimit };
+generated.set(name, {...s, name, path, proxy: downloadProxy});
+}
+return name;
+}
+function convertAtom(type, text, owner) {
+if (["SRC-GEOIP", "IP-ASN", "SRC-IP-ASN"].includes(type))
+v14Fail(owner + " 使用 " + type + "；不能保证去除其本地数据库依赖，请改为已核实的显式地址规则。本次不悄悄改变来源/目标语义。");
+if (type !== "GEOSITE" && type !== "GEOIP") return text;
+const m = /^\s*[^,]+,\s*([^,]+)(.*)$/.exec(text);
+if (!m) v14Fail(owner + " Geo 规则格式无效：" + text);
+return "RULE-SET," + ref(type === "GEOSITE" ? "domain" : "ip", m[1]) + m[2];
+}
+function convertValue(value, domain, owner) {
+if (typeof value !== "string") v14Fail(owner + " 必须为字符串。");
+if (/^(?:geosite|geoip):/i.test(value)) {
+const type = value.slice(0, value.indexOf(":" )).toLowerCase();
+if ((type === "geosite") !== domain) v14Fail(owner + " Geo 类型与字段不匹配。");
+const tags = value.slice(value.indexOf(":") + 1).split(",");
+return "rule-set:" + tags.map(t => ref(domain ? "domain" : "ip", t)).join(",");
+}
+return value;
+}
+function assertRef(name, owner, domain) {
+if (!sets[name]) v14Fail(owner + " 缺失 rule-provider：" + name);
+const b = sets[name].behavior;
+if (domain === true && b === "ipcidr") v14Fail(owner + " 不能使用 IP-only 规则集：" + name);
+if (domain === false && b === "domain") v14Fail(owner + " 不能使用 domain-only 规则集：" + name);
+}
+function verifyAtom(type, text, owner) {
+if (["GEOSITE", "GEOIP", "SRC-GEOIP", "IP-ASN", "SRC-IP-ASN"].includes(type)) v14Fail(owner + " 仍有本地 Geo/ASN 数据依赖。");
+if (type === "RULE-SET") assertRef(text.split(",")[1].trim(), owner);
+return text;
+}
+function finish() {
+config.rules = config.rules.map(r => v14WalkRule(r, convertAtom, "rules"));
+for (const [name, rules] of Object.entries(config["sub-rules"] || {}))
+config["sub-rules"][name] = rules.map(r => v14WalkRule(r, convertAtom, "sub-rules." + name));
+const s = config.sniffer || {};
+for (const key of ["force-domain", "skip-domain", "skip-src-address", "skip-dst-address"])
+if (s[key] != null) s[key] = v14Strings(s[key], "sniffer." + key).map(x => convertValue(x, key.endsWith("domain"), "sniffer." + key));
+for (const field of ["nameserver-policy", "proxy-server-nameserver-policy"]) if (config.dns[field]) {
+const result = {};
+for (const [key, value] of Object.entries(config.dns[field])) {
+const newKey = convertValue(key, true, "dns." + field);
+if (Object.prototype.hasOwnProperty.call(result, newKey)) v14Fail("DNS policy 迁移后键冲突：" + newKey);
+result[newKey] = value;
+}
+config.dns[field] = result;
+}
+for (const [name, p] of Object.entries(sets)) {
+const src = v14ManagedSource(name, p);
+if (src) {
+const selected = ref(src.kind, src.tag);
+if (selected !== name) {
+sets[name] = {...sets[selected], path: "./ruleset/v12-managed/alias-" + v14Hash(name) + "-" + v14Hash(src.url) + "." + src.format};
+generated.set(name, {...src, name, path: sets[name].path, proxy: downloadProxy});
+}
+continue;
+}
+if (p.behavior === "classical") {
+if (p.type !== "inline") v14Fail("继承的外部 classical rule-provider " + name + " 内容在脚本执行时不可见，无法排除其中的 Geo/ASN 依赖。请先改为可检查的 inline 规则或 domain/ipcidr 规则源；原对象未静默删除。");
+for (const item of v14Strings(p.payload, "rule-provider " + name + ".payload"))
+v14WalkRule(item, (type, text, owner) => {
+if (["GEOSITE", "GEOIP", "SRC-GEOIP", "IP-ASN", "SRC-IP-ASN", "RULE-SET", "SUB-RULE", "MATCH"].includes(type))
+v14Fail(owner + " 含不能保真放入 classical provider 的 " + type + "；请移到 sub-rules 后再迁移，不能在 classical 内嵌 RULE-SET。");
+return text;
+}, "rule-provider " + name);
+}
+}
+config["geo-auto-update"] = false;
+for (const k of ["geox-url", "geo-update-interval", "geodata-mode", "geodata-loader", "geosite-matcher"]) delete config[k];
+for (const r of config.rules) v14WalkRule(r, verifyAtom, "rules");
+for (const [name, rs] of Object.entries(config["sub-rules"] || {})) for (const r of rs) v14WalkRule(r, verifyAtom, "sub-rules." + name);
+for (const [name, owner] of v14AuxRefs(config)) assertRef(name, owner, owner.includes("domain") ? true : false);
+for (const field of ["nameserver-policy", "proxy-server-nameserver-policy"]) for (const key of Object.keys(config.dns[field] || {})) {
+if (/^geosite:|^geoip:/i.test(key)) v14Fail("DNS 仍依赖 Geo 数据。");
+if (/^rule-set:/i.test(key)) for (const name of key.slice(9).split(",")) assertRef(name.trim(), "dns." + field, true);
+}
+const paths = new Map();
+for (const [name, p] of Object.entries(sets)) if (p.path) {
+if (paths.has(p.path)) v14Fail("两个 rule-provider 共用缓存文件：" + paths.get(p.path) + " / " + name);
+paths.set(p.path, name);
+}
+return Array.from(generated.values());
+}
+return {ref, finish};
+}
+function v14ValidateDomainTables() {
+for (const [tag, snapshot] of Object.entries(V14_REVIEWED_DOMAINS)) {
+if (!(V14_DOMAIN_TAGS.has(tag) || tag === "private-gateway-dns" || tag === "regional") || !v14Object(snapshot) ||
+snapshot.behavior !== (tag === "cn" || tag === "regional" || tag === "apple@cn" ? "domain" : "classical") ||
+typeof snapshot.payloadText !== "string" || !snapshot.payloadText)
+v14Fail("无效内嵌分类器：" + tag);
+for (const row of snapshot.payloadText.split("\n")) {
+if (snapshot.behavior === "domain" ? !/^(?:\+\.)?[a-z0-9._-]+$/.test(row) :
+!/^(?:DOMAIN|DOMAIN-SUFFIX),[^,\s]+$/.test(row) && !row.startsWith("DOMAIN-REGEX,"))
+v14Fail("无效内嵌域名规则：" + tag);
+}
+}
+const domain = /^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/;
+for (const service of [V14_SHARED_INFRA, ...V14_SERVICES, {name: "domestic", seeds: V14_DOMESTIC_SEEDS}]) {
+for (const field of ["seeds", "exact"]) {
+const values = service[field] === undefined && field === "exact" ? [] : service[field];
+if (!Array.isArray(values)) v14Fail("域名表必须是数组：" + service.name + "." + field);
+for (let i = 0; i < values.length; i++) {
+if (!Object.prototype.hasOwnProperty.call(values, i) || typeof values[i] !== "string" ||
+values[i].length > 253 || !domain.test(values[i]))
+v14Fail("无效域名：" + service.name + "." + field + "[" + i + "]");
+}
+}
+}
+}
+function v14NetworkModeBase(input) {
+v14ValidateDomainTables();
+if (!v14Object(input)) v14Fail("覆写入口需要配置对象。");
+const config = v14Copy(input);
+const upgradingFromV13 = v14Object(config["x-v13-generated"]);
+const warnings = [];
+if (config.proxies != null && !Array.isArray(config.proxies)) v14Fail("proxies 必须是数组。");
+if (config["proxy-groups"] != null && !Array.isArray(config["proxy-groups"])) v14Fail("proxy-groups 必须是数组。");
+const previous = ["x-v14-generated", "x-v13-generated", "x-v12-generated", "x-v11-generated", "x-v10-generated", "x-v91-generated", "x-v9-generated"];
+const generatedGroups = new Set(), generatedProxies = new Set(), generatedSubRules = new Set();
+for (const key of previous) {
+const mark = config[key];
+if (!v14Object(mark)) continue;
+for (const name of (mark.groups || [])) generatedGroups.add(name);
+for (const name of (mark.proxies || [])) generatedProxies.add(name);
+for (const name of (mark.subRules || [])) generatedSubRules.add(name);
+}
+if (config["sub-rules"] != null && !v14Object(config["sub-rules"])) v14Fail("sub-rules 必须是对象。");
+if (v14Object(config["sub-rules"])) {
+const kept = {};
+for (const [name, rules] of Object.entries(config["sub-rules"])) if (!generatedSubRules.has(name)) kept[name] = rules;
+config["sub-rules"] = kept;
+}
+const rawProxies = Array.isArray(config.proxies) ? config.proxies : [];
+const originalGroups = Array.isArray(config["proxy-groups"]) ? config["proxy-groups"] : [];
+const providers = config["proxy-providers"] == null ? {} : config["proxy-providers"];
+if (!v14Object(providers)) v14Fail("proxy-providers 必须是对象。");
+const providerNames = Object.keys(providers);
+const allNodes = [];
+const nodeNames = new Set();
+const infoRe = new RegExp(V14.infoPattern, "i");
+for (const original of rawProxies) {
+if (!v14Object(original) || typeof original.name !== "string" || !original.type) v14Fail("存在无效节点。");
+if (generatedProxies.has(original.name) || original.type === "rematch") continue;
+if (nodeNames.has(original.name) || V14_BUILTINS.has(original.name)) v14Fail("节点名称重复或保留：" + original.name);
+const node = v14Copy(original);
+if (upgradingFromV13 && v14Transport(node) && node["ip-version"] === "ipv4")
+delete node["ip-version"]; // remove V13-injected preference; keep fresh subscriptions untouched
+nodeNames.add(node.name);
+allNodes.push(node);
+}
+const selectable = allNodes.filter(p => v14Transport(p) && !infoRe.test(p.name));
+if (!selectable.length && !providerNames.length) v14Fail("没有可拨号的节点或代理 provider。");
+config.proxies = allNodes;
+const oldGroupMap = new Map();
+for (const g of originalGroups) {
+if (!v14Object(g) || typeof g.name !== "string" || !g.type) v14Fail("原配置存在无效代理组。");
+if (generatedGroups.has(g.name) || /^@v(?:10[1-6]|11)-(?:node|provider|infra)/.test(g.name)) continue;
+if (oldGroupMap.has(g.name) || nodeNames.has(g.name) || V14_BUILTINS.has(g.name)) v14Fail("原代理组重名或名称冲突：" + g.name);
+oldGroupMap.set(g.name, v14Copy(g));
+}
+const retained = new Set();
+function retain(ref, owner) {
+if (!ref || V14_BUILTINS.has(ref) || nodeNames.has(ref)) return;
+const g = oldGroupMap.get(ref);
+if (!g) v14Fail(owner + " 引用了已删除或未知代理组：" + ref);
+if (retained.has(ref)) return;
+retained.add(ref);
+for (const child of v14Strings(g.proxies, g.name + ".proxies")) retain(child, g.name);
+if (g["empty-fallback"]) retain(g["empty-fallback"], g.name + ".empty-fallback");
+if (!g["include-all"] && !g["include-all-providers"]) for (const source of v14Strings(g.use, g.name + ".use")) if (!providers[source]) v14Fail(g.name + " 引用未知 provider：" + source);
+}
+v14InboundGuard(config);
+const legacyRuleProviders = v14KeepLegacy(config, retain, false); // explicit Geo references are migrated/checked below
+for (const node of allNodes) retain(node["dialer-proxy"], "节点 " + node.name);
+for (const [name, provider] of Object.entries(providers)) {
+if (!v14Object(provider)) v14Fail("provider 无效：" + name);
+if (nodeNames.has(name)) v14Fail("provider 与节点同名：" + name);
+if (!["http", "file", "inline"].includes(provider.type)) v14Fail("不支持的 provider 类型：" + name);
+if (provider.type === "http" && (typeof provider.url !== "string" || !/^https?:\/\//i.test(provider.url))) v14Fail("HTTP provider 缺少有效 URL：" + name);
+if (provider.type === "file" && !provider.path) v14Fail("file provider 缺少 path：" + name);
+if (provider.type === "inline" && (!Array.isArray(provider.payload) || !provider.payload.length)) v14Fail("inline provider 缺少 payload：" + name);
+if (!provider.proxy || generatedGroups.has(provider.proxy) || generatedProxies.has(provider.proxy)) provider.proxy = "REJECT";
+if (provider.type === "http" && provider.proxy === "REJECT")
+warnings.push("provider " + name + " 的引导出口为 REJECT；需要首次下载时明确设置 provider.proxy，绝不静默直连。");
+retain(provider.proxy, "provider " + name);
+provider.override = Object.assign({}, v14Object(provider.override) ? provider.override : {});
+if (upgradingFromV13 && provider.override["ip-version"] === "ipv4") delete provider.override["ip-version"];
+retain(provider.override["dialer-proxy"], "provider override " + name);
+provider["exclude-type"] = v14Unique(String(provider["exclude-type"] || "").split("|").filter(Boolean).concat(
+["Direct", "Compatible", "Pass", "PassRule", "pass-rule", "Dns", "Rematch", "Reject", "RejectDrop", "reject-drop", "RejectNoDrop", "reject-no-drop"])).join("|");
+v14ProviderGuard(provider, name, retain, warnings, upgradingFromV13);
+if (provider.type === "http") {
+if (!provider.interval) provider.interval = V14.providerInterval;
+if (!provider.path) provider.path = "./providers/v12/" + v14Hash(name + "\n" + provider.url) + ".yaml";
+}
+provider["health-check"] = Object.assign({}, provider["health-check"] || {}, {
+enable: true, url: V14.testUrl, interval: V14.testInterval,
+});
+}
+const keptGroups = Array.from(retained, name => oldGroupMap.get(name));
+for (const g of keptGroups) {
+g.hidden = true;
+}
+const occupied = new Set([...V14_BUILTINS, ...nodeNames, ...providerNames, ...retained]);
+const logicalGroups = V14_GROUP_ORDER;
+const previousGroupNames = new Map();
+for (const actual of generatedGroups) {
+const logical = actual.replace(/ \[V(?:12|13|14)(?:-\d+)?\]$/, "");
+if (logicalGroups.includes(logical) && !occupied.has(actual) && !previousGroupNames.has(logical))
+previousGroupNames.set(logical, actual);
+}
+const groupNames = new Map();
+function groupName(logical) {
+if (groupNames.has(logical)) return groupNames.get(logical);
+let name = previousGroupNames.get(logical) || logical, i = 0;
+while (occupied.has(name)) name = logical + " [V14" + (++i > 1 ? "-" + i : "") + "]";
+occupied.add(name); groupNames.set(logical, name); return name;
+}
+const groupOrder = logicalGroups.map(groupName);
+const rawNodeNames = selectable.map(p => p.name);
+const providerGroupFields = providerNames.length ? { use: providerNames.slice(), "exclude-filter": "(?i)^@v14-nontransport:|" + V14.infoPattern } : {};
+const groups = [];
+const publicOptions = providerNames.length ? ["REJECT", "DIRECT"] : ["DIRECT", "REJECT"];
+groups.push({ name: groupName("高纯净度AI用"), type: "select", proxies: publicOptions.concat(rawNodeNames),
+...providerGroupFields, "default-selected": "REJECT", "empty-fallback": "REJECT" });
+groups.push({ name: groupName("自动选择"), type: "url-test", proxies: rawNodeNames.slice(), ...providerGroupFields,
+url: V14.testUrl, interval: V14.testInterval, lazy: true, "empty-fallback": "REJECT" });
+groups.push({name: groupName("高网速视频用"), type: "select", proxies: publicOptions.concat(rawNodeNames),
+...providerGroupFields, "default-selected": "REJECT", "empty-fallback": "REJECT"});
+const business = logicalGroups.filter(name => !["高纯净度AI用", "高网速视频用", "自动选择"].includes(name));
+for (const logical of business) {
+const preferred = V14_SELECTOR_DEFAULTS[logical];
+const choices = [groupName("高纯净度AI用"), groupName("高网速视频用"), "DIRECT"];
+if (providerNames.length && preferred === "DIRECT") choices.unshift("REJECT");
+else choices.push("REJECT");
+groups.push({ name: groupName(logical), type: "select", proxies: choices.concat(rawNodeNames), ...providerGroupFields,
+"default-selected": preferred === "DIRECT" ? preferred : groupName(preferred), "empty-fallback": "REJECT" });
+}
+groups.sort((a, b) => groupOrder.indexOf(a.name) - groupOrder.indexOf(b.name));
+config["proxy-groups"] = groups.concat(keptGroups);
+config["proxy-providers"] = providers;
+config["rule-providers"] = legacyRuleProviders;
+const managedRules = v14RuleRegistry(config, groupName("高纯净度AI用"));
+const ruleSet = (kind, tag) => managedRules.ref(kind, tag);
+const embeddedNames = new Map();
+function embeddedDomainSet(tag) {
+if (embeddedNames.has(tag)) return embeddedNames.get(tag);
+const snapshot = V14_REVIEWED_DOMAINS[tag];
+if (!snapshot) v14Fail("缺少已审核内嵌分类器：" + tag);
+const base = "v14-domains-" + tag.replace(/@/g, "_at_"), sets = config["rule-providers"];
+let name = base, n = 1;
+while (Object.prototype.hasOwnProperty.call(sets, name)) name = base + "-" + (++n);
+sets[name] = {type: "inline", behavior: snapshot.behavior, payload: snapshot.payloadText.split("\n")};
+embeddedNames.set(tag, name); return name;
+}
+function addDomainSet(tag, policy) {
+if (V14_REVIEWED_DOMAINS[tag]) add("RULE-SET," + embeddedDomainSet(tag), policy);
+add("RULE-SET," + ruleSet("domain", tag), policy);
+}
+const coreNames = new Map();
+for (const [logical, payload] of Object.entries(V14_COMPANY_CORE)) {
+const base = "v14-core-" + v14Hash(logical), sets = config["rule-providers"];
+let name = base, n = 1;
+while (Object.prototype.hasOwnProperty.call(sets, name)) name = base + "-" + (++n);
+sets[name] = {type: "inline", behavior: "classical", payload: payload.slice()};
+coreNames.set(logical, name);
+}
+const cdnGuardBase = "v14-cdn-shared-guard", cdnSets = config["rule-providers"];
+let cdnGuardName = cdnGuardBase, cdnGuardIndex = 1;
+while (Object.prototype.hasOwnProperty.call(cdnSets, cdnGuardName)) cdnGuardName = cdnGuardBase + "-" + (++cdnGuardIndex);
+cdnSets[cdnGuardName] = {type:"inline", behavior:"classical", payload:V14_CDN_SHARED_GUARDS.slice()};
+const rules = ["DOMAIN,v14-runtime-check.invalid,REJECT"], emitted = new Set();
+function add(match, policy, noResolve) {
+const suffix = noResolve ? ",no-resolve" : "", key = match + suffix;
+if (emitted.has(key)) return;
+emitted.add(key); rules.push(match + "," + policy + suffix);
+if (policy !== "DIRECT" && policy !== "REJECT") rules.push(match + ",REJECT" + suffix);
+}
+const googleAvatarHost = "lh3.googleusercontent.com";
+add("DOMAIN," + googleAvatarHost, groupName("谷歌服务"));
+const tailscalePublicProvider = v14AddTailscaleRules(config, add);
+for (const d of V14.privateNames) add("DOMAIN-SUFFIX," + d, "DIRECT");
+for (const d of V14.manualDirect) add("DOMAIN-SUFFIX," + d, "DIRECT");
+for (const d of V14.manualProxy) add("DOMAIN-SUFFIX," + d, groupName("高纯净度AI用"));
+add("DST-PORT,853", "REJECT");
+for (const match of V14_REVIEWED_DOMAINS["category-doh"].payloadText.split("\n")) add(match, "REJECT");
+for (const d of V14_GOOGLE_PLAY_DELIVERY_SEEDS) add("DOMAIN-SUFFIX," + d, groupName("谷歌服务"));
+for (const host of V14_OPENAI_VOICE_HOSTS) add("DOMAIN," + host, groupName("OpenAI 服务"));
+for (const service of V14_SERVICES) for (const d of service.exact || []) add("DOMAIN," + d, groupName(service.name));
+add("RULE-SET," + cdnGuardName, groupName("公共基础服务"));
+for (const suffix of V14_UNIDENTIFIED_VOICE_SUFFIXES) add("DOMAIN-SUFFIX," + suffix, groupName("公共基础服务"));
+function emitService(service) {
+const policy = groupName(service.name);
+for (const d of service.exact || []) add("DOMAIN," + d, policy);
+for (const d of service.seeds) add("DOMAIN-SUFFIX," + d, policy);
+if (coreNames.has(service.name)) add("RULE-SET," + coreNames.get(service.name), policy);
+for (const tag of service.sets) addDomainSet(tag, policy);
+}
+for (const d of V14_GITHUB_SHARED) add("DOMAIN-SUFFIX," + d, groupName("微软国际"));
+emitService(V14_SHARED_INFRA);
+add("RULE-SET," + embeddedDomainSet("regional"), groupName("国内网站"));
+for (const service of V14_SERVICES) emitService(service);
+for (const ip of V14_OPENAI_VOICE_IPV4) add("IP-CIDR," + ip, groupName("OpenAI 服务"), true);
+for (const ip of V14_TELEGRAM_CIDRS) add((ip.includes(":") ? "IP-CIDR6," : "IP-CIDR,") + ip, groupName("Telegram"), true);
+for (const service of V14_SERVICES) for (const tag of service.ips || [])
+add("RULE-SET," + ruleSet("ip", tag), groupName(service.name), true);
+for (const ip of V14_TAILSCALE.tailnetNetworks.concat(V14_PRIVATE_IPS))
+add((ip.includes(":") ? "IP-CIDR6," : "IP-CIDR,") + ip, "DIRECT", true);
+addDomainSet("private", "DIRECT");
+for (const host of V14.domesticStunDns)
+if (!V14_SERVICES.some(s => s.seeds.some(d => host === d || host.endsWith("."+d))))
+add("DOMAIN," + host, groupName("漏网之鱼"));
+for (const network of ["TCP", "UDP"]) {
+for (const port of V14.stunPorts) add("AND,((NETWORK," + network + "),(DST-PORT," + port + "),(NOT,((IN-TYPE,INNER))))", groupName("漏网之鱼"));
+for (const host of V14.stunHostPatterns) add("AND,((NETWORK," + network + "),(DOMAIN-WILDCARD," + host + "),(NOT,((IN-TYPE,INNER))))", groupName("漏网之鱼"));
+}
+const domesticPolicy = groupName("国内网站");
+for (const host of V14_RUSTDESK.proxyHosts) add("DOMAIN," + host, groupName("漏网之鱼"));
+add("DOMAIN-SUFFIX," + V14_RUSTDESK.suffix, domesticPolicy);
+for (const cidr of V14_RUSTDESK.serverIpv4s) add("IP-CIDR," + cidr, domesticPolicy, true);
+v14AddWeChatRules(config, add, domesticPolicy);
+for (const d of V14.eduDomains) add("DOMAIN-SUFFIX," + d, "DIRECT");
+for (const d of V14_DOMESTIC_SEEDS) add("DOMAIN-SUFFIX," + d, domesticPolicy);
+for (const tag of V14_DOMESTIC_SETS) addDomainSet(tag, domesticPolicy);
+addDomainSet("cn", domesticPolicy);
+add("DOMAIN-SUFFIX,cn", domesticPolicy);
+add("AND,((NETWORK,UDP),(DST-PORT," + V14_SUNLOGIN_UDP_PORT + "),(RULE-SET," + ruleSet("ip", "cn") + ",no-resolve))", domesticPolicy);
+add("AND,((NETWORK,UDP),(NOT,((IN-TYPE,INNER))))", groupName("漏网之鱼"));
+add("RULE-SET," + ruleSet("ip", "cn"), domesticPolicy, true);
+add("MATCH", groupName("漏网之鱼")); config.rules = rules; config.mode = "rule";
+const dnsPolicy = {};
+dnsPolicy[googleAvatarHost] = v14DnsFor(groupName("谷歌服务"), "谷歌服务");
+dnsPolicy["+." + V14_TAILSCALE.publicDomain] = V14.directDns.slice();
+dnsPolicy["+." + V14_TAILSCALE.tailnetDomain] = ["system"];
+for (const d of V14.privateNames) dnsPolicy["+." + d] = ["system"];
+for (const d of V14.manualDirect) dnsPolicy["+." + d] = V14.directDns.slice();
+for (const d of V14.manualProxy) dnsPolicy["+." + d] = v14DnsFor(groupName("高纯净度AI用"));
+for (const host of V14.domesticStunDns)
+if (!V14_SERVICES.some(s => s.seeds.some(d => host === d || host.endsWith("."+d))))
+dnsPolicy[host] = v14DnsFor(groupName("漏网之鱼"));
+for (const suffix of V14_UNIDENTIFIED_VOICE_SUFFIXES) dnsPolicy["." + suffix] = v14DnsFor(groupName("公共基础服务"));
+for (const d of V14_GOOGLE_PLAY_DELIVERY_SEEDS) dnsPolicy["+." + d] = v14DnsFor(groupName("谷歌服务"));
+for (const service of [V14_SHARED_INFRA].concat(V14_SERVICES)) {
+const servers = v14DnsFor(groupName(service.name));
+for (const d of service.exact || []) dnsPolicy[d] = servers;
+for (const d of service.seeds) if (service.name !== V14_SHARED_INFRA.name || d !== "webpubsub.azure.com")
+if (dnsPolicy["+." + d] === undefined) dnsPolicy["+." + d] = servers;
+}
+for (const d of V14_GITHUB_SHARED) dnsPolicy["+." + d] = v14DnsFor(groupName("微软国际"), "微软国际");
+for (const d of ["+.cn.bing.com","+.cn.bing.net","+.cn.mm.bing.net","+.o365cn.com","+.21vbluecloud.com","+.21vbluecloud.net","+.21vbc.com","+.download.windowsupdate.com","+.dl.delivery.mp.microsoft.com","cn.windowssearch.com","bj1.api.bing.com","officecdn.microsoft.com","download.visualstudio.microsoft.com","ctldl.windowsupdate.com","b.c2r.ts.cdn.office.net","f.c2r.ts.cdn.office.net","vscode.download.prss.microsoft.com","software.download.prss.microsoft.com"]) dnsPolicy[d] = v14DnsFor(groupName("国内网站"), "国内网站");
+dnsPolicy["api.openai.com"] = V14.apiRealDns.map(url => url + "#" + groupName("OpenAI 服务"));
+dnsPolicy["rule-set:" + cdnGuardName] = v14DnsFor(groupName("公共基础服务"));
+dnsPolicy["rule-set:" + embeddedDomainSet("regional")] = v14DnsFor(groupName("国内网站"), "国内网站");
+for (const logical of ["OpenAI 服务", "Anthropic 服务", "公共基础服务", "谷歌服务", "微软国际"])
+dnsPolicy["rule-set:" + coreNames.get(logical)] = v14DnsFor(groupName(logical));
+for (const service of V14_SERVICES)
+for (const tag of service.sets) {
+if (V14_REVIEWED_DOMAINS[tag]) dnsPolicy["rule-set:" + embeddedDomainSet(tag)] = v14DnsFor(groupName(service.name));
+dnsPolicy["rule-set:" + ruleSet("domain", tag)] = v14DnsFor(groupName(service.name));
+}
+let stunDNSSet = "v14-generic-stun-domain-guard", stunDNSIndex = 1;
+while (config["rule-providers"][stunDNSSet]) stunDNSSet = "v14-generic-stun-domain-guard-" + (++stunDNSIndex);
+config["rule-providers"][stunDNSSet] = {type:"inline", behavior:"classical", payload:V14.stunHostPatterns.map(d=>"DOMAIN-WILDCARD,"+d)};
+dnsPolicy["rule-set:" + stunDNSSet] = v14DnsFor(groupName("漏网之鱼"));
+dnsPolicy["rule-set:" + embeddedDomainSet("private-gateway-dns")] = V14.directDns.slice();
+dnsPolicy["rule-set:" + embeddedDomainSet("private")] = v14DnsFor(groupName("漏网之鱼"));
+dnsPolicy["rule-set:" + embeddedDomainSet("category-doh")] = v14DnsFor(groupName("漏网之鱼"));
+const domesticDns = v14DnsFor(domesticPolicy, "国内网站");
+for (const host of V14_RUSTDESK.proxyHosts)
+if (!Object.prototype.hasOwnProperty.call(dnsPolicy, host)) dnsPolicy[host] = v14DnsFor(groupName("漏网之鱼"), "漏网之鱼");
+for (const label of ["stun", "turn"]) {
+dnsPolicy[label + "." + V14_RUSTDESK.suffix] = v14DnsFor(groupName("漏网之鱼"), "漏网之鱼");
+dnsPolicy["+." + label + "." + V14_RUSTDESK.suffix] = v14DnsFor(groupName("漏网之鱼"), "漏网之鱼");
+}
+if (!Object.prototype.hasOwnProperty.call(dnsPolicy, "+." + V14_RUSTDESK.suffix))
+dnsPolicy["+." + V14_RUSTDESK.suffix] = domesticDns.slice();
+const wechatDns = v14IPv4LocalResolver(domesticDns);
+for (const pattern of V14_WECHAT_PATTERNS)
+if (!Object.prototype.hasOwnProperty.call(dnsPolicy, pattern)) dnsPolicy[pattern] = wechatDns;
+const eduDns = typeof RW_OPENWRT_IPV4_ONLY === "undefined" ? ["system://"] : V14.directDns;
+for (const d of V14.eduDomains)
+if (!Object.prototype.hasOwnProperty.call(dnsPolicy, "+." + d)) dnsPolicy["+." + d] = eduDns.slice();
+let domesticSeedsSet = "v14-domestic-protocol-seeds", domesticSetIndex = 1;
+while (config["rule-providers"][domesticSeedsSet]) domesticSeedsSet = "v14-domestic-protocol-seeds-" + (++domesticSetIndex);
+config["rule-providers"][domesticSeedsSet] = {type:"inline", behavior:"classical", payload:V14_DOMESTIC_SEEDS.concat(["cn"]).map(d=>"DOMAIN-SUFFIX,"+d)};
+dnsPolicy["rule-set:" + domesticSeedsSet] = v14DnsFor(domesticPolicy);
+for (const tag of V14_DOMESTIC_SETS.concat(["cn"])) {
+if (V14_REVIEWED_DOMAINS[tag]) dnsPolicy["rule-set:" + embeddedDomainSet(tag)] = v14DnsFor(domesticPolicy);
+dnsPolicy["rule-set:" + ruleSet("domain", tag)] = v14DnsFor(domesticPolicy);
+}
+const oldDns = v14Object(config.dns) ? config.dns : {};
+config.dns = Object.assign({}, oldDns, {
+enable: true, ipv6: true, "fake-ip-range6": oldDns["fake-ip-range6"] || "fdfe:dcba:9876::1/64", "enhanced-mode": "fake-ip", "fake-ip-range": "198.18.0.1/16",
+"fake-ip-filter-mode": "blacklist",
+"fake-ip-filter": V14.privateNames.concat(V14_TAILSCALE.tailnetDomain, V14.eduDomains).map(d => "+." + d).concat(["api.openai.com"], V14_WECHAT_PATTERNS, V14_RUSTDESK.realIpHosts), "use-hosts": true,
+"use-system-hosts": true, "respect-rules": false, "prefer-h3": false,
+"default-nameserver": V14.bootstrapDns.slice(), "proxy-server-nameserver": V14.nodeDns.slice(),
+nameserver: v14DnsFor(groupName("漏网之鱼")), fallback: [], "nameserver-policy": dnsPolicy,
+"direct-nameserver": V14.directDns.slice(), "direct-nameserver-follow-policy": true,
+});
+delete config.dns["fallback-filter"];
+delete config.dns["proxy-server-nameserver-policy"];
+if (config["x-v11-generated"] && config.dns.listen === "127.0.0.1:1053") delete config.dns.listen;
+config.ipv6 = true;
+config.profile = Object.assign({}, v14Object(config.profile) ? config.profile : {}, { "store-selected": true, "store-fake-ip": true });
+const oldSniffer = v14Object(config.sniffer) ? config.sniffer : {};
+config.sniffer = Object.assign({}, oldSniffer, { enable: true, "force-dns-mapping": true,
+"parse-pure-ip": true, "override-destination": false,
+"skip-domain": v14WeChatSnifferSkips(input, oldSniffer),
+sniff: Object.assign({}, v14Object(oldSniffer.sniff) ? oldSniffer.sniff : {}, {
+HTTP: { ports: [80, "8080-8880"], "override-destination": false },
+TLS: { ports: [443, 8443] }, QUIC: { ports: [80, 443, 8443, 8000] },
+}),
+});
+const ruleSources = managedRules.finish();
+for (const key of ["tun", "allow-lan", "bind-address", "mixed-port", "external-controller", "secret", "authentication"]) {
+if (JSON.stringify(config[key]) !== JSON.stringify(input[key]))
+v14Fail("Android 平台字段不应由覆写改动：" + key);
+}
+const ipv6DeviceWarning = "V14.2 已开启核心双栈；请同时在 FlClash Android 开启 IPv6，确保 VpnService 接管 IPv6 路由。";
+const priorMarker = input["x-v14-generated"];
+if (input.ipv6 === false || (input.dns || {}).ipv6 === false ||
+(v14Object(priorMarker) && priorMarker.version === V14.version &&
+Array.isArray(priorMarker.validationWarnings) && priorMarker.validationWarnings.includes(ipv6DeviceWarning)))
+warnings.push(ipv6DeviceWarning);
+const allGroups = new Map(config["proxy-groups"].map(g => [g.name, g]));
+if (allGroups.size !== config["proxy-groups"].length) v14Fail("代理组名称冲突。");
+const known = new Set([...V14_BUILTINS, ...nodeNames, ...allGroups.keys()]);
+for (const g of config["proxy-groups"]) {
+for (const ref of (g.proxies || [])) if (!known.has(ref)) v14Fail("未知代理引用：" + g.name + " -> " + ref);
+if (!g["include-all"] && !g["include-all-providers"]) for (const ref of v14Strings(g.use, g.name + ".use")) if (!providers[ref]) v14Fail("未知 provider 引用：" + g.name + " -> " + ref);
+}
+for (const logical of business) {
+const g = allGroups.get(groupName(logical));
+if (!g.proxies.includes(groupName("高纯净度AI用")) || !g.proxies.includes(groupName("高网速视频用")) ||
+!g.proxies.includes("DIRECT") || !g.proxies.includes("REJECT"))
+v14Fail("业务组缺少手动选项：" + logical);
+for (const ref of rawNodeNames) if (!g.proxies.includes(ref)) v14Fail("业务组缺少节点：" + logical + " -> " + ref);
+for (const ref of providerNames) if (!(g.use || []).includes(ref)) v14Fail("业务组缺少 provider：" + logical + " -> " + ref);
+}
+for (let i = 0; i < rules.length; i++) {
+const r = rules[i];
+const parts = r.split(",");
+const target = parts[parts.length - 1] === "no-resolve" ? parts[parts.length - 2] : parts[parts.length - 1];
+if (!known.has(target)) v14Fail("未知规则目标：" + r);
+if (target !== "DIRECT" && target !== "REJECT" && rules[i + 1] !== r.replace("," + target + (r.endsWith(",no-resolve") ? ",no-resolve" : ""), ",REJECT" + (r.endsWith(",no-resolve") ? ",no-resolve" : ""))) {
+v14Fail("UDP 防回落规则不相邻：" + r);
+}
+}
+if (rules[rules.length - 2] !== "MATCH," + groupName("漏网之鱼") || rules[rules.length - 1] !== "MATCH,REJECT") v14Fail("末尾 UDP 防回落缺失。");
+v14GraphCheck(config, warnings);
+for (const key of previous) delete config[key];
+config["x-v14-generated"] = { version: V14.version, revision: "domestic-selector-r1-20261010", routingRevision: "domestic-selector-r1-20261010", compatibilityRevision: "api-real-ip-r1-20261010", groups: groups.map(g => g.name), proxies: [],
+wechatSniffRevision: "wechat-media-sniff-r1",
+platform: "android",
+ruleDataMode: "critical-inline-pinned-full-remote-no-local-geo",
+ruleProviders: ruleSources.map(s => s.name), ruleSources, tailscalePublicProvider,
+auditRepairRevision: "balanced-r1", domesticProtocolRevision: "domestic-protocol-r1",
+embeddedDomainClassifiers: Array.from(embeddedNames, ([tag, provider]) => ({tag, provider, records: V14_REVIEWED_DOMAINS[tag].payloadText.split("\n").length})),
+immutableCompanyCore: Array.from(coreNames, ([group, provider]) => ({group, provider, records: V14_COMPANY_CORE[group].length})),
+ruleDownloadProxy: groupName("高纯净度AI用"), ruleInterval: V14.ruleInterval,
+ruleReadiness: "not-observable-in-JS-check-core-providers",
+dnsMode: "company-core-group-affine-dot-no-reuse-safe-default", udpMode: "company-first-unknown-public-udp-proxy-or-reject",
+notes: "Dual-stack proxy dialing enabled; remote exit IP family remains node-controlled; domain-to-group DNS affinity; live connections and caches survive selection changes",
+acceptedBoundaries: ["remote-node-to-destination-ip-family", "TUN and browser WebRTC enforcement outside JS", "per-flow DNS affinity"],
+openIssues: ["device/browser DNS caches and application connection migration", "Windows/Android device TUN and IPv6 leak acceptance"],
+validationWarnings: v14Unique(warnings),
+releaseStatus: "offline-regression-tested-device-acceptance-pending" };
+if (typeof console !== "undefined" && console.log) console.log("[V14 Android] " + selectable.length + " 个可用节点、" + providerNames.length + " 个 provider、" + business.length + " 个可选业务组；公司规则优先；未分类公网 UDP 跟随漏网之鱼，国内 TCP 由国内网站组选择，默认 DIRECT。");
+if (typeof console !== "undefined" && console.log) console.log("[V14 Android] " + ruleSources.length + " 个远程分类按 24h 更新；首次无缓存须可用节点。检查规则已加载，不要把生成成功当成下载成功。");
+if (typeof console !== "undefined" && console.log) for (const w of v14Unique(warnings)) console.log("[V14 检查范围] " + w);
+v14NativeFallback(config, groupName("高纯净度AI用"),
+[groupName("高纯净度AI用"), groupName("高网速视频用"), ...business.map(groupName)]);
+return v14NetworkDefaults(config);
+}
+function v14NativeFallback(config, poolName, policies) {
+delete config["routeweaver-failover"];
+const groups = config["proxy-groups"];
+const byName = new Map(groups.map(group => [group.name, group]));
+const pool = byName.get(poolName), marker = config["x-v14-generated"];
+const nodes = pool.proxies.filter(name => !V14_BUILTINS.has(name));
+const providers = config["proxy-providers"];
+const occupied = new Set([...V14_BUILTINS, ...byName.keys(), ...config.proxies.map(p => p.name), ...Object.keys(providers)]);
+for (const provider of Object.values(providers))
+for (const node of provider.payload || []) occupied.add(node.name);
+function add(label, fields) {
+let name = label, counter = 0;
+while (occupied.has(name)) name = label + " [原生" + (++counter > 1 ? "-" + counter : "") + "]";
+occupied.add(name);
+const group = {name, ...fields, "empty-fallback": "REJECT"};
+groups.push(group);
+byName.set(name, group);
+marker.groups.push(name);
+return name;
+}
+function alias(label, target) {
+return add(label, {type: "select", proxies: [target], hidden: true});
+}
+const reject = alias("拒绝 reject", "REJECT"), direct = alias("直连 direct", "DIRECT");
+const manual = name => name === "REJECT" ? reject : name === "DIRECT" ? direct : name;
+for (const name of policies) {
+const group = byName.get(name);
+group.proxies = group.proxies.map(manual);
+group["default-selected"] = manual(group["default-selected"]);
+}
+if (pool.use && pool.use.length) {
+const warning = "本订阅由 proxy-providers 提供节点，沿用原分流，三档故障转移未启用。";
+marker.validationWarnings.push(warning);
+if (typeof console !== "undefined" && console.log) console.log("[V14] " + warning);
+return;
+}
+function fallback(label, members) {
+return add(label, {type: "fallback", proxies: members, hidden: true,
+url: V14.testUrl + "#routeweaver-failover", interval: 3, timeout: 3000, lazy: true, "expected-status": 204});
+}
+function selector(label, first) {
+return add(label, {type: "select", proxies: [first, ...nodes], "default-selected": first});
+}
+const logical = name => name.replace(/ \[(?:V14|原生)(?:-\d+)?\]$/, "");
+function lane(prefix, root) {
+const primary = add(logical(root) + " · 主节点", {type: "select", proxies: [reject, direct, ...nodes],
+"default-selected": reject});
+const third = selector(prefix + " 故障转移3", reject);
+const skipSecond = alias("跳过 " + prefix + " 第2档", third);
+const second = selector(prefix + " 故障转移2", skipSecond);
+const skipFirst = fallback("跳过 " + prefix + " 第1档", [second, third]);
+const first = selector(prefix + " 故障转移1", skipFirst);
+const backups = [first, second, third];
+const chain = fallback(prefix + " 主备出口", [primary, ...backups]);
+Object.assign(byName.get(root), {proxies: [chain], "default-selected": chain, hidden: true});
+return {root, primary, legacyPrimary: prefix + " 主节点", backups, chain, skips: [skipFirst, skipSecond]};
+}
+const lanes = [lane("AI", policies[0]), lane("视频", policies[1])];
+for (const name of policies.slice(2)) {
+const group = byName.get(name);
+group.proxies = [reject, ...group.proxies.filter(member => member !== reject)];
+}
+const controls = lanes.flatMap(item => [item.primary, ...item.backups]);
+const reserved = new Set([poolName, ...policies, ...controls, direct, reject,
+...lanes.flatMap(l => [l.chain, l.legacyPrimary, ...l.skips]),
+"使用AI主备", "使用视频主备", "主节点缺失 · 已选备用"].map(logical));
+const nodeAliases = new Map();
+for (const name of nodes) {
+if (reserved.has(logical(name)) || / ↻(?: \[原生(?:-\d+)?\])?$/.test(name) || name.startsWith("手选节点 "))
+nodeAliases.set(name, alias("手选节点 " + JSON.stringify(name), name));
+}
+if (nodeAliases.size) {
+for (const name of [...policies.slice(2), ...controls]) {
+const group = byName.get(name);
+group.proxies = group.proxies.map(member => nodeAliases.get(member) || member);
+}
+}
+const rest = groups.filter(group => !controls.includes(group.name));
+config["proxy-groups"] = [...lanes.map(l => byName.get(l.primary)),
+...lanes.flatMap(l => l.backups.map(name => byName.get(name))), ...rest];
+marker.dualFallback = {version: 2, direct, reject, lanes};
+if (nodeAliases.size) marker.dualFallback.nodeAliases = Object.fromEntries(nodeAliases);
+}
+// Remove only exclusions this adapter previously added. A fresh user's
+// identically named provider is not ours, and must survive regeneration.
+function v14PrepareNetworkInput(input) {
+  const prepared = v14Copy(input), marker = prepared["x-v14-generated"];
+  if (!v14Object(marker) || marker.version !== V14.version || !v14Object(prepared.sniffer)) return prepared;
+  const owned = marker.networkRecovery;
+  if (v14Object(owned) && owned.revision === "owned-exclusions-r1") {
+    for (const pair of [["skip-domain", "addedDomains"], ["skip-dst-address", "addedDestinations"]]) {
+      const remove = v14Strings(owned[pair[1]], "networkRecovery." + pair[1]);
+      if (prepared.sniffer[pair[0]] != null)
+        prepared.sniffer[pair[0]] = v14Strings(prepared.sniffer[pair[0]], "sniffer." + pair[0]).filter(value => !remove.includes(value));
+    }
+  } else if (["auto", "ipv4-local", "ipv4-only"].includes(marker.networkMode)) {
+    // Older entries did not record ownership. Migrate only their generated
+    // classifier reference, not user domain exclusions or destination ranges.
+    const old = (marker.embeddedDomainClassifiers || []).find(row => row.tag === "private");
+    if (old && /^v14-domains-private(?:-\d+)?$/.test(old.provider) && prepared.sniffer["skip-domain"] != null)
+      prepared.sniffer["skip-domain"] = v14Strings(prepared.sniffer["skip-domain"], "sniffer.skip-domain").filter(value => value !== "rule-set:" + old.provider);
+  }
+  return prepared;
+}
+
+// Shared destination recovery; never changes the selected egress.
+function v14RecoverNetworkDestination(config) {
+  // Recover reliable HTTP/TLS/QUIC hostnames without changing the egress.
+  // No hostname means no safe IPv6-to-IPv4 substitution.
+  for (const protocol of ["HTTP", "TLS", "QUIC"])
+    config.sniffer.sniff[protocol]["override-destination"] = true;
+  // Preserve the destination identity needed by leading explicit IP rules.
+  // A hostname rewrite happens before rule evaluation in Mihomo. Without
+  // this exclusion it could erase a highest-priority manual IP exception.
+  const anchor = config.rules.indexOf("DOMAIN,v14-runtime-check.invalid,REJECT");
+  if (anchor < 0) v14Fail("Missing compatibility rule anchor");
+  const explicitIPs = config.rules.slice(0, anchor).flatMap(rule => {
+    const match = /^IP-CIDR6?,([^,]+),DIRECT(?:,no-resolve)?$/.exec(rule);
+    return match ? [match[1]] : [];
+  });
+  const destinations = v14Strings(config.sniffer["skip-dst-address"], "sniffer.skip-dst-address");
+  const domains = v14Strings(config.sniffer["skip-domain"], "sniffer.skip-domain");
+  const marker = config["x-v14-generated"];
+  if (marker.tailscalePublicProvider) explicitIPs.push("rule-set:" + marker.tailscalePublicProvider);
+  const privateSet = marker.embeddedDomainClassifiers.find(row => row.tag === "private");
+  if (!privateSet || !config["rule-providers"][privateSet.provider]) v14Fail("Missing inline private domain classifier");
+  const extraDomains = V14.privateNames.concat(V14_TAILSCALE.tailnetDomain).map(name => "+." + name)
+    .concat("rule-set:" + privateSet.provider);
+  config.sniffer["skip-dst-address"] = v14Unique(destinations.concat(explicitIPs));
+  config.sniffer["skip-domain"] = v14Unique(domains.concat(extraDomains));
+  marker.networkRecovery = {revision: "owned-exclusions-r1",
+    addedDomains: extraDomains.filter(value => !domains.includes(value)),
+    addedDestinations: explicitIPs.filter(value => !destinations.includes(value))};
+  return config;
+}
+
+// Explicit IPv4-local ingress mode. No system reachability probe is performed.
+// Keep core IPv6 and TUN capture so IPv6 cannot escape when networks change.
+// dns.ipv6 only filters client AAAA; apply the same family restriction to
+// business/direct upstreams used internally by the core. Node bootstrap and
+// LAN/system resolvers remain independent. Keep every existing #policy.
+function v14IPv4LocalResolver(value) {
+  if (Array.isArray(value)) return value.map(v14IPv4LocalResolver);
+  if (typeof value !== "string" || value === "system" || /^dhcp:\/\//.test(value)) return value;
+  const at = value.indexOf("#");
+  const address = at < 0 ? value : value.slice(0, at);
+  const params = at < 0 ? [] : value.slice(at + 1).split("&");
+  const kept = params.filter(p => p && !/^(disable-ipv6|disable-qtype-64|disable-qtype-65)(=|$)/.test(p));
+  return address + "#" + kept.concat(["disable-ipv6=true", "disable-qtype-64=true", "disable-qtype-65=true"]).join("&");
+}
+function v14IPv4LocalMain(input) {
+  const prepared = v14PrepareNetworkInput(input);
+  if (v14Object(prepared.dns)) prepared.dns.ipv6 = true;
+  const config = v14NetworkModeBase(prepared);
+  config.ipv6 = true;
+  delete config["routeweaver-local-family"];
+  config.dns.ipv6 = false;
+  delete config.dns["fake-ip-range6"];
+  // AAAA is suppressed here, so no IPv6 Fake-IP ULA can reach Chromium and the
+  // api.openai.com real-answer exception stops buying anything. Let the name
+  // fall back to Fake-IP: the proxy resolves it remotely, which needs no local
+  // resolver transport at all. Dual-stack and auto keep the exception.
+  if (Array.isArray(config.dns["fake-ip-filter"]))
+    config.dns["fake-ip-filter"] = config.dns["fake-ip-filter"].filter(value => value !== "api.openai.com");
+  if (v14Object(config.dns["nameserver-policy"])) delete config.dns["nameserver-policy"]["api.openai.com"];
+  for (const key of ["nameserver", "fallback", "direct-nameserver"])
+    if (config.dns[key] != null) config.dns[key] = v14IPv4LocalResolver(config.dns[key]);
+  for (const key of Object.keys(config.dns["nameserver-policy"] || {}))
+    config.dns["nameserver-policy"][key] = v14IPv4LocalResolver(config.dns["nameserver-policy"][key]);
+  // Raw Android subscriptions can omit TUN. Supply policy fields without
+  // enabling VPN or taking ownership of the app's file descriptor.
+  if (!v14Object(config.tun)) config.tun = {};
+  if (Array.isArray(config.tun["route-exclude-address"])) {
+    const kept = config.tun["route-exclude-address"].filter(prefix => !prefix.includes(":"));
+    if (kept.length) config.tun["route-exclude-address"] = kept;
+    else delete config.tun["route-exclude-address"];
+  }
+  config.tun["route-address"] = ["0.0.0.0/0", "::/0"];
+  v14RecoverNetworkDestination(config);
+  const marker = config["x-v14-generated"];
+  marker.networkMode = "ipv4-local";
+  marker.networkCompatibilityRepair = "http-recovery-r1";
+  marker.localIPv6Fallback = "IPv4-business-resolution-and-HTTP-TLS-QUIC-hostname-recovery; original-egress-policy-preserved";
+  marker.validationWarnings = marker.validationWarnings.concat([
+    "IPv4-local 是手动网络模式，不探测物理出口。保持应用核心 IPv6、完整 TUN 接管和严格路由；业务 DNS 过滤 AAAA/SVCB/HTTPS，节点引导 DNS 保留双栈。",
+    "HTTP/TLS/QUIC 可读域名允许重新解析 IPv4；无域名的 IPv6 字面量继续按原组处理，DIRECT 仍需本地 IPv6，代理目标仍需节点 IPv6。应用私有 DNS/缓存和显式 hosts 不保证回退。"
+  ]);
+  return config;
+}
+// Local egress is IPv4 only. A proxy's onward connection remains its decision.
+// This adapter is appended at build time; clients import one standalone file.
+const ROUTEWEAVER_IPV4_ONLY_REVISION = "ipv4-only-r1";
+function rw4Resolver(value) {
+  if (Array.isArray(value)) return value.map(rw4Resolver);
+  if (typeof value !== "string" || value === "system" || /^dhcp:\/\//.test(value)) return value;
+  const at = value.indexOf("#"), address = at < 0 ? value : value.slice(0, at);
+  const params = at < 0 ? [] : value.slice(at + 1).split("&");
+  const kept = params.filter(p => p && !/^(disable-ipv4|disable-ipv6|disable-qtype-(1|28|64|65))(=|$)/.test(p));
+  return address + "#" + kept.concat(["disable-ipv6=true", "disable-qtype-64=true", "disable-qtype-65=true"]).join("&");
+}
+
+function rw4IPv6(value) { return typeof value === "string" && value.includes(":"); }
+
+function rw4ValidLanDNS(value) {
+  if (typeof value !== "string") return false;
+  const match = /^(?:udp:\/\/|tcp:\/\/)?((?:\d{1,3}\.){3}\d{1,3})(?::(\d{1,5}))?$/.exec(value);
+  if (!match || match[1].split(".").some(octet => !/^(?:0|[1-9]\d{0,2})$/.test(octet) || Number(octet) > 255)) return false;
+  return match[2] === undefined || (Number(match[2]) >= 1 && Number(match[2]) <= 65535);
+}
+
+function main(input, profileName) {
+  if (!v14Object(input)) v14Fail("覆写输入必须是配置对象。");
+  const prepared = v14Copy(input);
+  const previous = v14Object(prepared["x-v14-generated"]) ? prepared["x-v14-generated"] : {};
+  if (v14Object(previous.ipv4OnlyBlockedHosts) && Object.keys(previous.ipv4OnlyBlockedHosts).length) {
+    prepared.hosts = v14Object(prepared.hosts) ? prepared.hosts : {};
+    for (const [name, value] of Object.entries(previous.ipv4OnlyBlockedHosts))
+      if (!Object.prototype.hasOwnProperty.call(prepared.hosts, name)) prepared.hosts[name] = v14Copy(value);
+  }
+  // This entry deliberately cannot be switched back to auto/dual-stack by an
+  // inherited subscription field or by a previous generated marker.
+  prepared["x-routeweaver"] = Object.assign({}, v14Object(prepared["x-routeweaver"]) ? prepared["x-routeweaver"] : {}, {"network-mode":"ipv4-local"});
+  const config = v14IPv4LocalMain(prepared, profileName);
+  config.ipv6 = false;
+  config.dns.ipv6 = false;
+  delete config.dns["fake-ip-range6"];
+  config.dns["use-system-hosts"] = false;
+  for (const node of config.proxies || []) node["ip-version"] = "ipv4";
+  for (const provider of Object.values(config["proxy-providers"] || {})) {
+    for (const node of provider.payload || []) node["ip-version"] = "ipv4";
+    provider.override["ip-version"] = "ipv4";
+  }
+
+  for (const key of ["nameserver", "fallback", "direct-nameserver", "default-nameserver", "proxy-server-nameserver"])
+    if (config.dns[key] != null) config.dns[key] = rw4Resolver(config.dns[key]);
+  for (const key of Object.keys(config.dns["nameserver-policy"] || {}))
+    config.dns["nameserver-policy"][key] = rw4Resolver(config.dns["nameserver-policy"][key]);
+
+  // Keep IPv4 members of explicit hosts. A hosts entry containing only IPv6
+  // is rejected by name instead of guessing a replacement IPv4 address.
+  const hostRejects = [], blockedHosts = new Set(), blockedMappings = {};
+  const hostSource = v14Copy(config.hosts || {});
+  for (const [name, value] of Object.entries(config.hosts || {})) {
+    const values = Array.isArray(value) ? value : [value];
+    if (!values.some(rw4IPv6)) continue;
+    const kept = values.filter(value => !rw4IPv6(value));
+    if (kept.length) config.hosts[name] = Array.isArray(value) ? kept : kept[0];
+    else {
+      // The core's hosts middleware can answer AAAA before dns.ipv6 filtering.
+      // Preserve the mapping only as inert metadata for repeated generation.
+      blockedHosts.add(name);
+    }
+  }
+  // CNAME-style hosts aliases must not reintroduce an IPv6-only mapping.
+  let changed = true;
+  while (changed) {
+    changed = false;
+    for (const [name, value] of Object.entries(hostSource))
+      if (!blockedHosts.has(name) && typeof value === "string" && blockedHosts.has(value)) { blockedHosts.add(name); changed = true; }
+  }
+  for (const name of blockedHosts) {
+    blockedMappings[name] = hostSource[name];
+    delete config.hosts[name];
+    const kind = name.startsWith("+.") ? "DOMAIN-SUFFIX" : name.includes("*") ? "DOMAIN-WILDCARD" : "DOMAIN";
+    hostRejects.push(kind + "," + (kind === "DOMAIN-SUFFIX" ? name.slice(2) : name) + ",REJECT");
+  }
+  // no-resolve leaves normal domain/company classification untouched. Cached
+  // and literal IPv6 packets reaching the core are rejected, including UDP.
+  const guard = "IP-CIDR6,::/0,REJECT,no-resolve";
+  const original = config.rules.filter(rule => rule !== guard && !hostRejects.includes(rule));
+  const first = original[0] && /^IP-CIDR,[^,]+,DIRECT,no-resolve$/.test(original[0]) ? [original.shift()] : [];
+  config.rules = first.concat(guard, hostRejects, original);
+  delete config.tun["inet6-address"];
+  delete config.tun["inet6-route-address"];
+  if (Array.isArray(config.tun["route-exclude-address"])) {
+    const kept = config.tun["route-exclude-address"].filter(prefix => !prefix.includes(":"));
+    if (kept.length) config.tun["route-exclude-address"] = kept;
+    else delete config.tun["route-exclude-address"];
+  }
+  // Retain the requested catch-all route as an anti-bypass intention. With
+  // core IPv6 disabled, physical IPv6 blocking is the app/OS owner's duty.
+  config.tun["route-address"] = ["0.0.0.0/0", "::/0"];
+
+  const marker = config["x-v14-generated"];
+  marker.networkMode = "ipv4-only";
+  marker.ipv4OnlyRevision = ROUTEWEAVER_IPV4_ONLY_REVISION;
+  marker.ipv4OnlyBlockedHosts = blockedMappings;
+  marker.nodeAddressFamilyDefault = "ipv4-forced-including-explicit-and-refreshed-provider-nodes";
+  marker.localIPv6Fallback = "disabled; IPv6-only endpoints fail; no node switching or DIRECT fallback";
+  marker.notes = "IPv4-only local egress; proxy onward family remains server-controlled; existing routing and DNS group affinity retained";
+  delete marker.automaticNetworkRevision;
+  delete marker.automaticNetworkCapability;
+  marker.validationWarnings = marker.validationWarnings.filter(text => !/IPv4-local|auto-local-family|自动物理|代理目标仍需节点 IPv6|V14.2 已开启核心双栈/.test(text)).concat([
+    "独立纯 IPv4 版：本机直连与到节点连接限定 IPv4；不控制代理服务器后续出口。IPv6-only 节点/目标会失败。",
+    "App 后置合并必须保留 ipv6=false、dns.ipv6=false 和节点 IPv4；TUN/VPN 外的 IPv6 由 App/操作系统阻止，系统代理不能接管所有流量。",
+    "局域网 system/DHCP DNS 保留原语义；严格纯 IPv4 使用时，系统 DNS 服务器与物理网卡也须禁用 IPv6，或通过 x-routeweaver.ipv4-lan-dns 显式提供 IPv4 DNS。"
+  ]);
+  const lanDNS = prepared["x-routeweaver"]["ipv4-lan-dns"];
+  if (lanDNS != null) {
+    if (!Array.isArray(lanDNS) || !lanDNS.length || lanDNS.some(s => !rw4ValidLanDNS(s)))
+      v14Fail("ipv4-lan-dns 必须是非空的 IPv4 DNS 地址数组。");
+    for (const [key, values] of Object.entries(config.dns["nameserver-policy"]))
+      if (key !== "+." + V14_TAILSCALE.tailnetDomain && Array.isArray(values) && values.includes("system"))
+        config.dns["nameserver-policy"][key] = rw4Resolver(lanDNS);
+  }
+  return config;
+}
