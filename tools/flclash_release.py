@@ -18,7 +18,7 @@ DIGESTS = {
 }
 RUNNERS = (
     "tools/replay-flclash-concord.py", "tools/flclash_host.py", "tools/flclash_script.py",
-    "tools/flclash_business.py", "tools/flclash-quic.ps1",
+    "tools/flclash_business.py", "tools/flclash-quic.ps1", "tools/test-global-mode.cjs",
     "tools/replay-dual-fallback.py", "tools/replay-wechat-sniffer.py", "tools/replay-resilience.py",
     "tools/replay-projectclash.py", "tools/test-proxy-failover.py", "tools/native-architecture.py",
     "tools/stock-core-host.py", "tools/build-flclash-concord.cjs", "tools/test-flclash-concord.cjs",
@@ -48,6 +48,8 @@ def verify_report(root, release, proof):
         expected_scripts = {}
         for track in original:
             expected_routes = {
+                "globalTcpUdp": {"fresh": "A", "domestic": "A", "manual": "B", "saved": "B",
+                                 "rule": "A", "ruleDomestic": "X"},
                 "dnsTcpUdp": {"api.openai.com": "A", "accounts.google.com": "A", "drive.google.com": "B",
                               "www.youtube.com": "B", "gchat.qpic.cn": "X", "c2c.cdn.weixin.qq.com": "X",
                               "stun.qpic.cn": "A", "other.example.net": "A"},

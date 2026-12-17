@@ -46,12 +46,14 @@ function main(input) {
   const oldGroupMap = new Map();
   for (const g of originalGroups) {
     if (!v14Object(g) || typeof g.name !== "string" || !g.type) v14Fail("原配置存在无效代理组。");
+    if (g.name === "GLOBAL") continue;
     if (generatedGroups.has(g.name) || /^@v(?:10[1-6]|11)-(?:node|provider|infra)/.test(g.name)) continue;
     if (oldGroupMap.has(g.name) || nodeNames.has(g.name) || V14_BUILTINS.has(g.name)) v14Fail("原代理组重名或名称冲突：" + g.name);
     oldGroupMap.set(g.name, v14Copy(g));
   }
   const retained = new Set();
   function retain(ref, owner) {
+    if (ref === "GLOBAL") v14Fail(owner + " 不能引用全局模式入口 GLOBAL。");
     if (!ref || V14_BUILTINS.has(ref) || nodeNames.has(ref)) return;
     const g = oldGroupMap.get(ref);
     if (!g) v14Fail(owner + " 引用了已删除或未知代理组：" + ref);

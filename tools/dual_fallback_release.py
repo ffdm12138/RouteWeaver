@@ -8,7 +8,7 @@ from current_audit import checked_path, read, sha
 
 VALIDATION = Path("releases/v14.3/validation")
 RUNNERS = ("tools/replay-dual-fallback.py", "tools/test-flclash-dual-selectors.py", "tools/test-manual-lane-egress.py",
-           "tools/test-dual-fallback.cjs",
+           "tools/test-dual-fallback.cjs", "tools/global-mode-baseline.cjs", "tools/test-global-mode.cjs",
            "tools/replay-projectclash.py", "tools/stock-core-host.py", "tools/test-domestic-resilience.cjs",
            str((VALIDATION / "dual-fallback-baseline.json").as_posix()),
            str((VALIDATION / "merged-primary-layout.json").as_posix()))
@@ -87,9 +87,11 @@ def verify(root, release):
                              ("business-hard-reject", "REJECT"),
                              ("business-hard-direct", "DIRECT"))
     }
-    if (manual["coreSha256"] != CORE or manual["sha256"] != files[tracks(release)["main"]["openwrt"]]
-            or manual["cases"] != expected):
-        raise ValueError("Missing public preference and fixed business transport evidence")
+    for variant, result in (("main", manual), ("ipv4-only", proof["manualIPv4"])):
+        if (result["coreSha256"] != CORE or result["sha256"] != files[tracks(release)[variant]["openwrt"]]
+                or result["cases"] != expected
+                or result["globalTcpUdp"] != {"aiBackup": "A", "videoBackup": "B", "rule": "DIRECT"}):
+            raise ValueError("Missing manual and global mode transport evidence for " + variant)
     if (proof["flclash"]["coreSha256"] != FLCLASH_CORE
             or {r["sha256"] for r in checks} != {files[t["windows"]] for t in tracks(release).values()}):
         raise ValueError("Missing FlClash selectors for a release track")
@@ -116,7 +118,8 @@ def record(root, directory):
              "replay": {k: read(directory / f"native-{k}.json") for k in ("full","empty","partial")},
              "scale": {"new": read(directory / "size-new.json"),
                        "old": read(root / VALIDATION / "dual-reviewed-policy-r1.json")["scale"]["old"]},
-             "flclash": read(directory / "fl-select.json"), "manual": read(directory / "manual.json")}
+             "flclash": read(directory / "fl-select.json"), "manual": read(directory / "manual.json"),
+             "manualIPv4": read(directory / "manual-ipv4.json")}
     if meta.get("ipv4Replay"):
         proof["ipv4Replay"] = read(directory / "native-ipv4-empty.json")
     (root / meta["verification"]).write_bytes((json.dumps(proof, ensure_ascii=False, indent=2) + "\n").encode())

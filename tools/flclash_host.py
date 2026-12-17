@@ -142,6 +142,9 @@ class Concord:
     def select(self, group, name):
         self.rpc("proxy.select", {"group": group, "proxy": name})
 
+    def set_mode(self, mode):
+        self.rpc("config.patch", {"mode": mode})
+
     def proxies(self):
         groups = {g["name"]: g for g in self.rpc("proxy.groups")["groups"]}
         for state in self.rpc("proxy.states")["proxies"]:
@@ -173,6 +176,16 @@ class Mihomo:
 
     def select(self, group, name):
         self.host.call("proxy.select", {"group-name": group, "proxy-name": name}, timeout=5)
+
+    def set_mode(self, mode):
+        connection = http.client.HTTPConnection(LOOP, self.port, timeout=4)
+        try:
+            connection.request("PATCH", "/configs", json.dumps({"mode": mode}),
+                               {"Authorization": "Bearer " + self.key, "Content-Type": "application/json"})
+            response = connection.getresponse()
+            assert response.status == 204, response.status
+        finally:
+            connection.close()
 
     def proxies(self):
         # The old app's proxy.list omits health. Read only our child's private loopback endpoint.

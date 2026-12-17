@@ -104,6 +104,10 @@ def business(core, file, mode):
 
         origin = tcp(Origin)
         origin.hits = []
+        # Lazy health checks can overlap a mode change. Use a separate
+        # destination port so a probe cannot count as a second user flow.
+        probe = tcp(Origin)
+        probe.hits = []
         bootstrap, echo = udp(N["DNSHandler"]), udp(W["DirectUDP"])
         web = tcp(DNSOverHTTPS, certificate(home))
         web.calls = 0
@@ -115,6 +119,7 @@ def business(core, file, mode):
             gate.probe_gate = threading.Event()
             gate.probe_gate.set()
             gate.destinations = {(host, bound(web)): bound(web) for host in (LOOP, "dns.failover.test")}
+            gate.destinations[LOOP, bound(probe)] = bound(probe)
             nodes.append({"name": name, "type": "socks5", "server": LOOP, "port": bound(gate), "udp": name != "NoUDP"})
         cfg = R["REPLAY"]["generate"](file, mode, nodes)
         before = copy.deepcopy(cfg["dns"])
@@ -125,7 +130,7 @@ def business(core, file, mode):
         cfg["rules"] = cfg["rules"][2:]  # Remove the synthetic UDP port shortcuts.
         for group in cfg["proxy-groups"]:
             if group.get("url"):
-                group["url"] = f"http://{LOOP}:{bound(origin)}/probe"
+                group["url"] = f"http://{LOOP}:{bound(probe)}/probe"
 
         def replace(value):
             if isinstance(value, list):
@@ -189,6 +194,32 @@ def business(core, file, mode):
             expect(host, target)
         for kind in (28, 64, 65):
             assert lookup("api.openai.com", kind) == ("filtered" if mode == "ipv4-only" else "A")
+        # Use different rule targets for the same hosts. Only fresh data flows
+        # are redirected by global mode. Explicit DNS bootstrap policies stay put.
+        def flow(host, target):
+            observed = stream(host), packet(host)
+            assert observed == (target, target), (host, observed, target)
+            return target
+
+        ai, video = "高纯净度AI用", "高网速视频用"
+        global_cfg = {**cfg, "mode": "global"}
+        app.reload(cfg, {**choices, "GLOBAL": "DIRECT"})
+
+        def selected(name):
+            return app.request("/proxies")["proxies"][name]["now"]
+
+        app.backend.set_mode("global")
+        assert selected("GLOBAL") == "全局模式" and selected("全局模式") == ai
+        switch = {"fresh": flow("www.youtube.com", "A"), "domestic": flow(MEDIA["QQ"], "A")}
+        app.call("proxy.select", {"group-name": "全局模式", "proxy-name": video})
+        switch["manual"] = flow("api.openai.com", "B")
+        app.reload(global_cfg)
+        assert selected("全局模式") == video
+        switch["saved"] = flow(MEDIA["QQ"], "B")
+        app.backend.set_mode("rule")
+        assert selected("全局模式") == video
+        switch["rule"] = flow("api.openai.com", "A")
+        switch["ruleDomestic"] = flow(MEDIA["QQ"], "X")
         app.call("proxy.select", {"group-name": "Google Drive", "proxy-name": "NoUDP"})
         assert stream("drive.google.com") == "NoUDP" and packet("drive.google.com") == "blocked"
         app.call("proxy.select", {"group-name": "国内网站", "proxy-name": "直连 direct"})
@@ -196,7 +227,7 @@ def business(core, file, mode):
         relays["A"].state = "down"
         F["wait_until"](lambda: stream("chatgpt.com") == "C", seconds=19)
         expect("chatgpt.com", "C")
-        return {"dnsTcpUdp": paths, "explicitDirect": "DIRECT", "fallback": "C", "noUDP": "blocked",
+        return {"dnsTcpUdp": paths, "globalTcpUdp": switch, "explicitDirect": "DIRECT", "fallback": "C", "noUDP": "blocked",
                 "qtypes": "filtered" if mode == "ipv4-only" else "A"}
 
 

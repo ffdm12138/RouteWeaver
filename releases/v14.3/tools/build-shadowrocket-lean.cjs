@@ -214,7 +214,7 @@ const general=section('General').map(row=>row
  .concat('always-real-ip = '+wechatPatterns.concat(eduPatterns,rustdesk.realIpHosts).join(','));
 const manualLabels=new Map([['DIRECT','直连 direct'],['REJECT','拒绝 reject']]);
 const groupRows=section('Proxy Group').map(row=>row.replace(/\(\?i\)\^\(\?!\(\?:([^)]*)\)\$\)/,(_,names)=>{
- let reserved=names.split('|').concat(additionalGroups,...manualLabels.values());
+ let reserved=names.split('|').concat(additionalGroups,...manualLabels.values(),'全局模式');
  for(const suffix of ['服务','国际']){
   const matching=reserved.filter(name=>name.endsWith(suffix));
   reserved=reserved.filter(name=>!name.endsWith(suffix));
@@ -255,6 +255,9 @@ for(const [target,label] of manualLabels)groups.push(label+' = select,'+target+'
 const displayRank=new Map(displayPriority.map((name,index)=>[name,index]));
 const rank=row=>displayRank.get(row.split(' = ',1)[0])??displayRank.size;
 groups.sort((a,b)=>rank(a)-rank(b));
+// Shadowrocket uses a native manual policy, not the Clash GLOBAL key.
+const choices=groups.filter(row=>!row.includes('hidden=1')).map(row=>row.split(' = ',1)[0]);
+groups.push('全局模式 = select,'+choices.join(',')+',policy-select-name=高纯净度AI用,select=0');
 const output=header.join('\n')+'\n\n[General]\n'+general.join('\n')+'\n\n[Proxy Group]\n'+groups.join('\n')+'\n\n[Rule]\n'+rules.join('\n')+'\n\n[Host]\n'+outputHosts.map(([k,v])=>k+' = '+v).join('\n')+'\n';
 // The Drive frontend rows, edu/ac/RustDesk real-IP hosts and 5 proxy DoH resolvers stay under 50% of the baseline config.
 assert.ok(Buffer.byteLength(output)<2900000,'Self-contained DNS budget exceeded');

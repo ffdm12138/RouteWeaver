@@ -75,12 +75,15 @@ const mismatches=[];
 for(const ch of chunks){report.metrics.tcp+=ch.tcp;report.metrics.udp+=ch.udp;for(const x of ch.mismatches)if(mismatches.length<12)mismatches.push(x);}
 check('size-groups-fixed-sources-and-general-settings',()=>{
  assert.equal(f.sha(f.local(manifest.file)),manifest.sha256);assert.equal(Buffer.byteLength(raw),manifest.bytes);assert.ok(manifest.bytes<2900000&&manifest.bytes<manifest.before.bytes*0.5);
- assert.equal(manifest.groups.length,30);assert.equal(sources.size,15);assert.equal(section('Proxy Group').length,30);
+ assert.equal(manifest.groups.length,31);assert.equal(sources.size,15);assert.equal(section('Proxy Group').length,31);
  const manual=new Map([['直连 direct','DIRECT'],['拒绝 reject','REJECT']]);
+ assert.equal(manifest.groups.at(-1),'全局模式');
+ const choices=manifest.groups.slice(0,-1).filter(name=>!manual.has(name));
+ assert.equal(section('Proxy Group').at(-1),'全局模式 = select,'+choices.join(',')+',policy-select-name=高纯净度AI用,select=0');
  for(const [label,target]of manual)assert.ok(section('Proxy Group').includes(label+' = select,'+target+',hidden=1'));
  assert.match(section('Proxy Group').find(row=>row.startsWith('YouTube = ')),/^YouTube = select,高纯净度AI用,高网速视频用,直连 direct,拒绝 reject,.*policy-select-name=高网速视频用,/);
  assert.match(section('Proxy Group').find(row=>row.startsWith('Google Drive = ')),/^Google Drive = select,高纯净度AI用,高网速视频用,直连 direct,拒绝 reject,.*policy-select-name=高网速视频用,/);
- for(const row of section('Proxy Group')){
+ for(const row of section('Proxy Group').slice(0,-1)){
   if(manual.has(row.split(' = ',1)[0]))continue;
   const prefix='policy-regex-filter=';
   const filter=f.split(row).find(field=>field.startsWith(prefix));

@@ -7,6 +7,7 @@ const vm = require('node:vm');
 const crypto = require('node:crypto');
 const root = path.resolve(__dirname, '..');
 const release = require('../CURRENT_RELEASE.json');
+const {previous} = require('./global-mode-baseline.cjs');
 const read = file => fs.readFileSync(path.join(root, file));
 const hash = file => crypto.createHash('sha256').update(read(file)).digest('hex');
 const copy = object => JSON.parse(JSON.stringify(object));
@@ -31,13 +32,14 @@ const collision = {proxies: [node('高纯净度AI用'), node('谷歌服务'), no
 const cases = [normal, collision, {'proxy-providers': providers}, {...normal, 'proxy-providers': providers}];
 assert.ok(release.flClashConcord, 'missing dedicated Concord entries');
 let count = 0;
-for (const [track, prior] of Object.entries({main: 'v14.3.0-rc.46', 'ipv4-only': 'v14.3.0-ipv4-only-rc.37'})) {
+for (const [track, prior] of Object.entries({main: 'v14.3.0-rc.47', 'ipv4-only': 'v14.3.0-ipv4-only-rc.38'})) {
   const ipv4 = track === 'ipv4-only';
   const original = ipv4 ? release.variants[track].entries : release.entries;
   const entries = release.flClashConcord.entries[track];
   const hashes = new Map(require('../harness/releases/' + prior + '.json').assets.map(a => [a.name, a.sha256]));
-  for (const file of [...Object.values(original), release.openwrt.entries[track], release.projectClash.entries[track]]) {
-    assert.equal(hash(file), hashes.get(path.basename(file)), 'existing entry changed: ' + file);
+  for (const file of [...Object.values(original), ...Object.values(entries), release.openwrt.entries[track], release.projectClash.entries[track]]) {
+    const before = crypto.createHash('sha256').update(previous(file, read(file).toString())).digest('hex');
+    assert.equal(before, hashes.get(path.basename(file)), 'unexpected rule-mode edit: ' + file);
   }
   for (const platform of ['windows', 'android', 'macosFlClash']) {
     const current = load(entries[platform]), legacy = load(original[platform]);
@@ -93,4 +95,4 @@ for (const [track, prior] of Object.entries({main: 'v14.3.0-rc.46', 'ipv4-only':
     if (!ipv4) assert.throws(() => current({...normal, 'x-routeweaver': {'network-mode': 'bad'}}), /network-mode/);
   }
 }
-console.log(JSON.stringify({unchanged: 18, concord: 6, comparisons: count, reapply: count}));
+console.log(JSON.stringify({protected: 24, concord: 6, comparisons: count, reapply: count}));

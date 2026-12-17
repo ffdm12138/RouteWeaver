@@ -1,3 +1,7 @@
+## v14.3.0-rc.48 / v14.3.0-ipv4-only-rc.39 · 全局模式
+
+两轨 JS 的「全局模式」放在最后，初始跟随「高纯净度AI用」，可改选其他组。保留原规则、DNS 及两条主备链。切回规则时各业务继续沿用之前的选择。Shadowrocket 提供手选策略。[操作和范围](docs/guides/FlClash双内核.md#全局模式)
+
 ## v14.3.0-rc.47 / v14.3.0-ipv4-only-rc.38 · FlClash 双内核
 
 为 Windows、Android 和 macOS 各增加一份原生 Concord 脚本，两轨共六份。FlClash 0.9.5 继续用原文件，0.9.6 起从原始订阅使用带 `-concord` 的文件。已有 18 份入口逐字节保持，含 OpenWrt。两版官方 Windows 核心和脚本宿主已隔离回放。移动端与 macOS 仍需实机验收。[选文件与回退](docs/guides/FlClash双内核.md)

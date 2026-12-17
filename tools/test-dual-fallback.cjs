@@ -7,6 +7,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 const cp = require('node:child_process');
 const release = require('../CURRENT_RELEASE.json');
+const globalBaseline = require('./global-mode-baseline.cjs');
 const root = path.resolve(__dirname, '..');
 const baseline = '95cf633b9546d6d937c5a879f6f9347f6c958ff4';
 const receipt = path.join(root, 'releases/v14.3/validation/dual-fallback-baseline.json');
@@ -26,6 +27,7 @@ const expected = record || recordCurrent || recordProof ? {} :
   reviewedPolicy?.protected ?? JSON.parse(fs.readFileSync(receipt)).protected;
 const layoutReceipt = path.join(root, 'releases/v14.3/validation/merged-primary-layout.json');
 const captureLayout = process.argv.includes('--record-layout');
+const globalRevision = release.currentRevision === 'global-mode-r1';
 const sunloginRevision = release.currentRevision === 'sunlogin-routing-r1';
 const rustdeskDohRevision = release.currentRevision === 'rustdesk-doh-domestic-r1' || sunloginRevision;
 const qqMediaRevision = release.currentRevision === 'qq-media-global-direct-r1';
@@ -111,7 +113,7 @@ function checkGroups(config,input) {
       assert.equal(g.interval,3); assert.equal(g.timeout,3000); assert.equal(g['expected-status'],204);
     }
   }
-  for(const group of groups.filter(g=>g.type==='select'&&!g.hidden&&!mark.lanes.some(l=>[l.primary,...l.backups].includes(g.name)))) {
+  for(const group of groups.filter(g=>g.type==='select'&&!g.hidden&&g.name!=='全局模式'&&!mark.lanes.some(l=>[l.primary,...l.backups].includes(g.name)))) {
     assert.equal(group.proxies[0],mark.reject);
     for (const lane of mark.lanes) assert.ok(group.proxies.includes(lane.root));
     for(const name of raw) assert.ok(group.proxies.includes(name));
@@ -128,6 +130,7 @@ for(const [track, entries] of Object.entries({main:release.entries,'ipv4-only':r
     if(record) assert.equal(hash(source),original.sha256);
     if(file.endsWith('.conf')) {
       let prior = source.toString('utf8');
+      if (globalRevision && !record && !recordProof) prior = globalBaseline.shadowrocket(prior);
       if (qqMediaRevision && !record && !recordProof) {
         for (const cidr of qqCidrs) {
           const row = qqRule(cidr, 'PROTOCOL');
@@ -157,7 +160,8 @@ for(const [track, entries] of Object.entries({main:release.entries,'ipv4-only':r
           layouts[key] = hash(JSON.stringify(cfg));
         }
       } else {
-        const prior = release.currentRevision === 'routing-reaudit-r1' || qqMediaRevision ? beforeRoutingReaudit(cfg, client) : cfg;
+        const prior = globalRevision ? globalBaseline.ruleMode(cfg) :
+          release.currentRevision === 'routing-reaudit-r1' || qqMediaRevision ? beforeRoutingReaudit(cfg, client) : cfg;
         if (qqMediaRevision) beforeQQMediaDirect(prior, client);
         assert.equal(protectedConfig(prior),expected[key],key+' protected policy');
         assert.deepEqual(apply(cfg),cfg,key+' idempotence');

@@ -328,12 +328,13 @@ def verify_static():
         if release.get('dualFallback'):
             commands[commands.index(['node', 'tools/test-native-fallback.cjs'])] = ['node', 'tools/test-dual-fallback.cjs']
             commands.extend((['node', 'tools/build-flclash-concord.cjs', '--check'],
-                             ['node', 'tools/test-flclash-concord.cjs']))
+                             ['node', 'tools/test-flclash-concord.cjs'], ['node', 'tools/test-global-mode.cjs']))
         revision = release.get('currentRevision')
         if 'openwrt' in release:
             commands.extend((['node', 'tools/build-openwrt.cjs', '--check'], ['node', 'tools/test-openwrt.cjs']))
         if revision in ('routing-reaudit-r1', 'qq-media-global-direct-r1', 'rustdesk-doh-domestic-r1',
-                        'sunlogin-routing-r1', 'qq-upload-routing-r1', 'regional-routing-r1', 'tailscale-cn-r1'):
+                        'sunlogin-routing-r1', 'qq-upload-routing-r1', 'regional-routing-r1', 'tailscale-cn-r1',
+                        'global-mode-r1'):
             commands.append(['node', 'tools/test-routing-reaudit.cjs'])
         if 'microsoftDefault' in release:
             commands.append(['node', 'tools/test-microsoft-default.cjs'])

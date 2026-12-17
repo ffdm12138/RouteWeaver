@@ -51,11 +51,11 @@
       "ipv4-only": "releases/v14.3-ipv4-only/src/openwrt/v14.3-openwrt-ipv4-only.js"
     },
     "releaseTags": {
-      "main": "v14.3.0-rc.47",
-      "ipv4-only": "v14.3.0-ipv4-only-rc.38"
+      "main": "v14.3.0-rc.48",
+      "ipv4-only": "v14.3.0-ipv4-only-rc.39"
     },
     "guide": "docs/guides/OpenWrt使用说明.md",
-    "verification": "releases/v14.3/validation/tailscale-cn-r1.json",
+    "verification": "releases/v14.3/validation/global-mode-r1.json",
     "deviceAcceptance": "NOT_RUN",
     "nativeDirectSchema": 1,
     "nativeDirectPolicyProof": {
@@ -102,7 +102,7 @@
   "macosReport": "docs/reports/v14.3/MacBook适配.md",
   "macos": "CURRENT_SOURCE_AND_ISOLATED_CHECKS_SEPARATE_DEVICE_NOT_RUN",
   "distribution": "public",
-  "releaseTag": "v14.3.0-rc.47",
+  "releaseTag": "v14.3.0-rc.48",
   "microsoftDefault": "高网速视频用",
   "personalRulesIncluded": false,
   "networkCompatibilityRevision": "ipv6-fallback-r2",
@@ -262,7 +262,7 @@
       "publicReleaseRemoteSHA256": "ALL_15_ANONYMOUS_DOWNLOADS_MATCH"
     }
   },
-  "currentRevision": "tailscale-cn-r1",
+  "currentRevision": "global-mode-r1",
   "directDohEdu": {
     "revision": "direct-doh-edu-r1",
     "directResolvers": [
@@ -383,7 +383,7 @@
   "historicalEmbeddedDomainRows": 309,
   "embeddedCompanyRows": 482,
   "flClashConcord": {
-    "revision": "flclash-concord-r2",
+    "revision": "flclash-global-r1",
     "minimumVersion": "0.9.6",
     "defaultNetworkMode": "dual-stack",
     "legacyFlClash": "Mihomo through 0.9.5, original entry names retained",
@@ -399,17 +399,17 @@
         "macosFlClash": "releases/v14.3-ipv4-only/src/macos/v14.3-macos-flclash-concord-ipv4-only.js"
       }
     },
-    "verification": "releases/v14.3/validation/flclash-concord-r2.json",
+    "verification": "releases/v14.3/validation/flclash-global-r1.json",
     "guide": "docs/guides/FlClash双内核.md",
     "deviceAcceptance": "NOT_RUN"
   },
   "dualFallback": {
-    "revision": "tailscale-cn-r1",
-    "verification": "releases/v14.3/validation/tailscale-cn-r1.json",
+    "revision": "global-mode-r1",
+    "verification": "releases/v14.3/validation/global-mode-r1.json",
     "ipv4Replay": true,
     "releaseTags": {
-      "main": "v14.3.0-rc.47",
-      "ipv4-only": "v14.3.0-ipv4-only-rc.38"
+      "main": "v14.3.0-rc.48",
+      "ipv4-only": "v14.3.0-ipv4-only-rc.39"
     }
   },
   "publicReleaseCommit": "888ed4355b217ea08b45ff8a41bd878a0b0d5e5f",

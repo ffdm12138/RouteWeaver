@@ -22,6 +22,16 @@ function v14NativeFallback(config, poolName, policies) {
   function alias(label, target) {
     return add(label, {type: "select", proxies: [target], hidden: true});
   }
+  // GLOBAL must never restore a stale direct/node selection. Keep one target
+  // and store the user's choice on the last, visible, group-only selector.
+  function globalMode() {
+    const auto = groups.find(g => !g.hidden && g.type === "url-test");
+    const root = {name: "GLOBAL", type: "select", hidden: true, "empty-fallback": "REJECT"};
+    groups.push(root);
+    marker.groups.push(root.name);
+    root.proxies = [add("全局模式", {type: "select", "default-selected": poolName,
+      proxies: [poolName, policies[1], auto.name, ...policies.slice(2)]})];
+  }
   const reject = alias("拒绝 reject", "REJECT"), direct = alias("直连 direct", "DIRECT");
   const manual = name => name === "REJECT" ? reject : name === "DIRECT" ? direct : name;
   for (const name of policies) {
@@ -30,6 +40,9 @@ function v14NativeFallback(config, poolName, policies) {
     group["default-selected"] = manual(group["default-selected"]);
   }
   if (pool.use && pool.use.length) {
+    globalMode();
+    // The download route already lives on each rule-provider and the marker.
+    for (const s of marker.ruleSources) if (s.proxy === marker.ruleDownloadProxy) delete s.proxy;
     const warning = "本订阅由 proxy-providers 提供节点，沿用原分流，三档故障转移未启用。";
     marker.validationWarnings.push(warning);
     if (typeof console !== "undefined" && console.log) console.log("[V14] " + warning);
@@ -85,6 +98,7 @@ function v14NativeFallback(config, poolName, policies) {
       group.proxies = group.proxies.map(member => nodeAliases.get(member) || member);
     }
   }
+  globalMode();
   const rest = groups.filter(group => !controls.includes(group.name));
   config["proxy-groups"] = [...lanes.map(l => byName.get(l.primary)),
     ...lanes.flatMap(l => l.backups.map(name => byName.get(name))), ...rest];

@@ -664,12 +664,14 @@ config.proxies = allNodes;
 const oldGroupMap = new Map();
 for (const g of originalGroups) {
 if (!v14Object(g) || typeof g.name !== "string" || !g.type) v14Fail("原配置存在无效代理组。");
+if (g.name === "GLOBAL") continue;
 if (generatedGroups.has(g.name) || /^@v(?:10[1-6]|11)-(?:node|provider|infra)/.test(g.name)) continue;
 if (oldGroupMap.has(g.name) || nodeNames.has(g.name) || V14_BUILTINS.has(g.name)) v14Fail("原代理组重名或名称冲突：" + g.name);
 oldGroupMap.set(g.name, v14Copy(g));
 }
 const retained = new Set();
 function retain(ref, owner) {
+if (ref === "GLOBAL") v14Fail(owner + " 不能引用全局模式入口 GLOBAL。");
 if (!ref || V14_BUILTINS.has(ref) || nodeNames.has(ref)) return;
 const g = oldGroupMap.get(ref);
 if (!g) v14Fail(owner + " 引用了已删除或未知代理组：" + ref);
@@ -1006,6 +1008,14 @@ return name;
 function alias(label, target) {
 return add(label, {type: "select", proxies: [target], hidden: true});
 }
+function globalMode() {
+const auto = groups.find(g => !g.hidden && g.type === "url-test");
+const root = {name: "GLOBAL", type: "select", hidden: true, "empty-fallback": "REJECT"};
+groups.push(root);
+marker.groups.push(root.name);
+root.proxies = [add("全局模式", {type: "select", "default-selected": poolName,
+proxies: [poolName, policies[1], auto.name, ...policies.slice(2)]})];
+}
 const reject = alias("拒绝 reject", "REJECT"), direct = alias("直连 direct", "DIRECT");
 const manual = name => name === "REJECT" ? reject : name === "DIRECT" ? direct : name;
 for (const name of policies) {
@@ -1014,6 +1024,8 @@ group.proxies = group.proxies.map(manual);
 group["default-selected"] = manual(group["default-selected"]);
 }
 if (pool.use && pool.use.length) {
+globalMode();
+for (const s of marker.ruleSources) if (s.proxy === marker.ruleDownloadProxy) delete s.proxy;
 const warning = "本订阅由 proxy-providers 提供节点，沿用原分流，三档故障转移未启用。";
 marker.validationWarnings.push(warning);
 if (typeof console !== "undefined" && console.log) console.log("[V14] " + warning);
@@ -1060,6 +1072,7 @@ const group = byName.get(name);
 group.proxies = group.proxies.map(member => nodeAliases.get(member) || member);
 }
 }
+globalMode();
 const rest = groups.filter(group => !controls.includes(group.name));
 config["proxy-groups"] = [...lanes.map(l => byName.get(l.primary)),
 ...lanes.flatMap(l => l.backups.map(name => byName.get(name))), ...rest];

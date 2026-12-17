@@ -177,7 +177,7 @@ for (const entry of entriesSlice) {
       const lanes = config['x-v14-generated'].dualFallback.lanes;
       expected.splice(0, 2, ...lanes.map(l => l.root + ' · 主节点'), ...lanes.flatMap(l => l.backups));
     }
-    assert.deepEqual(visible, expected.concat(remainingGroups));
+    assert.deepEqual(visible, expected.concat(remainingGroups, '全局模式'));
   });
   check(entry.client + ':' + entry.mode + ':media-config', () => {
     if (platform === 'shadowrocket') {

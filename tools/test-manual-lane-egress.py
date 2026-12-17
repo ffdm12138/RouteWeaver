@@ -49,7 +49,8 @@ def run(binary, source):
             endpoint = F["start"](stack, N["UDP"](("127.0.0.1", 0), DirectUDP))
             endpoint.hits = []
             udp.append(endpoint)
-        profile = D["isolate"](D["REPLAY"]["generate"](source, "ipv4-local", nodes), home, mixed, origin, resolver,
+        mode = "ipv4-only" if "ipv4-only" in source.name else "ipv4-local"
+        profile = D["isolate"](D["REPLAY"]["generate"](source, mode, nodes), home, mixed, origin, resolver,
                                dns, gates["A"].dns_target, "empty")
         layout = profile["x-v14-generated"]["dualFallback"]
         business = ["谷歌服务", "YouTube"]
@@ -117,7 +118,23 @@ def run(binary, source):
             check("business-hard-reject", "REJECT")
             choose(business[index], layout["direct"])
             check("business-hard-direct", "DIRECT")
-        return {"coreSha256": D["digest"](binary), "sha256": D["digest"](source), "cases": observed}
+        # Both business rules now choose direct, with A/B in the backup slots.
+        # Toggle the running core, keeping the exact same connections' targets.
+        def flow(target):
+            response = N["http_request"](mixed, D["VIDEO"], origin)
+            packet = D["udp_egress"](mixed, udp[1].server_address[1])
+            assert response == (b"AUDIT_OK" if target == "DIRECT" else target.encode()), (target, response)
+            assert packet == target, (target, packet)
+            return target
+
+        child.request("/configs", "PATCH", {"mode": "global"})
+        switched = {"aiBackup": flow("A")}
+        choose("全局模式", layout["lanes"][1]["root"])
+        switched["videoBackup"] = flow("B")
+        child.request("/configs", "PATCH", {"mode": "rule"})
+        switched["rule"] = flow("DIRECT")
+        return {"coreSha256": D["digest"](binary), "sha256": D["digest"](source),
+                "cases": observed, "globalTcpUdp": switched}
 
 
 if __name__ == "__main__":

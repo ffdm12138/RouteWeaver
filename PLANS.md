@@ -6,6 +6,8 @@
 
 # 执行计划
 
+2026-12-18 [全局模式的双轨验证](harness/build/phase-2026-12-18-global-mode.md)覆盖旧选择、分组顺序、全局与规则之间的切换、手选出口和备用。物理设备及真实网络由使用者验收。
+
 ## 2026-12-08 · 向日葵（Sunlogin / AweSun）分流优化与 SNI 防断连
 
 针对 AX3600 实机排查发现的向日葵 UDP/4118 信令误落「漏网之鱼」与 TLS SNI `slp2p-*.oray.net`（NXDOMAIN）触发 `override-destination: true` 断连，同时在不扩大通用 CN UDP 直连的前提下优化有进程能力端的随机打洞直连：1）在通用 UDP 兜底前加入 `AND,((NETWORK,UDP),(DST-PORT,4118),(RULE-SET,v12r-ip-cn,no-resolve)),国内网站`（及配对 `,REJECT`）；2）在 `sniffer.skip-domain` 加入 `+.oray.net`；3）通过 `sunlogin.json` 为桌面（Windows / macOS / ProjectClash）与 Android 端接入向日葵进程纯 IPv4 兜底（OpenWrt 自动剥离）。构建、静态回归与隔离核心回环全部核验后推送 `main` 并发布 `v14.3.0-rc.43` / `v14.3.0-ipv4-only-rc.34`；真实手机/macOS 设备导入另行验收。 [当前验收](docs/status/当前验收.md) · [发布记录](harness/build-log.md)
