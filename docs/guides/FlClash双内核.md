@@ -41,6 +41,6 @@ node tools/test-flclash-concord.cjs
 python -X utf8 -B tools/replay-flclash-concord.py --mihomo old.zip --concord new.zip --output replay.json
 ```
 
-程序校验压缩包和所需文件摘要，在临时目录调用两个发行版各自的 `rust_api.dll` 与 `FlClashCore.exe`。合成节点仅连接回环。完整测试临时独占回环 UDP 80、443 和 8000，若已占用请在另一台测试机运行。临时证书仅由测试配置加载。用 `--quick` 替代 `--output replay.json` 可仅跑脚本、解析、提供者、负例和完整缓存回放。完整结果核对后才更新[双内核回执](../../releases/v14.3/validation/flclash-concord-r1.json)。
+程序校验压缩包和所需文件摘要，在临时目录调用两个发行版各自的 `rust_api.dll` 与 `FlClashCore.exe`。合成节点仅连接回环。完整测试临时独占回环 UDP 80、443 和 8000，若已占用请在另一台测试机运行。临时证书仅由测试配置加载。用 `--quick` 替代 `--output replay.json` 可仅跑脚本、解析、提供者、负例和完整缓存回放。完整结果核对后才更新[双内核回执](../../releases/v14.3/validation/flclash-concord-r2.json)。
 
 [脚本桥](../../tools/flclash_script.py)的分派号来自上游 [0.9.5](https://github.com/concord-net/FlClash/blob/v0.9.5/plugins/rust_api/rust/src/frb_generated.rs) 与 [0.9.6](https://github.com/concord-net/FlClash/blob/v0.9.6/plugins/rust_api/rust/src/frb_generated.rs) 的生成绑定，消息结构见 [Dart Native API](https://github.com/dart-lang/sdk/blob/main/runtime/include/dart_native_api.h)。新版本须重新检查接口、库摘要、配置诊断与代理状态。不要只改版本号或跳过摘要校验。

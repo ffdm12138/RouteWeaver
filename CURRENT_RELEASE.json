@@ -383,7 +383,7 @@
   "historicalEmbeddedDomainRows": 309,
   "embeddedCompanyRows": 482,
   "flClashConcord": {
-    "revision": "flclash-concord-r1",
+    "revision": "flclash-concord-r2",
     "minimumVersion": "0.9.6",
     "defaultNetworkMode": "dual-stack",
     "legacyFlClash": "Mihomo through 0.9.5, original entry names retained",
@@ -399,7 +399,7 @@
         "macosFlClash": "releases/v14.3-ipv4-only/src/macos/v14.3-macos-flclash-concord-ipv4-only.js"
       }
     },
-    "verification": "releases/v14.3/validation/flclash-concord-r1.json",
+    "verification": "releases/v14.3/validation/flclash-concord-r2.json",
     "guide": "docs/guides/FlClash双内核.md",
     "deviceAcceptance": "NOT_RUN"
   },

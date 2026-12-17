@@ -39,6 +39,8 @@ def env(home):
 def isolated(profile, home):
     if not __debug__:
         raise RuntimeError("Assertions are required")
+    # Windows TEMP can contain an 8.3 alias. Compare canonical paths on both sides.
+    home = home.resolve(strict=True)
     assert not profile.get("allow-lan") and not profile.get("tun", {}).get("enable")
     assert not any(profile.get(k) for k in ("geo-auto-update", "listeners", "tunnels", "external-controller",
                                             "external-controller-pipe", "external-controller-unix", "external-ui"))
