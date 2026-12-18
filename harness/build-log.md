@@ -4,6 +4,8 @@
 
 [两轨回放](build/phase-2026-12-18-global-options.md)验证末组只提供 AI、视频、直连、拒绝和节点。隔离 OpenWrt 实测面板排序算法，Windows 两版 FlClash 内核运行 TCP、UDP 与主备回放。未接管真实设备。
 
+发布提交 [`6d1d3e422011`](https://github.com/ffdm12138/RouteWeaver/commit/6d1d3e42201163c68eaf2210b3d366cfcdd1cfaf)。主版 rc.49 和纯 IPv4 版 rc.40 的标签均指向该提交，26 份预发布附件已匿名下载并逐项核对摘要。[源码检查](https://github.com/ffdm12138/RouteWeaver/actions/runs/50224019773)、[主版附件检查](https://github.com/ffdm12138/RouteWeaver/actions/runs/50225029085)与[纯 IPv4 附件检查](https://github.com/ffdm12138/RouteWeaver/actions/runs/50225068337)通过。
+
 ## 2026-12-18 · 全局模式
 
 原来的末项为视频主备出口，缺少用户可选的全局策略。增加唯一指向「全局模式」的内核入口，保留已有客户配置。两轨共 24 份入口对照上版，移除本次增量后摘要一致。全部 126 个受保护输出、88 组配置和 195,106 项规则检查通过。隔离核心与未验范围见[本次工作记录](build/phase-2026-12-18-global-mode.md)。

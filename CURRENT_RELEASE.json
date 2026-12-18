@@ -156,13 +156,13 @@
       "wholeDeviceIPv4Requires": "APP_OS_IPV6_BLOCK_AND_IPV4_SYSTEM_DNS",
       "shadowrocket": "NODE_IPV4_PINNING_REQUIRED_NATIVE_NOT_RUN",
       "priorReleasesPreserved": 6,
-      "publicReleaseTag": "v14.3.0-ipv4-only-rc.39",
-      "publicReleaseURL": "https://github.com/ffdm12138/RouteWeaver/releases/tag/v14.3.0-ipv4-only-rc.39",
+      "publicReleaseTag": "v14.3.0-ipv4-only-rc.40",
+      "publicReleaseURL": "https://github.com/ffdm12138/RouteWeaver/releases/tag/v14.3.0-ipv4-only-rc.40",
       "publicReleaseStatus": "PUBLISHED_PRE_RELEASE_DEVICE_NOT_RUN",
       "publicReleaseAssets": 13,
-      "publicReleaseCommit": "9e892e0b1eac806cf153509c7d4b194bfcfff869",
-      "publicationManifest": "harness/releases/v14.3.0-ipv4-only-rc.39.json",
-      "publicReleaseCI": "https://github.com/ffdm12138/RouteWeaver/actions/runs/50140814470",
+      "publicReleaseCommit": "6d1d3e42201163c68eaf2210b3d366cfcdd1cfaf",
+      "publicationManifest": "harness/releases/v14.3.0-ipv4-only-rc.40.json",
+      "publicReleaseCI": "https://github.com/ffdm12138/RouteWeaver/actions/runs/50225068337",
       "publicReleaseRemoteSHA256": "ALL_13_ANONYMOUS_DOWNLOADS_MATCH"
     }
   },
@@ -361,8 +361,8 @@
     "crossPlatformAudit": "docs/reports/v14.3/两轨七端复审与微信媒体链路.md",
     "deviceAcceptance": "NOT_RUN"
   },
-  "publicReleaseTag": "v14.3.0-rc.48",
-  "publicReleaseURL": "https://github.com/ffdm12138/RouteWeaver/releases/tag/v14.3.0-rc.48",
+  "publicReleaseTag": "v14.3.0-rc.49",
+  "publicReleaseURL": "https://github.com/ffdm12138/RouteWeaver/releases/tag/v14.3.0-rc.49",
   "publicReleaseStatus": "PUBLISHED_PRE_RELEASE_DEVICE_NOT_RUN",
   "publicReleaseAssets": 13,
   "embeddedDomesticExactHosts": 11,
@@ -412,8 +412,8 @@
       "ipv4-only": "v14.3.0-ipv4-only-rc.40"
     }
   },
-  "publicReleaseCommit": "9e892e0b1eac806cf153509c7d4b194bfcfff869",
-  "publicationManifest": "harness/releases/v14.3.0-rc.48.json",
-  "publicReleaseCI": "https://github.com/ffdm12138/RouteWeaver/actions/runs/50140896074",
+  "publicReleaseCommit": "6d1d3e42201163c68eaf2210b3d366cfcdd1cfaf",
+  "publicationManifest": "harness/releases/v14.3.0-rc.49.json",
+  "publicReleaseCI": "https://github.com/ffdm12138/RouteWeaver/actions/runs/50225029085",
   "publicReleaseRemoteSHA256": "ALL_13_ANONYMOUS_DOWNLOADS_MATCH"
 }
