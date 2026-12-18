@@ -1003,13 +1003,13 @@ return name;
 function alias(label, target) {
 return add(label, {type: "select", proxies: [target], hidden: true});
 }
-function globalMode() {
-const auto = groups.find(g => !g.hidden && g.type === "url-test");
+function globalMode(aliases) {
+const choices = [poolName, policies[1], direct, reject, ...nodes.map(n => aliases?.get(n) || n)];
 const root = {name: "GLOBAL", type: "select", hidden: true, "empty-fallback": "REJECT"};
 groups.push(root);
 marker.groups.push(root.name);
 root.proxies = [add("全局模式", {type: "select", "default-selected": poolName,
-proxies: [poolName, policies[1], auto.name, ...policies.slice(2)]})];
+proxies: choices, ...(pool.use?.length ? {use: pool.use} : {})})];
 }
 const reject = alias("拒绝 reject", "REJECT"), direct = alias("直连 direct", "DIRECT");
 const manual = name => name === "REJECT" ? reject : name === "DIRECT" ? direct : name;
@@ -1067,7 +1067,7 @@ const group = byName.get(name);
 group.proxies = group.proxies.map(member => nodeAliases.get(member) || member);
 }
 }
-globalMode();
+globalMode(nodeAliases);
 const rest = groups.filter(group => !controls.includes(group.name));
 config["proxy-groups"] = [...lanes.map(l => byName.get(l.primary)),
 ...lanes.flatMap(l => l.backups.map(name => byName.get(name))), ...rest];

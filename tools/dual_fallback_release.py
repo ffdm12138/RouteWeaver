@@ -90,7 +90,8 @@ def verify(root, release):
     for variant, result in (("main", manual), ("ipv4-only", proof["manualIPv4"])):
         if (result["coreSha256"] != CORE or result["sha256"] != files[tracks(release)[variant]["openwrt"]]
                 or result["cases"] != expected
-                or result["globalTcpUdp"] != {"aiBackup": "A", "videoBackup": "B", "rule": "DIRECT"}):
+                or result["globalTcpUdp"] != {"aiBackup": "A", "videoBackup": "B", "direct": "DIRECT",
+                                              "reject": "REJECT", "node": "A", "rule": "DIRECT"}):
             raise ValueError("Missing manual and global mode transport evidence for " + variant)
     if (proof["flclash"]["coreSha256"] != FLCLASH_CORE
             or {r["sha256"] for r in checks} != {files[t["windows"]] for t in tracks(release).values()}):

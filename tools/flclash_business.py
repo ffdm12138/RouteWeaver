@@ -216,6 +216,23 @@ def business(core, file, mode):
         app.reload(global_cfg)
         assert selected("全局模式") == video
         switch["saved"] = flow(MEDIA["QQ"], "B")
+        def choose_global(target):
+            app.call("proxy.select", {"group-name": "全局模式", "proxy-name": target})
+            assert selected("全局模式") == target
+        choose_global("直连 direct")
+        switch["direct"] = flow("api.openai.com", "DIRECT")
+        choose_global("拒绝 reject")
+        try:
+            N["http_request"](mixed, "api.openai.com", bound(origin))
+        except (OSError, EOFError, StopIteration):
+            pass
+        else:
+            raise AssertionError("Global rejection admitted TCP")
+        switch["reject"] = packet("api.openai.com")
+        assert switch["reject"] == "blocked"
+        choose_global("C")
+        switch["node"] = flow("api.openai.com", "C")
+        choose_global(video)
         app.backend.set_mode("rule")
         assert selected("全局模式") == video
         switch["rule"] = flow("api.openai.com", "A")

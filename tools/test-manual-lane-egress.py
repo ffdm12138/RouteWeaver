@@ -128,9 +128,26 @@ def run(binary, source):
             return target
 
         child.request("/configs", "PATCH", {"mode": "global"})
+        live = child.request("/proxies")["proxies"]
+        order = live["GLOBAL"]["all"]
+        visible = [name for name, group in live.items() if group.get("all") and not group.get("hidden")]
+        assert sorted(visible, key=order.index) == [g["name"] for g in profile["proxy-groups"] if not g.get("hidden")]
+        assert live["GLOBAL"]["now"] == "全局模式"
         switched = {"aiBackup": flow("A")}
         choose("全局模式", layout["lanes"][1]["root"])
         switched["videoBackup"] = flow("B")
+        choose("全局模式", layout["direct"])
+        switched["direct"] = flow("DIRECT")
+        choose("全局模式", layout["reject"])
+        assert tcp_egress() == "REJECT"
+        try:
+            packet = D["udp_egress"](mixed, udp[1].server_address[1])
+        except (OSError, EOFError):
+            packet = "REJECT"
+        assert packet == "REJECT"
+        switched["reject"] = packet
+        choose("全局模式", "A")
+        switched["node"] = flow("A")
         child.request("/configs", "PATCH", {"mode": "rule"})
         switched["rule"] = flow("DIRECT")
         return {"coreSha256": D["digest"](binary), "sha256": D["digest"](source),

@@ -78,7 +78,8 @@ check('size-groups-fixed-sources-and-general-settings',()=>{
  assert.equal(manifest.groups.length,31);assert.equal(sources.size,15);assert.equal(section('Proxy Group').length,31);
  const manual=new Map([['直连 direct','DIRECT'],['拒绝 reject','REJECT']]);
  assert.equal(manifest.groups.at(-1),'全局模式');
- const choices=manifest.groups.slice(0,-1).filter(name=>!manual.has(name));
+ const nodeFilter=f.split(section('Proxy Group').find(row=>row.startsWith('高纯净度AI用 = '))).find(field=>field.startsWith('policy-regex-filter='));
+ const choices=['高纯净度AI用','高网速视频用',...manual.keys(),nodeFilter];
  assert.equal(section('Proxy Group').at(-1),'全局模式 = select,'+choices.join(',')+',policy-select-name=高纯净度AI用,select=0');
  for(const [label,target]of manual)assert.ok(section('Proxy Group').includes(label+' = select,'+target+',hidden=1'));
  assert.match(section('Proxy Group').find(row=>row.startsWith('YouTube = ')),/^YouTube = select,高纯净度AI用,高网速视频用,直连 direct,拒绝 reject,.*policy-select-name=高网速视频用,/);

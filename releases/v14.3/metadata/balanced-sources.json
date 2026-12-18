@@ -13,27 +13,27 @@
     {
       "platform": "windows",
       "file": "src/windows/v14.3-windows-flclash.js",
-      "sha256": "6b2b93a259ff37aa51df594df6ec55a0ae914c9186385f76e9096e0afb004eca",
-      "bytes": 121944,
-      "generatedConfigBytes": 258004,
+      "sha256": "20a85d77eaa89ef28efd45dc2e2439541354e5e0c9e11a7dac77ff6702f09875",
+      "bytes": 121990,
+      "generatedConfigBytes": 257716,
       "inlineRows": 1391,
       "remoteSources": 30
     },
     {
       "platform": "android",
       "file": "src/android/v14.3-android-flclash.js",
-      "sha256": "c19ddc0aa34ced1cf7bb07985db90c4bda37d6a59d60b9288623e073b5cdde7b",
-      "bytes": 121000,
-      "generatedConfigBytes": 256966,
+      "sha256": "ee88424758c630a441e6e1573dc61abe3ad7a517488e5d50938d6ba8016bc333",
+      "bytes": 121046,
+      "generatedConfigBytes": 256678,
       "inlineRows": 1391,
       "remoteSources": 29
     },
     {
       "platform": "clashmi",
       "file": "src/ios/v14.3-clashmi-domestic-protocol-r1.js",
-      "sha256": "044ad173c5d5018921e32ce06a196f54f5e3c0fff101ba75fe87b44e631919f7",
-      "bytes": 123047,
-      "generatedConfigBytes": 256773,
+      "sha256": "52383eb79ffec74e128d8419b59fac45b3b73d3312816b28f8759f1f85858e4e",
+      "bytes": 123093,
+      "generatedConfigBytes": 256485,
       "inlineRows": 1391,
       "remoteSources": 29
     }
@@ -132,7 +132,7 @@
     },
     {
       "file": "runtime/shared/v14NativeFallback.js.in",
-      "sha256": "3baf426927ea322e51d425222d10314bfccea064d768b09d503265f7b9647fae"
+      "sha256": "3f8b517ab44830171767263a51a911209bbc2c16b088a0f7f4cf5659979877f2"
     },
     {
       "file": "runtime/shared/v14ServiceTables.js.in",

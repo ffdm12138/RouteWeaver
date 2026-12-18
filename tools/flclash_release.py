@@ -49,6 +49,7 @@ def verify_report(root, release, proof):
         for track in original:
             expected_routes = {
                 "globalTcpUdp": {"fresh": "A", "domestic": "A", "manual": "B", "saved": "B",
+                                 "direct": "DIRECT", "reject": "blocked", "node": "C",
                                  "rule": "A", "ruleDomestic": "X"},
                 "dnsTcpUdp": {"api.openai.com": "A", "accounts.google.com": "A", "drive.google.com": "B",
                               "www.youtube.com": "B", "gchat.qpic.cn": "X", "c2c.cdn.weixin.qq.com": "X",

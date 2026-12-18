@@ -27,7 +27,7 @@ const expected = record || recordCurrent || recordProof ? {} :
   reviewedPolicy?.protected ?? JSON.parse(fs.readFileSync(receipt)).protected;
 const layoutReceipt = path.join(root, 'releases/v14.3/validation/merged-primary-layout.json');
 const captureLayout = process.argv.includes('--record-layout');
-const globalRevision = release.currentRevision === 'global-mode-r1';
+const globalRevision = release.currentRevision === 'global-mode-r2';
 const sunloginRevision = release.currentRevision === 'sunlogin-routing-r1';
 const rustdeskDohRevision = release.currentRevision === 'rustdesk-doh-domestic-r1' || sunloginRevision;
 const qqMediaRevision = release.currentRevision === 'qq-media-global-direct-r1';

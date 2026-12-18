@@ -21,6 +21,7 @@ function main(input, profileName) {
   }
 
   const config = v14OpenWrtPolicy(prepared, profileName);
+  indexDashboard(config);
   for (const key of RW_OPENWRT_DEVICE_FIELDS) delete config[key];
   delete config.dns.listen;
   delete config.dns["x-clash-ssid-nameservers"];
@@ -58,4 +59,18 @@ function main(input, profileName) {
     "路由器 WAN 的地址族和独立断网保护由 OpenWrt 防火墙管理。",
   ];
   return config;
+}
+
+// zashboard sorts every card by GLOBAL.all. The default points to the last
+// card. A cached DIRECT or removed node falls back to the first, hidden hop.
+function indexDashboard(config) {
+  const groups = config["proxy-groups"], ids = config["x-v14-generated"].groups;
+  const root = groups[groups.length - 2], target = root.proxies[0];
+  let name = "全局入口";
+  while (ids.includes(name) || config.proxies.some(p => p.name === name) ||
+    Object.values(config["proxy-providers"]).some(p => p.payload?.some(n => n.name === name))) name += " ·";
+  groups.splice(-2, 0, {name, type: "select", hidden: true, proxies: [target], "empty-fallback": "REJECT"});
+  ids.splice(-2, 0, name);
+  root["default-selected"] = target;
+  root.proxies = [name, ...groups.filter(g => !g.hidden).map(g => g.name)];
 }

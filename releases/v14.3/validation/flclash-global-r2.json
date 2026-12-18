@@ -1,0 +1,409 @@
+{
+  "revision": "flclash-global-r2",
+  "archives": {
+    "mihomo": "22a8ea30a54240dd16722f2e3b02015e5758a0c5e200eb53632c468db88ab93c",
+    "concord": "e97f6081abb32f0ea2b9ad5a3ceb960d4b12fea7708e2df353f9a1f760826ddd"
+  },
+  "binaries": {
+    "mihomo": "6287d83accc3ac223e6e13d7f6d3b982f26e66748eb864cc695402fced72ada4",
+    "concord": "a0add8458eb686b73bb5c6a808e010076f57e103d7380cd0179d59c19e7036b8",
+    "mihomo-script": "eafca5b8bdb48c4f01b719e8fe135b486d758201eac6768df7be1b3f20ec6362",
+    "concord-script": "b285d022529d2d78764d0145f00c6e4329a2eedc4c7905c1dd890423c1cd15b8",
+    "GEOIP.metadb": "7722ab3c5518a27de61f4d444528dbdf3d6067d1614b6c84c66b732fbf9021d7",
+    "GEOSITE.dat": "f402a9bbbb6de7a1dc3db1fd60f3b78f5f15e974f1d64085ff9e88ac93b98a68"
+  },
+  "inputs": {
+    "tools/replay-flclash-concord.py": "8c72a23967f44721fc1fdc7f58a3c142da4e1e5452b9d884736b4235190a029a",
+    "tools/flclash_host.py": "35bcad681cb58179db32efd55c1090e092fce42f5f63bd3b1ae19e2a4adc36af",
+    "tools/flclash_script.py": "bc0f28dbea4f1d2de5c45d40474e291268547bc0d7fdbc359394cf5f81617309",
+    "tools/flclash_business.py": "a01e1eaedd4def94fbd7cb84cbd8f6ff4cdb2bba8a98b299f4e7f0271950cb7a",
+    "tools/flclash-quic.ps1": "fe5bdb520151ccb11810085d32c6f04b5627acc4d8deef28d8ed25ff1e3d6c64",
+    "tools/test-global-mode.cjs": "7d3c8b94f632ae223fee2c7f86b26d6162e38f866a86feeb66143f2421c00da5",
+    "tools/replay-dual-fallback.py": "4c39d5c34fa3e8b5f4d46ad3d4d503fe193fb9f1208557128ec6be524225281c",
+    "tools/replay-wechat-sniffer.py": "98afef3d1f06570659e88cbeeacf5667264c4e321c06db852dc7e78aa7126c34",
+    "tools/replay-resilience.py": "25384afc721bfed6a8bd45ac72e753787d84750a209c4db1bf1aa63cdf9f310e",
+    "tools/replay-projectclash.py": "ac657e5cb4b48b1f4578851723ae0914acf87b22a83c30e76e7b75c4d037f963",
+    "tools/test-proxy-failover.py": "5750447c349f33b3162b64600b3b3e2e6ef316d339227455c769683dd5e5255a",
+    "tools/native-architecture.py": "305d7dcbc414b6dc643489a43e425bba847fba512f3d2ecb88276edd138db367",
+    "tools/stock-core-host.py": "a02cbf358822c5e7fbcf7d6b4497c3f49ed43e2e95f68485c9bd6e10c2a82ce2",
+    "tools/build-flclash-concord.cjs": "f48e2e64e63dfa394e22a81a2c920714366d01a7db0fe20a9c2eb6b872e140a7",
+    "tools/test-flclash-concord.cjs": "204866d85ce3ad413ba30cd3cffee2151fdcfe8e9e731e7284141122b9f44f98",
+    "releases/v14.3/tools/lib/compile-entries.cjs": "9abf53c547213d6d78579dba214a35eea6a9a5ea0b654bcb2f79fabd3a912329",
+    "releases/v14.3/data/rule-sources.lock.json": "a186511e5b6205f5089bccc19869d78af851b1e4aad1e108c2cd533d48955f79",
+    "releases/v14.3/runtime/concord/main.js.in": "aa2023c4051b6a896b66ee91d82913c87a6168efdf8bba2b41e2f28427272e41",
+    "releases/v14.3/runtime/concord/ipv4-providers.js.in": "d6403d82b6ebe5dd17e51abc8aa0a9a006dfc05e6697d7de81bfb626c1ef0eba",
+    "releases/v14.3/runtime/concord/v14NetworkDefaults.js.in": "a2a5b7f593f66a9304fc6b1e906e898aede93dd1c6e2cd21397ac4b6be632108",
+    "releases/v14.3/runtime/concord/v14ProviderGuard.js.in": "e20acd5e1d517ae844dcf1dee8ba028ec9ebbb309d691b644ee2e6e788297a01"
+  },
+  "deviceAcceptance": "NOT_RUN",
+  "scope": "Windows x64 loopback",
+  "invalid": "rejected-before-start",
+  "runs": {
+    "mihomo": {
+      "scripts": {
+        "releases/v14.3/src/windows/v14.3-windows-flclash.js": {
+          "sha256": "20a85d77eaa89ef28efd45dc2e2439541354e5e0c9e11a7dac77ff6702f09875",
+          "modes": [
+            "auto",
+            "ipv4-local",
+            "dual-stack"
+          ]
+        },
+        "releases/v14.3/src/android/v14.3-android-flclash.js": {
+          "sha256": "ee88424758c630a441e6e1573dc61abe3ad7a517488e5d50938d6ba8016bc333",
+          "modes": [
+            "auto",
+            "ipv4-local",
+            "dual-stack"
+          ]
+        },
+        "releases/v14.3/src/macos/v14.3-macos-flclash.js": {
+          "sha256": "6e61e559196da5ec7ca87c0d15179a7586250f95e0cef9db9ad35236fde2dd57",
+          "modes": [
+            "auto",
+            "ipv4-local",
+            "dual-stack"
+          ]
+        },
+        "releases/v14.3-ipv4-only/src/windows/v14.3-windows-flclash-ipv4-only.js": {
+          "sha256": "70c0160b2d081731b46a52dcbbe86a47d37eb40be33ac84ef32261dc24825679",
+          "modes": [
+            "ipv4-only"
+          ]
+        },
+        "releases/v14.3-ipv4-only/src/android/v14.3-android-flclash-ipv4-only.js": {
+          "sha256": "f3e2b1ff1bae37e0bb4bbba2896e0bb318b27c1cf10c130d0011cc27b653a1b5",
+          "modes": [
+            "ipv4-only"
+          ]
+        },
+        "releases/v14.3-ipv4-only/src/macos/v14.3-macos-flclash-ipv4-only.js": {
+          "sha256": "7fd10128f5d1982462b1afa8a6834b724983c73ccc3ac958ed1da9353db7c4db",
+          "modes": [
+            "ipv4-only"
+          ]
+        }
+      },
+      "providers": {
+        "main": "inline",
+        "ipv4-only": "inline"
+      },
+      "fallback": {
+        "main/full": 15,
+        "main/partial": 15,
+        "main/empty": 15,
+        "ipv4-only/full": 15,
+        "ipv4-only/partial": 15,
+        "ipv4-only/empty": 15
+      },
+      "business": {
+        "main": {
+          "dnsTcpUdp": {
+            "api.openai.com": "A",
+            "accounts.google.com": "A",
+            "drive.google.com": "B",
+            "www.youtube.com": "B",
+            "gchat.qpic.cn": "X",
+            "c2c.cdn.weixin.qq.com": "X",
+            "stun.qpic.cn": "A",
+            "other.example.net": "A"
+          },
+          "globalTcpUdp": {
+            "fresh": "A",
+            "domestic": "A",
+            "manual": "B",
+            "saved": "B",
+            "direct": "DIRECT",
+            "reject": "blocked",
+            "node": "C",
+            "rule": "A",
+            "ruleDomestic": "X"
+          },
+          "explicitDirect": "DIRECT",
+          "fallback": "C",
+          "noUDP": "blocked",
+          "qtypes": "A"
+        },
+        "ipv4-only": {
+          "dnsTcpUdp": {
+            "api.openai.com": "A",
+            "accounts.google.com": "A",
+            "drive.google.com": "B",
+            "www.youtube.com": "B",
+            "gchat.qpic.cn": "X",
+            "c2c.cdn.weixin.qq.com": "X",
+            "stun.qpic.cn": "A",
+            "other.example.net": "A"
+          },
+          "globalTcpUdp": {
+            "fresh": "A",
+            "domestic": "A",
+            "manual": "B",
+            "saved": "B",
+            "direct": "DIRECT",
+            "reject": "blocked",
+            "node": "C",
+            "rule": "A",
+            "ruleDomestic": "X"
+          },
+          "explicitDirect": "DIRECT",
+          "fallback": "C",
+          "noUDP": "blocked",
+          "qtypes": "filtered"
+        }
+      },
+      "media": {
+        "main": {
+          "WECHAT/80": "DIRECT",
+          "WECHAT/443": "DIRECT",
+          "WECHAT/8000": "DIRECT",
+          "QQ/443": "DIRECT",
+          "STUN/80": "catch-all proxy",
+          "STUN/443": "catch-all proxy",
+          "UNKNOWN/443": "catch-all proxy",
+          "OPAQUE/80": "catch-all proxy",
+          "OPAQUE/443": "catch-all proxy",
+          "OPAQUE/8000": "catch-all proxy"
+        },
+        "ipv4-only": {
+          "WECHAT/80": "DIRECT",
+          "WECHAT/443": "DIRECT",
+          "WECHAT/8000": "DIRECT",
+          "QQ/443": "DIRECT",
+          "STUN/80": "catch-all proxy",
+          "STUN/443": "catch-all proxy",
+          "UNKNOWN/443": "catch-all proxy",
+          "OPAQUE/80": "catch-all proxy",
+          "OPAQUE/443": "catch-all proxy",
+          "OPAQUE/8000": "catch-all proxy"
+        }
+      }
+    },
+    "concord": {
+      "scripts": {
+        "releases/v14.3/src/windows/v14.3-windows-flclash-concord.js": {
+          "sha256": "5c0d24010896be48433c9ebce65dd0cff5d3cf2beaf958064bdbf1a95ffb5321",
+          "modes": [
+            "auto",
+            "ipv4-local",
+            "dual-stack"
+          ]
+        },
+        "releases/v14.3/src/android/v14.3-android-flclash-concord.js": {
+          "sha256": "e5ef7678790a513319a23f1d4f12d743e5fc363ab82bc0d54a2af6da49bef615",
+          "modes": [
+            "auto",
+            "ipv4-local",
+            "dual-stack"
+          ]
+        },
+        "releases/v14.3/src/macos/v14.3-macos-flclash-concord.js": {
+          "sha256": "4ab3e7b57f07034f701d3b0bd4bb19bcfb3d47d157f298e79d42510d2340136d",
+          "modes": [
+            "auto",
+            "ipv4-local",
+            "dual-stack"
+          ]
+        },
+        "releases/v14.3-ipv4-only/src/windows/v14.3-windows-flclash-concord-ipv4-only.js": {
+          "sha256": "5da7482c40917737504b90a158dd5f01d5cfe4e172c15f380399024d03282ce4",
+          "modes": [
+            "ipv4-only"
+          ]
+        },
+        "releases/v14.3-ipv4-only/src/android/v14.3-android-flclash-concord-ipv4-only.js": {
+          "sha256": "662d4811cd48042233411a6987ebf68879f6eb30c7295ea20e7956c7bf92256f",
+          "modes": [
+            "ipv4-only"
+          ]
+        },
+        "releases/v14.3-ipv4-only/src/macos/v14.3-macos-flclash-concord-ipv4-only.js": {
+          "sha256": "2fc972f4cbc5bccd985433a48314a5cc3c7a07d4d15e704ecda1f7471fa9ed2a",
+          "modes": [
+            "ipv4-only"
+          ]
+        }
+      },
+      "providers": {
+        "main": "inline",
+        "ipv4-only": "inline"
+      },
+      "fallback": {
+        "main/full": 15,
+        "main/partial": 15,
+        "main/empty": 15,
+        "ipv4-only/full": 15,
+        "ipv4-only/partial": 15,
+        "ipv4-only/empty": 15
+      },
+      "business": {
+        "main": {
+          "dnsTcpUdp": {
+            "api.openai.com": "A",
+            "accounts.google.com": "A",
+            "drive.google.com": "B",
+            "www.youtube.com": "B",
+            "gchat.qpic.cn": "X",
+            "c2c.cdn.weixin.qq.com": "X",
+            "stun.qpic.cn": "A",
+            "other.example.net": "A"
+          },
+          "globalTcpUdp": {
+            "fresh": "A",
+            "domestic": "A",
+            "manual": "B",
+            "saved": "B",
+            "direct": "DIRECT",
+            "reject": "blocked",
+            "node": "C",
+            "rule": "A",
+            "ruleDomestic": "X"
+          },
+          "explicitDirect": "DIRECT",
+          "fallback": "C",
+          "noUDP": "blocked",
+          "qtypes": "A"
+        },
+        "ipv4-only": {
+          "dnsTcpUdp": {
+            "api.openai.com": "A",
+            "accounts.google.com": "A",
+            "drive.google.com": "B",
+            "www.youtube.com": "B",
+            "gchat.qpic.cn": "X",
+            "c2c.cdn.weixin.qq.com": "X",
+            "stun.qpic.cn": "A",
+            "other.example.net": "A"
+          },
+          "globalTcpUdp": {
+            "fresh": "A",
+            "domestic": "A",
+            "manual": "B",
+            "saved": "B",
+            "direct": "DIRECT",
+            "reject": "blocked",
+            "node": "C",
+            "rule": "A",
+            "ruleDomestic": "X"
+          },
+          "explicitDirect": "DIRECT",
+          "fallback": "C",
+          "noUDP": "blocked",
+          "qtypes": "filtered"
+        }
+      },
+      "media": {
+        "main": {
+          "WECHAT/80": "DIRECT",
+          "WECHAT/443": "DIRECT",
+          "WECHAT/8000": "DIRECT",
+          "QQ/443": "DIRECT",
+          "STUN/80": "catch-all proxy",
+          "STUN/443": "catch-all proxy",
+          "UNKNOWN/443": "catch-all proxy",
+          "OPAQUE/80": "catch-all proxy",
+          "OPAQUE/443": "catch-all proxy",
+          "OPAQUE/8000": "catch-all proxy"
+        },
+        "ipv4-only": {
+          "WECHAT/80": "DIRECT",
+          "WECHAT/443": "DIRECT",
+          "WECHAT/8000": "DIRECT",
+          "QQ/443": "DIRECT",
+          "STUN/80": "catch-all proxy",
+          "STUN/443": "catch-all proxy",
+          "UNKNOWN/443": "catch-all proxy",
+          "OPAQUE/80": "catch-all proxy",
+          "OPAQUE/443": "catch-all proxy",
+          "OPAQUE/8000": "catch-all proxy"
+        }
+      }
+    }
+  },
+  "cases": {
+    "fresh-reject": {
+      "tcp": [
+        "REJECT",
+        "REJECT"
+      ],
+      "udpAndDNS": false
+    },
+    "stale-root-actions-cannot-bypass-chain": {
+      "tcp": [
+        "REJECT",
+        "REJECT"
+      ],
+      "udpAndDNS": false
+    },
+    "reject-primary-uses-configured-backup": {
+      "tcp": [
+        "C",
+        "F"
+      ],
+      "udpAndDNS": true
+    },
+    "primaries": {
+      "tcp": [
+        "A",
+        "D"
+      ],
+      "udpAndDNS": true
+    },
+    "ai-skip-two": {
+      "tcp": [
+        "C",
+        "D"
+      ],
+      "udpAndDNS": true
+    },
+    "both-main-down": {
+      "tcp": [
+        "C",
+        "F"
+      ],
+      "udpAndDNS": true
+    },
+    "independent-first-second": {
+      "tcp": [
+        "B",
+        "E"
+      ],
+      "udpAndDNS": true
+    },
+    "manual-business": [
+      "Pinned",
+      "REJECT"
+    ],
+    "ai-recovered": {
+      "tcp": [
+        "A",
+        "E"
+      ],
+      "udpAndDNS": true
+    },
+    "video-recovered": {
+      "tcp": [
+        "A",
+        "D"
+      ],
+      "udpAndDNS": true
+    },
+    "removed-ai-main": {
+      "tcp": [
+        "B",
+        "D"
+      ],
+      "udpAndDNS": true
+    },
+    "removed-fixed-business-node": "REJECT",
+    "no-ai-exit": {
+      "tcp": [
+        "REJECT",
+        "D"
+      ],
+      "udpAndDNS": false
+    },
+    "all-unhealthy-tried-original-video-main": "D",
+    "removed-node-named-like-direct": "REJECT"
+  }
+}

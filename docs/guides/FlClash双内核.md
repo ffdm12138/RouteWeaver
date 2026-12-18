@@ -14,7 +14,7 @@
 ### 全局模式
 
 1. 先在「高纯净度AI用 · 主节点」选好出口，需要时设置三档备用。全局默认沿用这条路径。未配置可用节点时，继承原组的拒绝策略。
-2. 在客户端把运行模式从「规则」切到「全局」。在末尾的「全局模式」可改选高网速视频、自动选择或任一业务组。若业务组当前选了直连或拒绝，全局也会沿用它。若看到内核入口 `GLOBAL`，保留其唯一选项「全局模式」。同名节点已占用显示名时，选择带「原生」后缀的组。
+2. 在客户端切到「全局」。末尾的「全局模式」可选 AI 组、视频组、直连、拒绝或具体节点。手选单节点时不经过两组备用。若显示内核入口 `GLOBAL`，让它指向「全局模式」。同名节点已占用显示名时，选择带「原生」后缀的组。使用 OpenWrt 时见[面板排序与旧选择](OpenWrt使用说明.md#面板排序与旧选择)。
 3. 切回「规则」后，新连接恢复分流。可提前修改最后一组，规则模式不会引用它。已保存的有效选择可能跨重载保留。旧连接可断开后重试。
 
 作用范围为已交给内核的普通代理连接。全局模式跳过规则表，包括国内直连、广告拦截及仅靠规则执行的限制。显式 DNS 出口、规则下载、健康探测、系统路由与未被接管的流量有各自的设置。纯 IPv4 版继续限制本地解析和拨号，无法单靠全局模式保证整机禁用 IPv6。
@@ -46,7 +46,7 @@ node tools/test-flclash-concord.cjs
 node tools/test-global-mode.cjs
 ```
 
-发布新修订时，先生成[网关及主备回执](../../releases/v14.3/validation/global-mode-r1.json)。其中 `manual.json` 和 `manual-ipv4.json` 分别来自 `tools/test-manual-lane-egress.py` 对两条 OpenWrt 入口的回放。完整双内核测试读取该回执的 15 种主备情形，并在运行中切换全局、手选、重载、切回规则。探测和用户请求占用不同的回环目标端口。
+发布新修订时，先生成[网关及主备回执](../../releases/v14.3/validation/global-mode-r2.json)。其中 `manual.json` 和 `manual-ipv4.json` 分别来自 `tools/test-manual-lane-egress.py` 对两条 OpenWrt 入口的回放。完整双内核测试读取该回执的 15 种主备情形，并在运行中切换全局、手选、重载、切回规则。探测和用户请求占用不同的回环目标端口。
 
 原生验证需要 Windows x64、Python 3.12、Node 24、支持 QUIC 的 PowerShell 7 和 OpenSSL 3。将官方 [0.9.5](https://github.com/concord-net/FlClash/releases/tag/v0.9.5) 与 [0.9.6](https://github.com/concord-net/FlClash/releases/tag/v0.9.6) Windows amd64 便携包另存为 `old.zip` 和 `new.zip`，指定一个尚未存在的报告路径。
 
@@ -54,6 +54,6 @@ node tools/test-global-mode.cjs
 python -X utf8 -B tools/replay-flclash-concord.py --mihomo old.zip --concord new.zip --output replay.json
 ```
 
-程序校验压缩包和所需文件摘要，在临时目录调用两个发行版各自的 `rust_api.dll` 与 `FlClashCore.exe`。合成节点仅连接回环。完整测试临时独占回环 UDP 80、443 和 8000，若已占用请在另一台测试机运行。临时证书仅由测试配置加载。用 `--quick` 替代 `--output replay.json` 可仅跑脚本、解析、提供者、负例和完整缓存回放。完整结果核对后才更新[双内核回执](../../releases/v14.3/validation/flclash-global-r1.json)。
+程序校验压缩包和所需文件摘要，在临时目录调用两个发行版各自的 `rust_api.dll` 与 `FlClashCore.exe`。合成节点仅连接回环。完整测试临时独占回环 UDP 80、443 和 8000，若已占用请在另一台测试机运行。临时证书仅由测试配置加载。用 `--quick` 替代 `--output replay.json` 可仅跑脚本、解析、提供者、负例和完整缓存回放。完整结果核对后才更新[双内核回执](../../releases/v14.3/validation/flclash-global-r2.json)。
 
 [脚本桥](../../tools/flclash_script.py)的分派号来自上游 [0.9.5](https://github.com/concord-net/FlClash/blob/v0.9.5/plugins/rust_api/rust/src/frb_generated.rs) 与 [0.9.6](https://github.com/concord-net/FlClash/blob/v0.9.6/plugins/rust_api/rust/src/frb_generated.rs) 的生成绑定，消息结构见 [Dart Native API](https://github.com/dart-lang/sdk/blob/main/runtime/include/dart_native_api.h)。新版本须重新检查接口、库摘要、配置诊断与代理状态。不要只改版本号或跳过摘要校验。

@@ -1012,13 +1012,13 @@ return name;
 function alias(label, target) {
 return add(label, {type: "select", proxies: [target], hidden: true});
 }
-function globalMode() {
-const auto = groups.find(g => !g.hidden && g.type === "url-test");
+function globalMode(aliases) {
+const choices = [poolName, policies[1], direct, reject, ...nodes.map(n => aliases?.get(n) || n)];
 const root = {name: "GLOBAL", type: "select", hidden: true, "empty-fallback": "REJECT"};
 groups.push(root);
 marker.groups.push(root.name);
 root.proxies = [add("全局模式", {type: "select", "default-selected": poolName,
-proxies: [poolName, policies[1], auto.name, ...policies.slice(2)]})];
+proxies: choices, ...(pool.use?.length ? {use: pool.use} : {})})];
 }
 const reject = alias("拒绝 reject", "REJECT"), direct = alias("直连 direct", "DIRECT");
 const manual = name => name === "REJECT" ? reject : name === "DIRECT" ? direct : name;
@@ -1076,7 +1076,7 @@ const group = byName.get(name);
 group.proxies = group.proxies.map(member => nodeAliases.get(member) || member);
 }
 }
-globalMode();
+globalMode(nodeAliases);
 const rest = groups.filter(group => !controls.includes(group.name));
 config["proxy-groups"] = [...lanes.map(l => byName.get(l.primary)),
 ...lanes.flatMap(l => l.backups.map(name => byName.get(name))), ...rest];
@@ -1250,6 +1250,7 @@ if (mode !== "ipv4-local" && mode !== "dual-stack") v14Fail("OpenWrt 主版支�
 prepared["x-routeweaver"] = {...options, "network-mode": mode};
 }
 const config = v14OpenWrtPolicy(prepared, profileName);
+indexDashboard(config);
 for (const key of RW_OPENWRT_DEVICE_FIELDS) delete config[key];
 delete config.dns.listen;
 delete config.dns["x-clash-ssid-nameservers"];
@@ -1281,4 +1282,15 @@ marker.validationWarnings = [
 "路由器 WAN 的地址族和独立断网保护由 OpenWrt 防火墙管理。",
 ];
 return config;
+}
+function indexDashboard(config) {
+const groups = config["proxy-groups"], ids = config["x-v14-generated"].groups;
+const root = groups[groups.length - 2], target = root.proxies[0];
+let name = "全局入口";
+while (ids.includes(name) || config.proxies.some(p => p.name === name) ||
+Object.values(config["proxy-providers"]).some(p => p.payload?.some(n => n.name === name))) name += " ·";
+groups.splice(-2, 0, {name, type: "select", hidden: true, proxies: [target], "empty-fallback": "REJECT"});
+ids.splice(-2, 0, name);
+root["default-selected"] = target;
+root.proxies = [name, ...groups.filter(g => !g.hidden).map(g => g.name)];
 }

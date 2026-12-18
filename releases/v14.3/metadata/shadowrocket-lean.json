@@ -5,8 +5,8 @@
   "domesticProtocolRevision": "domestic-protocol-r1",
   "status": "GENERATED_NATIVE_ACCEPTANCE_PENDING",
   "file": "src/ios/v14.3-shadowrocket.conf",
-  "sha256": "fccc3184e444a6ef6df9f7973d6d95641f5d1bdf3433cdd25f4bec79c5c90894",
-  "bytes": 2780795,
+  "sha256": "858dad870242faf96b8345b49a1569628383cab64578dfefc0ab8f59837563aa",
+  "bytes": 2781063,
   "tailscaleDerpSource": {
     "file": "data/rules/tailscale-derp-map.json",
     "url": "https://controlplane.tailscale.com/derpmap/default",
@@ -6381,7 +6381,7 @@
   ],
   "sourceContract": {
     "file": "docs/需求.md",
-    "sha256": "3422fb1f3e0f74f124a9ede7c1bbd4754276e576bf8de45a9b25f6a7f7ed2214"
+    "sha256": "612e9d066e11562c76c976b9b1da79c74afd496e11896c034d8137bedbef1bb1"
   },
   "inputs": [
     {
@@ -6394,7 +6394,7 @@
     },
     {
       "file": "tools/build-shadowrocket-lean.cjs",
-      "sha256": "d7f7667773917bc9e847ce51ed84ba3b38b570ff8c6dec986eec0261f24294ed"
+      "sha256": "05f31778363c966f221a4456edc43dda8f6b2f3806ecc0eac122e9b13607bcab"
     },
     {
       "file": "tools/lib/tailscale-policy.cjs",
@@ -6422,7 +6422,7 @@
     },
     {
       "file": "src/android/v14.3-android-flclash.js",
-      "sha256": "c19ddc0aa34ced1cf7bb07985db90c4bda37d6a59d60b9288623e073b5cdde7b"
+      "sha256": "ee88424758c630a441e6e1573dc61abe3ad7a517488e5d50938d6ba8016bc333"
     },
     {
       "file": "data/rules/embedded-policy.json",
