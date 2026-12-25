@@ -8,12 +8,12 @@
 
 | 版本 | 本地入口 | GitHub 预发布 |
 |---|---|---|
-| 支持 IPv6 的主版 | [各客户端导入文件](releases/v14.3/README.md) | [主版 v14.3.0-rc.49](https://github.com/ffdm12138/RouteWeaver/releases/tag/v14.3.0-rc.49) |
-| 纯 IPv4 版 | [各客户端导入文件](releases/v14.3-ipv4-only/README.md) | [纯 IPv4 v14.3.0-ipv4-only-rc.40](https://github.com/ffdm12138/RouteWeaver/releases/tag/v14.3.0-ipv4-only-rc.40) |
+| 支持 IPv6 的主版 | [各客户端导入文件](releases/v14.3/README.md) | [主版 v14.3.0-rc.50](https://github.com/ffdm12138/RouteWeaver/releases/tag/v14.3.0-rc.50) |
+| 纯 IPv4 版 | [各客户端导入文件](releases/v14.3-ipv4-only/README.md) | [纯 IPv4 v14.3.0-ipv4-only-rc.41](https://github.com/ffdm12138/RouteWeaver/releases/tag/v14.3.0-ipv4-only-rc.41) |
 
 苹果国内和国际业务统一使用「苹果服务」，默认直连。GitHub 和微软国际服务跟随「微软国际」，默认走「高网速视频用」。微软中国区服务、清单内的更新下载地址、B 站国内视频和已识别的 QQ 媒体上传跟随「国内网站」，默认直连。B 站海外业务保留「哔哩国际」。
 
-两条发布线的 JS 都支持三档原生故障转移。规则模式下直接在前两张卡各选主节点，再按需配置各自的三档备用。活动链探测间隔 3 秒，超时 3 秒。 [故障转移说明](docs/guides/故障转移.md)
+两条发布线的 JS 都支持三档原生故障转移。规则模式下直接在前两张卡各选主节点，再按需配置各自的三档备用。OpenWrt 探测间隔 15 秒，其他入口 3 秒；单次超时均为 3 秒。 [故障转移说明](docs/guides/故障转移.md)
 
 ## 全局模式
 

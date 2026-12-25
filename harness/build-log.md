@@ -1,5 +1,9 @@
 # 执行记录
 
+## 2026-12-26 · OpenWrt 主备间隔与可选私有 DERP
+
+主版 [rc.50](releases/v14.3.0-rc.50.json) 和纯 IPv4 [rc.41](releases/v14.3.0-ipv4-only-rc.41.json) 来自同一提交 `454cf3a7e865`。两轨 26 份附件均匿名下载并核对 SHA-256；Windows 和 Ubuntu 发布附件校验通过。[Mihomo 隔离回放](../releases/v14.3/validation/openwrt-derp-probe-r1.json)验证精确 IPv4、TCP 和目的端口匹配。仅两份 OpenWrt 入口发生变化：四组探测间隔改为 15 秒，每次超时仍为 3000 毫秒；私有 DERP 规则默认不启用。未验收真实设备。
+
 ## 2026-12-18 · 全局手选与面板顺序
 
 [两轨回放](build/phase-2026-12-18-global-options.md)验证末组只提供 AI、视频、直连、拒绝和节点。隔离 OpenWrt 实测面板排序算法，Windows 两版 FlClash 内核运行 TCP、UDP 与主备回放。未接管真实设备。
