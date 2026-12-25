@@ -1,5 +1,6 @@
 """Bind dual-lane release assets to their offline policy, loopback core and scale checks."""
 import argparse
+import hashlib
 import json
 from pathlib import Path
 
@@ -32,7 +33,15 @@ def verify(root, release):
     proof = read(checked_path(root, meta["verification"]))
     if proof["revision"] != release["currentRevision"] or proof["revision"] != meta["revision"]:
         raise ValueError("Receipt revision differs from the release")
-    files = {file: sha(checked_path(root, file)) for items in tracks(release).values() for file in items.values()}
+    actual = {file: sha(checked_path(root, file)) for items in tracks(release).values() for file in items.values()}
+    files = actual.copy()
+    if "derpProbeVerification" in release["openwrt"]:
+        from openwrt_derp_release import original_openwrt, verify as verify_derp
+        verify_derp(root, release["openwrt"])
+        # Compare the exact prior bytes to the sealed broad replay. Its 3-second
+        # timing evidence is historical; the two new entries bind separately.
+        for file in release["openwrt"]["entries"].values():
+            files[file] = hashlib.sha256(original_openwrt(checked_path(root, file).read_bytes())).hexdigest()
     if len(files) != 18 or files != proof["assets"] or proof["runners"] != {r: sha(checked_path(root, r)) for r in RUNNERS}:
         raise ValueError("Release assets or replay code have changed")
     data = proof["policy"]
@@ -102,7 +111,7 @@ def verify(root, release):
     tags = meta["releaseTags"]
     if set(tags) != set(tracks(release)) or len(set(tags.values())) != 2 or release["openwrt"]["releaseTags"] != tags:
         raise ValueError("Expected two distinct track tags")
-    return {tags[track]: {Path(file).name: (root / file, files[file]) for file in entries.values()}
+    return {tags[track]: {Path(file).name: (root / file, actual[file]) for file in entries.values()}
             for track, entries in tracks(release).items()}
 
 

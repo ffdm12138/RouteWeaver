@@ -51,11 +51,12 @@
       "ipv4-only": "releases/v14.3-ipv4-only/src/openwrt/v14.3-openwrt-ipv4-only.js"
     },
     "releaseTags": {
-      "main": "v14.3.0-rc.49",
-      "ipv4-only": "v14.3.0-ipv4-only-rc.40"
+      "main": "v14.3.0-rc.50",
+      "ipv4-only": "v14.3.0-ipv4-only-rc.41"
     },
     "guide": "docs/guides/OpenWrt使用说明.md",
     "verification": "releases/v14.3/validation/global-mode-r2.json",
+    "derpProbeVerification": "releases/v14.3/validation/openwrt-derp-probe-r1.json",
     "deviceAcceptance": "NOT_RUN",
     "nativeDirectSchema": 1,
     "nativeDirectPolicyProof": {
@@ -408,8 +409,8 @@
     "verification": "releases/v14.3/validation/global-mode-r2.json",
     "ipv4Replay": true,
     "releaseTags": {
-      "main": "v14.3.0-rc.49",
-      "ipv4-only": "v14.3.0-ipv4-only-rc.40"
+      "main": "v14.3.0-rc.50",
+      "ipv4-only": "v14.3.0-ipv4-only-rc.41"
     }
   },
   "publicReleaseCommit": "6d1d3e42201163c68eaf2210b3d366cfcdd1cfaf",

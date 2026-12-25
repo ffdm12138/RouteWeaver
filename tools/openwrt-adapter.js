@@ -28,6 +28,13 @@ function main(input, profileName) {
   config["find-process-mode"] = "off";
   config.rules = config.rules.filter(rule => !/(?:^|[(,])PROCESS-(?:NAME|PATH)(?:-REGEX|-WILDCARD)?,/.test(rule));
 
+  // Keep the official Tailscale rule prefix and native whitelist unchanged.
+  if (Object.hasOwn(options,"derp-ipv4")) {
+    const ip=options["derp-ipv4"];
+    if(typeof ip!=="string"||ip.split(".").length!==4||ip.split(".").some(n=>String(+n)!==n||!(+n>=0&&+n<=255)))v14Fail("Invalid private DERP IPv4.");
+    config.rules.splice(6,0,`AND,((NETWORK,TCP),(DST-PORT,34443),(IP-CIDR,${ip}/32,no-resolve)),DIRECT`);
+  }
+
   // dnsmasq and mDNS answer local requests before they reach the core.
   // If forwarded anyway, finish locally without re-entering dnsmasq.
   const privateNames = V14.privateNames.concat(V14_TAILSCALE.tailnetDomain, [

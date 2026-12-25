@@ -1033,7 +1033,7 @@ return;
 }
 function fallback(label, members) {
 return add(label, {type: "fallback", proxies: members, hidden: true,
-url: V14.testUrl + "#routeweaver-failover", interval: 3, timeout: 3000, lazy: true, "expected-status": 204});
+url: V14.testUrl + "#routeweaver-failover", interval: 15, timeout: 3000, lazy: true, "expected-status": 204});
 }
 function selector(label, first) {
 return add(label, {type: "select", proxies: [first, ...nodes], "default-selected": first});
@@ -1315,6 +1315,11 @@ delete config.dns.listen;
 delete config.dns["x-clash-ssid-nameservers"];
 config["find-process-mode"] = "off";
 config.rules = config.rules.filter(rule => !/(?:^|[(,])PROCESS-(?:NAME|PATH)(?:-REGEX|-WILDCARD)?,/.test(rule));
+if (Object.hasOwn(options,"derp-ipv4")) {
+const ip=options["derp-ipv4"];
+if(typeof ip!=="string"||ip.split(".").length!==4||ip.split(".").some(n=>String(+n)!==n||!(+n>=0&&+n<=255)))v14Fail("Invalid private DERP IPv4.");
+config.rules.splice(6,0,`AND,((NETWORK,TCP),(DST-PORT,34443),(IP-CIDR,${ip}/32,no-resolve)),DIRECT`);
+}
 const privateNames = V14.privateNames.concat(V14_TAILSCALE.tailnetDomain, [
 "10.in-addr.arpa", "168.192.in-addr.arpa", "254.169.in-addr.arpa",
 ...Array.from({length: 16}, (_, i) => (i + 16) + ".172.in-addr.arpa"),

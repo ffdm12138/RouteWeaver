@@ -26,16 +26,18 @@ const check = process.argv.includes('--check');
 // A gateway cannot inspect the originating LAN process. Keep all earlier
 // business, private-address and STUN decisions; only specialize the UDP tail.
 // Reuse the policy's resolved CN provider even if the input owns its base name.
-function withDomesticPeers(policy) {
+function withOpenWrtPolicy(policy) {
   const guard = 'add("AND,((NETWORK,UDP),(NOT,((IN-TYPE,INNER))))",';
   assert.equal(policy.split(guard).length, 2, 'expected one public UDP guard');
   const peer = 'add("AND,((NETWORK,UDP),(SRC-PORT,41641),(DST-PORT,1024-65535),(NOT,((IN-TYPE,INNER))),(DOMAIN-REGEX,^$),(RULE-SET," + ruleSet("ip", "cn") + ",no-resolve))", "DIRECT");';
-  return policy.replace(guard, () => peer + '\n' + guard);
+  const probe = '"#routeweaver-failover", interval: 3, timeout: 3000';
+  assert.equal(policy.split(probe).length, 2, 'expected one native fallback factory');
+  return policy.replace(guard, () => peer + '\n' + guard).replace(probe, probe.replace('interval: 3', 'interval: 15'));
 }
 
 for (const [track, source] of Object.entries(sources)) {
   const destination = release.openwrt.entries[track];
-  const policy = withDomesticPeers(renameMain(read(source), 'v14OpenWrtPolicy'));
+  const policy = withOpenWrtPolicy(renameMain(read(source), 'v14OpenWrtPolicy'));
   const code = '// RouteWeaver public profile for OpenWrt/OpenClash. Apply on the server.\n' +
     'const RW_OPENWRT_IPV4_ONLY = ' + (track === 'ipv4-only') + ';\n' +
     'const RW_OPENWRT_NATIVE_DIRECT = ' + JSON.stringify(nativeDirect) + ';\n' +

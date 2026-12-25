@@ -92,6 +92,21 @@ for (const [track, entry] of Object.entries(release.openwrt.entries)) {
     assert.ok(config.dns['nameserver-policy']['+.google.com'].every(server => /#谷歌服务/.test(server)));
     assert.ok(config.dns['proxy-server-nameserver'].every(server => server.startsWith('https://') && !server.includes('#DIRECT')));
     assert.deepEqual(apply(config), config, track + '/' + mode + ' regeneration');
+    const fallback = config['proxy-groups'].filter(g => g.type === 'fallback');
+    assert.equal(fallback.length, 4);
+    assert.ok(fallback.every(g => g.interval === 15 && g.timeout === 3000 && g.lazy && g['expected-status'] === 204));
+    assert.ok(config['proxy-groups'].filter(g => g.type === 'url-test').every(g => g.interval === 600));
+    const ip = '203.0.113.9';
+    const privateConfig = apply({...input, 'x-routeweaver': {...mode && {'network-mode': mode}, 'derp-ipv4': ip}});
+    const rule = `AND,((NETWORK,TCP),(DST-PORT,34443),(IP-CIDR,${ip}/32,no-resolve)),DIRECT`;
+    assert.ok(!JSON.stringify(config).includes(ip));
+    assert.deepEqual(apply(privateConfig), privateConfig, 'private result must be idempotent');
+    assert.equal(privateConfig.rules.splice(6, 1)[0], rule);
+    delete privateConfig['x-routeweaver']['derp-ipv4'];
+    if (!config['x-routeweaver'] && !Object.keys(privateConfig['x-routeweaver']).length) delete privateConfig['x-routeweaver'];
+    assert.deepEqual(privateConfig, config, 'only the opted-in rule can differ');
+    for (const bad of [null, [], '203.0.113.9/32', '203.0.113.256', '203.0.113.09', '::1', '1.2.3.4\n'])
+      assert.throws(() => apply({...input, 'x-routeweaver': {'derp-ipv4': bad}}), /private DERP/);
   }
 }
 assert.throws(() => policy(release.openwrt.entries.main)({...input, 'x-routeweaver': {'network-mode': 'auto'}}), /OpenWrt/);

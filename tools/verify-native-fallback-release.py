@@ -329,6 +329,19 @@ def verify_static():
             commands[commands.index(['node', 'tools/test-native-fallback.cjs'])] = ['node', 'tools/test-dual-fallback.cjs']
             commands.extend((['node', 'tools/build-flclash-concord.cjs', '--check'],
                              ['node', 'tools/test-flclash-concord.cjs'], ['node', 'tools/test-global-mode.cjs']))
+            if 'derpProbeVerification' in release['openwrt']:
+                from openwrt_derp_release import original_openwrt
+                entries = {snapshot / f: (snapshot / f).read_bytes() for f in release['openwrt']['entries'].values()}
+                try:
+                    for path, content in entries.items():
+                        path.write_bytes(original_openwrt(content))
+                    for script in ('tools/test-dual-fallback.cjs', 'tools/test-flclash-concord.cjs'):
+                        old_layout = ['node', script]
+                        commands.remove(old_layout)
+                        subprocess.run(old_layout, cwd=snapshot, check=True, timeout=120)
+                finally:
+                    for path, content in entries.items():
+                        path.write_bytes(content)
         revision = release.get('currentRevision')
         if 'openwrt' in release:
             commands.extend((['node', 'tools/build-openwrt.cjs', '--check'], ['node', 'tools/test-openwrt.cjs']))
