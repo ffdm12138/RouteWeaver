@@ -1,5 +1,9 @@
 # 执行记录
 
+## 2026-12-27 · NVIDIA 域名归入国内网站
+
+主版 [rc.52](releases/v14.3.0-rc.52.json) 与纯 IPv4 [rc.43](releases/v14.3.0-ipv4-only-rc.43.json) 同源于 [f933a115d82a](https://github.com/ffdm12138/RouteWeaver/commit/f933a115d82a0b853d05b07de34276ad3e087224)。`nvidia.com` 与 `geforce.com` 及其子域的普通连接与 DNS 跟随「国内网站」分组，默认直连；通用 STUN、未知 UDP 保护与节点选择不变。197,746 项策略检查、126 组受保护配置基线核对及隔离核心/FlClash 双内核回放通过。两轨 26 份附件匿名下载摘要和发布 CI 均通过。未进行物理设备验收。
+
 ## 2026-12-26 · 精简内嵌表与三个精确主机
 
 主版 [rc.51](releases/v14.3.0-rc.51.json) 与纯 IPv4 [rc.42](releases/v14.3.0-ipv4-only-rc.42.json) 同源于 [2ce4009528ae](https://github.com/ffdm12138/RouteWeaver/commit/2ce4009528ae24b4fdfdd5ff183c86b00e6d0bcc)。22 份 JS 各减少 15,003 字节。两个 cmpassport 主机的普通连接与 DNS 跟随国内组，第三方测速主机单独直连。逆变换后 24 个文件与上一版逐字节一致。195,238 项策略检查及两代 FlClash 的 DNS、TCP、UDP 回放通过。Windows 源码 CI 初次在视频链全部失效的断言失败，保留原条件复跑通过。两轨 26 份附件匿名下载摘要和发布 CI 均通过。未进行物理设备验收。
