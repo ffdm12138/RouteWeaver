@@ -329,7 +329,7 @@ def verify_static():
             commands[commands.index(['node', 'tools/test-native-fallback.cjs'])] = ['node', 'tools/test-dual-fallback.cjs']
             commands.extend((['node', 'tools/build-flclash-concord.cjs', '--check'],
                              ['node', 'tools/test-flclash-concord.cjs'], ['node', 'tools/test-global-mode.cjs']))
-            if 'derpProbeVerification' in release['openwrt']:
+            if 'derpProbeVerification' in release['openwrt'] and release['currentRevision'] == 'global-mode-r2':
                 from openwrt_derp_release import original_openwrt
                 entries = {snapshot / f: (snapshot / f).read_bytes() for f in release['openwrt']['entries'].values()}
                 try:
@@ -347,7 +347,7 @@ def verify_static():
             commands.extend((['node', 'tools/build-openwrt.cjs', '--check'], ['node', 'tools/test-openwrt.cjs']))
         if revision in ('routing-reaudit-r1', 'qq-media-global-direct-r1', 'rustdesk-doh-domestic-r1',
                         'sunlogin-routing-r1', 'qq-upload-routing-r1', 'regional-routing-r1', 'tailscale-cn-r1',
-                        'global-mode-r1', 'global-mode-r2'):
+                        'global-mode-r1', 'global-mode-r2', 'compact-routing-r1'):
             commands.append(['node', 'tools/test-routing-reaudit.cjs'])
         if 'microsoftDefault' in release:
             commands.append(['node', 'tools/test-microsoft-default.cjs'])

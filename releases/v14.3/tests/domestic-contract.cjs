@@ -37,7 +37,7 @@ function regionalGroup(host){
 }
 const mediaHost=host=>hasDomainOrSuffix(mediaSet,host);
 const eduHost=host=>hasDomainOrSuffix(eduSet,host);
-const authorizedDomesticHost=host=>hasDomainOrSuffix(authorizedDomesticSet,host);
+const authorizedDomesticHost=host=>domesticResilience.authorizedExactHosts.includes(host)||hasDomainOrSuffix(authorizedDomesticSet,host);
 const rustdeskHost=host=>hasDomainOrSuffix(rustdeskSuffixSet,host);
 const rustdeskProxyHost=host=>!!(host&&rustdeskProxySet.has(host.toLowerCase()));
 const rustdeskRealIpHost=host=>!!(host&&rustdeskRealIpSet.has(host.toLowerCase()));
@@ -65,6 +65,7 @@ const gatewayDnsExact=new Set([
 ]);
 const gatewayDnsSuffixes=new Set(['tplinkwifi.net','tendawifi.com','hiwifi.com','phicomm.me','peiluyou.com','leike.cc']);
 function addedServiceGroup(host){
+ if(domesticResilience.directExactHosts.includes(host))return 'DIRECT';
  if(host==='accounts.youtube.com')return '谷歌服务';
  if(host==='youtubei.googleapis.com'||hasDomainOrSuffix(youtubeSuffixSet,host))return 'YouTube';
  if(driveExactSet.has(host)||hasDomainOrSuffix(driveSuffixSet,host))return 'Google Drive';
@@ -73,7 +74,7 @@ function addedServiceGroup(host){
 }
 function expectedRoute(host,protocol,supported,beforeRoute){
  const group=addedServiceGroup(host)||regionalGroup(host);
- if(group==='国内网站')return {group,policy:'DIRECT'};
+ if(group==='国内网站'||group==='DIRECT')return {group,policy:'DIRECT'};
  if(group)return {group,policy:protocol==='UDP'&&!supported?'REJECT':group};
  if(rustdeskHost(host)&&stunName(host))return {group:'漏网之鱼',policy:protocol==='UDP'&&!supported?'REJECT':'漏网之鱼'};
  const prior=beforeRoute(host,protocol,supported);

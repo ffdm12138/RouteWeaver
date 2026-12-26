@@ -38,7 +38,7 @@ const isDedicatedGoogleDomain=(host,exact)=>dedicatedGoogleServices.some(service
 const googleExceptions=policy.services.find(service=>service.name==='谷歌服务').exact
  .filter(host=>isDedicatedGoogleDomain(host,true));
 const authorizedSuffixes=new Set(policy.authorizedDomesticSuffixes);
-const isDomestic=host=>host==='cn'||authorizedSuffixes.has(host)||beforeRoute(host).group==='国内网站';
+const isDomestic=host=>host==='cn'||authorizedSuffixes.has(host)||policy.authorizedExactHosts.includes(host)||beforeRoute(host).group==='国内网站';
 const wechatFile='data/rules/wechat-media.json',wechatDomains=read(wechatFile);
 const qqMediaFile='data/rules/qq-media-ipv4.json';
 const rustdeskFile='data/rules/rustdesk.json',rustdesk=read(rustdeskFile);
@@ -104,7 +104,8 @@ const rustdeskRules=[
 const wechatRules=wechatDomains.map(domain=>'DOMAIN-SUFFIX,'+domain+',国内网站');
 const qqMediaRules=read(qqMediaFile).map(cidr=>'AND,((PROTOCOL,UDP),(DST-PORT,443),(IP-CIDR,'+cidr+',no-resolve)),国内网站');
 const eduRules=data.settings.eduDomains.map(domain=>'DOMAIN-SUFFIX,'+domain+',DIRECT');
-const uncompressedRules=['DOMAIN,lh3.googleusercontent.com,谷歌服务',...tailscaleRules,...priority.map(r=>r.join(',')),...kept.slice(0,guard),...udpStun,...rustdeskRules,...wechatRules,...qqMediaRules,...eduRules,...domestic,kept[guard],...geographic,...kept.slice(guard+1)];
+const directRules=policy.directExactHosts.map(host=>'DOMAIN,'+host+',DIRECT');
+const uncompressedRules=['DOMAIN,lh3.googleusercontent.com,谷歌服务',...tailscaleRules,...priority.map(r=>r.join(',')),...kept.slice(0,guard),...udpStun,...directRules,...rustdeskRules,...wechatRules,...qqMediaRules,...eduRules,...domestic,kept[guard],...geographic,...kept.slice(guard+1)];
 // Remove only rows already dominated by an earlier literal suffix with the
 // identical group. No provider, wildcard or cross-group precedence is inferred.
 const priorSuffixes=new Map(), redundantRules=[];
@@ -134,6 +135,7 @@ const hosts=new Map(section('Host').map(row=>{const at=row.indexOf('=');return [
 const stunDNS='server:'+data.settings.groupDnsUrls[0]+'#proxy='+encodeURIComponent('漏网之鱼');
 const put=(key,value)=>{if(!hosts.has(key))hosts.set(key,value);};
 for(const domain of [tailscale.publicDomain,'*.'+tailscale.publicDomain])hosts.set(domain,valueFor('DIRECT'));
+for(const host of policy.directExactHosts)hosts.set(host,valueFor('DIRECT'));
 for(const domain of [tailscale.tailnetDomain,'*.'+tailscale.tailnetDomain])hosts.set(domain,'server:system');
 // Private DIRECT routes also resolve directly. Keep explicit local system
 // resolvers, hosts entries and higher-priority non-private matches.

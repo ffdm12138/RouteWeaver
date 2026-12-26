@@ -5,8 +5,8 @@
   "domesticProtocolRevision": "domestic-protocol-r1",
   "status": "GENERATED_NATIVE_ACCEPTANCE_PENDING",
   "file": "src/ios/v14.3-shadowrocket.conf",
-  "sha256": "858dad870242faf96b8345b49a1569628383cab64578dfefc0ab8f59837563aa",
-  "bytes": 2781063,
+  "sha256": "a02c8461f232f0e7fd00f1a126d278d6dff409128f7927d6dbd7c34af45d0ef5",
+  "bytes": 2781646,
   "tailscaleDerpSource": {
     "file": "data/rules/tailscale-derp-map.json",
     "url": "https://controlplane.tailscale.com/derpmap/default",
@@ -20,7 +20,7 @@
   },
   "rules": {
     "before": 116974,
-    "after": 5750,
+    "after": 5753,
     "removedDuplicateCNRows": 111398,
     "removedDominatedLiteralRows": [
       "DOMAIN-SUFFIX,blob.core.chinacloudapi.cn,公共基础服务",
@@ -767,12 +767,14 @@
       "DOMAIN,live-player-log-service.bytedance.com",
       "DOMAIN,lf-dy-sourcecdn-tos.bytegecko.com",
       "DOMAIN,lf-webcast-gr-sourcecdn.bytegecko.com",
-      "DOMAIN,connect.rom.miui.com"
+      "DOMAIN,connect.rom.miui.com",
+      "DOMAIN,jzts.cmpassport.com",
+      "DOMAIN,log1.cmpassport.com"
     ]
   },
   "dns": {
     "beforeHostRows": 9130,
-    "afterHostRows": 9932,
+    "afterHostRows": 9935,
     "removedRedundantRows": 1247,
     "redundantRowCertificates": [
       {
@@ -6068,7 +6070,9 @@
       "live-player-log-service.bytedance.com",
       "lf-dy-sourcecdn-tos.bytegecko.com",
       "lf-webcast-gr-sourcecdn.bytegecko.com",
-      "connect.rom.miui.com"
+      "connect.rom.miui.com",
+      "jzts.cmpassport.com",
+      "log1.cmpassport.com"
     ],
     "fullBusinessTable": "RETAINED",
     "fullDomesticDNS": "NATIVE_DIRECT_OR_SELECTED_PROXY_REMOTE_RESOLUTION_REQUIRES_DEVICE_ACCEPTANCE",
@@ -6394,7 +6398,7 @@
     },
     {
       "file": "tools/build-shadowrocket-lean.cjs",
-      "sha256": "05f31778363c966f221a4456edc43dda8f6b2f3806ecc0eac122e9b13607bcab"
+      "sha256": "385cc2d2e9e2d3c0fee580a24afbb613c0033a45bf8765fc8f3fd571d98db551"
     },
     {
       "file": "tools/lib/tailscale-policy.cjs",
@@ -6422,11 +6426,11 @@
     },
     {
       "file": "src/android/v14.3-android-flclash.js",
-      "sha256": "ee88424758c630a441e6e1573dc61abe3ad7a517488e5d50938d6ba8016bc333"
+      "sha256": "84fbb27ce55a57bd8981e70394ec0303f490969606b9d5627cdf07be6961d6df"
     },
     {
       "file": "data/rules/embedded-policy.json",
-      "sha256": "3af6e4461df4a460022875749a1531944490c50d37af8ce6b659441c18c1895a"
+      "sha256": "108e07464779bec5d31b06f93f780fb773b09d1e7a3b527b0efca7bd228122d8"
     },
     {
       "file": "validation/inputs/v14.2-baseline/manifest.json",

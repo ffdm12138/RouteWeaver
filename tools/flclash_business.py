@@ -189,6 +189,8 @@ def business(core, file, mode):
         app.reload(cfg, choices)
         paths = {"api.openai.com": "A", "accounts.google.com": "A", "drive.google.com": "B",
                  "www.youtube.com": "B", MEDIA["QQ"]: "X", MEDIA["WECHAT"]: "X",
+                 "jzts.cmpassport.com": "X", "log1.cmpassport.com": "X", "speed-api.codexradar.com": "DIRECT",
+                 "other.cmpassport.com": "A", "other.codexradar.com": "A", "sub.speed-api.codexradar.com": "A",
                  MEDIA["STUN"]: "A", "other.example.net": "A"}
         for host, target in paths.items():
             expect(host, target)
@@ -239,7 +241,11 @@ def business(core, file, mode):
         switch["ruleDomestic"] = flow(MEDIA["QQ"], "X")
         app.call("proxy.select", {"group-name": "Google Drive", "proxy-name": "NoUDP"})
         assert stream("drive.google.com") == "NoUDP" and packet("drive.google.com") == "blocked"
+        app.call("proxy.select", {"group-name": "国内网站", "proxy-name": "NoUDP"})
+        assert stream("log1.cmpassport.com") == "NoUDP" and packet("log1.cmpassport.com") == "blocked"
+        flow("speed-api.codexradar.com", "DIRECT")
         app.call("proxy.select", {"group-name": "国内网站", "proxy-name": "直连 direct"})
+        flow("jzts.cmpassport.com", "DIRECT")
         expect("www.amemv.com", "DIRECT")
         relays["A"].state = "down"
         F["wait_until"](lambda: stream("chatgpt.com") == "C", seconds=19)

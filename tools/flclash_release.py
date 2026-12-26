@@ -23,6 +23,7 @@ RUNNERS = (
     "tools/replay-projectclash.py", "tools/test-proxy-failover.py", "tools/native-architecture.py",
     "tools/stock-core-host.py", "tools/build-flclash-concord.cjs", "tools/test-flclash-concord.cjs",
     "releases/v14.3/tools/lib/compile-entries.cjs", "releases/v14.3/data/rule-sources.lock.json",
+    "tools/compact-baseline.cjs", "releases/v14.3/tools/lib/compact-tables.cjs",
     *("releases/v14.3/runtime/concord/" + part + ".js.in" for part in
       ("main", "ipv4-providers", "v14NetworkDefaults", "v14ProviderGuard")),
 )
@@ -53,6 +54,8 @@ def verify_report(root, release, proof):
                                  "rule": "A", "ruleDomestic": "X"},
                 "dnsTcpUdp": {"api.openai.com": "A", "accounts.google.com": "A", "drive.google.com": "B",
                               "www.youtube.com": "B", "gchat.qpic.cn": "X", "c2c.cdn.weixin.qq.com": "X",
+                              "jzts.cmpassport.com": "X", "log1.cmpassport.com": "X", "speed-api.codexradar.com": "DIRECT",
+                              "other.cmpassport.com": "A", "other.codexradar.com": "A", "sub.speed-api.codexradar.com": "A",
                               "stun.qpic.cn": "A", "other.example.net": "A"},
                 "explicitDirect": "DIRECT", "fallback": "C", "noUDP": "blocked",
                 "qtypes": "filtered" if track == "ipv4-only" else "A",

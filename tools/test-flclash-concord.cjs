@@ -7,7 +7,7 @@ const vm = require('node:vm');
 const crypto = require('node:crypto');
 const root = path.resolve(__dirname, '..');
 const release = require('../CURRENT_RELEASE.json');
-const {previous} = require('./global-mode-baseline.cjs');
+const {previous} = require('./compact-baseline.cjs');
 const read = file => fs.readFileSync(path.join(root, file));
 const hash = file => crypto.createHash('sha256').update(read(file)).digest('hex');
 const copy = object => JSON.parse(JSON.stringify(object));
@@ -32,7 +32,7 @@ const collision = {proxies: [node('高纯净度AI用'), node('谷歌服务'), no
 const cases = [normal, collision, {'proxy-providers': providers}, {...normal, 'proxy-providers': providers}];
 assert.ok(release.flClashConcord, 'missing dedicated Concord entries');
 let count = 0;
-for (const [track, prior] of Object.entries({main: 'v14.3.0-rc.47', 'ipv4-only': 'v14.3.0-ipv4-only-rc.38'})) {
+for (const [track, prior] of Object.entries({main: 'v14.3.0-rc.50', 'ipv4-only': 'v14.3.0-ipv4-only-rc.41'})) {
   const ipv4 = track === 'ipv4-only';
   const original = ipv4 ? release.variants[track].entries : release.entries;
   const entries = release.flClashConcord.entries[track];

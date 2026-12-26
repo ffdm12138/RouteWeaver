@@ -230,6 +230,8 @@ function main(input) {
     for (const port of V14.stunPorts) add("AND,((NETWORK," + network + "),(DST-PORT," + port + "),(NOT,((IN-TYPE,INNER))))", groupName("漏网之鱼"));
     for (const host of V14.stunHostPatterns) add("AND,((NETWORK," + network + "),(DOMAIN-WILDCARD," + host + "),(NOT,((IN-TYPE,INNER))))", groupName("漏网之鱼"));
   }
+  const directHosts = {{DIRECT_HOSTS}};
+  for (const host of directHosts) add("DOMAIN," + host, "DIRECT");
   const domesticPolicy = groupName("国内网站");
   for (const host of V14_RUSTDESK.proxyHosts) add("DOMAIN," + host, groupName("漏网之鱼"));
   add("DOMAIN-SUFFIX," + V14_RUSTDESK.suffix, domesticPolicy);
@@ -253,6 +255,7 @@ function main(input) {
   dnsPolicy["+." + V14_TAILSCALE.tailnetDomain] = ["system"];
   for (const d of V14.privateNames) dnsPolicy["+." + d] = ["system"];
   for (const d of V14.manualDirect) dnsPolicy["+." + d] = V14.directDns.slice();
+  for (const host of directHosts) dnsPolicy[host] = V14.directDns.slice();
   for (const d of V14.manualProxy) dnsPolicy["+." + d] = v14DnsFor(groupName("高纯净度AI用"));
   for (const host of V14.domesticStunDns)
     if (!V14_SERVICES.some(s => s.seeds.some(d => host === d || host.endsWith("."+d))))

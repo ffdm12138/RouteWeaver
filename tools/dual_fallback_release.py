@@ -10,6 +10,7 @@ from current_audit import checked_path, read, sha
 VALIDATION = Path("releases/v14.3/validation")
 RUNNERS = ("tools/replay-dual-fallback.py", "tools/test-flclash-dual-selectors.py", "tools/test-manual-lane-egress.py",
            "tools/test-dual-fallback.cjs", "tools/global-mode-baseline.cjs", "tools/test-global-mode.cjs",
+           "tools/compact-baseline.cjs", "releases/v14.3/tools/lib/compact-tables.cjs",
            "tools/replay-projectclash.py", "tools/stock-core-host.py", "tools/test-domestic-resilience.cjs",
            str((VALIDATION / "dual-fallback-baseline.json").as_posix()),
            str((VALIDATION / "merged-primary-layout.json").as_posix()))
@@ -38,10 +39,11 @@ def verify(root, release):
     if "derpProbeVerification" in release["openwrt"]:
         from openwrt_derp_release import original_openwrt, verify as verify_derp
         verify_derp(root, release["openwrt"])
-        # Compare the exact prior bytes to the sealed broad replay. Its 3-second
-        # timing evidence is historical; the two new entries bind separately.
-        for file in release["openwrt"]["entries"].values():
-            files[file] = hashlib.sha256(original_openwrt(checked_path(root, file).read_bytes())).hexdigest()
+        # Only the earlier global-mode replay predates the 15-second probes.
+        # New replays must bind the exact published OpenWrt bytes as well.
+        if meta["revision"] == "global-mode-r2":
+            for file in release["openwrt"]["entries"].values():
+                files[file] = hashlib.sha256(original_openwrt(checked_path(root, file).read_bytes())).hexdigest()
     if len(files) != 18 or files != proof["assets"] or proof["runners"] != {r: sha(checked_path(root, r)) for r in RUNNERS}:
         raise ValueError("Release assets or replay code have changed")
     data = proof["policy"]

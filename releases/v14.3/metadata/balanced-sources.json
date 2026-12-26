@@ -13,28 +13,28 @@
     {
       "platform": "windows",
       "file": "src/windows/v14.3-windows-flclash.js",
-      "sha256": "20a85d77eaa89ef28efd45dc2e2439541354e5e0c9e11a7dac77ff6702f09875",
-      "bytes": 121990,
-      "generatedConfigBytes": 257716,
-      "inlineRows": 1391,
+      "sha256": "bcd38ef043a4ada7d87a4dbb9dd734ab2fc0be8faa8b82585a2b1338a91339e0",
+      "bytes": 106987,
+      "generatedConfigBytes": 257939,
+      "inlineRows": 1393,
       "remoteSources": 30
     },
     {
       "platform": "android",
       "file": "src/android/v14.3-android-flclash.js",
-      "sha256": "ee88424758c630a441e6e1573dc61abe3ad7a517488e5d50938d6ba8016bc333",
-      "bytes": 121046,
-      "generatedConfigBytes": 256678,
-      "inlineRows": 1391,
+      "sha256": "84fbb27ce55a57bd8981e70394ec0303f490969606b9d5627cdf07be6961d6df",
+      "bytes": 106043,
+      "generatedConfigBytes": 256901,
+      "inlineRows": 1393,
       "remoteSources": 29
     },
     {
       "platform": "clashmi",
       "file": "src/ios/v14.3-clashmi-domestic-protocol-r1.js",
-      "sha256": "52383eb79ffec74e128d8419b59fac45b3b73d3312816b28f8759f1f85858e4e",
-      "bytes": 123093,
-      "generatedConfigBytes": 256485,
-      "inlineRows": 1391,
+      "sha256": "346510a833fecbeba452875a241d7c84413fb6ed98e3b6e6e3e6f9c14cd9588f",
+      "bytes": 108090,
+      "generatedConfigBytes": 256708,
+      "inlineRows": 1393,
       "remoteSources": 29
     }
   ],
@@ -45,7 +45,7 @@
   },
   "policy": {
     "file": "data/rules/embedded-policy.json",
-    "sha256": "3af6e4461df4a460022875749a1531944490c50d37af8ce6b659441c18c1895a"
+    "sha256": "108e07464779bec5d31b06f93f780fb773b09d1e7a3b527b0efca7bd228122d8"
   },
   "tailscaleDerpSource": {
     "file": "data/rules/tailscale-derp-map.json",
@@ -84,7 +84,7 @@
     },
     {
       "file": "tools/lib/compile-entries.cjs",
-      "sha256": "9abf53c547213d6d78579dba214a35eea6a9a5ea0b654bcb2f79fabd3a912329"
+      "sha256": "118a7e7dec0ad481b31e04bea7c4f546c40df47f2a4e3ea7229b5fe91a809cda"
     },
     {
       "file": "tools/lib/render-runtime.cjs",
@@ -92,7 +92,7 @@
     },
     {
       "file": "tools/lib/reviewed-policy.cjs",
-      "sha256": "73260817b288b4fb1c33d0a5b532cf4671e51543756a97d0eedaded926bfa611"
+      "sha256": "6f725da2699b889ceeec439be2f34f192648e1d549f5776e48b7ef8efad82478"
     },
     {
       "file": "data/rules/business-services.json",
@@ -104,7 +104,7 @@
     },
     {
       "file": "data/rules/domestic-resilience.json",
-      "sha256": "acb65089cc84ac0a44a9903410353bde53bb3147b879aa4dd98ddc078757c920"
+      "sha256": "8f4fd36c40806a743d9622afb0a08a17b0df4b043463406bdf92e55cb8ba48bd"
     },
     {
       "file": "tools/clashmi-adapter.js",
@@ -136,7 +136,11 @@
     },
     {
       "file": "runtime/shared/v14ServiceTables.js.in",
-      "sha256": "b43e9470b89a7a7fc2bf2edb5b39db2814ef6badc109295fc9463cc2808b682b"
+      "sha256": "2dbb264d74ce80ba8bdd70fc080a44ee5a4c121c5fc5316d67adb8d134ff6322"
+    },
+    {
+      "file": "tools/lib/compact-tables.cjs",
+      "sha256": "7d590137b1b5a9c35c43647251ebe12affa525bdc60101f5f9769381f1954d4b"
     },
     {
       "file": "runtime/shared/v14Tailscale.js.in",
@@ -264,7 +268,7 @@
     },
     {
       "file": "runtime/shared/main.js.in",
-      "sha256": "a4a36301f5c41e9b2190cebb28fe5aaf3bd54011123065667771aded89acd673"
+      "sha256": "5f91b0c5bf467fcdee46d776a17a2c1b1f9c98f342cf5b0208e02bbdec3dcff5"
     },
     {
       "file": "runtime/platforms/android/layout.json",
@@ -280,7 +284,7 @@
     },
     {
       "file": "runtime/platforms/android/main.js.in",
-      "sha256": "86ca7ccd7567734d67963299abb2732ca3381908e4f173eba1799abdc01226f8"
+      "sha256": "431b90539521b75508e95da82d14abee9b57e0e178da4a7ff2998765d449dce5"
     },
     {
       "file": "tools/validate-azure-async.cjs",

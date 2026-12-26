@@ -256,6 +256,28 @@ for (const entry of entriesSlice) {
     const label = entry.client + ':' + entry.mode + ':' + stage;
     counts[stage] = (counts[stage] || 0) + 1;
     const dnsPolicyFor = indexDNS(model);
+    check(label + ':exact-host-routing', () => {
+      const speed = 'speed-api.codexradar.com';
+      const options = {selections: {'国内网站': 'Synthetic', '漏网之鱼': 'Other'}};
+      for (const [host, port, group] of [['jzts.cmpassport.com',443,'国内网站'],
+        ['log1.cmpassport.com',9443,'国内网站'], [speed,443,'DIRECT']]) {
+        assert.deepEqual(dnsPolicyFor(host).groups, [group], host + ' DNS');
+        for (const protocol of ['TCP','UDP']) {
+          const flow = {host, protocol, port};
+          assert.equal(f.route(model, flow, options).group, group, host);
+          assert.equal(f.route(model, flow, options).policy, host === speed ? 'DIRECT' : 'Synthetic');
+          if (protocol === 'UDP' && host !== speed)
+            assert.equal(f.route(model, flow, {...options, udpSupported:false}).policy, 'REJECT');
+        }
+        assert.equal(f.route(model, {host, protocol:'UDP', port:3478}).group, '漏网之鱼', host + ' STUN');
+      }
+      for (const host of ['cmpassport.com','other.cmpassport.com','sub.jzts.cmpassport.com',
+        'sub.log1.cmpassport.com','codexradar.com','other.codexradar.com','sub.' + speed, speed + '.example.net']) {
+        assert.deepEqual(dnsPolicyFor(host).groups, ['漏网之鱼'], host);
+        assert.equal(f.route(model, {host, protocol:'TCP', port:443}).group, '漏网之鱼', host);
+      }
+      assert.equal(f.route(model, {ip:'203.0.113.19', protocol:'UDP', port:443}).group, '漏网之鱼');
+    });
     const regionalCases = {
       '国内网站': ['portal.azure.cn','partner.outlook.cn','login.chinacloudapi.cn','login.microsoftonline.cn',
         'microsoftgraph.chinacloudapi.cn','www.office365.cn','cn.bing.com','cn.mm.bing.net','cn.windowssearch.com',

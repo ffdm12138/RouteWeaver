@@ -27,7 +27,9 @@ const expected = record || recordCurrent || recordProof ? {} :
   reviewedPolicy?.protected ?? JSON.parse(fs.readFileSync(receipt)).protected;
 const layoutReceipt = path.join(root, 'releases/v14.3/validation/merged-primary-layout.json');
 const captureLayout = process.argv.includes('--record-layout');
-const globalRevision = release.currentRevision === 'global-mode-r2';
+const compact = require('./compact-baseline.cjs');
+const compactRevision = release.currentRevision === 'compact-routing-r1';
+const globalRevision = release.currentRevision === 'global-mode-r2' || compactRevision;
 const sunloginRevision = release.currentRevision === 'sunlogin-routing-r1';
 const rustdeskDohRevision = release.currentRevision === 'rustdesk-doh-domestic-r1' || sunloginRevision;
 const qqMediaRevision = release.currentRevision === 'qq-media-global-direct-r1';
@@ -110,7 +112,8 @@ function checkGroups(config,input) {
     for(const name of [lane.chain,lane.skips[0]]) {
       const g=byName.get(name);
       assert.ok(g.hidden && g.lazy);
-      assert.equal(g.interval,3); assert.equal(g.timeout,3000); assert.equal(g['expected-status'],204);
+      assert.equal(g.interval,compactRevision && config['x-v14-generated'].platform==='openwrt' ? 15 : 3);
+      assert.equal(g.timeout,3000); assert.equal(g['expected-status'],204);
     }
   }
   for(const group of groups.filter(g=>g.type==='select'&&!g.hidden&&g.name!=='全局模式'&&!mark.lanes.some(l=>[l.primary,...l.backups].includes(g.name)))) {
@@ -130,6 +133,7 @@ for(const [track, entries] of Object.entries({main:release.entries,'ipv4-only':r
     if(record) assert.equal(hash(source),original.sha256);
     if(file.endsWith('.conf')) {
       let prior = source.toString('utf8');
+      if (compactRevision && !record && !recordProof) prior = compact.previous(file, prior);
       if (globalRevision && !record && !recordProof) prior = globalBaseline.shadowrocket(prior);
       if (qqMediaRevision && !record && !recordProof) {
         for (const cidr of qqCidrs) {
@@ -163,6 +167,7 @@ for(const [track, entries] of Object.entries({main:release.entries,'ipv4-only':r
         const prior = globalRevision ? globalBaseline.ruleMode(cfg) :
           release.currentRevision === 'routing-reaudit-r1' || qqMediaRevision ? beforeRoutingReaudit(cfg, client) : cfg;
         if (qqMediaRevision) beforeQQMediaDirect(prior, client);
+        if (compactRevision) compact.ruleMode(prior);
         assert.equal(protectedConfig(prior),expected[key],key+' protected policy');
         assert.deepEqual(apply(cfg),cfg,key+' idempotence');
         checkGroups(cfg,input);
