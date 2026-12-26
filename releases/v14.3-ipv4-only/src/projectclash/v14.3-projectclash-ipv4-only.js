@@ -95,7 +95,7 @@ const V14_PRIVATE_IPS = [
 "::1/128", "fc00::/7", "fe80::/10",
 ];
 const V14_DOMESTIC_SETS = ["douyin", "google@cn", "microsoft@cn", "steam@cn"];
-const V14_DOMESTIC_SEEDS = ["douyin.com","douyincdn.com","jianying.com","jimeng.com","toutiao.com","ixigua.com","feishu.cn","volcengine.com","bilibili.com","bilivideo.com","hdslb.com","dl.steam.clngaa.com","st.dl.bscstorage.net","st.dl.eccdnx.com","st.dl.pinyuncloud.com","prts.plus","cnbeta.com","cnbetacdn.com","easou.com","mob.com","baidustatic.com","didi-labs.com","19212021.xyz","shiyi.click"];
+const V14_DOMESTIC_SEEDS = ["douyin.com","douyincdn.com","jianying.com","jimeng.com","toutiao.com","ixigua.com","feishu.cn","volcengine.com","bilibili.com","bilivideo.com","hdslb.com","dl.steam.clngaa.com","st.dl.bscstorage.net","st.dl.eccdnx.com","st.dl.pinyuncloud.com","prts.plus","cnbeta.com","cnbetacdn.com","easou.com","mob.com","baidustatic.com","didi-labs.com","19212021.xyz","shiyi.click","nvidia.com","geforce.com"];
 const V14_GOOGLE_PLAY_DELIVERY_SEEDS = [
 "googleapis.cn", "xn--ngstr-lra8j.com", "gvt1.com", "gvt2.com", "gvt3.com",
 ];

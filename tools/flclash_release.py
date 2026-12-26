@@ -56,6 +56,8 @@ def verify_report(root, release, proof):
                               "www.youtube.com": "B", "gchat.qpic.cn": "X", "c2c.cdn.weixin.qq.com": "X",
                               "jzts.cmpassport.com": "X", "log1.cmpassport.com": "X", "speed-api.codexradar.com": "DIRECT",
                               "other.cmpassport.com": "A", "other.codexradar.com": "A", "sub.speed-api.codexradar.com": "A",
+                              "international-gfe.download.nvidia.com": "X", "cn.download.nvidia.com": "X", "www.geforce.com": "X",
+                              "notnvidia.example.net": "A",
                               "stun.qpic.cn": "A", "other.example.net": "A"},
                 "explicitDirect": "DIRECT", "fallback": "C", "noUDP": "blocked",
                 "qtypes": "filtered" if track == "ipv4-only" else "A",

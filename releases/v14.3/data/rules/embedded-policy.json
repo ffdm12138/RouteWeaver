@@ -1510,6 +1510,18 @@
     },
     {
       "group": "国内网站",
+      "domain": "nvidia.com",
+      "match": "suffix",
+      "decision": "ADD_USER_APPROVED_SUFFIX"
+    },
+    {
+      "group": "国内网站",
+      "domain": "geforce.com",
+      "match": "suffix",
+      "decision": "ADD_USER_APPROVED_SUFFIX"
+    },
+    {
+      "group": "国内网站",
       "domain": "activity-wbsj.com",
       "match": "suffix",
       "decision": "KEEP_OFFLINE_REVIEWED",
@@ -2171,7 +2183,9 @@
   "resilienceRevision": "domestic-resilience-r1",
   "authorizedDomesticSuffixes": [
     "19212021.xyz",
-    "shiyi.click"
+    "shiyi.click",
+    "nvidia.com",
+    "geforce.com"
   ],
   "authorizedExactHosts": [
     "jzts.cmpassport.com",
@@ -2203,7 +2217,7 @@
     },
     {
       "file": "data/rules/domestic-resilience.json",
-      "sha256": "8f4fd36c40806a743d9622afb0a08a17b0df4b043463406bdf92e55cb8ba48bd"
+      "sha256": "6d052f86383da8d1decc5525a568007dae92851e17315245ca94a27403ab0594"
     },
     {
       "file": "data/rules/company-supplement.json",

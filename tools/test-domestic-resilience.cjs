@@ -278,6 +278,28 @@ for (const entry of entriesSlice) {
       }
       assert.equal(f.route(model, {ip:'203.0.113.19', protocol:'UDP', port:443}).group, '漏网之鱼');
     });
+    check(label + ':nvidia-domestic-suffix', () => {
+      const options = {selections: {'国内网站': 'Synthetic', '漏网之鱼': 'Other'}};
+      const hosts = ['nvidia.com', 'international-gfe.download.nvidia.com', 'cn.download.nvidia.com',
+        'download.nvidia.com', 'www.nvidia.com', 'login.nvgs.nvidia.com', 'geforce.com',
+        'www.geforce.com', 'gfwsl.geforce.com'];
+      for (const host of hosts) {
+        assert.deepEqual(dnsPolicyFor(host).groups, ['国内网站'], host + ' DNS');
+        for (const protocol of ['TCP', 'UDP']) {
+          const flow = {host, protocol, port: 443};
+          assert.equal(f.route(model, flow, options).group, '国内网站', host + ' ' + protocol);
+          assert.equal(f.route(model, flow, options).policy, 'Synthetic', host + ' ' + protocol);
+          if (protocol === 'UDP')
+            assert.equal(f.route(model, flow, {...options, udpSupported: false}).policy, 'REJECT', host + ' no-UDP');
+        }
+        assert.equal(f.route(model, {host, protocol: 'UDP', port: 3478}, options).group, '漏网之鱼', host + ' STUN');
+      }
+      for (const host of ['notnvidia.com', 'nvidia.com.example.net', 'sub.nvidia.com.example.net',
+        'othergeforce.com', 'geforce.com.example.net', 'geforce.com.evil.example.net']) {
+        assert.deepEqual(dnsPolicyFor(host).groups, ['漏网之鱼'], host + ' DNS');
+        assert.equal(f.route(model, {host, protocol: 'TCP', port: 443}, options).group, '漏网之鱼', host);
+      }
+    });
     const regionalCases = {
       '国内网站': ['portal.azure.cn','partner.outlook.cn','login.chinacloudapi.cn','login.microsoftonline.cn',
         'microsoftgraph.chinacloudapi.cn','www.office365.cn','cn.bing.com','cn.mm.bing.net','cn.windowssearch.com',

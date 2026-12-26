@@ -5,8 +5,8 @@
   "domesticProtocolRevision": "domestic-protocol-r1",
   "status": "GENERATED_NATIVE_ACCEPTANCE_PENDING",
   "file": "src/ios/v14.3-shadowrocket.conf",
-  "sha256": "a02c8461f232f0e7fd00f1a126d278d6dff409128f7927d6dbd7c34af45d0ef5",
-  "bytes": 2781646,
+  "sha256": "ac7ee8de2d7e5005a10999886e68731324903f17f4da39f7243959bce4e99305",
+  "bytes": 2784029,
   "tailscaleDerpSource": {
     "file": "data/rules/tailscale-derp-map.json",
     "url": "https://controlplane.tailscale.com/derpmap/default",
@@ -20,7 +20,7 @@
   },
   "rules": {
     "before": 116974,
-    "after": 5753,
+    "after": 5755,
     "removedDuplicateCNRows": 111398,
     "removedDominatedLiteralRows": [
       "DOMAIN-SUFFIX,blob.core.chinacloudapi.cn,公共基础服务",
@@ -627,6 +627,8 @@
       "DOMAIN-SUFFIX,didi-labs.com",
       "DOMAIN-SUFFIX,19212021.xyz",
       "DOMAIN-SUFFIX,shiyi.click",
+      "DOMAIN-SUFFIX,nvidia.com",
+      "DOMAIN-SUFFIX,geforce.com",
       "DOMAIN-SUFFIX,cn",
       "DOMAIN-SUFFIX,baidu.com",
       "DOMAIN-SUFFIX,bdstatic.com",
@@ -774,7 +776,7 @@
   },
   "dns": {
     "beforeHostRows": 9130,
-    "afterHostRows": 9935,
+    "afterHostRows": 9955,
     "removedRedundantRows": 1247,
     "redundantRowCertificates": [
       {
@@ -5801,6 +5803,10 @@
       "*.19212021.xyz",
       "shiyi.click",
       "*.shiyi.click",
+      "nvidia.com",
+      "*.nvidia.com",
+      "geforce.com",
+      "*.geforce.com",
       "cn",
       "*.cn",
       "baidu.com",
@@ -6426,11 +6432,11 @@
     },
     {
       "file": "src/android/v14.3-android-flclash.js",
-      "sha256": "84fbb27ce55a57bd8981e70394ec0303f490969606b9d5627cdf07be6961d6df"
+      "sha256": "74f368a68aa4bd6d3d7e7e83d76f0dbb5eb06882e47e0f9ab0503aa847b8e15e"
     },
     {
       "file": "data/rules/embedded-policy.json",
-      "sha256": "108e07464779bec5d31b06f93f780fb773b09d1e7a3b527b0efca7bd228122d8"
+      "sha256": "aea0f565bf805872b870235a299bbf4d787a2ac32973bc3452dc37663ffb13e7"
     },
     {
       "file": "validation/inputs/v14.2-baseline/manifest.json",
