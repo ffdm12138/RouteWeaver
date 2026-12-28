@@ -51,12 +51,12 @@
       "ipv4-only": "releases/v14.3-ipv4-only/src/openwrt/v14.3-openwrt-ipv4-only.js"
     },
     "releaseTags": {
-      "main": "v14.3.0-rc.52",
-      "ipv4-only": "v14.3.0-ipv4-only-rc.43"
+      "main": "v14.3.0-rc.53",
+      "ipv4-only": "v14.3.0-ipv4-only-rc.44"
     },
     "guide": "docs/guides/OpenWrt使用说明.md",
-    "verification": "releases/v14.3/validation/nvidia-domestic-r1.json",
-    "derpProbeVerification": "releases/v14.3/validation/openwrt-derp-nvidia-r1.json",
+    "verification": "releases/v14.3/validation/oracle-domestic-r1.json",
+    "derpProbeVerification": "releases/v14.3/validation/openwrt-derp-oracle-r1.json",
     "deviceAcceptance": "NOT_RUN",
     "nativeDirectSchema": 1,
     "nativeDirectPolicyProof": {
@@ -263,7 +263,7 @@
       "publicReleaseRemoteSHA256": "ALL_15_ANONYMOUS_DOWNLOADS_MATCH"
     }
   },
-  "currentRevision": "nvidia-domestic-r1",
+  "currentRevision": "oracle-domestic-r1",
   "directDohEdu": {
     "revision": "direct-doh-edu-r1",
     "directResolvers": [
@@ -384,7 +384,7 @@
   "historicalEmbeddedDomainRows": 309,
   "embeddedCompanyRows": 488,
   "flClashConcord": {
-    "revision": "flclash-nvidia-r1",
+    "revision": "flclash-oracle-r1",
     "minimumVersion": "0.9.6",
     "defaultNetworkMode": "dual-stack",
     "legacyFlClash": "Mihomo through 0.9.5, original entry names retained",
@@ -400,17 +400,17 @@
         "macosFlClash": "releases/v14.3-ipv4-only/src/macos/v14.3-macos-flclash-concord-ipv4-only.js"
       }
     },
-    "verification": "releases/v14.3/validation/flclash-nvidia-r1.json",
+    "verification": "releases/v14.3/validation/flclash-oracle-r1.json",
     "guide": "docs/guides/FlClash双内核.md",
     "deviceAcceptance": "NOT_RUN"
   },
   "dualFallback": {
-    "revision": "nvidia-domestic-r1",
-    "verification": "releases/v14.3/validation/nvidia-domestic-r1.json",
+    "revision": "oracle-domestic-r1",
+    "verification": "releases/v14.3/validation/oracle-domestic-r1.json",
     "ipv4Replay": true,
     "releaseTags": {
-      "main": "v14.3.0-rc.52",
-      "ipv4-only": "v14.3.0-ipv4-only-rc.43"
+      "main": "v14.3.0-rc.53",
+      "ipv4-only": "v14.3.0-ipv4-only-rc.44"
     }
   },
   "publicReleaseCommit": "f933a115d82a0b853d05b07de34276ad3e087224",

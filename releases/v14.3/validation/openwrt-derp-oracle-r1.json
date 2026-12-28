@@ -1,0 +1,29 @@
+{
+  "status": "PASS_ISOLATED_OPENWRT_DERP",
+  "coreSHA256": "5a0231811a80b27477ebdee15684b41946d01afbd2114534e9a4b256125ca147",
+  "runnerSHA256": "6977ae7fe9ee02c496801d77881b4a946152b5ceaca494c17c1950fda40ad9ce",
+  "tracks": {
+    "releases/v14.3/src/openwrt/v14.3-openwrt.js": {
+      "sha256": "7c07c1b0af4f060fc5bf113454b7be6525347504b32337172bc30ff8605c24d7",
+      "cases": {
+        "matched_tcp": true,
+        "neighbor_tcp": false,
+        "other_port_tcp": false,
+        "matched_udp": false
+      },
+      "interval": 15,
+      "timeout": 3000
+    },
+    "releases/v14.3-ipv4-only/src/openwrt/v14.3-openwrt-ipv4-only.js": {
+      "sha256": "f1427832aac5e2616fc051c84c622a67aabeb105696aa4b54f518df2fbfc8b75",
+      "cases": {
+        "matched_tcp": true,
+        "neighbor_tcp": false,
+        "other_port_tcp": false,
+        "matched_udp": false
+      },
+      "interval": 15,
+      "timeout": 3000
+    }
+  }
+}

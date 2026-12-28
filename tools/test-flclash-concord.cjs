@@ -7,23 +7,7 @@ const vm = require('node:vm');
 const crypto = require('node:crypto');
 const root = path.resolve(__dirname, '..');
 const release = require('../CURRENT_RELEASE.json');
-const nvidiaConfRows = new Set(["DOMAIN-SUFFIX,nvidia.com,国内网站", "DOMAIN-SUFFIX,geforce.com,国内网站", "nvidia.com = server:https://dns.alidns.com/dns-query#proxy=%E5%9B%BD%E5%86%85%E7%BD%91%E7%AB%99,https://doh.pub/dns-query#proxy=%E5%9B%BD%E5%86%85%E7%BD%91%E7%AB%99", "*.nvidia.com = server:https://dns.alidns.com/dns-query#proxy=%E5%9B%BD%E5%86%85%E7%BD%91%E7%AB%99,https://doh.pub/dns-query#proxy=%E5%9B%BD%E5%86%85%E7%BD%91%E7%AB%99", "stun.nvidia.com = server:https://94.140.14.140/dns-query#proxy=%E6%BC%8F%E7%BD%91%E4%B9%8B%E9%B1%BC", "*.stun.nvidia.com = server:https://94.140.14.140/dns-query#proxy=%E6%BC%8F%E7%BD%91%E4%B9%8B%E9%B1%BC", "stun.*.nvidia.com = server:https://94.140.14.140/dns-query#proxy=%E6%BC%8F%E7%BD%91%E4%B9%8B%E9%B1%BC", "*.stun.*.nvidia.com = server:https://94.140.14.140/dns-query#proxy=%E6%BC%8F%E7%BD%91%E4%B9%8B%E9%B1%BC", "turn.nvidia.com = server:https://94.140.14.140/dns-query#proxy=%E6%BC%8F%E7%BD%91%E4%B9%8B%E9%B1%BC", "*.turn.nvidia.com = server:https://94.140.14.140/dns-query#proxy=%E6%BC%8F%E7%BD%91%E4%B9%8B%E9%B1%BC", "turn.*.nvidia.com = server:https://94.140.14.140/dns-query#proxy=%E6%BC%8F%E7%BD%91%E4%B9%8B%E9%B1%BC", "*.turn.*.nvidia.com = server:https://94.140.14.140/dns-query#proxy=%E6%BC%8F%E7%BD%91%E4%B9%8B%E9%B1%BC", "geforce.com = server:https://dns.alidns.com/dns-query#proxy=%E5%9B%BD%E5%86%85%E7%BD%91%E7%AB%99,https://doh.pub/dns-query#proxy=%E5%9B%BD%E5%86%85%E7%BD%91%E7%AB%99", "*.geforce.com = server:https://dns.alidns.com/dns-query#proxy=%E5%9B%BD%E5%86%85%E7%BD%91%E7%AB%99,https://doh.pub/dns-query#proxy=%E5%9B%BD%E5%86%85%E7%BD%91%E7%AB%99", "stun.geforce.com = server:https://94.140.14.140/dns-query#proxy=%E6%BC%8F%E7%BD%91%E4%B9%8B%E9%B1%BC", "*.stun.geforce.com = server:https://94.140.14.140/dns-query#proxy=%E6%BC%8F%E7%BD%91%E4%B9%8B%E9%B1%BC", "stun.*.geforce.com = server:https://94.140.14.140/dns-query#proxy=%E6%BC%8F%E7%BD%91%E4%B9%8B%E9%B1%BC", "*.stun.*.geforce.com = server:https://94.140.14.140/dns-query#proxy=%E6%BC%8F%E7%BD%91%E4%B9%8B%E9%B1%BC", "turn.geforce.com = server:https://94.140.14.140/dns-query#proxy=%E6%BC%8F%E7%BD%91%E4%B9%8B%E9%B1%BC", "*.turn.geforce.com = server:https://94.140.14.140/dns-query#proxy=%E6%BC%8F%E7%BD%91%E4%B9%8B%E9%B1%BC", "turn.*.geforce.com = server:https://94.140.14.140/dns-query#proxy=%E6%BC%8F%E7%BD%91%E4%B9%8B%E9%B1%BC", "*.turn.*.geforce.com = server:https://94.140.14.140/dns-query#proxy=%E6%BC%8F%E7%BD%91%E4%B9%8B%E9%B1%BC"]);
-function previous(file, text) {
-  if (file.endsWith('.conf')) {
-    const removed = [];
-    const lines = text.split('\n').filter(line => {
-      if (!nvidiaConfRows.has(line)) return true;
-      removed.push(line);
-      return false;
-    });
-    assert.equal(removed.length, 22, file);
-    assert.equal(new Set(removed).size, 22, file);
-    return lines.join('\n');
-  }
-  const marker = '"shiyi.click","nvidia.com","geforce.com"]';
-  assert.equal(text.split(marker).length, 2, file);
-  return text.replace(marker, '"shiyi.click"]');
-}
+const {previous} = require('./oracle-baseline.cjs');
 const read = file => fs.readFileSync(path.join(root, file));
 const hash = file => crypto.createHash('sha256').update(read(file)).digest('hex');
 const copy = object => JSON.parse(JSON.stringify(object));
@@ -48,7 +32,7 @@ const collision = {proxies: [node('高纯净度AI用'), node('谷歌服务'), no
 const cases = [normal, collision, {'proxy-providers': providers}, {...normal, 'proxy-providers': providers}];
 assert.ok(release.flClashConcord, 'missing dedicated Concord entries');
 let count = 0;
-for (const [track, prior] of Object.entries({main: 'v14.3.0-rc.51', 'ipv4-only': 'v14.3.0-ipv4-only-rc.42'})) {
+for (const [track, prior] of Object.entries({main: 'v14.3.0-rc.52', 'ipv4-only': 'v14.3.0-ipv4-only-rc.43'})) {
   const ipv4 = track === 'ipv4-only';
   const original = ipv4 ? release.variants[track].entries : release.entries;
   const entries = release.flClashConcord.entries[track];

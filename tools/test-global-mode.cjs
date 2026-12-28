@@ -47,6 +47,12 @@ for (const [track, scripts] of Object.entries({main: release.entries, 'ipv4-only
         for (const source of marker.ruleSources) {
           assert.ok(!Object.hasOwn(source, 'proxy'));
           assert.equal(out['rule-providers'][source.name].proxy, marker.ruleDownloadProxy);
+          assert.ok(!Object.hasOwn(source, 'path'));
+          const provider = out['rule-providers'][source.name];
+          assert.match(provider.path, /^\.\/ruleset\/v12-managed\/.+\.[a-z]+$/);
+          assert.equal(provider.url, source.url);
+          assert.equal(provider.format, source.format);
+          assert.equal(provider.behavior, source.behavior);
         }
       }
       assert.equal(control.type, 'select');

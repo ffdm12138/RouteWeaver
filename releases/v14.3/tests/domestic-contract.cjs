@@ -6,7 +6,7 @@ const domesticResilience=require('../data/rules/domestic-resilience.json');
 const rustdesk=require('../data/rules/rustdesk.json');
 const eduDomains=['edu.cn','ac.cn'];
 const mediaSet=new Set(mediaDomains),eduSet=new Set(eduDomains);
-const authorizedDomesticSet=new Set(domesticResilience.authorizedSuffixes||[]);
+const authorizedDomesticSet=new Set([...domesticResilience.authorizedSuffixes,...domesticResilience.authorizedInlineSuffixes]);
 const rustdeskProxySet=new Set(rustdesk.proxyHosts||[]);
 const rustdeskRealIpSet=new Set(rustdesk.realIpHosts||[]);
 const rustdeskSuffixSet=new Set([rustdesk.suffix]);

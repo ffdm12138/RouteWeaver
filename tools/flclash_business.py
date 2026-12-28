@@ -193,6 +193,9 @@ def business(core, file, mode):
                  "other.cmpassport.com": "A", "other.codexradar.com": "A", "sub.speed-api.codexradar.com": "A",
                  "international-gfe.download.nvidia.com": "X", "cn.download.nvidia.com": "X", "www.geforce.com": "X",
                  "notnvidia.example.net": "A",
+                 "cloud.oracle.com": "X", "login.oraclecloud.com": "X", "nrt.ocir.io": "X",
+                 "demo.objectstorage.ap-tokyo-1.oci.customer-oci.com": "X", "oracle.112.2o7.net": "X",
+                 "notoraclecloud.com": "A", "other.112.2o7.net": "A", "stun.oraclecloud.com": "A",
                  MEDIA["STUN"]: "A", "other.example.net": "A"}
         for host, target in paths.items():
             expect(host, target)
@@ -246,10 +249,12 @@ def business(core, file, mode):
         app.call("proxy.select", {"group-name": "国内网站", "proxy-name": "NoUDP"})
         assert stream("log1.cmpassport.com") == "NoUDP" and packet("log1.cmpassport.com") == "blocked"
         assert stream("international-gfe.download.nvidia.com") == "NoUDP" and packet("international-gfe.download.nvidia.com") == "blocked"
+        assert stream("login.oraclecloud.com") == "NoUDP" and packet("login.oraclecloud.com") == "blocked"
         flow("speed-api.codexradar.com", "DIRECT")
         app.call("proxy.select", {"group-name": "国内网站", "proxy-name": "直连 direct"})
         flow("jzts.cmpassport.com", "DIRECT")
         flow("international-gfe.download.nvidia.com", "DIRECT")
+        expect("iaas.ap-tokyo-1.oraclecloud.com", "DIRECT")
         expect("www.amemv.com", "DIRECT")
         relays["A"].state = "down"
         F["wait_until"](lambda: stream("chatgpt.com") == "C", seconds=19)

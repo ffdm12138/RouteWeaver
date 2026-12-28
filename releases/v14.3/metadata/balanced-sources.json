@@ -13,28 +13,28 @@
     {
       "platform": "windows",
       "file": "src/windows/v14.3-windows-flclash.js",
-      "sha256": "f1ddf117e34460b97c2b5ecbc10eaaa72910dfc318bca8d64947dfaa01030084",
-      "bytes": 107014,
-      "generatedConfigBytes": 258144,
-      "inlineRows": 1395,
+      "sha256": "0270c97bc4cbf3dde1cc87139e2c722c6409e1f089948d6c42bf438c65cb01e7",
+      "bytes": 107689,
+      "generatedConfigBytes": 258921,
+      "inlineRows": 1432,
       "remoteSources": 30
     },
     {
       "platform": "android",
       "file": "src/android/v14.3-android-flclash.js",
-      "sha256": "74f368a68aa4bd6d3d7e7e83d76f0dbb5eb06882e47e0f9ab0503aa847b8e15e",
-      "bytes": 106070,
-      "generatedConfigBytes": 257106,
-      "inlineRows": 1395,
+      "sha256": "3d1af3f4a0db805acd9d2faf8913b1798258cb86e9b5c4849e47302527ee25e2",
+      "bytes": 106745,
+      "generatedConfigBytes": 257883,
+      "inlineRows": 1432,
       "remoteSources": 29
     },
     {
       "platform": "clashmi",
       "file": "src/ios/v14.3-clashmi-domestic-protocol-r1.js",
-      "sha256": "bb71903d8f0a0d7c43c8ece58c0092c9be9a7811ba70148e9c30dd4c518cb805",
-      "bytes": 108117,
-      "generatedConfigBytes": 256913,
-      "inlineRows": 1395,
+      "sha256": "8af89ee38e034a92b07f3887ad371c206a7c3fee5623bcbd8f565faa31de4f76",
+      "bytes": 108792,
+      "generatedConfigBytes": 257690,
+      "inlineRows": 1432,
       "remoteSources": 29
     }
   ],
@@ -45,7 +45,7 @@
   },
   "policy": {
     "file": "data/rules/embedded-policy.json",
-    "sha256": "aea0f565bf805872b870235a299bbf4d787a2ac32973bc3452dc37663ffb13e7"
+    "sha256": "91dc5b8bc527531078b4c7900e07b484eaddcb6ab56ed3bae5f87a457a39802f"
   },
   "tailscaleDerpSource": {
     "file": "data/rules/tailscale-derp-map.json",
@@ -92,7 +92,7 @@
     },
     {
       "file": "tools/lib/reviewed-policy.cjs",
-      "sha256": "6f725da2699b889ceeec439be2f34f192648e1d549f5776e48b7ef8efad82478"
+      "sha256": "0aa66316f15355f95a80c6aea19dd95bfebecc9262d7239c598d55f0daf6153d"
     },
     {
       "file": "data/rules/business-services.json",
@@ -104,7 +104,7 @@
     },
     {
       "file": "data/rules/domestic-resilience.json",
-      "sha256": "6d052f86383da8d1decc5525a568007dae92851e17315245ca94a27403ab0594"
+      "sha256": "1199e4bfd6f7a42197ee9d97d526c1ee024819a72e9e0549d519f5a84751c693"
     },
     {
       "file": "tools/clashmi-adapter.js",
@@ -132,7 +132,7 @@
     },
     {
       "file": "runtime/shared/v14NativeFallback.js.in",
-      "sha256": "3f8b517ab44830171767263a51a911209bbc2c16b088a0f7f4cf5659979877f2"
+      "sha256": "6260785f7e022eda46e78badcddadb61054c610995c8a56a952c46c77305855d"
     },
     {
       "file": "runtime/shared/v14ServiceTables.js.in",

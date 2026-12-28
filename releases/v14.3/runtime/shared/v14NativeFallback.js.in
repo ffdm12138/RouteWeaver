@@ -40,8 +40,12 @@ function v14NativeFallback(config, poolName, policies) {
   }
   if (pool.use && pool.use.length) {
     globalMode();
-    // The download route already lives on each rule-provider and the marker.
-    for (const s of marker.ruleSources) if (s.proxy === marker.ruleDownloadProxy) delete s.proxy;
+    // Keep the actual cache paths and download routes on rule-providers.
+    // Provider subscriptions can omit these duplicate diagnostic fields.
+    for (const s of marker.ruleSources) {
+      if (s.proxy === marker.ruleDownloadProxy) delete s.proxy;
+      if (s.path === config["rule-providers"][s.name].path) delete s.path;
+    }
     const warning = "本订阅由 proxy-providers 提供节点，沿用原分流，三档故障转移未启用。";
     marker.validationWarnings.push(warning);
     if (typeof console !== "undefined" && console.log) console.log("[V14] " + warning);

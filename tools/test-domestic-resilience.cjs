@@ -40,7 +40,8 @@ const sunloginProcessNames = sunlogin.processes;
 const review = read('releases/v14.3/data/rules/domestic-resilience.json');
 const newDomain = '19212021.xyz';
 assert.ok(review.authorizedSuffixes.includes(newDomain));
-const authorizedHosts = new Set(review.authorizedSuffixes.flatMap(h => [h, 'edge.' + h, 'nested.edge.' + h]));
+const authorizedHosts = new Set([...review.authorizedSuffixes, ...review.authorizedInlineSuffixes]
+  .flatMap(h => [h, 'edge.' + h, 'nested.edge.' + h]));
 const manualLabels = new Map([['DIRECT', '直连 direct'], ['REJECT', '拒绝 reject']]);
 const businessDefaults = {
   DIRECT: ['国内网站', 'Steam', 'Epic Games', '苹果服务', '哔哩国际'],
@@ -298,6 +299,33 @@ for (const entry of entriesSlice) {
         'othergeforce.com', 'geforce.com.example.net', 'geforce.com.evil.example.net']) {
         assert.deepEqual(dnsPolicyFor(host).groups, ['漏网之鱼'], host + ' DNS');
         assert.equal(f.route(model, {host, protocol: 'TCP', port: 443}, options).group, '漏网之鱼', host);
+      }
+    });
+    check(label + ':oracle-domestic', () => {
+      const options = {selections: {'国内网站': 'Synthetic', '漏网之鱼': 'Other'}};
+      for (const host of ['oracle.com', 'www.oracle.com', 'cloud.oracle.com', 'login.oracle.com',
+        'oraclecloud.com', 'login.oraclecloud.com', 'idcs.example.identity.oraclecloud.com',
+        'iaas.ap-tokyo-1.oraclecloud.com', 'objectstorage.ap-tokyo-1.oraclecloud.com',
+        'bucket.objectstorage.ap-tokyo-1.oci.customer-oci.com', 'nrt.ocir.io',
+        'demo.adb.eu-paris-1.oraclecloudapps.com', 'console.oraclecloud.eu',
+        'www.oracleimg.com', 'oracle.112.2o7.net']) {
+        assert.deepEqual(dnsPolicyFor(host).groups, ['国内网站'], host + ' DNS');
+        for (const protocol of ['TCP', 'UDP']) {
+          const flow = {host, protocol, port: 443};
+          const result = f.route(model, flow, options);
+          assert.equal(result.group, '国内网站', host + ' ' + protocol);
+          assert.equal(result.policy, 'Synthetic', host + ' selection');
+          if (protocol === 'UDP')
+            assert.equal(f.route(model, flow, {...options, udpSupported: false}).policy, 'REJECT', host);
+        }
+        assert.equal(f.route(model, {host, protocol: 'UDP', port: 3478}).group, '漏网之鱼', host);
+      }
+      for (const host of ['notoracle.com', 'notoraclecloud.com', 'oraclecloud.com.example.net',
+        'oraclecloud999.com', 'other.112.2o7.net', 'sub.oracle.112.2o7.net', 'consent.trustarc.com',
+        'stun.oraclecloud.com', 'turn.edge.oracle.com']) {
+        assert.deepEqual(dnsPolicyFor(host).groups, ['漏网之鱼'], host + ' DNS');
+        for (const protocol of ['TCP', 'UDP'])
+          assert.equal(f.route(model, {host, protocol, port: 443}).group, '漏网之鱼', host);
       }
     });
     const regionalCases = {

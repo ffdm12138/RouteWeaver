@@ -23,7 +23,7 @@ RUNNERS = (
     "tools/replay-projectclash.py", "tools/test-proxy-failover.py", "tools/native-architecture.py",
     "tools/stock-core-host.py", "tools/build-flclash-concord.cjs", "tools/test-flclash-concord.cjs",
     "releases/v14.3/tools/lib/compile-entries.cjs", "releases/v14.3/data/rule-sources.lock.json",
-    "tools/compact-baseline.cjs", "releases/v14.3/tools/lib/compact-tables.cjs",
+    "tools/compact-baseline.cjs", "tools/oracle-baseline.cjs", "releases/v14.3/tools/lib/compact-tables.cjs",
     *("releases/v14.3/runtime/concord/" + part + ".js.in" for part in
       ("main", "ipv4-providers", "v14NetworkDefaults", "v14ProviderGuard")),
 )
@@ -58,6 +58,9 @@ def verify_report(root, release, proof):
                               "other.cmpassport.com": "A", "other.codexradar.com": "A", "sub.speed-api.codexradar.com": "A",
                               "international-gfe.download.nvidia.com": "X", "cn.download.nvidia.com": "X", "www.geforce.com": "X",
                               "notnvidia.example.net": "A",
+                              "cloud.oracle.com": "X", "login.oraclecloud.com": "X", "nrt.ocir.io": "X",
+                              "demo.objectstorage.ap-tokyo-1.oci.customer-oci.com": "X", "oracle.112.2o7.net": "X",
+                              "notoraclecloud.com": "A", "other.112.2o7.net": "A", "stun.oraclecloud.com": "A",
                               "stun.qpic.cn": "A", "other.example.net": "A"},
                 "explicitDirect": "DIRECT", "fallback": "C", "noUDP": "blocked",
                 "qtypes": "filtered" if track == "ipv4-only" else "A",

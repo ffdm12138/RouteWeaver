@@ -5,7 +5,18 @@
   "suffixes": ["wechat.com", "weixin.com", "servicewechat.com", "weixinbridge.com", "weixinsxy.com", "wechatpay.com",
     "elemecdn.com", "goofish.com"],
   "authorizedSuffixes": ["19212021.xyz", "shiyi.click", "nvidia.com", "geforce.com"],
-  "authorizedExactHosts": ["jzts.cmpassport.com", "log1.cmpassport.com"],
+  "authorizedInlineSuffixes": [
+    "oracle.com", "oraclecloud.com", "oraclecloud.net", "oraclecloudapps.com",
+    "customer-oci.com", "ocir.io", "oracleimg.com", "oracleinfinity.io",
+    "oracleiaas.com", "oracledx.com", "oracleemaildelivery.com", "oracle-ocna.com",
+    "oraclegha.com", "oraclecorp.com", "oraclegoviaas.com", "oraclegovcloud.com",
+    "oraclegovcloud.uk", "oraclecloud.eu", "oraclecloud8.com", "oraclecloud9.com",
+    "oraclecloud10.com", "oraclecloud14.com", "oraclecloud15.com", "oraclecloud20.com",
+    "oraclecloud21.com", "oraclecloud23.com", "oraclecloud24.com", "oraclecloud26.com",
+    "oraclecloud29.com", "oraclecloud35.com", "oraclecloud42.com", "oraclecloud51.com",
+    "oraclecloud52.com", "oracle-tencent.com", "oracle-tencent.net", "oracle-tencent.org"
+  ],
+  "authorizedExactHosts": ["jzts.cmpassport.com", "log1.cmpassport.com", "oracle.112.2o7.net"],
   "directExactHosts": ["speed-api.codexradar.com"],
   "exactHosts": [
     "apd-pcdnwxlogin.teg.tencent-cloud.net",

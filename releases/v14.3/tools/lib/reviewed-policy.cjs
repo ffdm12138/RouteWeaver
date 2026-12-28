@@ -54,9 +54,10 @@ const domesticCandidates=['baidu.com','bdstatic.com','bdimg.com','qq.com','qpic.
 const domestic=[];
 for(const host of domesticCandidates){const actual=baselineFixture.route(baselineModel,{host,protocol:'TCP',port:443}).group;if(actual==='国内网站'){domestic.push(host);decisions.push({group:'国内网站',domain:host,decision:'KEEP_REVIEWED_PARENT'});}else decisions.push({group:'国内网站',domain:host,decision:'OMIT_NOT_IN_REVIEWED_GROUP',actual});}
 const resilience=read('data/rules/domestic-resilience.json');
-const authorizedDomesticSuffixes=resilience.authorizedSuffixes;
-const domesticSeeds=read('data/rules/domestic-direct.json').domains.concat(authorizedDomesticSuffixes);
-assert.equal(new Set(domesticSeeds).size,domesticSeeds.length,'Duplicate local domestic suffix');
+const authorizedDomesticSuffixes=resilience.authorizedSuffixes.concat(resilience.authorizedInlineSuffixes);
+const domesticSeeds=read('data/rules/domestic-direct.json').domains.concat(resilience.authorizedSuffixes);
+const allSuffixes=domesticSeeds.concat(resilience.authorizedInlineSuffixes);
+assert.equal(new Set(allSuffixes).size,allSuffixes.length,'Duplicate local domestic suffix');
 for(const host of authorizedDomesticSuffixes){
   assert.match(host,/^(?:[a-z0-9-]+\.)+[a-z0-9-]+$/);
   decisions.push({group:'国内网站',domain:host,match:'suffix',decision:'ADD_USER_APPROVED_SUFFIX'});
@@ -90,6 +91,14 @@ for(const [group,hosts] of [['国内网站',authorizedExactHosts],['DIRECT',dire
     if(group==='国内网站')domainRows.add(host);
     decisions.push({group,domain:host,match:'exact',decision:'ADD_USER_APPROVED_EXACT'});
   }
+}
+// A single embedded domain provider serves routing, UDP rejection and DNS.
+// Allow only reviewed domestic or previously unclassified names here.
+for(const host of resilience.authorizedInlineSuffixes){
+  assert.ok(!domainRows.has('+.'+host)&&!domainRows.has(host),'Duplicate inline suffix '+host);
+  const previous=baselineFixture.route(baselineModel,{host,protocol:'TCP',port:443}).group;
+  assert.ok(previous==='漏网之鱼'||previous==='国内网站','Existing service policy for '+host);
+  domainRows.add('+.'+host);
 }
 const core={};
 for(const [name,rows]of Object.entries(fullCore.groups)){

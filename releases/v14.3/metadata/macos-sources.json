@@ -11,20 +11,20 @@
       "platform": "macosFlClash",
       "client": "FlClash",
       "file": "src/macos/v14.3-macos-flclash.js",
-      "sha256": "e5fa430db8fdbae9d3c3cf30817912a44dbe4a36e07a5f35ee485681066d4b57",
-      "bytes": 108739,
-      "generatedConfigBytes": 257881,
-      "inlineRows": 1395,
+      "sha256": "b92c709593034925190fd70655e17518b0109e958a5856273fd9f91f0c1c62ec",
+      "bytes": 109414,
+      "generatedConfigBytes": 258658,
+      "inlineRows": 1432,
       "remoteSources": 30
     },
     {
       "platform": "macosClashMi",
       "client": "Clash Mi",
       "file": "src/macos/v14.3-macos-clashmi.js",
-      "sha256": "6e197ac0295caaabfbb83a00da63138c50c86733de77a47d6cb9fb860f3dbc31",
-      "bytes": 108115,
-      "generatedConfigBytes": 256911,
-      "inlineRows": 1395,
+      "sha256": "8a2a650e34925c24c47f4ad2bfccf583d586fbcc96b7f06085cca3bbf69ffbde",
+      "bytes": 108790,
+      "generatedConfigBytes": 257688,
+      "inlineRows": 1432,
       "remoteSources": 29
     }
   ],
@@ -68,7 +68,7 @@
     },
     {
       "file": "tools/lib/reviewed-policy.cjs",
-      "sha256": "6f725da2699b889ceeec439be2f34f192648e1d549f5776e48b7ef8efad82478"
+      "sha256": "0aa66316f15355f95a80c6aea19dd95bfebecc9262d7239c598d55f0daf6153d"
     },
     {
       "file": "data/rules/business-services.json",
@@ -80,7 +80,7 @@
     },
     {
       "file": "data/rules/domestic-resilience.json",
-      "sha256": "6d052f86383da8d1decc5525a568007dae92851e17315245ca94a27403ab0594"
+      "sha256": "1199e4bfd6f7a42197ee9d97d526c1ee024819a72e9e0549d519f5a84751c693"
     },
     {
       "file": "tools/clashmi-adapter.js",
@@ -108,7 +108,7 @@
     },
     {
       "file": "runtime/shared/v14NativeFallback.js.in",
-      "sha256": "3f8b517ab44830171767263a51a911209bbc2c16b088a0f7f4cf5659979877f2"
+      "sha256": "6260785f7e022eda46e78badcddadb61054c610995c8a56a952c46c77305855d"
     },
     {
       "file": "runtime/shared/v14ServiceTables.js.in",

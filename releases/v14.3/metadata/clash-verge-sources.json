@@ -44,7 +44,7 @@
     },
     {
       "file": "tools/lib/reviewed-policy.cjs",
-      "sha256": "6f725da2699b889ceeec439be2f34f192648e1d549f5776e48b7ef8efad82478"
+      "sha256": "0aa66316f15355f95a80c6aea19dd95bfebecc9262d7239c598d55f0daf6153d"
     },
     {
       "file": "data/rules/business-services.json",
@@ -56,7 +56,7 @@
     },
     {
       "file": "data/rules/domestic-resilience.json",
-      "sha256": "6d052f86383da8d1decc5525a568007dae92851e17315245ca94a27403ab0594"
+      "sha256": "1199e4bfd6f7a42197ee9d97d526c1ee024819a72e9e0549d519f5a84751c693"
     },
     {
       "file": "tools/clashmi-adapter.js",
@@ -84,7 +84,7 @@
     },
     {
       "file": "runtime/shared/v14NativeFallback.js.in",
-      "sha256": "3f8b517ab44830171767263a51a911209bbc2c16b088a0f7f4cf5659979877f2"
+      "sha256": "6260785f7e022eda46e78badcddadb61054c610995c8a56a952c46c77305855d"
     },
     {
       "file": "runtime/shared/v14ServiceTables.js.in",
@@ -267,10 +267,10 @@
     {
       "platform": "clashVerge",
       "file": "src/clash-verge/v14.3-clash-verge.js",
-      "sha256": "48266c6b43f98bab499cd1f0759ac3e77be84204c5668978d048471fb3facca4",
-      "bytes": 108883,
-      "generatedConfigBytes": 258722,
-      "inlineRows": 1395,
+      "sha256": "68e45e7f8831026169c838e7057026bd98a62dbaf5e290da70f1e10a7e5c60bd",
+      "bytes": 109558,
+      "generatedConfigBytes": 259499,
+      "inlineRows": 1432,
       "remoteSources": 30
     }
   ],
