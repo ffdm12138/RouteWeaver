@@ -1,5 +1,9 @@
 # 执行记录
 
+## 2026-12-28 · 甲骨文与 OCI 域名归入国内网站
+
+主版 [rc.53](releases/v14.3.0-rc.53.json) 和纯 IPv4 版 [rc.44](releases/v14.3.0-ipv4-only-rc.44.json) 来自[同一提交 e1bf11c68940](https://github.com/ffdm12138/RouteWeaver/commit/e1bf11c68940d3b50c0f8a07058129038b93e098)。官网、控制台、登录、区域 API、对象存储与容器镜像等服务的普通连接和 DNS 跟随「国内网站」，默认直连。内置 36 个后缀和 1 个精确主机，保留通用 STUN、未知 UDP 保护和原有节点选择。240,646 项策略检查、126 组基线比对及隔离核心与两代 FlClash 回放通过。两轨共 26 个附件的匿名下载校验和发布 CI 均通过。未进行物理设备验收。
+
 ## 2026-12-27 · NVIDIA 域名归入国内网站
 
 主版 [rc.52](releases/v14.3.0-rc.52.json) 与纯 IPv4 [rc.43](releases/v14.3.0-ipv4-only-rc.43.json) 同源于 [f933a115d82a](https://github.com/ffdm12138/RouteWeaver/commit/f933a115d82a0b853d05b07de34276ad3e087224)。`nvidia.com` 与 `geforce.com` 及其子域的普通连接与 DNS 跟随「国内网站」分组，默认直连；通用 STUN、未知 UDP 保护与节点选择不变。197,746 项策略检查、126 组受保护配置基线核对及隔离核心/FlClash 双内核回放通过。两轨 26 份附件匿名下载摘要和发布 CI 均通过。未进行物理设备验收。

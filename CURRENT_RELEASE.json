@@ -103,7 +103,7 @@
   "macosReport": "docs/reports/v14.3/MacBook适配.md",
   "macos": "CURRENT_SOURCE_AND_ISOLATED_CHECKS_SEPARATE_DEVICE_NOT_RUN",
   "distribution": "public",
-  "releaseTag": "v14.3.0-rc.52",
+  "releaseTag": "v14.3.0-rc.53",
   "microsoftDefault": "高网速视频用",
   "personalRulesIncluded": false,
   "networkCompatibilityRevision": "ipv6-fallback-r2",
@@ -157,13 +157,13 @@
       "wholeDeviceIPv4Requires": "APP_OS_IPV6_BLOCK_AND_IPV4_SYSTEM_DNS",
       "shadowrocket": "NODE_IPV4_PINNING_REQUIRED_NATIVE_NOT_RUN",
       "priorReleasesPreserved": 6,
-      "publicReleaseTag": "v14.3.0-ipv4-only-rc.43",
-      "publicReleaseURL": "https://github.com/ffdm12138/RouteWeaver/releases/tag/v14.3.0-ipv4-only-rc.43",
+      "publicReleaseTag": "v14.3.0-ipv4-only-rc.44",
+      "publicReleaseURL": "https://github.com/ffdm12138/RouteWeaver/releases/tag/v14.3.0-ipv4-only-rc.44",
       "publicReleaseStatus": "PUBLISHED_PRE_RELEASE_DEVICE_NOT_RUN",
       "publicReleaseAssets": 13,
-      "publicReleaseCommit": "f933a115d82a0b853d05b07de34276ad3e087224",
-      "publicationManifest": "harness/releases/v14.3.0-ipv4-only-rc.43.json",
-      "publicReleaseCI": "https://github.com/ffdm12138/RouteWeaver/actions/runs/52019458291",
+      "publicReleaseCommit": "e1bf11c68940d3b50c0f8a07058129038b93e098",
+      "publicationManifest": "harness/releases/v14.3.0-ipv4-only-rc.44.json",
+      "publicReleaseCI": "https://github.com/ffdm12138/RouteWeaver/actions/runs/52254953426",
       "publicReleaseRemoteSHA256": "ALL_13_ANONYMOUS_DOWNLOADS_MATCH"
     }
   },
@@ -362,8 +362,8 @@
     "crossPlatformAudit": "docs/reports/v14.3/两轨七端复审与微信媒体链路.md",
     "deviceAcceptance": "NOT_RUN"
   },
-  "publicReleaseTag": "v14.3.0-rc.52",
-  "publicReleaseURL": "https://github.com/ffdm12138/RouteWeaver/releases/tag/v14.3.0-rc.52",
+  "publicReleaseTag": "v14.3.0-rc.53",
+  "publicReleaseURL": "https://github.com/ffdm12138/RouteWeaver/releases/tag/v14.3.0-rc.53",
   "publicReleaseStatus": "PUBLISHED_PRE_RELEASE_DEVICE_NOT_RUN",
   "publicReleaseAssets": 13,
   "embeddedDomesticExactHosts": 14,
@@ -413,8 +413,8 @@
       "ipv4-only": "v14.3.0-ipv4-only-rc.44"
     }
   },
-  "publicReleaseCommit": "f933a115d82a0b853d05b07de34276ad3e087224",
-  "publicationManifest": "harness/releases/v14.3.0-rc.52.json",
-  "publicReleaseCI": "https://github.com/ffdm12138/RouteWeaver/actions/runs/52019378248",
+  "publicReleaseCommit": "e1bf11c68940d3b50c0f8a07058129038b93e098",
+  "publicationManifest": "harness/releases/v14.3.0-rc.53.json",
+  "publicReleaseCI": "https://github.com/ffdm12138/RouteWeaver/actions/runs/52254916076",
   "publicReleaseRemoteSHA256": "ALL_13_ANONYMOUS_DOWNLOADS_MATCH"
 }
