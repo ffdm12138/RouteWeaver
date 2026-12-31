@@ -16,7 +16,7 @@
     "oraclecloud29.com", "oraclecloud35.com", "oraclecloud42.com", "oraclecloud51.com",
     "oraclecloud52.com", "oracle-tencent.com", "oracle-tencent.net", "oracle-tencent.org"
   ],
-  "authorizedExactHosts": ["jzts.cmpassport.com", "log1.cmpassport.com", "oracle.112.2o7.net"],
+  "authorizedExactHosts": ["jzts.cmpassport.com", "log1.cmpassport.com", "oracle.112.2o7.net", "aweme.snssdk.com"],
   "directExactHosts": ["speed-api.codexradar.com"],
   "exactHosts": [
     "apd-pcdnwxlogin.teg.tencent-cloud.net",

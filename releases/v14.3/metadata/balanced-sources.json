@@ -13,28 +13,28 @@
     {
       "platform": "windows",
       "file": "src/windows/v14.3-windows-flclash.js",
-      "sha256": "0270c97bc4cbf3dde1cc87139e2c722c6409e1f089948d6c42bf438c65cb01e7",
-      "bytes": 107689,
-      "generatedConfigBytes": 258921,
-      "inlineRows": 1432,
+      "sha256": "d2175009ba293df930aacb858869bcd0ab7cae933da900a74dc5f04dd8fb9048",
+      "bytes": 107705,
+      "generatedConfigBytes": 258940,
+      "inlineRows": 1433,
       "remoteSources": 30
     },
     {
       "platform": "android",
       "file": "src/android/v14.3-android-flclash.js",
-      "sha256": "3d1af3f4a0db805acd9d2faf8913b1798258cb86e9b5c4849e47302527ee25e2",
-      "bytes": 106745,
-      "generatedConfigBytes": 257883,
-      "inlineRows": 1432,
+      "sha256": "d421ef68700a02b68d2aa114184cc7779a104c5b3e89a0ce27eb1565f0b8b6b8",
+      "bytes": 106761,
+      "generatedConfigBytes": 257902,
+      "inlineRows": 1433,
       "remoteSources": 29
     },
     {
       "platform": "clashmi",
       "file": "src/ios/v14.3-clashmi-domestic-protocol-r1.js",
-      "sha256": "8af89ee38e034a92b07f3887ad371c206a7c3fee5623bcbd8f565faa31de4f76",
-      "bytes": 108792,
-      "generatedConfigBytes": 257690,
-      "inlineRows": 1432,
+      "sha256": "03da53e0b168971e4eb0fa748b80d7ee56ead7b9057f33be8bc2bcf2fbf02cf7",
+      "bytes": 108808,
+      "generatedConfigBytes": 257709,
+      "inlineRows": 1433,
       "remoteSources": 29
     }
   ],
@@ -45,7 +45,7 @@
   },
   "policy": {
     "file": "data/rules/embedded-policy.json",
-    "sha256": "91dc5b8bc527531078b4c7900e07b484eaddcb6ab56ed3bae5f87a457a39802f"
+    "sha256": "c204b85b8e6f6fc3231e4b9bdab99d98bd5691f352883bc94b5a0955ee4530e0"
   },
   "tailscaleDerpSource": {
     "file": "data/rules/tailscale-derp-map.json",
@@ -104,7 +104,7 @@
     },
     {
       "file": "data/rules/domestic-resilience.json",
-      "sha256": "1199e4bfd6f7a42197ee9d97d526c1ee024819a72e9e0549d519f5a84751c693"
+      "sha256": "92b1c0fba008867201ec22a49692116d537853c2b44976a6bde0323ca154b26d"
     },
     {
       "file": "tools/clashmi-adapter.js",

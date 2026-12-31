@@ -11,6 +11,7 @@ VALIDATION = Path("releases/v14.3/validation")
 RUNNERS = ("tools/replay-dual-fallback.py", "tools/test-flclash-dual-selectors.py", "tools/test-manual-lane-egress.py",
            "tools/test-dual-fallback.cjs", "tools/global-mode-baseline.cjs", "tools/test-global-mode.cjs",
            "tools/compact-baseline.cjs", "tools/oracle-baseline.cjs", "releases/v14.3/tools/lib/compact-tables.cjs",
+           "tools/aweme-baseline.cjs",
            "tools/replay-projectclash.py", "tools/stock-core-host.py", "tools/test-domestic-resilience.cjs",
            str((VALIDATION / "dual-fallback-baseline.json").as_posix()),
            str((VALIDATION / "merged-primary-layout.json").as_posix()))

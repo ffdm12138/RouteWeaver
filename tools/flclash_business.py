@@ -190,6 +190,7 @@ def business(core, file, mode):
         paths = {"api.openai.com": "A", "accounts.google.com": "A", "drive.google.com": "B",
                  "www.youtube.com": "B", MEDIA["QQ"]: "X", MEDIA["WECHAT"]: "X",
                  "jzts.cmpassport.com": "X", "log1.cmpassport.com": "X", "speed-api.codexradar.com": "DIRECT",
+                 "aweme.snssdk.com": "X", "ib.snssdk.com": "A", "sub.aweme.snssdk.com": "A",
                  "other.cmpassport.com": "A", "other.codexradar.com": "A", "sub.speed-api.codexradar.com": "A",
                  "international-gfe.download.nvidia.com": "X", "cn.download.nvidia.com": "X", "www.geforce.com": "X",
                  "notnvidia.example.net": "A",

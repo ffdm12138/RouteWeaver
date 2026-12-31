@@ -74,7 +74,7 @@
     },
     {
       "file": "data/rules/domestic-resilience.json",
-      "sha256": "1199e4bfd6f7a42197ee9d97d526c1ee024819a72e9e0549d519f5a84751c693"
+      "sha256": "92b1c0fba008867201ec22a49692116d537853c2b44976a6bde0323ca154b26d"
     },
     {
       "file": "tools/clashmi-adapter.js",
@@ -286,8 +286,8 @@
       "platform": "windows",
       "source": "src/windows/v14.3-windows-flclash.js",
       "file": "src/windows/v14.3-windows-flclash.js",
-      "sha256": "0270c97bc4cbf3dde1cc87139e2c722c6409e1f089948d6c42bf438c65cb01e7",
-      "bytes": 107689,
+      "sha256": "d2175009ba293df930aacb858869bcd0ab7cae933da900a74dc5f04dd8fb9048",
+      "bytes": 107705,
       "modes": [
         "auto",
         "dual-stack",
@@ -298,8 +298,8 @@
       "platform": "android",
       "source": "src/android/v14.3-android-flclash.js",
       "file": "src/android/v14.3-android-flclash.js",
-      "sha256": "3d1af3f4a0db805acd9d2faf8913b1798258cb86e9b5c4849e47302527ee25e2",
-      "bytes": 106745,
+      "sha256": "d421ef68700a02b68d2aa114184cc7779a104c5b3e89a0ce27eb1565f0b8b6b8",
+      "bytes": 106761,
       "modes": [
         "auto",
         "dual-stack",
@@ -310,8 +310,8 @@
       "platform": "clashmi",
       "source": "src/ios/v14.3-clashmi-domestic-protocol-r1.js",
       "file": "src/ios/v14.3-clashmi-domestic-protocol-r1.js",
-      "sha256": "8af89ee38e034a92b07f3887ad371c206a7c3fee5623bcbd8f565faa31de4f76",
-      "bytes": 108792,
+      "sha256": "03da53e0b168971e4eb0fa748b80d7ee56ead7b9057f33be8bc2bcf2fbf02cf7",
+      "bytes": 108808,
       "modes": [
         "auto",
         "dual-stack",
@@ -322,8 +322,8 @@
       "platform": "macosFlClash",
       "source": "src/macos/v14.3-macos-flclash.js",
       "file": "src/macos/v14.3-macos-flclash.js",
-      "sha256": "b92c709593034925190fd70655e17518b0109e958a5856273fd9f91f0c1c62ec",
-      "bytes": 109414,
+      "sha256": "017512712232cef1dabc7b66cc1f3089558e6189b2cfb28f6f67ef4f700395a9",
+      "bytes": 109430,
       "modes": [
         "auto",
         "dual-stack",
@@ -334,8 +334,8 @@
       "platform": "macosClashMi",
       "source": "src/macos/v14.3-macos-clashmi.js",
       "file": "src/macos/v14.3-macos-clashmi.js",
-      "sha256": "8a2a650e34925c24c47f4ad2bfccf583d586fbcc96b7f06085cca3bbf69ffbde",
-      "bytes": 108790,
+      "sha256": "ad8edf98c209bfd8547a1f29863130d74966c376e2330c4352e97ebb38459793",
+      "bytes": 108806,
       "modes": [
         "auto",
         "dual-stack",
@@ -346,8 +346,8 @@
       "platform": "clashVerge",
       "source": "src/clash-verge/v14.3-clash-verge.js",
       "file": "src/clash-verge/v14.3-clash-verge.js",
-      "sha256": "68e45e7f8831026169c838e7057026bd98a62dbaf5e290da70f1e10a7e5c60bd",
-      "bytes": 109558,
+      "sha256": "c27be74d38f8280150b79ef00809796ae0cf5f5700ed88621f3de7689acc0a32",
+      "bytes": 109574,
       "modes": [
         "auto",
         "dual-stack",
@@ -358,8 +358,8 @@
       "platform": "shadowrocket",
       "source": "src/ios/v14.3-shadowrocket.conf",
       "file": "src/ios/v14.3-shadowrocket.conf",
-      "sha256": "059428c96252ce675a86542bb3b77aed4471fc0f219d26ac229c983bc26ea960",
-      "bytes": 2829313,
+      "sha256": "6044ef045500461b2f9a88a559b512829b29d58521e102aab8184964bad6ade8",
+      "bytes": 2829521,
       "modes": [
         "native-ipv4-prefer"
       ]

@@ -5,8 +5,8 @@
   "domesticProtocolRevision": "domestic-protocol-r1",
   "status": "GENERATED_NATIVE_ACCEPTANCE_PENDING",
   "file": "src/ios/v14.3-shadowrocket.conf",
-  "sha256": "059428c96252ce675a86542bb3b77aed4471fc0f219d26ac229c983bc26ea960",
-  "bytes": 2829313,
+  "sha256": "6044ef045500461b2f9a88a559b512829b29d58521e102aab8184964bad6ade8",
+  "bytes": 2829521,
   "tailscaleDerpSource": {
     "file": "data/rules/tailscale-derp-map.json",
     "url": "https://controlplane.tailscale.com/derpmap/default",
@@ -20,7 +20,7 @@
   },
   "rules": {
     "before": 116974,
-    "after": 5792,
+    "after": 5793,
     "removedDuplicateCNRows": 111394,
     "removedDominatedLiteralRows": [
       "DOMAIN-SUFFIX,blob.core.chinacloudapi.cn,公共基础服务",
@@ -773,6 +773,7 @@
       "DOMAIN,jzts.cmpassport.com",
       "DOMAIN,log1.cmpassport.com",
       "DOMAIN,oracle.112.2o7.net",
+      "DOMAIN,aweme.snssdk.com",
       "DOMAIN-SUFFIX,oracle.com",
       "DOMAIN-SUFFIX,oraclecloud.com",
       "DOMAIN-SUFFIX,oraclecloud.net",
@@ -813,7 +814,7 @@
   },
   "dns": {
     "beforeHostRows": 9130,
-    "afterHostRows": 10316,
+    "afterHostRows": 10317,
     "removedRedundantRows": 1247,
     "redundantRowCertificates": [
       {
@@ -6117,6 +6118,7 @@
       "jzts.cmpassport.com",
       "log1.cmpassport.com",
       "oracle.112.2o7.net",
+      "aweme.snssdk.com",
       "oracle.com",
       "*.oracle.com",
       "oraclecloud.com",
@@ -6542,11 +6544,11 @@
     },
     {
       "file": "src/android/v14.3-android-flclash.js",
-      "sha256": "3d1af3f4a0db805acd9d2faf8913b1798258cb86e9b5c4849e47302527ee25e2"
+      "sha256": "d421ef68700a02b68d2aa114184cc7779a104c5b3e89a0ce27eb1565f0b8b6b8"
     },
     {
       "file": "data/rules/embedded-policy.json",
-      "sha256": "91dc5b8bc527531078b4c7900e07b484eaddcb6ab56ed3bae5f87a457a39802f"
+      "sha256": "c204b85b8e6f6fc3231e4b9bdab99d98bd5691f352883bc94b5a0955ee4530e0"
     },
     {
       "file": "validation/inputs/v14.2-baseline/manifest.json",

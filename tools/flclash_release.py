@@ -24,6 +24,7 @@ RUNNERS = (
     "tools/stock-core-host.py", "tools/build-flclash-concord.cjs", "tools/test-flclash-concord.cjs",
     "releases/v14.3/tools/lib/compile-entries.cjs", "releases/v14.3/data/rule-sources.lock.json",
     "tools/compact-baseline.cjs", "tools/oracle-baseline.cjs", "releases/v14.3/tools/lib/compact-tables.cjs",
+    "tools/aweme-baseline.cjs",
     *("releases/v14.3/runtime/concord/" + part + ".js.in" for part in
       ("main", "ipv4-providers", "v14NetworkDefaults", "v14ProviderGuard")),
 )
@@ -55,6 +56,7 @@ def verify_report(root, release, proof):
                 "dnsTcpUdp": {"api.openai.com": "A", "accounts.google.com": "A", "drive.google.com": "B",
                               "www.youtube.com": "B", "gchat.qpic.cn": "X", "c2c.cdn.weixin.qq.com": "X",
                               "jzts.cmpassport.com": "X", "log1.cmpassport.com": "X", "speed-api.codexradar.com": "DIRECT",
+                              "aweme.snssdk.com": "X", "ib.snssdk.com": "A", "sub.aweme.snssdk.com": "A",
                               "other.cmpassport.com": "A", "other.codexradar.com": "A", "sub.speed-api.codexradar.com": "A",
                               "international-gfe.download.nvidia.com": "X", "cn.download.nvidia.com": "X", "www.geforce.com": "X",
                               "notnvidia.example.net": "A",

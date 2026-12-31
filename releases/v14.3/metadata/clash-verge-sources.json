@@ -56,7 +56,7 @@
     },
     {
       "file": "data/rules/domestic-resilience.json",
-      "sha256": "1199e4bfd6f7a42197ee9d97d526c1ee024819a72e9e0549d519f5a84751c693"
+      "sha256": "92b1c0fba008867201ec22a49692116d537853c2b44976a6bde0323ca154b26d"
     },
     {
       "file": "tools/clashmi-adapter.js",
@@ -267,10 +267,10 @@
     {
       "platform": "clashVerge",
       "file": "src/clash-verge/v14.3-clash-verge.js",
-      "sha256": "68e45e7f8831026169c838e7057026bd98a62dbaf5e290da70f1e10a7e5c60bd",
-      "bytes": 109558,
-      "generatedConfigBytes": 259499,
-      "inlineRows": 1432,
+      "sha256": "c27be74d38f8280150b79ef00809796ae0cf5f5700ed88621f3de7689acc0a32",
+      "bytes": 109574,
+      "generatedConfigBytes": 259518,
+      "inlineRows": 1433,
       "remoteSources": 30
     }
   ],

@@ -261,6 +261,7 @@ for (const entry of entriesSlice) {
       const speed = 'speed-api.codexradar.com';
       const options = {selections: {'国内网站': 'Synthetic', '漏网之鱼': 'Other'}};
       for (const [host, port, group] of [['jzts.cmpassport.com',443,'国内网站'],
+        ['aweme.snssdk.com',443,'国内网站'],
         ['log1.cmpassport.com',9443,'国内网站'], [speed,443,'DIRECT']]) {
         assert.deepEqual(dnsPolicyFor(host).groups, [group], host + ' DNS');
         for (const protocol of ['TCP','UDP']) {
@@ -273,9 +274,11 @@ for (const entry of entriesSlice) {
         assert.equal(f.route(model, {host, protocol:'UDP', port:3478}).group, '漏网之鱼', host + ' STUN');
       }
       for (const host of ['cmpassport.com','other.cmpassport.com','sub.jzts.cmpassport.com',
+        'snssdk.com','ib.snssdk.com','sub.aweme.snssdk.com','aweme.snssdk.com.example.net',
         'sub.log1.cmpassport.com','codexradar.com','other.codexradar.com','sub.' + speed, speed + '.example.net']) {
         assert.deepEqual(dnsPolicyFor(host).groups, ['漏网之鱼'], host);
         assert.equal(f.route(model, {host, protocol:'TCP', port:443}).group, '漏网之鱼', host);
+        assert.equal(f.route(model, {host, protocol:'UDP', port:443}).group, '漏网之鱼', host);
       }
       assert.equal(f.route(model, {ip:'203.0.113.19', protocol:'UDP', port:443}).group, '漏网之鱼');
     });

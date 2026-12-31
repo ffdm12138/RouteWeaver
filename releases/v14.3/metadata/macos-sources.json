@@ -11,20 +11,20 @@
       "platform": "macosFlClash",
       "client": "FlClash",
       "file": "src/macos/v14.3-macos-flclash.js",
-      "sha256": "b92c709593034925190fd70655e17518b0109e958a5856273fd9f91f0c1c62ec",
-      "bytes": 109414,
-      "generatedConfigBytes": 258658,
-      "inlineRows": 1432,
+      "sha256": "017512712232cef1dabc7b66cc1f3089558e6189b2cfb28f6f67ef4f700395a9",
+      "bytes": 109430,
+      "generatedConfigBytes": 258677,
+      "inlineRows": 1433,
       "remoteSources": 30
     },
     {
       "platform": "macosClashMi",
       "client": "Clash Mi",
       "file": "src/macos/v14.3-macos-clashmi.js",
-      "sha256": "8a2a650e34925c24c47f4ad2bfccf583d586fbcc96b7f06085cca3bbf69ffbde",
-      "bytes": 108790,
-      "generatedConfigBytes": 257688,
-      "inlineRows": 1432,
+      "sha256": "ad8edf98c209bfd8547a1f29863130d74966c376e2330c4352e97ebb38459793",
+      "bytes": 108806,
+      "generatedConfigBytes": 257707,
+      "inlineRows": 1433,
       "remoteSources": 29
     }
   ],
@@ -80,7 +80,7 @@
     },
     {
       "file": "data/rules/domestic-resilience.json",
-      "sha256": "1199e4bfd6f7a42197ee9d97d526c1ee024819a72e9e0549d519f5a84751c693"
+      "sha256": "92b1c0fba008867201ec22a49692116d537853c2b44976a6bde0323ca154b26d"
     },
     {
       "file": "tools/clashmi-adapter.js",

@@ -1131,7 +1131,7 @@
     },
     "cn": {
       "behavior": "domain",
-      "payloadText": "+.baidu.com\n+.bdstatic.com\n+.bdimg.com\n+.qq.com\n+.qpic.cn\n+.gtimg.com\n+.weixin.qq.com\n+.taobao.com\n+.tmall.com\n+.alicdn.com\n+.alipay.com\n+.jd.com\n+.360buyimg.com\n+.weibo.com\n+.weibo.cn\n+.sina.com.cn\n+.zhihu.com\n+.zhimg.com\n+.163.com\n+.126.com\n+.127.net\n+.netease.com\n+.douban.com\n+.doubanio.com\n+.amap.com\n+.autonavi.com\n+.meituan.com\n+.dianping.com\n+.ele.me\n+.ctrip.com\n+.qunar.com\n+.csdn.net\n+.gitee.com\n+.mi.com\n+.xiaomi.com\n+.10010.com\n+.10086.cn\n+.10086.com\n+.189.cn\n+.iqiyi.com\n+.youku.com\n+.pinduoduo.com\n+.pddpic.com\n+.suning.com\n+.360.cn\n+.360.com\n+.sogou.com\n+.sohu.com\n+.bcebos.com\n+.xiaohongshu.com\n+.xhscdn.com\n+.activity-wbsj.com\n+.aihst8.com\n+.amemv.cn\n+.amemv.com\n+.amemv.net\n+.awemeughun.com\n+.awemeuglang.com\n+.awemeugsoul.com\n+.awemeugwave.com\n+.betastar.cn\n+.boxdouyin.com\n+.cookicut.com\n+.douyin.com\n+.douyinact.com\n+.douyinact.net\n+.douyincdn.com\n+.douyinfe.com\n+.douyinliving.com\n+.douyinmusicpromotion.com\n+.douyinpic.com\n+.douyinstatic.com\n+.douyinvod.com\n+.duoshan.com\n+.huoshan.com\n+.huoshancdn.com\n+.huoshangroup.com\n+.huoshanimg.com\n+.huoshanlive.com\n+.huoshanparty.com\n+.huoshanstatic.com\n+.huoshante8.com\n+.huoshanvideo.cn\n+.huoshanvideo.net\n+.huoshanvod.com\n+.huoshanxiaoshipin.cn\n+.huoshanxiaoshipin.net\n+.huoshanzhibo.cn\n+.huoshanzhibo.com\n+.huoshanzhibo.net\n+.hypercachenode.com\n+.idouyinliving.com\n+.idouyinpic.com\n+.idouyinstatic.com\n+.idouyinvod.com\n+.iesdouyin.com\n+.iesdouyin.net\n+.ieshuodong.cn\n+.ieshuodong.net\n+.ihst8.com\n+.ihuoshanimg.com\n+.ihuoshanlive.com\n+.ihuoshanstatic.com\n+.ihuoshanvod.com\n+.kolbuyer.cn\n+.nextvid.net\n+.ppkankan01.com\n+.qishui.cn\n+.qishui.com\n+.qishuimusic.cn\n+.supercachenet.com\n+.supercachenode.com\n+.ultracachenode.com\n+.woaihuoshan.com\n+.wohst8.com\n+.douyinec.com\n+.douyinpay.com\n+.ulpay.com\n+.lifexue.com\n+.open-douyin.com\n+.qishui.com.cn\n+.qishuimusic.com.cn\n+.wechat.com\n+.weixin.com\n+.servicewechat.com\n+.weixinbridge.com\n+.weixinsxy.com\n+.wechatpay.com\n+.elemecdn.com\n+.goofish.com\napd-pcdnwxlogin.teg.tencent-cloud.net\napd-pcdnwxstat.teg.tencent-cloud.net\ndig.bdurl.net\necom-normal-m.ecombdapi.com\necom5-normal-lf.ecombdapi.com\nma3-normal-lf.zijieapi.com\nlf9-effect-302-ncdn.byteeffecttos.com\nn98-lf-effect-302-sub.byteeffecttos.com\nlive-player-log-service.bytedance.com\nlf-dy-sourcecdn-tos.bytegecko.com\nlf-webcast-gr-sourcecdn.bytegecko.com\nconnect.rom.miui.com\njzts.cmpassport.com\nlog1.cmpassport.com\noracle.112.2o7.net\n+.oracle.com\n+.oraclecloud.com\n+.oraclecloud.net\n+.oraclecloudapps.com\n+.customer-oci.com\n+.ocir.io\n+.oracleimg.com\n+.oracleinfinity.io\n+.oracleiaas.com\n+.oracledx.com\n+.oracleemaildelivery.com\n+.oracle-ocna.com\n+.oraclegha.com\n+.oraclecorp.com\n+.oraclegoviaas.com\n+.oraclegovcloud.com\n+.oraclegovcloud.uk\n+.oraclecloud.eu\n+.oraclecloud8.com\n+.oraclecloud9.com\n+.oraclecloud10.com\n+.oraclecloud14.com\n+.oraclecloud15.com\n+.oraclecloud20.com\n+.oraclecloud21.com\n+.oraclecloud23.com\n+.oraclecloud24.com\n+.oraclecloud26.com\n+.oraclecloud29.com\n+.oraclecloud35.com\n+.oraclecloud42.com\n+.oraclecloud51.com\n+.oraclecloud52.com\n+.oracle-tencent.com\n+.oracle-tencent.net\n+.oracle-tencent.org"
+      "payloadText": "+.baidu.com\n+.bdstatic.com\n+.bdimg.com\n+.qq.com\n+.qpic.cn\n+.gtimg.com\n+.weixin.qq.com\n+.taobao.com\n+.tmall.com\n+.alicdn.com\n+.alipay.com\n+.jd.com\n+.360buyimg.com\n+.weibo.com\n+.weibo.cn\n+.sina.com.cn\n+.zhihu.com\n+.zhimg.com\n+.163.com\n+.126.com\n+.127.net\n+.netease.com\n+.douban.com\n+.doubanio.com\n+.amap.com\n+.autonavi.com\n+.meituan.com\n+.dianping.com\n+.ele.me\n+.ctrip.com\n+.qunar.com\n+.csdn.net\n+.gitee.com\n+.mi.com\n+.xiaomi.com\n+.10010.com\n+.10086.cn\n+.10086.com\n+.189.cn\n+.iqiyi.com\n+.youku.com\n+.pinduoduo.com\n+.pddpic.com\n+.suning.com\n+.360.cn\n+.360.com\n+.sogou.com\n+.sohu.com\n+.bcebos.com\n+.xiaohongshu.com\n+.xhscdn.com\n+.activity-wbsj.com\n+.aihst8.com\n+.amemv.cn\n+.amemv.com\n+.amemv.net\n+.awemeughun.com\n+.awemeuglang.com\n+.awemeugsoul.com\n+.awemeugwave.com\n+.betastar.cn\n+.boxdouyin.com\n+.cookicut.com\n+.douyin.com\n+.douyinact.com\n+.douyinact.net\n+.douyincdn.com\n+.douyinfe.com\n+.douyinliving.com\n+.douyinmusicpromotion.com\n+.douyinpic.com\n+.douyinstatic.com\n+.douyinvod.com\n+.duoshan.com\n+.huoshan.com\n+.huoshancdn.com\n+.huoshangroup.com\n+.huoshanimg.com\n+.huoshanlive.com\n+.huoshanparty.com\n+.huoshanstatic.com\n+.huoshante8.com\n+.huoshanvideo.cn\n+.huoshanvideo.net\n+.huoshanvod.com\n+.huoshanxiaoshipin.cn\n+.huoshanxiaoshipin.net\n+.huoshanzhibo.cn\n+.huoshanzhibo.com\n+.huoshanzhibo.net\n+.hypercachenode.com\n+.idouyinliving.com\n+.idouyinpic.com\n+.idouyinstatic.com\n+.idouyinvod.com\n+.iesdouyin.com\n+.iesdouyin.net\n+.ieshuodong.cn\n+.ieshuodong.net\n+.ihst8.com\n+.ihuoshanimg.com\n+.ihuoshanlive.com\n+.ihuoshanstatic.com\n+.ihuoshanvod.com\n+.kolbuyer.cn\n+.nextvid.net\n+.ppkankan01.com\n+.qishui.cn\n+.qishui.com\n+.qishuimusic.cn\n+.supercachenet.com\n+.supercachenode.com\n+.ultracachenode.com\n+.woaihuoshan.com\n+.wohst8.com\n+.douyinec.com\n+.douyinpay.com\n+.ulpay.com\n+.lifexue.com\n+.open-douyin.com\n+.qishui.com.cn\n+.qishuimusic.com.cn\n+.wechat.com\n+.weixin.com\n+.servicewechat.com\n+.weixinbridge.com\n+.weixinsxy.com\n+.wechatpay.com\n+.elemecdn.com\n+.goofish.com\napd-pcdnwxlogin.teg.tencent-cloud.net\napd-pcdnwxstat.teg.tencent-cloud.net\ndig.bdurl.net\necom-normal-m.ecombdapi.com\necom5-normal-lf.ecombdapi.com\nma3-normal-lf.zijieapi.com\nlf9-effect-302-ncdn.byteeffecttos.com\nn98-lf-effect-302-sub.byteeffecttos.com\nlive-player-log-service.bytedance.com\nlf-dy-sourcecdn-tos.bytegecko.com\nlf-webcast-gr-sourcecdn.bytegecko.com\nconnect.rom.miui.com\njzts.cmpassport.com\nlog1.cmpassport.com\noracle.112.2o7.net\naweme.snssdk.com\n+.oracle.com\n+.oraclecloud.com\n+.oraclecloud.net\n+.oraclecloudapps.com\n+.customer-oci.com\n+.ocir.io\n+.oracleimg.com\n+.oracleinfinity.io\n+.oracleiaas.com\n+.oracledx.com\n+.oracleemaildelivery.com\n+.oracle-ocna.com\n+.oraclegha.com\n+.oraclecorp.com\n+.oraclegoviaas.com\n+.oraclegovcloud.com\n+.oraclegovcloud.uk\n+.oraclecloud.eu\n+.oraclecloud8.com\n+.oraclecloud9.com\n+.oraclecloud10.com\n+.oraclecloud14.com\n+.oraclecloud15.com\n+.oraclecloud20.com\n+.oraclecloud21.com\n+.oraclecloud23.com\n+.oraclecloud24.com\n+.oraclecloud26.com\n+.oraclecloud29.com\n+.oraclecloud35.com\n+.oraclecloud42.com\n+.oraclecloud51.com\n+.oraclecloud52.com\n+.oracle-tencent.com\n+.oracle-tencent.net\n+.oracle-tencent.org"
     }
   },
   "decisions": [
@@ -2392,6 +2392,12 @@
       "decision": "ADD_USER_APPROVED_EXACT"
     },
     {
+      "group": "国内网站",
+      "domain": "aweme.snssdk.com",
+      "match": "exact",
+      "decision": "ADD_USER_APPROVED_EXACT"
+    },
+    {
       "group": "DIRECT",
       "domain": "speed-api.codexradar.com",
       "match": "exact",
@@ -2448,7 +2454,8 @@
   "authorizedExactHosts": [
     "jzts.cmpassport.com",
     "log1.cmpassport.com",
-    "oracle.112.2o7.net"
+    "oracle.112.2o7.net",
+    "aweme.snssdk.com"
   ],
   "directExactHosts": [
     "speed-api.codexradar.com"
@@ -2476,7 +2483,7 @@
     },
     {
       "file": "data/rules/domestic-resilience.json",
-      "sha256": "1199e4bfd6f7a42197ee9d97d526c1ee024819a72e9e0549d519f5a84751c693"
+      "sha256": "92b1c0fba008867201ec22a49692116d537853c2b44976a6bde0323ca154b26d"
     },
     {
       "file": "data/rules/company-supplement.json",
