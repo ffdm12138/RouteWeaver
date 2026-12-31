@@ -1,0 +1,91 @@
+{
+  "tag": "v14.3.0-rc.54",
+  "releaseUrl": "https://github.com/ffdm12138/RouteWeaver/releases/tag/v14.3.0-rc.54",
+  "prerelease": true,
+  "sourceCommit": "d6cc86f4a3b0f13bf0b749044c6043ab702cf2a5",
+  "remoteTagCommit": "d6cc86f4a3b0f13bf0b749044c6043ab702cf2a5",
+  "publishedAtUTC": "2026-12-31T07:12:52Z",
+  "assets": [
+    {
+      "name": "SHA256SUMS.txt",
+      "bytes": 1107,
+      "sha256": "302602be4051f8015963bfaa905808ce972a59adf68d1b30fc8d75fe7b76d369",
+      "url": "https://github.com/ffdm12138/RouteWeaver/releases/download/v14.3.0-rc.54/SHA256SUMS.txt"
+    },
+    {
+      "name": "v14.3-android-flclash-concord.js",
+      "bytes": 103732,
+      "sha256": "c1bd4fbbdbbd58d5bb4162ee4b7f430a0686aa17cb948b250ff850483267e173",
+      "url": "https://github.com/ffdm12138/RouteWeaver/releases/download/v14.3.0-rc.54/v14.3-android-flclash-concord.js"
+    },
+    {
+      "name": "v14.3-android-flclash.js",
+      "bytes": 106761,
+      "sha256": "d421ef68700a02b68d2aa114184cc7779a104c5b3e89a0ce27eb1565f0b8b6b8",
+      "url": "https://github.com/ffdm12138/RouteWeaver/releases/download/v14.3.0-rc.54/v14.3-android-flclash.js"
+    },
+    {
+      "name": "v14.3-clash-verge.js",
+      "bytes": 109574,
+      "sha256": "c27be74d38f8280150b79ef00809796ae0cf5f5700ed88621f3de7689acc0a32",
+      "url": "https://github.com/ffdm12138/RouteWeaver/releases/download/v14.3.0-rc.54/v14.3-clash-verge.js"
+    },
+    {
+      "name": "v14.3-clashmi-domestic-protocol-r1.js",
+      "bytes": 108808,
+      "sha256": "03da53e0b168971e4eb0fa748b80d7ee56ead7b9057f33be8bc2bcf2fbf02cf7",
+      "url": "https://github.com/ffdm12138/RouteWeaver/releases/download/v14.3.0-rc.54/v14.3-clashmi-domestic-protocol-r1.js"
+    },
+    {
+      "name": "v14.3-macos-clashmi.js",
+      "bytes": 108806,
+      "sha256": "ad8edf98c209bfd8547a1f29863130d74966c376e2330c4352e97ebb38459793",
+      "url": "https://github.com/ffdm12138/RouteWeaver/releases/download/v14.3.0-rc.54/v14.3-macos-clashmi.js"
+    },
+    {
+      "name": "v14.3-macos-flclash-concord.js",
+      "bytes": 106402,
+      "sha256": "4d39ba2696b9ec0703b9ce7a6ebf18793e52cc3040c86ff363d2cacadbef9fcc",
+      "url": "https://github.com/ffdm12138/RouteWeaver/releases/download/v14.3.0-rc.54/v14.3-macos-flclash-concord.js"
+    },
+    {
+      "name": "v14.3-macos-flclash.js",
+      "bytes": 109430,
+      "sha256": "017512712232cef1dabc7b66cc1f3089558e6189b2cfb28f6f67ef4f700395a9",
+      "url": "https://github.com/ffdm12138/RouteWeaver/releases/download/v14.3.0-rc.54/v14.3-macos-flclash.js"
+    },
+    {
+      "name": "v14.3-openwrt.js",
+      "bytes": 114080,
+      "sha256": "88209b6908e426138e77b6ca0b1e7ae94115a696a8f65271ae066eccd1084147",
+      "url": "https://github.com/ffdm12138/RouteWeaver/releases/download/v14.3.0-rc.54/v14.3-openwrt.js"
+    },
+    {
+      "name": "v14.3-projectclash.js",
+      "bytes": 108804,
+      "sha256": "15fa1163f3c2b078bb5d07d7196821c09b9c8bf028091309e3a27dd905cbf6b4",
+      "url": "https://github.com/ffdm12138/RouteWeaver/releases/download/v14.3.0-rc.54/v14.3-projectclash.js"
+    },
+    {
+      "name": "v14.3-shadowrocket.conf",
+      "bytes": 2829521,
+      "sha256": "6044ef045500461b2f9a88a559b512829b29d58521e102aab8184964bad6ade8",
+      "url": "https://github.com/ffdm12138/RouteWeaver/releases/download/v14.3.0-rc.54/v14.3-shadowrocket.conf"
+    },
+    {
+      "name": "v14.3-windows-flclash-concord.js",
+      "bytes": 104676,
+      "sha256": "3a04efa7cb4a94ff68ac5b5aa4f796df903972623ce575f0b50cc70c7c61d90b",
+      "url": "https://github.com/ffdm12138/RouteWeaver/releases/download/v14.3.0-rc.54/v14.3-windows-flclash-concord.js"
+    },
+    {
+      "name": "v14.3-windows-flclash.js",
+      "bytes": 107705,
+      "sha256": "d2175009ba293df930aacb858869bcd0ab7cae933da900a74dc5f04dd8fb9048",
+      "url": "https://github.com/ffdm12138/RouteWeaver/releases/download/v14.3.0-rc.54/v14.3-windows-flclash.js"
+    }
+  ],
+  "sourceCI": "https://github.com/ffdm12138/RouteWeaver/actions/runs/52920617424",
+  "releaseCI": "https://github.com/ffdm12138/RouteWeaver/actions/runs/52921635291",
+  "remoteVerification": "ALL_13_ANONYMOUS_DOWNLOADS_MATCH"
+}

@@ -1,5 +1,9 @@
 # 执行记录
 
+## 2026-12-31 · 抖音接口 aweme.snssdk.com 归入国内网站
+
+主版 [rc.54](releases/v14.3.0-rc.54.json) 和纯 IPv4 版 [rc.45](releases/v14.3.0-ipv4-only-rc.45.json) 来自[同一提交 d6cc86f4a3b0](https://github.com/ffdm12138/RouteWeaver/commit/d6cc86f4a3b0f13bf0b749044c6043ab702cf2a5)。仅将 `aweme.snssdk.com` 的普通连接和 DNS 交给「国内网站」，默认直连。保留父域及其他子域原分流、通用 STUN、未知 UDP 保护和节点选择。移除新增条目后 24 个入口与前一版逐字节相同。240,646 项策略检查、126 组基线比对及隔离核心与两代 FlClash 回放通过。两轨共 26 个附件的匿名下载校验和发布 CI 均通过。未进行物理设备验收。
+
 ## 2026-12-28 · 甲骨文与 OCI 域名归入国内网站
 
 主版 [rc.53](releases/v14.3.0-rc.53.json) 和纯 IPv4 版 [rc.44](releases/v14.3.0-ipv4-only-rc.44.json) 来自[同一提交 e1bf11c68940](https://github.com/ffdm12138/RouteWeaver/commit/e1bf11c68940d3b50c0f8a07058129038b93e098)。官网、控制台、登录、区域 API、对象存储与容器镜像等服务的普通连接和 DNS 跟随「国内网站」，默认直连。内置 36 个后缀和 1 个精确主机，保留通用 STUN、未知 UDP 保护和原有节点选择。240,646 项策略检查、126 组基线比对及隔离核心与两代 FlClash 回放通过。两轨共 26 个附件的匿名下载校验和发布 CI 均通过。未进行物理设备验收。
