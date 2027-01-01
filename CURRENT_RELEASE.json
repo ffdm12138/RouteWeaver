@@ -103,7 +103,7 @@
   "macosReport": "docs/reports/v14.3/MacBook适配.md",
   "macos": "CURRENT_SOURCE_AND_ISOLATED_CHECKS_SEPARATE_DEVICE_NOT_RUN",
   "distribution": "public",
-  "releaseTag": "v14.3.0-rc.55",
+  "releaseTag": "v14.3.0-rc.56",
   "microsoftDefault": "高网速视频用",
   "personalRulesIncluded": false,
   "networkCompatibilityRevision": "ipv6-fallback-r2",
@@ -157,14 +157,14 @@
       "wholeDeviceIPv4Requires": "APP_OS_IPV6_BLOCK_AND_IPV4_SYSTEM_DNS",
       "shadowrocket": "NODE_IPV4_PINNING_REQUIRED_NATIVE_NOT_RUN",
       "priorReleasesPreserved": 6,
-      "publicReleaseTag": "v14.3.0-ipv4-only-rc.46",
-      "publicReleaseURL": "https://github.com/ffdm12138/RouteWeaver/releases/tag/v14.3.0-ipv4-only-rc.46",
+      "publicReleaseTag": "v14.3.0-ipv4-only-rc.47",
+      "publicReleaseURL": "https://github.com/ffdm12138/RouteWeaver/releases/tag/v14.3.0-ipv4-only-rc.47",
       "publicReleaseStatus": "PUBLISHED_PRE_RELEASE_DEVICE_NOT_RUN",
-      "publicReleaseAssets": 13,
-      "publicReleaseCommit": "89e334b4f37f29369ea06105e66b2879219e8836",
-      "publicationManifest": "harness/releases/v14.3.0-ipv4-only-rc.46.json",
-      "publicReleaseCI": "https://github.com/ffdm12138/RouteWeaver/actions/runs/53157310323",
-      "publicReleaseRemoteSHA256": "ALL_13_ANONYMOUS_DOWNLOADS_MATCH"
+      "publicReleaseAssets": 15,
+      "publicReleaseCommit": "729458460a0e66bc48f9f35f38d90c1038fcda05",
+      "publicationManifest": "harness/releases/v14.3.0-ipv4-only-rc.47.json",
+      "publicReleaseCI": "https://github.com/ffdm12138/RouteWeaver/actions/runs/53165634393",
+      "publicReleaseRemoteSHA256": "ALL_15_ANONYMOUS_DOWNLOADS_MATCH"
     }
   },
   "nativeEvidenceSnapshot": "validation/inputs/api-doh-before/manifest.json",
@@ -362,10 +362,10 @@
     "crossPlatformAudit": "docs/reports/v14.3/两轨七端复审与微信媒体链路.md",
     "deviceAcceptance": "NOT_RUN"
   },
-  "publicReleaseTag": "v14.3.0-rc.55",
-  "publicReleaseURL": "https://github.com/ffdm12138/RouteWeaver/releases/tag/v14.3.0-rc.55",
+  "publicReleaseTag": "v14.3.0-rc.56",
+  "publicReleaseURL": "https://github.com/ffdm12138/RouteWeaver/releases/tag/v14.3.0-rc.56",
   "publicReleaseStatus": "PUBLISHED_PRE_RELEASE_DEVICE_NOT_RUN",
-  "publicReleaseAssets": 13,
+  "publicReleaseAssets": 15,
   "embeddedDomesticExactHosts": 14,
   "cloudRuleAudit": {
     "revision": "cloud-rule-audit-r1",
@@ -413,10 +413,10 @@
       "ipv4-only": "v14.3.0-ipv4-only-rc.47"
     }
   },
-  "publicReleaseCommit": "89e334b4f37f29369ea06105e66b2879219e8836",
-  "publicationManifest": "harness/releases/v14.3.0-rc.55.json",
-  "publicReleaseCI": "https://github.com/ffdm12138/RouteWeaver/actions/runs/53157292497",
-  "publicReleaseRemoteSHA256": "ALL_13_ANONYMOUS_DOWNLOADS_MATCH",
+  "publicReleaseCommit": "729458460a0e66bc48f9f35f38d90c1038fcda05",
+  "publicationManifest": "harness/releases/v14.3.0-rc.56.json",
+  "publicReleaseCI": "https://github.com/ffdm12138/RouteWeaver/actions/runs/53165612069",
+  "publicReleaseRemoteSHA256": "ALL_15_ANONYMOUS_DOWNLOADS_MATCH",
   "ubuntuFlClash": {
     "revision": "ubuntu-flclash-r1",
     "guide": "docs/guides/Ubuntu-FlClash.md",

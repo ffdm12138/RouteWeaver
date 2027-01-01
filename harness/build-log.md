@@ -1,5 +1,9 @@
 # 执行记录
 
+## 2027-01-02 · Ubuntu 版 FlClash
+
+主版 [rc.56](releases/v14.3.0-rc.56.json) 和纯 IPv4 版 [rc.47](releases/v14.3.0-ipv4-only-rc.47.json) 来自[同一提交 729458460a0e](https://github.com/ffdm12138/RouteWeaver/commit/729458460a0e66bc48f9f35f38d90c1038fcda05)。两轨各增加 Mihomo、Concord 两份 [Ubuntu 脚本](../docs/guides/Ubuntu-FlClash.md)。与上一版比对，已有 24 份入口的 SHA-256 保持不变。在 Windows 的两代 FlClash 脚本宿主内回放四份 Ubuntu 脚本。业务、媒体、三种缓存下的主备场景均通过。一次复测中，0.9.5 的纯 IPv4 模拟重载后，首个 AI 请求经过了备用 C。延长主节点探测时间做对照时，Windows 和 Ubuntu 两者都未复现。未更改分流或断言，保留原因未定的限制。[源码 CI](https://github.com/ffdm12138/RouteWeaver/actions/runs/53164808039) 通过 Linux amd64 三版官方程序内核的配置校验，以及 Node、QuickJS、Boa 的输出比对。两轨发布 CI 均通过，30 份公开附件的匿名回读摘要全部匹配。未验收 Ubuntu 桌面实机、系统代理或 TUN 接管。
+
 ## 2027-01-01 · snssdk.com 及子域的连接和 DNS 归入国内网站
 
 主版 [rc.55](releases/v14.3.0-rc.55.json) 和纯 IPv4 版 [rc.46](releases/v14.3.0-ipv4-only-rc.46.json) 来自[同一提交 89e334b4f37f](https://github.com/ffdm12138/RouteWeaver/commit/89e334b4f37f29369ea06105e66b2879219e8836)。用一条后缀规则替换 `aweme.snssdk.com` 精确规则。`snssdk.com` 和子域的普通连接及 DNS 跟随「国内网站」，默认直连。保留 STUN、未知 UDP 保护与节点选择。`isnssdk.com` 等相似域名保持原分流。还原本次差异后，24 个入口均与上一版逐字节相同。241,966 项策略检查、126 组基线比对及隔离核心与两代 FlClash 回放通过。[首次检查](https://github.com/ffdm12138/RouteWeaver/actions/runs/53149138464)两次未记录到预期的视频主入口尝试。重载后首次探测前也能读到离线标记。第二版回放先确认三条模拟线路均已探测且全部离线，再检查单次请求，保留原有拒绝与尝试顺序断言。同时让模拟 DNS 在返回响应前记录请求，避免测试端先收到响应却暂时读不到出口记录。两轨共 26 个附件的匿名下载校验和发布 CI 均通过。未进行物理设备验收。
