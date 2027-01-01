@@ -274,13 +274,34 @@ for (const entry of entriesSlice) {
         assert.equal(f.route(model, {host, protocol:'UDP', port:3478}).group, '漏网之鱼', host + ' STUN');
       }
       for (const host of ['cmpassport.com','other.cmpassport.com','sub.jzts.cmpassport.com',
-        'snssdk.com','ib.snssdk.com','sub.aweme.snssdk.com','aweme.snssdk.com.example.net',
+        'isnssdk.com','sgsnssdk.com','other-snssdk.com','snssdk.com.example.net','aweme.snssdk.com.example.net',
         'sub.log1.cmpassport.com','codexradar.com','other.codexradar.com','sub.' + speed, speed + '.example.net']) {
         assert.deepEqual(dnsPolicyFor(host).groups, ['漏网之鱼'], host);
         assert.equal(f.route(model, {host, protocol:'TCP', port:443}).group, '漏网之鱼', host);
         assert.equal(f.route(model, {host, protocol:'UDP', port:443}).group, '漏网之鱼', host);
       }
       assert.equal(f.route(model, {ip:'203.0.113.19', protocol:'UDP', port:443}).group, '漏网之鱼');
+    });
+    check(label + ':snssdk-domestic-suffix', () => {
+      const options = {selections: {'国内网站': 'Synthetic', '漏网之鱼': 'Other'}};
+      for (const host of ['snssdk.com', 'aweme.snssdk.com', 'ecomuser.snssdk.com', 'ib-lq.snssdk.com',
+        'ib.snssdk.com', 'i.snssdk.com', 'sub.aweme.snssdk.com', 'a.b.c.snssdk.com']) {
+        assert.deepEqual(dnsPolicyFor(host).groups, ['国内网站'], host + ' DNS');
+        for (const protocol of ['TCP', 'UDP']) {
+          const flow = {host, protocol, port: 443};
+          const result = f.route(model, flow, options);
+          assert.equal(result.group, '国内网站', host + ' ' + protocol);
+          assert.equal(result.policy, 'Synthetic', host + ' selection');
+          if (protocol === 'UDP')
+            assert.equal(f.route(model, flow, {...options, udpSupported: false}).policy, 'REJECT', host);
+        }
+        assert.equal(f.route(model, {host, protocol: 'UDP', port: 3478}, options).group, '漏网之鱼', host + ' STUN');
+      }
+      for (const host of ['stun.snssdk.com', 'turn.edge.snssdk.com']) {
+        assert.deepEqual(dnsPolicyFor(host).groups, ['漏网之鱼'], host + ' DNS');
+        for (const protocol of ['TCP', 'UDP'])
+          assert.equal(f.route(model, {host, protocol, port: 443}).group, '漏网之鱼', host);
+      }
     });
     check(label + ':nvidia-domestic-suffix', () => {
       const options = {selections: {'国内网站': 'Synthetic', '漏网之鱼': 'Other'}};

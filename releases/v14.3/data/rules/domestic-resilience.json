@@ -6,6 +6,7 @@
     "elemecdn.com", "goofish.com"],
   "authorizedSuffixes": ["19212021.xyz", "shiyi.click", "nvidia.com", "geforce.com"],
   "authorizedInlineSuffixes": [
+    "snssdk.com",
     "oracle.com", "oraclecloud.com", "oraclecloud.net", "oraclecloudapps.com",
     "customer-oci.com", "ocir.io", "oracleimg.com", "oracleinfinity.io",
     "oracleiaas.com", "oracledx.com", "oracleemaildelivery.com", "oracle-ocna.com",
@@ -16,7 +17,7 @@
     "oraclecloud29.com", "oraclecloud35.com", "oraclecloud42.com", "oraclecloud51.com",
     "oraclecloud52.com", "oracle-tencent.com", "oracle-tencent.net", "oracle-tencent.org"
   ],
-  "authorizedExactHosts": ["jzts.cmpassport.com", "log1.cmpassport.com", "oracle.112.2o7.net", "aweme.snssdk.com"],
+  "authorizedExactHosts": ["jzts.cmpassport.com", "log1.cmpassport.com", "oracle.112.2o7.net"],
   "directExactHosts": ["speed-api.codexradar.com"],
   "exactHosts": [
     "apd-pcdnwxlogin.teg.tencent-cloud.net",
@@ -32,6 +33,6 @@
     "lf-webcast-gr-sourcecdn.bytegecko.com",
     "connect.rom.miui.com"
   ],
-  "review": "Existing pinned domestic classification only; shared infrastructure is restricted to exact observed hosts. No parent-wide ByteDance, Tencent Cloud or CDN exception.",
+  "review": "Reviewed domestic suffixes include snssdk.com. Other shared infrastructure stays limited to approved hosts. No blanket ByteDance, Tencent Cloud or CDN exception.",
   "policy": "Ordinary TCP, UDP, DNS and reviewed domestic/media/RustDesk rules follow the domestic selector after company/private/STUN guards (with RustDesk api/admin on catch-all); Tailscale, edu.cn/ac.cn and private LAN stay DIRECT."
 }

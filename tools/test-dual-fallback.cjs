@@ -29,7 +29,9 @@ const layoutReceipt = path.join(root, 'releases/v14.3/validation/merged-primary-
 const captureLayout = process.argv.includes('--record-layout');
 const oracle = require('./oracle-baseline.cjs');
 const aweme = require('./aweme-baseline.cjs');
-const awemeRevision = release.currentRevision === 'aweme-domestic-r1';
+const snssdk = require('./snssdk-baseline.cjs');
+const snssdkRevision = release.currentRevision === 'snssdk-domestic-r1';
+const awemeRevision = release.currentRevision === 'aweme-domestic-r1' || snssdkRevision;
 const oracleRevision = release.currentRevision === 'oracle-domestic-r1' || awemeRevision;
 const nvidiaRevision = release.currentRevision === 'nvidia-domestic-r1' || oracleRevision;
 const nvidiaConfRows = new Set(["DOMAIN-SUFFIX,nvidia.com,国内网站", "DOMAIN-SUFFIX,geforce.com,国内网站", "nvidia.com = server:https://dns.alidns.com/dns-query#proxy=%E5%9B%BD%E5%86%85%E7%BD%91%E7%AB%99,https://doh.pub/dns-query#proxy=%E5%9B%BD%E5%86%85%E7%BD%91%E7%AB%99", "*.nvidia.com = server:https://dns.alidns.com/dns-query#proxy=%E5%9B%BD%E5%86%85%E7%BD%91%E7%AB%99,https://doh.pub/dns-query#proxy=%E5%9B%BD%E5%86%85%E7%BD%91%E7%AB%99", "stun.nvidia.com = server:https://94.140.14.140/dns-query#proxy=%E6%BC%8F%E7%BD%91%E4%B9%8B%E9%B1%BC", "*.stun.nvidia.com = server:https://94.140.14.140/dns-query#proxy=%E6%BC%8F%E7%BD%91%E4%B9%8B%E9%B1%BC", "stun.*.nvidia.com = server:https://94.140.14.140/dns-query#proxy=%E6%BC%8F%E7%BD%91%E4%B9%8B%E9%B1%BC", "*.stun.*.nvidia.com = server:https://94.140.14.140/dns-query#proxy=%E6%BC%8F%E7%BD%91%E4%B9%8B%E9%B1%BC", "turn.nvidia.com = server:https://94.140.14.140/dns-query#proxy=%E6%BC%8F%E7%BD%91%E4%B9%8B%E9%B1%BC", "*.turn.nvidia.com = server:https://94.140.14.140/dns-query#proxy=%E6%BC%8F%E7%BD%91%E4%B9%8B%E9%B1%BC", "turn.*.nvidia.com = server:https://94.140.14.140/dns-query#proxy=%E6%BC%8F%E7%BD%91%E4%B9%8B%E9%B1%BC", "*.turn.*.nvidia.com = server:https://94.140.14.140/dns-query#proxy=%E6%BC%8F%E7%BD%91%E4%B9%8B%E9%B1%BC", "geforce.com = server:https://dns.alidns.com/dns-query#proxy=%E5%9B%BD%E5%86%85%E7%BD%91%E7%AB%99,https://doh.pub/dns-query#proxy=%E5%9B%BD%E5%86%85%E7%BD%91%E7%AB%99", "*.geforce.com = server:https://dns.alidns.com/dns-query#proxy=%E5%9B%BD%E5%86%85%E7%BD%91%E7%AB%99,https://doh.pub/dns-query#proxy=%E5%9B%BD%E5%86%85%E7%BD%91%E7%AB%99", "stun.geforce.com = server:https://94.140.14.140/dns-query#proxy=%E6%BC%8F%E7%BD%91%E4%B9%8B%E9%B1%BC", "*.stun.geforce.com = server:https://94.140.14.140/dns-query#proxy=%E6%BC%8F%E7%BD%91%E4%B9%8B%E9%B1%BC", "stun.*.geforce.com = server:https://94.140.14.140/dns-query#proxy=%E6%BC%8F%E7%BD%91%E4%B9%8B%E9%B1%BC", "*.stun.*.geforce.com = server:https://94.140.14.140/dns-query#proxy=%E6%BC%8F%E7%BD%91%E4%B9%8B%E9%B1%BC", "turn.geforce.com = server:https://94.140.14.140/dns-query#proxy=%E6%BC%8F%E7%BD%91%E4%B9%8B%E9%B1%BC", "*.turn.geforce.com = server:https://94.140.14.140/dns-query#proxy=%E6%BC%8F%E7%BD%91%E4%B9%8B%E9%B1%BC", "turn.*.geforce.com = server:https://94.140.14.140/dns-query#proxy=%E6%BC%8F%E7%BD%91%E4%B9%8B%E9%B1%BC", "*.turn.*.geforce.com = server:https://94.140.14.140/dns-query#proxy=%E6%BC%8F%E7%BD%91%E4%B9%8B%E9%B1%BC"]);
@@ -168,6 +170,7 @@ for(const [track, entries] of Object.entries({main:release.entries,'ipv4-only':r
     if(record) assert.equal(hash(source),original.sha256);
     if(file.endsWith('.conf')) {
       let prior = source.toString('utf8');
+      if (snssdkRevision && !record && !recordProof) prior = snssdk.shadowrocket(prior);
       if (awemeRevision && !record && !recordProof) prior = aweme.shadowrocket(prior);
       if (oracleRevision && !record && !recordProof) prior = oracle.shadowrocket(prior);
       if (nvidiaRevision && !record && !recordProof) prior = nvidiaConfPrevious(prior);
@@ -205,6 +208,7 @@ for(const [track, entries] of Object.entries({main:release.entries,'ipv4-only':r
         const prior = globalRevision ? globalBaseline.ruleMode(cfg) :
           release.currentRevision === 'routing-reaudit-r1' || qqMediaRevision ? beforeRoutingReaudit(cfg, client) : cfg;
         if (qqMediaRevision) beforeQQMediaDirect(prior, client);
+        if (snssdkRevision) snssdk.ruleMode(prior);
         if (awemeRevision) aweme.ruleMode(prior);
         if (oracleRevision) oracle.ruleMode(prior);
         if (nvidiaRevision) nvidiaRuleMode(prior);

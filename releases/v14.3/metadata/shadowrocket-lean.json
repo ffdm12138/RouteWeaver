@@ -5,8 +5,8 @@
   "domesticProtocolRevision": "domestic-protocol-r1",
   "status": "GENERATED_NATIVE_ACCEPTANCE_PENDING",
   "file": "src/ios/v14.3-shadowrocket.conf",
-  "sha256": "6044ef045500461b2f9a88a559b512829b29d58521e102aab8184964bad6ade8",
-  "bytes": 2829521,
+  "sha256": "da149d144a57e936f9d4c25509bd6ced8300699ef4f0d20c22bb7a63311715b1",
+  "bytes": 2830499,
   "tailscaleDerpSource": {
     "file": "data/rules/tailscale-derp-map.json",
     "url": "https://controlplane.tailscale.com/derpmap/default",
@@ -773,7 +773,7 @@
       "DOMAIN,jzts.cmpassport.com",
       "DOMAIN,log1.cmpassport.com",
       "DOMAIN,oracle.112.2o7.net",
-      "DOMAIN,aweme.snssdk.com",
+      "DOMAIN-SUFFIX,snssdk.com",
       "DOMAIN-SUFFIX,oracle.com",
       "DOMAIN-SUFFIX,oraclecloud.com",
       "DOMAIN-SUFFIX,oraclecloud.net",
@@ -814,7 +814,7 @@
   },
   "dns": {
     "beforeHostRows": 9130,
-    "afterHostRows": 10317,
+    "afterHostRows": 10326,
     "removedRedundantRows": 1247,
     "redundantRowCertificates": [
       {
@@ -6118,7 +6118,8 @@
       "jzts.cmpassport.com",
       "log1.cmpassport.com",
       "oracle.112.2o7.net",
-      "aweme.snssdk.com",
+      "snssdk.com",
+      "*.snssdk.com",
       "oracle.com",
       "*.oracle.com",
       "oraclecloud.com",
@@ -6544,11 +6545,11 @@
     },
     {
       "file": "src/android/v14.3-android-flclash.js",
-      "sha256": "d421ef68700a02b68d2aa114184cc7779a104c5b3e89a0ce27eb1565f0b8b6b8"
+      "sha256": "bfe2bf14e49e7a6f9934b55af1c29f87c0207a108f3fd65d47986cf1d450414a"
     },
     {
       "file": "data/rules/embedded-policy.json",
-      "sha256": "c204b85b8e6f6fc3231e4b9bdab99d98bd5691f352883bc94b5a0955ee4530e0"
+      "sha256": "d6b5e0bb7b7fa63cfc01f6dcdba057c76df98cfac34aba9d58de3ad59054026d"
     },
     {
       "file": "validation/inputs/v14.2-baseline/manifest.json",
