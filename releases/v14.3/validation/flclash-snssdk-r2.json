@@ -1,0 +1,518 @@
+{
+  "revision": "flclash-snssdk-r2",
+  "archives": {
+    "mihomo": "22a8ea30a54240dd16722f2e3b02015e5758a0c5e200eb53632c468db88ab93c",
+    "concord": "e97f6081abb32f0ea2b9ad5a3ceb960d4b12fea7708e2df353f9a1f760826ddd"
+  },
+  "binaries": {
+    "mihomo": "6287d83accc3ac223e6e13d7f6d3b982f26e66748eb864cc695402fced72ada4",
+    "concord": "a0add8458eb686b73bb5c6a808e010076f57e103d7380cd0179d59c19e7036b8",
+    "mihomo-script": "eafca5b8bdb48c4f01b719e8fe135b486d758201eac6768df7be1b3f20ec6362",
+    "concord-script": "b285d022529d2d78764d0145f00c6e4329a2eedc4c7905c1dd890423c1cd15b8",
+    "GEOIP.metadb": "7722ab3c5518a27de61f4d444528dbdf3d6067d1614b6c84c66b732fbf9021d7",
+    "GEOSITE.dat": "f402a9bbbb6de7a1dc3db1fd60f3b78f5f15e974f1d64085ff9e88ac93b98a68"
+  },
+  "inputs": {
+    "tools/replay-flclash-concord.py": "8c72a23967f44721fc1fdc7f58a3c142da4e1e5452b9d884736b4235190a029a",
+    "tools/flclash_host.py": "35bcad681cb58179db32efd55c1090e092fce42f5f63bd3b1ae19e2a4adc36af",
+    "tools/flclash_script.py": "bc0f28dbea4f1d2de5c45d40474e291268547bc0d7fdbc359394cf5f81617309",
+    "tools/flclash_business.py": "f0300f58f965cb801ebcdcb13eee6ccd8a6ca5d7a90ed26e443c6ac962158eeb",
+    "tools/flclash-quic.ps1": "fe5bdb520151ccb11810085d32c6f04b5627acc4d8deef28d8ed25ff1e3d6c64",
+    "tools/test-global-mode.cjs": "c55086222e40d70cb538a7f8cda9c4a066f1f3fb38615767f6189e118a30874a",
+    "tools/replay-dual-fallback.py": "fd0f58a5879cbc4e7c786dc7da3c8322d22b2661518338a887b3aedf8079cd59",
+    "tools/replay-wechat-sniffer.py": "98afef3d1f06570659e88cbeeacf5667264c4e321c06db852dc7e78aa7126c34",
+    "tools/replay-resilience.py": "25384afc721bfed6a8bd45ac72e753787d84750a209c4db1bf1aa63cdf9f310e",
+    "tools/replay-projectclash.py": "ac657e5cb4b48b1f4578851723ae0914acf87b22a83c30e76e7b75c4d037f963",
+    "tools/test-proxy-failover.py": "5750447c349f33b3162b64600b3b3e2e6ef316d339227455c769683dd5e5255a",
+    "tools/native-architecture.py": "305d7dcbc414b6dc643489a43e425bba847fba512f3d2ecb88276edd138db367",
+    "tools/stock-core-host.py": "a02cbf358822c5e7fbcf7d6b4497c3f49ed43e2e95f68485c9bd6e10c2a82ce2",
+    "tools/build-flclash-concord.cjs": "f48e2e64e63dfa394e22a81a2c920714366d01a7db0fe20a9c2eb6b872e140a7",
+    "tools/test-flclash-concord.cjs": "aad698b6f070c0a496ddae24e291249f7bb164f9a1b9d576698ea40759b30974",
+    "releases/v14.3/tools/lib/compile-entries.cjs": "118a7e7dec0ad481b31e04bea7c4f546c40df47f2a4e3ea7229b5fe91a809cda",
+    "releases/v14.3/data/rule-sources.lock.json": "a186511e5b6205f5089bccc19869d78af851b1e4aad1e108c2cd533d48955f79",
+    "tools/compact-baseline.cjs": "1d1e6b33c7e351930ca714a08017070e4fbdf6974d3181888334d2c59e22356e",
+    "tools/oracle-baseline.cjs": "a455444203da35850d02bf5726f5dc6274affe8a83cc0196779dfb719abcee3d",
+    "releases/v14.3/tools/lib/compact-tables.cjs": "7d590137b1b5a9c35c43647251ebe12affa525bdc60101f5f9769381f1954d4b",
+    "tools/aweme-baseline.cjs": "eed4aedc6c7bf8c0345eecb2ca83591c5fb959ddecdb8e33a69eeb87137084e3",
+    "tools/snssdk-baseline.cjs": "47af3d2e934204adb00ddca8da2bc3feb5e0c8bd3ff3198d2c5800bcaf39a9c1",
+    "releases/v14.3/runtime/concord/main.js.in": "aa2023c4051b6a896b66ee91d82913c87a6168efdf8bba2b41e2f28427272e41",
+    "releases/v14.3/runtime/concord/ipv4-providers.js.in": "d6403d82b6ebe5dd17e51abc8aa0a9a006dfc05e6697d7de81bfb626c1ef0eba",
+    "releases/v14.3/runtime/concord/v14NetworkDefaults.js.in": "a2a5b7f593f66a9304fc6b1e906e898aede93dd1c6e2cd21397ac4b6be632108",
+    "releases/v14.3/runtime/concord/v14ProviderGuard.js.in": "e20acd5e1d517ae844dcf1dee8ba028ec9ebbb309d691b644ee2e6e788297a01"
+  },
+  "deviceAcceptance": "NOT_RUN",
+  "scope": "Windows x64 loopback",
+  "invalid": "rejected-before-start",
+  "runs": {
+    "mihomo": {
+      "scripts": {
+        "releases/v14.3/src/windows/v14.3-windows-flclash.js": {
+          "sha256": "1880c58a4dee8ef37bab99e04a631a67bee2240825f014e898cc048063321cf8",
+          "modes": [
+            "auto",
+            "ipv4-local",
+            "dual-stack"
+          ]
+        },
+        "releases/v14.3/src/android/v14.3-android-flclash.js": {
+          "sha256": "bfe2bf14e49e7a6f9934b55af1c29f87c0207a108f3fd65d47986cf1d450414a",
+          "modes": [
+            "auto",
+            "ipv4-local",
+            "dual-stack"
+          ]
+        },
+        "releases/v14.3/src/macos/v14.3-macos-flclash.js": {
+          "sha256": "415a03f7a2ac36bdbec3cbfa471237c3a80aab3fbd49c8f39c9b5993d79bfa66",
+          "modes": [
+            "auto",
+            "ipv4-local",
+            "dual-stack"
+          ]
+        },
+        "releases/v14.3-ipv4-only/src/windows/v14.3-windows-flclash-ipv4-only.js": {
+          "sha256": "19d24f78809441cbf36467363cae6ab9b7639731e830fb9d21ae412171d470e8",
+          "modes": [
+            "ipv4-only"
+          ]
+        },
+        "releases/v14.3-ipv4-only/src/android/v14.3-android-flclash-ipv4-only.js": {
+          "sha256": "36951f713ffc19358149aebdaf2e7b2bd6badda23c3eb01e66c5892ab4c0b193",
+          "modes": [
+            "ipv4-only"
+          ]
+        },
+        "releases/v14.3-ipv4-only/src/macos/v14.3-macos-flclash-ipv4-only.js": {
+          "sha256": "fed13b1ccdfb54eb6f8dd8be0b15d698a005f824a5a8cef8e7ce0a4bfaccdca2",
+          "modes": [
+            "ipv4-only"
+          ]
+        }
+      },
+      "providers": {
+        "main": "inline",
+        "ipv4-only": "inline"
+      },
+      "fallback": {
+        "main/full": 15,
+        "main/partial": 15,
+        "main/empty": 15,
+        "ipv4-only/full": 15,
+        "ipv4-only/partial": 15,
+        "ipv4-only/empty": 15
+      },
+      "business": {
+        "main": {
+          "dnsTcpUdp": {
+            "api.openai.com": "A",
+            "accounts.google.com": "A",
+            "drive.google.com": "B",
+            "www.youtube.com": "B",
+            "gchat.qpic.cn": "X",
+            "c2c.cdn.weixin.qq.com": "X",
+            "jzts.cmpassport.com": "X",
+            "log1.cmpassport.com": "X",
+            "speed-api.codexradar.com": "DIRECT",
+            "snssdk.com": "X",
+            "aweme.snssdk.com": "X",
+            "ib.snssdk.com": "X",
+            "sub.aweme.snssdk.com": "X",
+            "isnssdk.com": "A",
+            "snssdk.com.example.net": "A",
+            "stun.snssdk.com": "A",
+            "turn.edge.snssdk.com": "A",
+            "other.cmpassport.com": "A",
+            "other.codexradar.com": "A",
+            "sub.speed-api.codexradar.com": "A",
+            "international-gfe.download.nvidia.com": "X",
+            "cn.download.nvidia.com": "X",
+            "www.geforce.com": "X",
+            "notnvidia.example.net": "A",
+            "cloud.oracle.com": "X",
+            "login.oraclecloud.com": "X",
+            "nrt.ocir.io": "X",
+            "demo.objectstorage.ap-tokyo-1.oci.customer-oci.com": "X",
+            "oracle.112.2o7.net": "X",
+            "notoraclecloud.com": "A",
+            "other.112.2o7.net": "A",
+            "stun.oraclecloud.com": "A",
+            "stun.qpic.cn": "A",
+            "other.example.net": "A"
+          },
+          "globalTcpUdp": {
+            "fresh": "A",
+            "domestic": "A",
+            "manual": "B",
+            "saved": "B",
+            "direct": "DIRECT",
+            "reject": "blocked",
+            "node": "C",
+            "rule": "A",
+            "ruleDomestic": "X"
+          },
+          "explicitDirect": "DIRECT",
+          "fallback": "C",
+          "noUDP": "blocked",
+          "qtypes": "A"
+        },
+        "ipv4-only": {
+          "dnsTcpUdp": {
+            "api.openai.com": "A",
+            "accounts.google.com": "A",
+            "drive.google.com": "B",
+            "www.youtube.com": "B",
+            "gchat.qpic.cn": "X",
+            "c2c.cdn.weixin.qq.com": "X",
+            "jzts.cmpassport.com": "X",
+            "log1.cmpassport.com": "X",
+            "speed-api.codexradar.com": "DIRECT",
+            "snssdk.com": "X",
+            "aweme.snssdk.com": "X",
+            "ib.snssdk.com": "X",
+            "sub.aweme.snssdk.com": "X",
+            "isnssdk.com": "A",
+            "snssdk.com.example.net": "A",
+            "stun.snssdk.com": "A",
+            "turn.edge.snssdk.com": "A",
+            "other.cmpassport.com": "A",
+            "other.codexradar.com": "A",
+            "sub.speed-api.codexradar.com": "A",
+            "international-gfe.download.nvidia.com": "X",
+            "cn.download.nvidia.com": "X",
+            "www.geforce.com": "X",
+            "notnvidia.example.net": "A",
+            "cloud.oracle.com": "X",
+            "login.oraclecloud.com": "X",
+            "nrt.ocir.io": "X",
+            "demo.objectstorage.ap-tokyo-1.oci.customer-oci.com": "X",
+            "oracle.112.2o7.net": "X",
+            "notoraclecloud.com": "A",
+            "other.112.2o7.net": "A",
+            "stun.oraclecloud.com": "A",
+            "stun.qpic.cn": "A",
+            "other.example.net": "A"
+          },
+          "globalTcpUdp": {
+            "fresh": "A",
+            "domestic": "A",
+            "manual": "B",
+            "saved": "B",
+            "direct": "DIRECT",
+            "reject": "blocked",
+            "node": "C",
+            "rule": "A",
+            "ruleDomestic": "X"
+          },
+          "explicitDirect": "DIRECT",
+          "fallback": "C",
+          "noUDP": "blocked",
+          "qtypes": "filtered"
+        }
+      },
+      "media": {
+        "main": {
+          "WECHAT/80": "DIRECT",
+          "WECHAT/443": "DIRECT",
+          "WECHAT/8000": "DIRECT",
+          "QQ/443": "DIRECT",
+          "STUN/80": "catch-all proxy",
+          "STUN/443": "catch-all proxy",
+          "UNKNOWN/443": "catch-all proxy",
+          "OPAQUE/80": "catch-all proxy",
+          "OPAQUE/443": "catch-all proxy",
+          "OPAQUE/8000": "catch-all proxy"
+        },
+        "ipv4-only": {
+          "WECHAT/80": "DIRECT",
+          "WECHAT/443": "DIRECT",
+          "WECHAT/8000": "DIRECT",
+          "QQ/443": "DIRECT",
+          "STUN/80": "catch-all proxy",
+          "STUN/443": "catch-all proxy",
+          "UNKNOWN/443": "catch-all proxy",
+          "OPAQUE/80": "catch-all proxy",
+          "OPAQUE/443": "catch-all proxy",
+          "OPAQUE/8000": "catch-all proxy"
+        }
+      }
+    },
+    "concord": {
+      "scripts": {
+        "releases/v14.3/src/windows/v14.3-windows-flclash-concord.js": {
+          "sha256": "76510a2a69ba43f5a9e8cb30565e84689c555a71bbc6fc7ca91fd354db352089",
+          "modes": [
+            "auto",
+            "ipv4-local",
+            "dual-stack"
+          ]
+        },
+        "releases/v14.3/src/android/v14.3-android-flclash-concord.js": {
+          "sha256": "f0051e97f5ca2185bf944fa8473106847cda0d760092afc300ca6ded8140ccc6",
+          "modes": [
+            "auto",
+            "ipv4-local",
+            "dual-stack"
+          ]
+        },
+        "releases/v14.3/src/macos/v14.3-macos-flclash-concord.js": {
+          "sha256": "de56cf1325cef636d2cb3b6bdf8d893930b45a25df73986d0c3c6cb5a591d291",
+          "modes": [
+            "auto",
+            "ipv4-local",
+            "dual-stack"
+          ]
+        },
+        "releases/v14.3-ipv4-only/src/windows/v14.3-windows-flclash-concord-ipv4-only.js": {
+          "sha256": "8cb2a894c528027b59ba3b25b4414208abd11fcb4e4532e3386b5e80fc99f6b9",
+          "modes": [
+            "ipv4-only"
+          ]
+        },
+        "releases/v14.3-ipv4-only/src/android/v14.3-android-flclash-concord-ipv4-only.js": {
+          "sha256": "2a85bbf5d9254b54fe8aa27a159e573405551d1c973139e5e4ec2cd23083fb37",
+          "modes": [
+            "ipv4-only"
+          ]
+        },
+        "releases/v14.3-ipv4-only/src/macos/v14.3-macos-flclash-concord-ipv4-only.js": {
+          "sha256": "cf8553f30f51f4059aaa1d4554e64d40e6adfb84c9e8b7f36d4ef02cdc6bdc39",
+          "modes": [
+            "ipv4-only"
+          ]
+        }
+      },
+      "providers": {
+        "main": "inline",
+        "ipv4-only": "inline"
+      },
+      "fallback": {
+        "main/full": 15,
+        "main/partial": 15,
+        "main/empty": 15,
+        "ipv4-only/full": 15,
+        "ipv4-only/partial": 15,
+        "ipv4-only/empty": 15
+      },
+      "business": {
+        "main": {
+          "dnsTcpUdp": {
+            "api.openai.com": "A",
+            "accounts.google.com": "A",
+            "drive.google.com": "B",
+            "www.youtube.com": "B",
+            "gchat.qpic.cn": "X",
+            "c2c.cdn.weixin.qq.com": "X",
+            "jzts.cmpassport.com": "X",
+            "log1.cmpassport.com": "X",
+            "speed-api.codexradar.com": "DIRECT",
+            "snssdk.com": "X",
+            "aweme.snssdk.com": "X",
+            "ib.snssdk.com": "X",
+            "sub.aweme.snssdk.com": "X",
+            "isnssdk.com": "A",
+            "snssdk.com.example.net": "A",
+            "stun.snssdk.com": "A",
+            "turn.edge.snssdk.com": "A",
+            "other.cmpassport.com": "A",
+            "other.codexradar.com": "A",
+            "sub.speed-api.codexradar.com": "A",
+            "international-gfe.download.nvidia.com": "X",
+            "cn.download.nvidia.com": "X",
+            "www.geforce.com": "X",
+            "notnvidia.example.net": "A",
+            "cloud.oracle.com": "X",
+            "login.oraclecloud.com": "X",
+            "nrt.ocir.io": "X",
+            "demo.objectstorage.ap-tokyo-1.oci.customer-oci.com": "X",
+            "oracle.112.2o7.net": "X",
+            "notoraclecloud.com": "A",
+            "other.112.2o7.net": "A",
+            "stun.oraclecloud.com": "A",
+            "stun.qpic.cn": "A",
+            "other.example.net": "A"
+          },
+          "globalTcpUdp": {
+            "fresh": "A",
+            "domestic": "A",
+            "manual": "B",
+            "saved": "B",
+            "direct": "DIRECT",
+            "reject": "blocked",
+            "node": "C",
+            "rule": "A",
+            "ruleDomestic": "X"
+          },
+          "explicitDirect": "DIRECT",
+          "fallback": "C",
+          "noUDP": "blocked",
+          "qtypes": "A"
+        },
+        "ipv4-only": {
+          "dnsTcpUdp": {
+            "api.openai.com": "A",
+            "accounts.google.com": "A",
+            "drive.google.com": "B",
+            "www.youtube.com": "B",
+            "gchat.qpic.cn": "X",
+            "c2c.cdn.weixin.qq.com": "X",
+            "jzts.cmpassport.com": "X",
+            "log1.cmpassport.com": "X",
+            "speed-api.codexradar.com": "DIRECT",
+            "snssdk.com": "X",
+            "aweme.snssdk.com": "X",
+            "ib.snssdk.com": "X",
+            "sub.aweme.snssdk.com": "X",
+            "isnssdk.com": "A",
+            "snssdk.com.example.net": "A",
+            "stun.snssdk.com": "A",
+            "turn.edge.snssdk.com": "A",
+            "other.cmpassport.com": "A",
+            "other.codexradar.com": "A",
+            "sub.speed-api.codexradar.com": "A",
+            "international-gfe.download.nvidia.com": "X",
+            "cn.download.nvidia.com": "X",
+            "www.geforce.com": "X",
+            "notnvidia.example.net": "A",
+            "cloud.oracle.com": "X",
+            "login.oraclecloud.com": "X",
+            "nrt.ocir.io": "X",
+            "demo.objectstorage.ap-tokyo-1.oci.customer-oci.com": "X",
+            "oracle.112.2o7.net": "X",
+            "notoraclecloud.com": "A",
+            "other.112.2o7.net": "A",
+            "stun.oraclecloud.com": "A",
+            "stun.qpic.cn": "A",
+            "other.example.net": "A"
+          },
+          "globalTcpUdp": {
+            "fresh": "A",
+            "domestic": "A",
+            "manual": "B",
+            "saved": "B",
+            "direct": "DIRECT",
+            "reject": "blocked",
+            "node": "C",
+            "rule": "A",
+            "ruleDomestic": "X"
+          },
+          "explicitDirect": "DIRECT",
+          "fallback": "C",
+          "noUDP": "blocked",
+          "qtypes": "filtered"
+        }
+      },
+      "media": {
+        "main": {
+          "WECHAT/80": "DIRECT",
+          "WECHAT/443": "DIRECT",
+          "WECHAT/8000": "DIRECT",
+          "QQ/443": "DIRECT",
+          "STUN/80": "catch-all proxy",
+          "STUN/443": "catch-all proxy",
+          "UNKNOWN/443": "catch-all proxy",
+          "OPAQUE/80": "catch-all proxy",
+          "OPAQUE/443": "catch-all proxy",
+          "OPAQUE/8000": "catch-all proxy"
+        },
+        "ipv4-only": {
+          "WECHAT/80": "DIRECT",
+          "WECHAT/443": "DIRECT",
+          "WECHAT/8000": "DIRECT",
+          "QQ/443": "DIRECT",
+          "STUN/80": "catch-all proxy",
+          "STUN/443": "catch-all proxy",
+          "UNKNOWN/443": "catch-all proxy",
+          "OPAQUE/80": "catch-all proxy",
+          "OPAQUE/443": "catch-all proxy",
+          "OPAQUE/8000": "catch-all proxy"
+        }
+      }
+    }
+  },
+  "cases": {
+    "fresh-reject": {
+      "tcp": [
+        "REJECT",
+        "REJECT"
+      ],
+      "udpAndDNS": false
+    },
+    "stale-root-actions-cannot-bypass-chain": {
+      "tcp": [
+        "REJECT",
+        "REJECT"
+      ],
+      "udpAndDNS": false
+    },
+    "reject-primary-uses-configured-backup": {
+      "tcp": [
+        "C",
+        "F"
+      ],
+      "udpAndDNS": true
+    },
+    "primaries": {
+      "tcp": [
+        "A",
+        "D"
+      ],
+      "udpAndDNS": true
+    },
+    "ai-skip-two": {
+      "tcp": [
+        "C",
+        "D"
+      ],
+      "udpAndDNS": true
+    },
+    "both-main-down": {
+      "tcp": [
+        "C",
+        "F"
+      ],
+      "udpAndDNS": true
+    },
+    "independent-first-second": {
+      "tcp": [
+        "B",
+        "E"
+      ],
+      "udpAndDNS": true
+    },
+    "manual-business": [
+      "Pinned",
+      "REJECT"
+    ],
+    "ai-recovered": {
+      "tcp": [
+        "A",
+        "E"
+      ],
+      "udpAndDNS": true
+    },
+    "video-recovered": {
+      "tcp": [
+        "A",
+        "D"
+      ],
+      "udpAndDNS": true
+    },
+    "removed-ai-main": {
+      "tcp": [
+        "B",
+        "D"
+      ],
+      "udpAndDNS": true
+    },
+    "removed-fixed-business-node": "REJECT",
+    "no-ai-exit": {
+      "tcp": [
+        "REJECT",
+        "D"
+      ],
+      "udpAndDNS": false
+    },
+    "all-unhealthy-tried-original-video-main": "D",
+    "removed-node-named-like-direct": "REJECT"
+  }
+}

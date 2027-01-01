@@ -30,7 +30,7 @@ const captureLayout = process.argv.includes('--record-layout');
 const oracle = require('./oracle-baseline.cjs');
 const aweme = require('./aweme-baseline.cjs');
 const snssdk = require('./snssdk-baseline.cjs');
-const snssdkRevision = release.currentRevision === 'snssdk-domestic-r1';
+const snssdkRevision = ['snssdk-domestic-r1', 'snssdk-domestic-r2'].includes(release.currentRevision);
 const awemeRevision = release.currentRevision === 'aweme-domestic-r1' || snssdkRevision;
 const oracleRevision = release.currentRevision === 'oracle-domestic-r1' || awemeRevision;
 const nvidiaRevision = release.currentRevision === 'nvidia-domestic-r1' || oracleRevision;

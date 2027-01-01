@@ -78,8 +78,9 @@ class GatewayTCP(socketserver.BaseRequestHandler):
                 query = exact(client, struct.unpack("!H", exact(client, 2))[0])
                 if gateway.up:
                     reply = F["reply_dns"](query)
-                    client.sendall(struct.pack("!H", len(reply)) + reply)
+                    # The client can receive the reply before sendall returns.
                     gateway.dns_hits.append(query[12:12 + query[12] + 1])
+                    client.sendall(struct.pack("!H", len(reply)) + reply)
                 return
             request = N["headers"](client).split(b"\r\n", 1)[0].split()
             if len(request) < 2:
@@ -176,7 +177,7 @@ def udp_egress(port, destination):
 def replay(core, source, mode, cache):
     with tempfile.TemporaryDirectory() as tmp, ExitStack() as stack:
         home = Path(tmp)
-        origin, resolver, gates, nodes, _ = lab(stack, ["A", "B", "C", "D", "E", "F", "Pinned"])
+        origin, resolver, gates, nodes, events = lab(stack, ["A", "B", "C", "D", "E", "F", "Pinned"])
         mixed, dns = MEDIA["mixed_port"](), MEDIA["mixed_port"]()
         child = PROJECT["ProjectCore"](core, home)
         stack.callback(child.close)
@@ -258,13 +259,29 @@ def replay(core, source, mode, cache):
         cases["removed-fixed-business-node"] = "REJECT"
         child.reload(config([node for node in nodes if node["name"] not in ("A", "B", "C")]))
         expect("no-ai-exit", "REJECT", "D", transports=False)
-        for label in ("D", "E", "F"):
+        # Immediately after reload a selector can report alive=False before
+        # its first probe. Only count checks started after all three gates fell.
+        video = ("D", "E", "F")
+        for label in video:
             gates[label].up = False
-        F["wait_until"](lambda: not child.request("/proxies")["proxies"][v["backups"][0]]["alive"], seconds=18)
+        with events.lock:
+            events.phase = "video-down"
+
+        def video_down():
+            with events.lock:
+                if events.current["video-down", "fast"] or not all(
+                        events.count["video-down", "fast", name] for name in video):
+                    return False
+            states = child.request("/proxies")["proxies"]
+            slots = (v["primary"], v["backups"][0], v["backups"][2])
+            return all(not states[slot]["alive"] for slot in slots)
+
+        # OpenWrt checks every 15s, with a 3s timeout. No user flow retries.
+        F["wait_until"](video_down, seconds=21)
         before = {name: gate.failed_data for name, gate in gates.items()}
         assert tcp(VIDEO) == "REJECT"
-        assert gates["D"].failed_data > before["D"]
-        assert all(gates[k].failed_data == before[k] for k in ("E", "F"))
+        attempts = {name: gates[name].failed_data - before[name] for name in video}
+        assert attempts["D"] > 0 and attempts["E"] == attempts["F"] == 0, attempts
         cases["all-unhealthy-tried-original-video-main"] = "D"
         # A cached physical node called "直连 direct" must never turn into the
         # direct action when that node disappears on the next subscription.
