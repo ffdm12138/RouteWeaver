@@ -1,5 +1,9 @@
 # 执行记录
 
+## 2027-01-01 · snssdk.com 及子域的连接和 DNS 归入国内网站
+
+主版 [rc.55](releases/v14.3.0-rc.55.json) 和纯 IPv4 版 [rc.46](releases/v14.3.0-ipv4-only-rc.46.json) 来自[同一提交 89e334b4f37f](https://github.com/ffdm12138/RouteWeaver/commit/89e334b4f37f29369ea06105e66b2879219e8836)。用一条后缀规则替换 `aweme.snssdk.com` 精确规则。`snssdk.com` 和子域的普通连接及 DNS 跟随「国内网站」，默认直连。保留 STUN、未知 UDP 保护与节点选择。`isnssdk.com` 等相似域名保持原分流。还原本次差异后，24 个入口均与上一版逐字节相同。241,966 项策略检查、126 组基线比对及隔离核心与两代 FlClash 回放通过。[首次检查](https://github.com/ffdm12138/RouteWeaver/actions/runs/53149138464)两次未记录到预期的视频主入口尝试。重载后首次探测前也能读到离线标记。第二版回放先确认三条模拟线路均已探测且全部离线，再检查单次请求，保留原有拒绝与尝试顺序断言。同时让模拟 DNS 在返回响应前记录请求，避免测试端先收到响应却暂时读不到出口记录。两轨共 26 个附件的匿名下载校验和发布 CI 均通过。未进行物理设备验收。
+
 ## 2026-12-31 · 抖音接口 aweme.snssdk.com 归入国内网站
 
 主版 [rc.54](releases/v14.3.0-rc.54.json) 和纯 IPv4 版 [rc.45](releases/v14.3.0-ipv4-only-rc.45.json) 来自[同一提交 d6cc86f4a3b0](https://github.com/ffdm12138/RouteWeaver/commit/d6cc86f4a3b0f13bf0b749044c6043ab702cf2a5)。仅将 `aweme.snssdk.com` 的普通连接和 DNS 交给「国内网站」，默认直连。保留父域及其他子域原分流、通用 STUN、未知 UDP 保护和节点选择。移除新增条目后 24 个入口与前一版逐字节相同。240,646 项策略检查、126 组基线比对及隔离核心与两代 FlClash 回放通过。两轨共 26 个附件的匿名下载校验和发布 CI 均通过。未进行物理设备验收。
