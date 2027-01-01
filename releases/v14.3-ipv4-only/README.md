@@ -1,4 +1,4 @@
-> **纯 IPv4 版**。十一份 JS 入口均支持 AI 与视频独立的三档故障转移。FlClash 请先[按版本选择内核](../../docs/guides/FlClash双内核.md)。 [故障转移](../../docs/guides/故障转移.md)
+> **纯 IPv4 版**。十三份 JS 入口均支持 AI 与视频独立的三档故障转移。FlClash 请先[按版本选择内核](../../docs/guides/FlClash双内核.md)。 [故障转移](../../docs/guides/故障转移.md)
 
 **通用 DIRECT 拨号走三路直连 DoH（已附加 IPv4/SVCB/HTTPS 过滤），校园网 `edu.cn` / `ac.cn` 优先 `system://` 并自动回退至同组 DoH。** 若校园网私有内网域名仅存于本地 DNS 且当前系统 DNS 不可用（或被客户端系统 DNS 接管写成 TUN 地址），对应纯内网记录将无法解析，需要可用 IPv4 系统 DNS 并关闭覆盖系统 DNS 的客户端选项。业务 DNS 使用标准 DoH/443，原版核心 56 份合成解析与 78 项隔离核心回放通过，设备验收待补。 [DNS 迁移与回滚](../../docs/guides/业务DoH迁移.md)
 
@@ -19,6 +19,7 @@
 | 客户端 | 导入文件 |
 |---|---|
 | Windows FlClash | [≤ 0.9.5 · Mihomo](src/windows/v14.3-windows-flclash-ipv4-only.js) · [≥ 0.9.6 · Concord](src/windows/v14.3-windows-flclash-concord-ipv4-only.js) |
+| Ubuntu FlClash | [≤ 0.9.5 · Mihomo](src/linux/v14.3-linux-flclash-ipv4-only.js) · [≥ 0.9.6 · Concord](src/linux/v14.3-linux-flclash-concord-ipv4-only.js) |
 | Android FlClash | [≤ 0.9.5 · Mihomo](src/android/v14.3-android-flclash-ipv4-only.js) · [≥ 0.9.6 · Concord](src/android/v14.3-android-flclash-concord-ipv4-only.js) |
 | iOS Clash Mi | [Clash Mi JS](src/ios/v14.3-clashmi-domestic-protocol-r1-ipv4-only.js) |
 | Windows Clash Verge Rev | [Clash Verge JS](src/clash-verge/v14.3-clash-verge-ipv4-only.js) |

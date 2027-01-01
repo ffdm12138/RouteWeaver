@@ -1,4 +1,4 @@
-> **支持 IPv6 的主版**。十一份 JS 入口均支持 AI 与视频独立的三档故障转移。FlClash 请先[按版本选择内核](../../docs/guides/FlClash双内核.md)。 [故障转移](../../docs/guides/故障转移.md)
+> **支持 IPv6 的主版**。十三份 JS 入口均支持 AI 与视频独立的三档故障转移。FlClash 请先[按版本选择内核](../../docs/guides/FlClash双内核.md)。 [故障转移](../../docs/guides/故障转移.md)
 
 业务 DNS 沿用原业务组，使用阿里云和 DNSPod 的标准 DoH/443。通用 DIRECT 拨号、Tailscale 官方控制域、显式直连与媒体域名使用阿里 `223.5.5.5` / `223.6.6.6` 与 DNSPod `doh.pub` 三路 DoH 并开启 `direct-nameserver-follow-policy: true`；`edu.cn` 与 `ac.cn` 在通用 STUN 守卫后进入 DIRECT 与真实 IP，DNS 优先尝试 `system://` 并在失败时自动回退至三路 DoH；桌面双栈/自动模式写入 `tun.route-exclude-address` 放行 CERNET/CERNET2/CSTNET IPv6 前缀。应用主动查询真实记录时，原有业务 DNS 策略仍然适用。 [DNS 迁移与回滚](../../docs/guides/业务DoH迁移.md) · [Mac 故障说明](../../docs/guides/macOS-FlClash故障小本子.md)
 
@@ -26,6 +26,7 @@
 | 客户端 | 入口 |
 |---|---|
 | Windows FlClash | [≤ 0.9.5 · Mihomo](src/windows/v14.3-windows-flclash.js) · [≥ 0.9.6 · Concord](src/windows/v14.3-windows-flclash-concord.js) |
+| Ubuntu FlClash | [≤ 0.9.5 · Mihomo](src/linux/v14.3-linux-flclash.js) · [≥ 0.9.6 · Concord](src/linux/v14.3-linux-flclash-concord.js) |
 | Android FlClash | [≤ 0.9.5 · Mihomo](src/android/v14.3-android-flclash.js) · [≥ 0.9.6 · Concord](src/android/v14.3-android-flclash-concord.js) |
 | iOS Clash Mi | [v14.3-clashmi-domestic-protocol-r1.js](src/ios/v14.3-clashmi-domestic-protocol-r1.js) |
 | iOS Shadowrocket | [v14.3-shadowrocket.conf](src/ios/v14.3-shadowrocket.conf) |

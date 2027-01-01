@@ -6,6 +6,8 @@
 |---|---|---|---|
 | Windows | 至 0.9.5 · Mihomo | [双栈](../../releases/v14.3/src/windows/v14.3-windows-flclash.js) | [纯 IPv4](../../releases/v14.3-ipv4-only/src/windows/v14.3-windows-flclash-ipv4-only.js) |
 | Windows | 0.9.6 起 · Concord | [双栈](../../releases/v14.3/src/windows/v14.3-windows-flclash-concord.js) | [纯 IPv4](../../releases/v14.3-ipv4-only/src/windows/v14.3-windows-flclash-concord-ipv4-only.js) |
+| [Ubuntu](Ubuntu-FlClash.md) | 至 0.9.5 · Mihomo | [双栈](../../releases/v14.3/src/linux/v14.3-linux-flclash.js) | [纯 IPv4](../../releases/v14.3-ipv4-only/src/linux/v14.3-linux-flclash-ipv4-only.js) |
+| [Ubuntu](Ubuntu-FlClash.md) | 0.9.6 起 · Concord | [双栈](../../releases/v14.3/src/linux/v14.3-linux-flclash-concord.js) | [纯 IPv4](../../releases/v14.3-ipv4-only/src/linux/v14.3-linux-flclash-concord-ipv4-only.js) |
 | macOS | 至 0.9.5 · Mihomo | [双栈](../../releases/v14.3/src/macos/v14.3-macos-flclash.js) | [纯 IPv4](../../releases/v14.3-ipv4-only/src/macos/v14.3-macos-flclash-ipv4-only.js) |
 | macOS | 0.9.6 起 · Concord | [双栈](../../releases/v14.3/src/macos/v14.3-macos-flclash-concord.js) | [纯 IPv4](../../releases/v14.3-ipv4-only/src/macos/v14.3-macos-flclash-concord-ipv4-only.js) |
 | Android | 至 0.9.5 · Mihomo | [双栈](../../releases/v14.3/src/android/v14.3-android-flclash.js) | [纯 IPv4](../../releases/v14.3-ipv4-only/src/android/v14.3-android-flclash-ipv4-only.js) |

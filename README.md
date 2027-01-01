@@ -2,7 +2,7 @@
 
 业务组可跟随「高纯净度AI用」或「高网速视频用」，也可固定节点、直连或拒绝。两个公共组各自拥有一个主节点和三档备用。 [使用说明](docs/guides/使用说明.md)
 
-跨平台分流覆写，每个网络版本提供十一份 JS 和一份 Shadowrocket 原生配置。**FlClash 0.9.5 及以前用原文件，0.9.6 起选文件名带 `-concord` 的脚本。** [按版本和系统选文件](docs/guides/FlClash双内核.md)
+跨平台分流覆写，每个网络版本提供十三份 JS 和一份 Shadowrocket 原生配置。**FlClash 0.9.5 及以前用原文件，0.9.6 起选文件名带 `-concord` 的脚本。** [按版本和系统选文件](docs/guides/FlClash双内核.md)
 
 ## 版本与下载
 
@@ -24,6 +24,7 @@
 | 客户端 | 直接导入 | 使用说明 |
 |---|---|---|
 | Windows FlClash | [≤ 0.9.5 · Mihomo](releases/v14.3/src/windows/v14.3-windows-flclash.js) · [≥ 0.9.6 · Concord](releases/v14.3/src/windows/v14.3-windows-flclash-concord.js) | [说明](docs/guides/FlClash双内核.md) |
+| Ubuntu FlClash | [≤ 0.9.5 · Mihomo](releases/v14.3/src/linux/v14.3-linux-flclash.js) · [≥ 0.9.6 · Concord](releases/v14.3/src/linux/v14.3-linux-flclash-concord.js) | [说明](docs/guides/Ubuntu-FlClash.md) |
 | Android FlClash | [≤ 0.9.5 · Mihomo](releases/v14.3/src/android/v14.3-android-flclash.js) · [≥ 0.9.6 · Concord](releases/v14.3/src/android/v14.3-android-flclash-concord.js) | [说明](docs/guides/FlClash双内核.md) |
 | iOS Clash Mi | [v14.3-clashmi-domestic-protocol-r1.js](releases/v14.3/src/ios/v14.3-clashmi-domestic-protocol-r1.js) | [说明](docs/guides/ClashMi使用说明.md) |
 | iOS Shadowrocket | [v14.3-shadowrocket.conf](releases/v14.3/src/ios/v14.3-shadowrocket.conf) | [说明](docs/guides/使用说明.md) |

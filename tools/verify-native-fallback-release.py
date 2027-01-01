@@ -171,7 +171,11 @@ def verify_source(root):
     if release.get('dualFallback'):
         from dual_fallback_release import verify
         from flclash_release import verify as verify_flclash
-        return verify_flclash(root, release, verify(root, release))
+        inventory = verify_flclash(root, release, verify(root, release))
+        if 'ubuntuFlClash' in release:
+            from ubuntu_flclash_release import verify as verify_ubuntu
+            return verify_ubuntu(root, release, inventory)
+        return inventory
     candidate = release['nativeFallback']
     revision = release.get('currentRevision')
     microsoft_default = release.get('microsoftDefault') == '高网速视频用'
@@ -329,6 +333,9 @@ def verify_static():
             commands[commands.index(['node', 'tools/test-native-fallback.cjs'])] = ['node', 'tools/test-dual-fallback.cjs']
             commands.extend((['node', 'tools/build-flclash-concord.cjs', '--check'],
                              ['node', 'tools/test-flclash-concord.cjs'], ['node', 'tools/test-global-mode.cjs']))
+            if 'ubuntuFlClash' in release:
+                commands.extend((['node', 'tools/build-ubuntu-flclash.cjs', '--check'],
+                                 ['node', 'tools/test-ubuntu-flclash.cjs']))
             if 'derpProbeVerification' in release['openwrt'] and release['currentRevision'] == 'global-mode-r2':
                 from openwrt_derp_release import original_openwrt
                 entries = {snapshot / f: (snapshot / f).read_bytes() for f in release['openwrt']['entries'].values()}

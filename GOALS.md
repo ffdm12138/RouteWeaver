@@ -13,7 +13,7 @@
 1. 公司归组和共享基础设施边界清楚，Google/Gemini/YouTube 同组。
 2. 业务 DNS/UDP 跟随所选策略，失败或不支持 UDP 时拒绝，不能静默直连。
 3. 保留两个公共手动节点组及业务 DIRECT 选项，正确处理国内/局域网例外与未知目标。
-4. 每轨提供 Windows FlClash 与 Clash Verge Rev、Android FlClash、iOS Clash Mi 与 Shadowrocket、macOS FlClash 与 Clash Mi 七个独立入口。
+4. 每轨提供 Windows、Ubuntu、macOS 和 Android 的 FlClash 双内核入口，并保留 Clash Verge Rev、Clash Mi、Shadowrocket、ProjectClash 和 OpenWrt 专用入口。
 5. 固定来源、可重复生成、完整有限域名合同、包校验和清晰的验收边界。
 6. 公开源自足，不依赖外层工作区，不包含个人目标例外、真实节点/订阅、私钥或运行凭证。
 

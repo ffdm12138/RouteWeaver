@@ -40,6 +40,19 @@ jobs:
         run: python -m unittest discover -s tools/tests -p "test_*.py"
       - name: Verify candidate bindings and replay static contracts from the index
         run: python -B tools/verify-native-fallback-release.py --static
+      - name: Validate Ubuntu subscriptions in three pinned FlClash Linux cores
+        if: runner.os == 'Linux' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+        timeout-minutes: 12
+        shell: bash
+        run: |
+          mkdir "$RUNNER_TEMP/ubuntu-cores"
+          for version in 0.9.5 0.9.6 0.9.7; do
+            asset="FlClash-$version-linux-amd64.deb"
+            curl --fail --silent --show-error --location --proto '=https' --retry 2 --max-time 120 \
+              --output "$RUNNER_TEMP/ubuntu-cores/$asset" \
+              "https://github.com/concord-net/FlClash/releases/download/v$version/$asset"
+          done
+          python -B tools/check-ubuntu-cores.py "$RUNNER_TEMP/ubuntu-cores"
       - name: Replay both pinned FlClash application cores on loopback
         if: runner.os == 'Windows' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
         timeout-minutes: 15
@@ -117,6 +130,8 @@ jobs:
         run: cargo +1.99.1 build --locked --release --manifest-path releases/v14.3/tests/engines/Cargo.toml --target-dir .work/js-engines
       - name: Compare Node, QuickJS and Boa on the current entries
         run: node releases/v14.3/tests/engine-parity.cjs .work/js-engines/release/${{ matrix.executable }}
+      - name: Compare Ubuntu profiles on Node, QuickJS and Boa
+        run: node tools/test-ubuntu-flclash.cjs --engines .work/js-engines/release/${{ matrix.executable }}
 
   projectclash-javascriptcore:
     # Both release tracks use the same source commit tested on main.

@@ -51,8 +51,8 @@
       "ipv4-only": "releases/v14.3-ipv4-only/src/openwrt/v14.3-openwrt-ipv4-only.js"
     },
     "releaseTags": {
-      "main": "v14.3.0-rc.55",
-      "ipv4-only": "v14.3.0-ipv4-only-rc.46"
+      "main": "v14.3.0-rc.56",
+      "ipv4-only": "v14.3.0-ipv4-only-rc.47"
     },
     "guide": "docs/guides/OpenWrt使用说明.md",
     "verification": "releases/v14.3/validation/snssdk-domestic-r2.json",
@@ -409,12 +409,28 @@
     "verification": "releases/v14.3/validation/snssdk-domestic-r2.json",
     "ipv4Replay": true,
     "releaseTags": {
-      "main": "v14.3.0-rc.55",
-      "ipv4-only": "v14.3.0-ipv4-only-rc.46"
+      "main": "v14.3.0-rc.56",
+      "ipv4-only": "v14.3.0-ipv4-only-rc.47"
     }
   },
   "publicReleaseCommit": "89e334b4f37f29369ea06105e66b2879219e8836",
   "publicationManifest": "harness/releases/v14.3.0-rc.55.json",
   "publicReleaseCI": "https://github.com/ffdm12138/RouteWeaver/actions/runs/53157292497",
-  "publicReleaseRemoteSHA256": "ALL_13_ANONYMOUS_DOWNLOADS_MATCH"
+  "publicReleaseRemoteSHA256": "ALL_13_ANONYMOUS_DOWNLOADS_MATCH",
+  "ubuntuFlClash": {
+    "revision": "ubuntu-flclash-r1",
+    "guide": "docs/guides/Ubuntu-FlClash.md",
+    "entries": {
+      "main": {
+        "mihomo": "releases/v14.3/src/linux/v14.3-linux-flclash.js",
+        "concord": "releases/v14.3/src/linux/v14.3-linux-flclash-concord.js"
+      },
+      "ipv4-only": {
+        "mihomo": "releases/v14.3-ipv4-only/src/linux/v14.3-linux-flclash-ipv4-only.js",
+        "concord": "releases/v14.3-ipv4-only/src/linux/v14.3-linux-flclash-concord-ipv4-only.js"
+      }
+    },
+    "verification": "releases/v14.3/validation/ubuntu-flclash-r1.json",
+    "deviceAcceptance": "NOT_RUN"
+  }
 }
